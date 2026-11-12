@@ -22,13 +22,22 @@ import {
   CheckCircle2,
   Sparkles,
   Layers,
+  Scale,
 } from 'lucide-react';
 import { CollegeDetail, CollegeRankingItem, CollegePlacementItem, CollegeProgramItem, CollegeFeeItem, CollegeCutoffItem } from '../types/collegeFinder.types';
 import { getCollegeDetail, addBookmark, removeBookmark, getUserShortlists } from '../services/collegeFinderApi';
 import { ProvenanceTooltip } from '../components/ProvenanceTooltip';
+import { TrustBadge } from '../components/TrustBadge';
+import { CollegeProgramsTab } from '../components/CollegeProgramsTab';
+import { CostAndRoiTab } from '../components/CostAndRoiTab';
+import { PlacementsTab } from '../components/PlacementsTab';
 import { useCompare } from '../context/CompareContext';
 import { CompareTray } from '../components/CompareTray';
 import { FloatingAiButton } from '../components/FloatingAiButton';
+import { CampusInfrastructureTab } from '../components/CampusInfrastructureTab';
+import { VerifiedVoicesSection } from '../components/VerifiedVoicesSection';
+import { ApplicationDeadlinesCard } from '../components/ApplicationDeadlinesCard';
+import { getCollegeOfficialLinks } from '../services/collegeFinderApi';
 import {
   isCollegeIndexable,
   generateCollegeJsonLd,
@@ -47,7 +56,8 @@ export const CollegeDetailPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [isSaved, setIsSaved] = useState(false);
   const [savingBookmark, setSavingBookmark] = useState(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'programs' | 'rankings' | 'fees' | 'placements' | 'cutoffs'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'programs' | 'campus' | 'voices' | 'rankings' | 'fees' | 'placements' | 'cutoffs'>('overview');
+  const [officialLinks, setOfficialLinks] = useState<any[]>([]);
 
   const { isInCompare, addToCompare, removeFromCompare } = useCompare();
   const inCompare = college ? isInCompare(college.id) : false;
@@ -87,6 +97,7 @@ export const CollegeDetailPage: React.FC = () => {
     try {
       const data = await getCollegeDetail(slug);
       setCollege(data);
+      getCollegeOfficialLinks(data.id).then(setOfficialLinks).catch(() => {});
 
       // Check if bookmarked
       const token = localStorage.getItem('token') || localStorage.getItem('accessToken');
@@ -149,7 +160,7 @@ export const CollegeDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-12 px-4 flex flex-col items-center justify-center">
         <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-4" />
-        <p className="text-slate-600 dark:text-slate-400 font-medium text-sm">Loading verified college facts...</p>
+        <p className="text-slate-600 dark:text-slate-400 font-medium text-sm">Loading statutory college facts...</p>
       </div>
     );
   }
@@ -189,7 +200,7 @@ export const CollegeDetailPage: React.FC = () => {
   const isIndexable = isCollegeIndexable(completeness);
   const canonicalUrl = `https://careerpilot.software/colleges/${college.slug}`;
   const seoTitle = `${college.name} - Fees, Cutoffs, Placements & Ranking | CareerPilot`;
-  const seoDesc = `Explore verified admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${college.city ? `${college.city}, ` : ''}${college.state}. AISHE accredited.`;
+  const seoDesc = `Explore historical admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${college.city ? `${college.city}, ` : ''}${college.state}. AISHE-listed institution.`;
 
   const collegeJsonLd = generateCollegeJsonLd(college);
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
@@ -276,6 +287,61 @@ export const CollegeDetailPage: React.FC = () => {
                     AICTE Approved
                   </span>
                 )}
+
+                {/* NAAC Badge */}
+                {college.accreditations?.some((a) => a.body === 'NAAC') && (() => {
+                  const naac = college.accreditations.find((a) => a.body === 'NAAC')!;
+                  const isExpired = naac.validTo ? new Date(naac.validTo).getTime() < Date.now() : false;
+                  return (
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
+                        isExpired
+                          ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-700/60'
+                          : 'bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200 border-blue-200 dark:border-blue-700/60'
+                      }`}
+                      title={isExpired ? `NAAC accreditation validity expired on ${naac.validTo}` : 'NAAC Accredited Institution'}
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                      NAAC {naac.grade ? `Grade ${naac.grade}` : naac.mbglLevel ? `Level ${naac.mbglLevel}` : 'Accredited'}
+                      {isExpired && <span className="text-[10px] text-amber-600 dark:text-amber-400 font-normal">(Validity Expired)</span>}
+                    </span>
+                  );
+                })()}
+
+                {/* NBA Badge */}
+                {college.accreditations?.some((a) => a.body === 'NBA') && (() => {
+                  const nbaProgs = college.accreditations.filter((a) => a.body === 'NBA');
+                  const hasTier1 = nbaProgs.some((a) => a.grade === 'Tier-I');
+                  return (
+                    <span
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-700/60"
+                      title={hasTier1 ? 'Tier-I Washington Accord internationally recognized programmes' : 'NBA accredited programmes'}
+                    >
+                      <Award className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                      NBA ({nbaProgs.length} Programmes{hasTier1 ? ' · Tier-I' : ''})
+                    </span>
+                  );
+                })()}
+
+                {/* BCI Badge (Bar Council of India) */}
+                {college.accreditations?.some((a) => a.body === 'BCI') && (
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-purple-700/60"
+                    title="Bar Council of India Approved Centre of Legal Education under Advocates Act, 1961"
+                  >
+                    <Scale className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                    BCI Approved Law College
+                  </span>
+                )}
+
+                {/* Scam Shield Verification Link */}
+                <Link
+                  to={`/colleges/verify?collegeId=${college.id}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition-colors"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  Scam Shield Check
+                </Link>
 
                 {(college.latestNirfRank || college.latestNirfBand) && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-700/60">
@@ -380,6 +446,8 @@ export const CollegeDetailPage: React.FC = () => {
               [
                 { id: 'overview', label: 'Overview' },
                 { id: 'programs', label: `Programs (${college.programs?.length ?? 0})` },
+                { id: 'campus', label: 'Campus & Facilities 🏛️' },
+                { id: 'voices', label: 'Student Voices & Mentors 🎓' },
                 { id: 'rankings', label: `Rankings (${college.rankings?.length ?? 0})` },
                 { id: 'fees', label: `Fees (${college.fees?.length ?? 0})` },
                 { id: 'placements', label: `Placements (${college.placements?.length ?? 0})` },
@@ -407,6 +475,9 @@ export const CollegeDetailPage: React.FC = () => {
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
           <div className="space-y-8">
+            {/* Phase 11: Independent Application Deadlines */}
+            <ApplicationDeadlinesCard collegeId={college.id} />
+
             {/* Quick Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white dark:bg-slate-850 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -429,7 +500,7 @@ export const CollegeDetailPage: React.FC = () => {
                     : 'Not available yet'}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
-                  {college.placements?.[0]?.academicYear ? `Academic Year ${college.placements[0].academicYear}` : 'Verified placement record'}
+                  {college.placements?.[0]?.academicYear ? `Academic Year ${college.placements[0].academicYear}` : 'NIRF DCS placement record'}
                 </p>
               </div>
 
@@ -454,7 +525,7 @@ export const CollegeDetailPage: React.FC = () => {
                 <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
                   {college.dataCompletenessScore ?? 0}%
                 </p>
-                <p className="text-xs text-slate-500 mt-1">AISHE &amp; NIRF verified facts</p>
+                <p className="text-xs text-slate-500 mt-1">AISHE &amp; NIRF statutory facts</p>
               </div>
             </div>
 
@@ -475,58 +546,110 @@ export const CollegeDetailPage: React.FC = () => {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-slate-500 italic">Not available yet</p>
+                <div className="py-4 text-center text-slate-500 text-sm">
+  <span>Not available. Is this your college? </span>
+  <Link to={`/colleges/${college.id}/claim`} className="text-indigo-600 hover:underline font-semibold">
+    Claim it to update official records →
+  </Link>
+</div>
               )}
             </section>
+
+            {/* Phase 11: Official Links & Helplines */}
+            {officialLinks && officialLinks.length > 0 && (
+              <section className="bg-white dark:bg-slate-850 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>🌐</span>
+                    <span>Official Links &amp; Institutional Helplines</span>
+                  </h2>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800">
+                    ✓ Official Portals
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {officialLinks.map((link) => (
+                    <div
+                      key={link.id}
+                      className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          {link.linkType}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                            link.status === 'verified'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                          }`}
+                        >
+                          {link.status === 'verified' ? '✓ Official' : '⚠️ Outdated'}
+                        </span>
+                      </div>
+                      {link.url && (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 truncate"
+                        >
+                          <span>{link.url.replace(/^https?:\/\//, '')}</span>
+                          <span>↗</span>
+                        </a>
+                      )}
+                      {link.email && (
+                        <p className="text-xs text-slate-700 dark:text-slate-300 truncate">
+                          ✉️ {link.email}
+                        </p>
+                      )}
+                      {link.phone && (
+                        <p className="text-xs text-slate-700 dark:text-slate-300">
+                          📞 {link.phone}
+                        </p>
+                      )}
+                      {link.checkedAt && (
+                        <span className="text-[10px] text-slate-400 dark:text-slate-500 block pt-1">
+                          Checked{' '}
+                          {new Date(link.checkedAt).toLocaleDateString('en-IN', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         )}
 
         {/* PROGRAMS TAB */}
         {activeTab === 'programs' && (
-          <section className="bg-white dark:bg-slate-850 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-indigo-600" />
-              Offered Academic Programmes
-            </h2>
-            {college.programs && college.programs.length > 0 ? (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
-                {college.programs.map((p) => (
-                  <div key={p.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
-                          {p.degreeLevel || 'UG'}
-                        </span>
-                        <h3 className="font-bold text-slate-900 dark:text-white text-base">{p.name}</h3>
-                      </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Stream: <span className="capitalize font-medium text-slate-700 dark:text-slate-300">{p.stream}</span>
-                        {p.specialization && <span> • Specialization: {p.specialization}</span>}
-                        {p.durationYears && <span> • Duration: {p.durationYears} Years</span>}
-                      </p>
-                    </div>
+          <CollegeProgramsTab
+            collegeId={college.id}
+            collegeName={college.name}
+            collegeWebsite={college.websiteUrl}
+            programs={college.programs || []}
+          />
+        )}
 
-                    <div className="text-right sm:flex-shrink-0">
-                      {p.intake ? (
-                        <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold">
-                          Intake: {p.intake} seats
-                        </p>
-                      ) : (
-                        <p className="text-xs text-slate-400">Intake: Not available yet</p>
-                      )}
-                      {p.entranceExams && p.entranceExams.length > 0 && (
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          Exams: {p.entranceExams.join(', ')}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-slate-500 italic">Not available yet</p>
-            )}
-          </section>
+        {/* Phase 11: CAMPUS & INFRASTRUCTURE TAB */}
+        {activeTab === 'campus' && (
+          <CampusInfrastructureTab
+            collegeId={college.id}
+            collegeName={college.name}
+          />
+        )}
+
+        {/* Phase 11: VERIFIED VOICES & MENTORS TAB */}
+        {activeTab === 'voices' && (
+          <VerifiedVoicesSection
+            collegeId={college.id}
+            collegeName={college.name}
+          />
         )}
 
         {/* RANKINGS TAB */}
@@ -554,7 +677,7 @@ export const CollegeDetailPage: React.FC = () => {
                         <td className="py-3.5 px-4 font-semibold">{r.year}</td>
                         <td className="py-3.5 px-4 capitalize">{r.category || 'Overall'}</td>
                         <td className="py-3.5 px-4 font-bold text-amber-600 dark:text-amber-400">
-                          {r.rank ? `#${r.rank}` : r.rank_band ? `Band ${r.rank_band}` : 'Ranked'}
+                          <TrustBadge table="cf_rankings" id={r.id}>{r.rank ? `#${r.rank}` : r.rank_band ? `Band ${r.rank_band}` : 'Ranked'}</TrustBadge>
                         </td>
                         <td className="py-3.5 px-4 font-mono text-xs">
                           {r.score !== null ? r.score : 'Not available yet'}
@@ -573,55 +696,24 @@ export const CollegeDetailPage: React.FC = () => {
                 </table>
               </div>
             ) : (
-              <p className="text-sm text-slate-500 italic">Not available yet</p>
+              <div className="py-4 text-center text-slate-500 text-sm">
+  <span>Not available. Is this your college? </span>
+  <Link to={`/colleges/${college.id}/claim`} className="text-indigo-600 hover:underline font-semibold">
+    Claim it to update official records →
+  </Link>
+</div>
             )}
           </section>
         )}
 
-        {/* FEES TAB */}
+        {/* FEES & ROI TAB */}
         {activeTab === 'fees' && (
           <section className="bg-white dark:bg-slate-850 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <Receipt className="w-5 h-5 text-emerald-600" />
-              Verified Fee Schedule
+              Fee Schedule &amp; True Cost of Degree
             </h2>
-            {college.fees && college.fees.length > 0 ? (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                      <th className="py-3 px-4">Academic Year</th>
-                      <th className="py-3 px-4">Fee Type</th>
-                      <th className="py-3 px-4">Student Category</th>
-                      <th className="py-3 px-4">Amount</th>
-                      <th className="py-3 px-4">Provenance</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {college.fees.map((f) => (
-                      <tr key={f.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                        <td className="py-3.5 px-4 font-semibold">{f.academicYear}</td>
-                        <td className="py-3.5 px-4 capitalize">{f.feeType}</td>
-                        <td className="py-3.5 px-4 capitalize">{f.studentCategory || 'General'}</td>
-                        <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white font-mono">
-                          {formatCurrency(f.amountInr)}
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <ProvenanceTooltip
-                            sourceName={f.source_name}
-                            sourceUrl={f.source_url}
-                            academicYear={f.academicYear}
-                            verifiedStatus={f.verified_status}
-                          />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p className="text-sm text-slate-500 italic">Not available yet</p>
-            )}
+            <CostAndRoiTab collegeId={college.id} collegeName={college.name} />
           </section>
         )}
 
@@ -630,58 +722,9 @@ export const CollegeDetailPage: React.FC = () => {
           <section className="bg-white dark:bg-slate-850 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-indigo-600" />
-              Verified Placement Reports
+              NIRF DCS Placement Reports
             </h2>
-            {college.placements && college.placements.length > 0 ? (
-              <div className="space-y-6">
-                {college.placements.map((p) => (
-                  <div key={p.id} className="border border-slate-200 dark:border-slate-700 rounded-2xl p-5">
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="font-bold text-base text-slate-900 dark:text-white">
-                        Academic Year {p.academicYear}
-                      </span>
-                      <ProvenanceTooltip
-                        sourceName={p.source_name}
-                        sourceUrl={p.source_url}
-                        academicYear={p.academicYear}
-                        verifiedStatus={p.verified_status}
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
-                      <div>
-                        <span className="text-xs text-slate-400 block mb-1">Median Package</span>
-                        <span className="font-bold text-slate-900 dark:text-white font-mono">
-                          {formatCurrency(p.medianPackageInr)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-slate-400 block mb-1">Highest Package</span>
-                        <span className="font-bold text-slate-900 dark:text-white font-mono">
-                          {formatCurrency(p.highestPackageInr)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-slate-400 block mb-1">Placement Rate</span>
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                          {p.placementRate !== null ? `${p.placementRate}%` : 'Not available yet'}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-xs text-slate-400 block mb-1">Graduates Placed</span>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">
-                          {p.studentsPlaced !== null && p.studentsGraduated !== null
-                            ? `${p.studentsPlaced} / ${p.studentsGraduated}`
-                            : 'Not available yet'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-slate-500 italic">Not available yet</p>
-            )}
+            <PlacementsTab collegeId={college.id} collegeName={college.name} />
           </section>
         )}
 
@@ -731,7 +774,12 @@ export const CollegeDetailPage: React.FC = () => {
                 </table>
               </div>
             ) : (
-              <p className="text-sm text-slate-500 italic">Not available yet</p>
+              <div className="py-4 text-center text-slate-500 text-sm">
+  <span>Not available. Is this your college? </span>
+  <Link to={`/colleges/${college.id}/claim`} className="text-indigo-600 hover:underline font-semibold">
+    Claim it to update official records →
+  </Link>
+</div>
             )}
           </section>
         )}

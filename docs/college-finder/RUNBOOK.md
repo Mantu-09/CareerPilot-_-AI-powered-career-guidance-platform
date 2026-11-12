@@ -355,7 +355,7 @@ npx tsx backend/auth-service/scripts/college-finder/runFreshnessJob.ts
 Before declaring any release ready for production traffic, execute the full test verification battery:
 
 ```bash
-# 1. Run AI Safety & Grounding Eval Suite (must achieve 100% pass)
+# 1. Run Offline Deterministic Guardrail Harness (not model quality; fixture safety/audit checks)
 npm run eval:college
 
 # 2. Run Backend Unit & Integration Tests (183 tests)

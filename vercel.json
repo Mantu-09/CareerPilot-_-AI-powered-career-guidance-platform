@@ -3,7 +3,7 @@
   "framework": "vite",
   "buildCommand": "cd frontend && CI=false npm run build:nocheck",
   "outputDirectory": "frontend/build",
-  "installCommand": "cd frontend && npm install --legacy-peer-deps",
+  "installCommand": "cd frontend && npm ci --include=dev",
   "redirects": [
     {
       "source": "/universities/:path*",
@@ -64,6 +64,16 @@
       "source": "/privacy",
       "destination": "/privacy-policy",
       "statusCode": 301
+    },
+    {
+      "source": "/verify",
+      "destination": "/colleges/verify",
+      "statusCode": 301
+    },
+    {
+      "source": "/colleges/transparency",
+      "destination": "/colleges/data-and-methods",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -116,8 +126,56 @@
       "destination": "/colleges/index.html"
     },
     {
-      "source": "/colleges/:id",
-      "destination": "/index.html"
+      "source": "/colleges/predictor",
+      "destination": "/colleges/predictor/index.html"
+    },
+    {
+      "source": "/colleges/predictor/methodology",
+      "destination": "/colleges/predictor/methodology/index.html"
+    },
+    {
+      "source": "/colleges/counselling",
+      "destination": "/colleges/counselling/index.html"
+    },
+    {
+      "source": "/colleges/data-and-methods",
+      "destination": "/colleges/data-and-methods/index.html"
+    },
+    {
+      "source": "/colleges/management/profile-fit",
+      "destination": "/colleges/management/profile-fit/index.html"
+    },
+    {
+      "source": "/colleges/compare",
+      "destination": "/colleges/compare/index.html"
+    },
+    {
+      "source": "/colleges/verify",
+      "destination": "/colleges/verify/index.html"
+    },
+    {
+      "source": "/colleges/advisor",
+      "destination": "/colleges/advisor/index.html"
+    },
+    {
+      "source": "/colleges/state/:path*",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/colleges/counselling/:path*",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/colleges/shortlist",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/colleges/:slug",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/colleges/:path*",
+      "destination": "/spa-noindex.html"
     },
     {
       "source": "/teachers",
@@ -412,14 +470,13 @@
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://maps.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com; img-src 'self' data: blob: https://res.cloudinary.com https://maps.googleapis.com https://maps.gstatic.com https://lh3.googleusercontent.com https://www.googletagmanager.com; connect-src 'self' https://careerpilot-apii.onrender.com https://www.google-analytics.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://www.google.com https://googleads.g.doubleclick.net; report-uri /api/csp-report" }
       ]
     }
   ]

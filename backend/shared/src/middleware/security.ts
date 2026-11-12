@@ -13,8 +13,10 @@ import { securityLogger } from './securityLogger';
 // ─── CORS Configuration ───────────────────────────────────────────────────────
 
 // Hardcoded production origins — always allowed even if CORS_ORIGIN env is missing
+// SF-2 fix: include www. variant so it works even if CORS_ORIGIN env is accidentally unset
 const PRODUCTION_ORIGINS = [
   'https://careerpilot.software',
+  'https://www.careerpilot.software',
 ];
 
 const getAllowedOrigins = (): (string | RegExp)[] => {

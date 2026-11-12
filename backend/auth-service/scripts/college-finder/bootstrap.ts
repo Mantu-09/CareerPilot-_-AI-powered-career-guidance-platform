@@ -1,9 +1,19 @@
 #!/usr/bin/env node
+import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
+
+const devEnvLocal = path.join(__dirname, '../../.env.dev');
+const devEnvRoot = path.join(__dirname, '../../../../.env.dev');
+if (fs.existsSync(devEnvLocal)) {
+  dotenv.config({ path: devEnvLocal, override: true });
+} else if (fs.existsSync(devEnvRoot)) {
+  dotenv.config({ path: devEnvRoot, override: true });
+}
+
 
 process.env.CF_DB_BOOTSTRAP = 'true';
 
@@ -18,6 +28,10 @@ async function main() {
 
   await seq.authenticate();
   console.log('✅ Connected to database');
+
+  const User = (await import('../../src/models/User.model')).default;
+  await User.sync();
+  console.log('✅ Users table initialized');
 
   const { initCollegeFinderDb } = await import('../../src/models/college-finder/index');
   await initCollegeFinderDb(seq);

@@ -35,7 +35,9 @@ interface CfCollegeAttributes {
   latestNirfYear: number | null;
   isNirfRanked: boolean;
   dataCompletenessScore: number;
+  isFixture?: boolean;
   status: CfCollegeStatus;
+  duplicateOfId?: string | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -46,7 +48,7 @@ type CfCollegeCreationAttributes = Optional<CfCollegeAttributes,
   'affiliatedUniversityName' | 'affiliatedUniversityType' | 'websiteUrl' |
   'streams' | 'streamsSource' | 'aicteId' | 'aicteApproved' | 'aicteApprovalYear' |
   'ugcRecognised' | 'latestNirfRank' | 'latestNirfBand' | 'latestNirfYear' |
-  'isNirfRanked' | 'dataCompletenessScore' | 'status'
+  'isNirfRanked' | 'dataCompletenessScore' | 'isFixture' | 'status' | 'duplicateOfId'
 >;
 
 export class CfCollege extends Model<CfCollegeAttributes, CfCollegeCreationAttributes> implements CfCollegeAttributes {
@@ -79,7 +81,9 @@ export class CfCollege extends Model<CfCollegeAttributes, CfCollegeCreationAttri
   declare latestNirfYear: number | null;
   declare isNirfRanked: boolean;
   declare dataCompletenessScore: number;
+  declare isFixture: boolean;
   declare status: CfCollegeStatus;
+  declare duplicateOfId: string | null;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -121,9 +125,13 @@ CfCollege.init(
     latestNirfYear: { type: DataTypes.INTEGER, allowNull: true },
     isNirfRanked: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
     dataCompletenessScore: { type: DataTypes.SMALLINT, allowNull: false, defaultValue: 0 },
+    isFixture: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false, field: 'is_fixture' },
     status: {
       type: DataTypes.STRING(20), allowNull: false, defaultValue: 'active',
       validate: { isIn: [CF_COLLEGE_STATUSES as unknown as string[]] },
+    },
+    duplicateOfId: {
+      type: DataTypes.UUID, allowNull: true, field: 'duplicate_of_id',
     },
   },
   { sequelize, tableName: 'cf_colleges' },

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  ShieldCheck,
   MapPin,
   Award,
   Bookmark,
@@ -145,6 +146,28 @@ export const CollegeCard: React.FC<CollegeCardProps> = ({
               >
                 <CheckCircle2 className="w-3 h-3 text-emerald-500" aria-hidden="true" />
                 AICTE
+              </span>
+            )}
+
+            {/* NAAC Accredited Badge */}
+            {college.data_quality?.has_naac && (
+              <span
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                title="NAAC Accredited Higher Education Institution"
+              >
+                <ShieldCheck className="w-3 h-3 text-blue-500" aria-hidden="true" />
+                NAAC
+              </span>
+            )}
+
+            {/* NBA Accredited Badge */}
+            {college.data_quality?.has_nba && (
+              <span
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
+                title="NBA Accredited Technical Programmes"
+              >
+                <Award className="w-3 h-3 text-indigo-500" aria-hidden="true" />
+                NBA
               </span>
             )}
 

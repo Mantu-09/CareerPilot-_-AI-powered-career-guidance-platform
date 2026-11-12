@@ -61,7 +61,12 @@ export function buildDeterministicPredictorAdvice(
   summary: PredictionSummary,
   topItems: ProgrammePrediction[],
 ): PredictorAiAdvice {
-  const formattedRank = input.rank.toLocaleString('en-IN');
+  const formattedRank =
+    input.rank != null
+      ? input.rank.toLocaleString('en-IN')
+      : input.score != null
+        ? input.score.toLocaleString('en-IN')
+        : 'N/A';
   const safeCount = summary.total_safe;
   const targetCount = summary.total_target;
   const reachCount = summary.total_reach;
@@ -137,8 +142,9 @@ export function auditPredictorHallucinations(
   ];
   invariants.forEach((n) => groundedNumbers.add(n));
 
-  // Student input rank
-  groundedNumbers.add(input.rank);
+  // Student input rank / score
+  if (input.rank != null) groundedNumbers.add(input.rank);
+  if (input.score != null) groundedNumbers.add(input.score);
 
   // Summary counts
   groundedNumbers.add(summary.total_colleges);
@@ -251,7 +257,7 @@ export async function generatePredictorAdvice(
   // 2. Attempt Google Gemini REST API
   if (geminiApiKey) {
     try {
-      const model = process.env.CF_LLM_MODEL || 'gemini-2.0-flash';
+      const model = process.env.CF_LLM_MODEL || 'gemini-3.6-flash';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiApiKey}`;
 
       const payload = {

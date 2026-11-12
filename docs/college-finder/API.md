@@ -15,7 +15,7 @@ All College Finder endpoints are accessible under both `/api/v1/colleges` (canon
 
 | Policy | Implementation | Rule Guarantee |
 |---|---|---|
-| **Rate Limiting** | `express-rate-limit` with standard HTTP headers (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`) | Suggest: 60/min; Compare: 30/min; Shortlist: 60/min; Admin: 60/min; General Public: 100/min |
+| **Rate Limiting** | `express-rate-limit` with standard HTTP headers (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`) | Public Directory & Detail: 100/15min; Suggest: 60/min; Public API (`/public/v1/*`): 60/min; Compare: 30/min; Shortlist: 60/15min; Admin: 60/15min |
 | **Strict Input Validation** | Joi v17 middleware validation on `req.query`, `req.params`, and `req.body` | Strips unknown fields, enforces canonical values, returns structured `400` errors (never unhandled `500`) |
 | **Search Safety** | Automatic regex & SQL wildcards escaping (`%` and `_`) | Prevents wildcards DOS and SQL injection via parameterized queries |
 | **Field Whitelisting** | Public projection excludes internal IDs (`source_id`), audit trails, and review queues | Status = `'hidden'` records are completely excluded from search, suggest, detail, and compare |
@@ -131,7 +131,7 @@ Host: localhost:5001
 Returns dynamic aggregate counts across all 71,024 active institutions to populate frontend filter sidebars.
 
 - **Route:** `GET /api/v1/colleges/facets` (alias: `GET /api/v1/cf/colleges/filters`)
-- **Rate Limit:** 100 requests/minute per IP
+- **Rate Limit:** 100 requests / 15 minutes per IP
 - **Cache-Control:** `public, max-age=60` (plus in-memory cache with 1-hour TTL and admin invalidation)
 
 #### Request Example
@@ -186,7 +186,7 @@ Host: localhost:5001
 Comprehensive search with multi-parameter filtering, sorting, and pagination across all active colleges.
 
 - **Route:** `GET /api/v1/colleges` (alias: `GET /api/v1/cf/colleges` or `GET /api/v1/cf/`)
-- **Rate Limit:** 100 requests/minute per IP
+- **Rate Limit:** 100 requests / 15 minutes per IP
 
 #### Query Parameters
 
@@ -278,7 +278,7 @@ Host: localhost:5001
 Fetches the complete profile of an institution including fees, placements, admission cutoffs, programs, and rankings.
 
 - **Route:** `GET /api/v1/cf/colleges/:slugOrId`
-- **Rate Limit:** 100 requests/minute per IP
+- **Rate Limit:** 100 requests / 15 minutes per IP
 - **Cache-Control:** `public, max-age=60`
 
 #### Path Parameter

@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+﻿import { Request, Response } from 'express';
 import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
 import { generateResponse, generateStreamingResponse } from '../services/gemini';
 import { buildFullPrompt } from '../config/systemPrompt';
@@ -811,7 +811,7 @@ export async function generateSessionTitle(req: Request, res: Response) {
 
     const genAI = new GoogleGenerativeAI(appConfig.gemini.apiKey);
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
+      model: config.gemini.model,
       generationConfig: {
         maxOutputTokens: 20,
         temperature: 0.3,
@@ -896,7 +896,7 @@ async function extractAndSaveMemory(
 
     const genAI = new GoogleGenerativeAI(appConfig.gemini.apiKey);
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
+      model: config.gemini.model,
       generationConfig: { maxOutputTokens: 100, temperature: 0.1 },
     });
 
@@ -959,7 +959,7 @@ export async function getNotifications(req: Request, res: Response) {
       [userId],
     );
 
-    const unreadCount = result.rows.filter((r) => !r.is_read).length;
+    const unreadCount = result.rows.filter((r: any) => !r.is_read).length;
 
     return res.json({
       success: true,
@@ -1146,7 +1146,7 @@ export async function getDashboardStats(req: Request, res: Response) {
         totalMessages: parseInt(sessionStats.rows[0]?.total_messages || '0', 10),
         activeDays: parseInt(activeDaysResult.rows[0]?.active_days || '0', 10),
         currentStreak: parseInt(streakResult.rows[0]?.streak || '0', 10),
-        topicsDiscussed: topicsResult.rows.map((r) => ({
+        topicsDiscussed: topicsResult.rows.map((r: any) => ({
           type: r.memory_type,
           count: parseInt(r.count, 10),
         })),
@@ -1378,7 +1378,7 @@ export async function analyzeMarksheetFile(req: Request, res: Response) {
     }
 
     const genAI = new GoogleGenerativeAI(appConfig.gemini.apiKey);
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: config.gemini.model });
 
     const safeFileName = fileName ? String(fileName).slice(0, 200) : 'marksheet';
 

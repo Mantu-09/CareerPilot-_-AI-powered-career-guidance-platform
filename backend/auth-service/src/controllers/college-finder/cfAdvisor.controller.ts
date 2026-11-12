@@ -20,6 +20,11 @@ import { CfAiUsage } from '../../models/college-finder/CfAiUsage.model';
 import { CfUserShortlist } from '../../models/college-finder/CfUserShortlist.model';
 import { CfAdvisorConversation } from '../../models/college-finder/CfAdvisorConversation.model';
 import { CfAdvisorMessage } from '../../models/college-finder/CfAdvisorMessage.model';
+import { CfCounsellingProfile } from '../../models/college-finder/CfCounsellingProfile.model';
+import { CfChoiceList } from '../../models/college-finder/CfChoiceList.model';
+import { CfChoiceListItem } from '../../models/college-finder/CfChoiceListItem.model';
+import { CfCounsellingAllotment } from '../../models/college-finder/CfCounsellingAllotment.model';
+import { CfCounsellingAlertSubscription } from '../../models/college-finder/CfCounsellingAlertSubscription.model';
 import UserProfile from '../../models/UserProfile.model';
 import { selectRows } from '../../models/college-finder/db-helpers';
 import { sequelize } from '../../config/database';
@@ -36,6 +41,7 @@ import { generateAdvisorRecommendations } from '../../services/college-finder/ad
 import { generateQueryEmbedding, queryVectorStore } from '../../services/college-finder/vectorStore.service';
 import { observability, getCostAndUsageSummary } from '../../services/college-finder/observability.service';
 import { getLatestFreshnessReport } from '../../services/college-finder/freshnessJob';
+import { cfScorecardService } from '../../services/college-finder/cfScorecardService';
 import { logger } from '../../utils/logger';
 import { Op } from 'sequelize';
 
@@ -472,16 +478,43 @@ export async function eraseUserData(req: AuthRequest, res: Response): Promise<Re
 
     logger.info(`[DPDP] Initiating complete data erasure for userId: ${userId}`);
 
-    // Execute in parallel or sequential clean-up
-    const [prefCount, shortCount, convCount, usageCount] = await Promise.all([
+    // Find all choice lists owned by this user to delete items
+    const userChoiceLists = await CfChoiceList.findAll({
+      where: { userId },
+      attributes: ['id'],
+    });
+    const choiceListIds = userChoiceLists.map(l => l.id);
+
+    let choiceItemCount = 0;
+    if (choiceListIds.length > 0) {
+      choiceItemCount = await CfChoiceListItem.destroy({
+        where: { choiceListId: choiceListIds },
+      });
+    }
+
+    // Execute in parallel clean-up
+    const [
+      prefCount,
+      shortCount,
+      convCount,
+      usageCount,
+      alertSubCount,
+      allotmentCount,
+      choiceListCount,
+      counsellingProfileCount,
+    ] = await Promise.all([
       CfStudentPreferences.destroy({ where: { userId } }),
       CfUserShortlist.destroy({ where: { userId } }),
       CfAdvisorConversation.destroy({ where: { userId } }),
       CfAiUsage.destroy({ where: { userId } }),
+      CfCounsellingAlertSubscription.destroy({ where: { userId } }),
+      CfCounsellingAllotment.destroy({ where: { userId } }),
+      CfChoiceList.destroy({ where: { userId } }),
+      CfCounsellingProfile.destroy({ where: { userId } }),
     ]);
 
     logger.info(
-      `[DPDP] Complete erasure finished for ${userId}: ${prefCount} prefs, ${shortCount} shortlists, ${convCount} convs, ${usageCount} usage rows.`
+      `[DPDP] Complete erasure finished for ${userId}: ${prefCount} prefs, ${shortCount} shortlists, ${convCount} convs, ${usageCount} usage rows, ${counsellingProfileCount} counselling profiles, ${choiceListCount} choice lists, ${choiceItemCount} choice items, ${allotmentCount} allotments, ${alertSubCount} alerts.`
     );
 
     return res.json({
@@ -492,6 +525,11 @@ export async function eraseUserData(req: AuthRequest, res: Response): Promise<Re
         shortlists: shortCount,
         conversations: convCount,
         ai_usage: usageCount,
+        counselling_profiles: counsellingProfileCount,
+        choice_lists: choiceListCount,
+        choice_items: choiceItemCount,
+        allotments: allotmentCount,
+        alert_subscriptions: alertSubCount,
       },
     });
   } catch (err: any) {
@@ -539,4 +577,141 @@ export async function getCollegeFinderHealth(req: Request, res: Response): Promi
     kill_switches: snapshot.kill_switches,
     timestamp: new Date().toISOString(),
   });
+}
+
+// ━━━━ 7. AI MODEL HEALTH (Phase 0 Task B) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/**
+ * GET /api/v1/cf/admin/health/ai
+ * Makes one real tiny call to each configured model and reports latency + pass/fail.
+ * Fallback order: Gemini → Groq (llama-3.3-70b-versatile) → degraded mode.
+ * Requires SUPER_ADMIN or PLATFORM_ADMIN role.
+ */
+export async function getAiModelHealth(req: Request, res: Response): Promise<Response> {
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  const groqApiKey   = process.env.GROQ_API_KEY;
+  const llmModel     = process.env.CF_LLM_MODEL      || 'gemini-3.6-flash';
+  const fastModel    = process.env.CF_LLM_FAST_MODEL || 'gemini-3.5-flash-lite';
+  const embedModel   = process.env.CF_EMBED_MODEL    || process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-2';
+  const embedDim     = parseInt(process.env.CF_EMBED_DIM || '768', 10);
+
+  const { default: axios } = await import('axios');
+
+  const results: Record<string, { model: string; latency_ms: number | null; status: 'pass' | 'fail'; error?: string }> = {};
+
+  // --- 1. Primary chat model (Gemini) ---
+  if (geminiApiKey) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${llmModel}:generateContent?key=${geminiApiKey}`;
+    const t0 = Date.now();
+    try {
+      await axios.post(url, {
+        contents: [{ role: 'user', parts: [{ text: 'Reply with one word: OK' }] }],
+        generationConfig: { maxOutputTokens: 5 },
+      }, { timeout: 10000 });
+      results.chat_primary = { model: llmModel, latency_ms: Date.now() - t0, status: 'pass' };
+    } catch (err: any) {
+      results.chat_primary = { model: llmModel, latency_ms: Date.now() - t0, status: 'fail', error: err.message };
+    }
+
+    // --- 2. Fast / NLQ model ---
+    const urlFast = `https://generativelanguage.googleapis.com/v1beta/models/${fastModel}:generateContent?key=${geminiApiKey}`;
+    const t1 = Date.now();
+    try {
+      await axios.post(urlFast, {
+        contents: [{ role: 'user', parts: [{ text: 'Reply with one word: OK' }] }],
+        generationConfig: { maxOutputTokens: 5 },
+      }, { timeout: 10000 });
+      results.chat_fast = { model: fastModel, latency_ms: Date.now() - t1, status: 'pass' };
+    } catch (err: any) {
+      results.chat_fast = { model: fastModel, latency_ms: Date.now() - t1, status: 'fail', error: err.message };
+    }
+
+    // --- 3. Embedding model ---
+    const urlEmbed = `https://generativelanguage.googleapis.com/v1beta/models/${embedModel}:embedContent?key=${geminiApiKey}`;
+    const t2 = Date.now();
+    try {
+      const r = await axios.post(urlEmbed, {
+        model: `models/${embedModel}`,
+        content: { role: 'user', parts: [{ text: 'health check' }] },
+        outputDimensionality: embedDim,
+      }, { timeout: 10000 });
+      const dim = r.data?.embedding?.values?.length ?? 0;
+      results.embedding = {
+        model: embedModel,
+        latency_ms: Date.now() - t2,
+        status: dim > 0 ? 'pass' : 'fail',
+        ...(dim === 0 ? { error: 'empty vector returned' } : {}),
+      } as any;
+      if (dim > 0) {
+        (results.embedding as any).returned_dim = dim;
+        (results.embedding as any).configured_dim = embedDim;
+      }
+    } catch (err: any) {
+      results.embedding = { model: embedModel, latency_ms: Date.now() - t2, status: 'fail', error: err.message };
+    }
+  } else {
+    results.chat_primary = { model: llmModel,   latency_ms: null, status: 'fail', error: 'GEMINI_API_KEY not set' };
+    results.chat_fast    = { model: fastModel,   latency_ms: null, status: 'fail', error: 'GEMINI_API_KEY not set' };
+    results.embedding    = { model: embedModel,  latency_ms: null, status: 'fail', error: 'GEMINI_API_KEY not set' };
+  }
+
+  // --- 4. Groq fallback ---
+  if (groqApiKey) {
+    const t3 = Date.now();
+    try {
+      await axios.post(
+        'https://api.groq.com/openai/v1/chat/completions',
+        { model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: 'Reply with one word: OK' }], max_tokens: 5 },
+        { headers: { Authorization: `Bearer ${groqApiKey}`, 'Content-Type': 'application/json' }, timeout: 10000 },
+      );
+      results.groq_fallback = { model: 'llama-3.3-70b-versatile', latency_ms: Date.now() - t3, status: 'pass' };
+    } catch (err: any) {
+      results.groq_fallback = { model: 'llama-3.3-70b-versatile', latency_ms: Date.now() - t3, status: 'fail', error: err.message };
+    }
+  } else {
+    results.groq_fallback = { model: 'llama-3.3-70b-versatile', latency_ms: null, status: 'fail', error: 'GROQ_API_KEY not set' };
+  }
+
+  const allPass = Object.values(results).every(r => r.status === 'pass');
+  const anyPass = Object.values(results).some(r => r.status === 'pass');
+
+  return res.status(allPass ? 200 : anyPass ? 206 : 503).json({
+    success: allPass || anyPass,
+    overall: allPass ? 'healthy' : anyPass ? 'degraded' : 'down',
+    fallback_order: ['gemini (chat_primary)', 'gemini (chat_fast)', 'groq (llama-3.3-70b-versatile)', 'deterministic_fallback'],
+    models: results,
+    timestamp: new Date().toISOString(),
+  });
+}
+
+// ── 7. SCORECARD MULTIMODAL EXTRACTION (Phase 12 Task 8) ──────────────────────
+export async function parseScorecard(req: AuthRequest, res: Response): Promise<Response> {
+  try {
+    const { fileBuffer, mimeType, fileName, storeConsent } = req.body;
+    if (!fileBuffer || !mimeType) {
+      return res.status(400).json({
+        success: false,
+        message: 'fileBuffer (base64) and mimeType are required for scorecard extraction.',
+      });
+    }
+
+    const parsed = await cfScorecardService.parseScorecard({
+      fileBuffer,
+      mimeType,
+      fileName,
+      storeConsent: Boolean(storeConsent),
+    });
+
+    return res.json({
+      success: true,
+      message: 'Scorecard credentials extracted successfully. Please review and confirm.',
+      scorecard: parsed,
+    });
+  } catch (err: any) {
+    logger.error('[AdvisorController] parseScorecard error:', err.message);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to extract scorecard credentials.',
+    });
+  }
 }

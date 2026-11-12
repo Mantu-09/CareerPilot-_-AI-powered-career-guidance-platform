@@ -52,9 +52,14 @@ const CollegesPage = lazy(() => import('./pages/CollegesPage'));
 const CollegeDetailPage = lazy(() => import('./features/college-finder/pages/CollegeDetailPage'));
 const CollegeProgrammaticListingPage = lazy(() => import('./features/college-finder/pages/CollegeProgrammaticListingPage'));
 const CollegePredictorPage = lazy(() => import('./features/college-finder/pages/CollegePredictorPage'));
+const ManagementProfileFitPage = lazy(() => import('./features/college-finder/pages/ManagementProfileFitPage'));
+const PredictorMethodologyPage = lazy(() => import('./features/college-finder/pages/PredictorMethodologyPage'));
 const AdvisorChatPage = lazy(() => import('./features/college-finder/pages/AdvisorChatPage'));
 const CollegeComparePage = lazy(() => import('./features/college-finder/pages/CollegeComparePage'));
 const CollegeShortlistPage = lazy(() => import('./features/college-finder/pages/CollegeShortlistPage'));
+const CollegeVerifyPage = lazy(() => import('./features/college-finder/pages/CollegeVerifyPage'));
+const CounsellingHubPage = lazy(() => import('./features/college-finder/pages/CounsellingHubPage'));
+const TransparencyPage = lazy(() => import('./features/college-finder/pages/TransparencyPage'));
 const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
@@ -166,9 +171,17 @@ function App() {
             <Route path="/colleges/state/:state" element={<LazyRoute><CollegeProgrammaticListingPage /></LazyRoute>} />
             <Route path="/colleges/state/:state/:stream" element={<LazyRoute><CollegeProgrammaticListingPage /></LazyRoute>} />
             <Route path="/colleges/predictor" element={<LazyRoute><CollegePredictorPage /></LazyRoute>} />
+            <Route path="/colleges/management/profile-fit" element={<LazyRoute><ManagementProfileFitPage /></LazyRoute>} />
+            <Route path="/colleges/predictor/methodology" element={<LazyRoute><PredictorMethodologyPage /></LazyRoute>} />
             <Route path="/colleges/advisor" element={<LazyRoute><AdvisorChatPage /></LazyRoute>} />
             <Route path="/colleges/compare" element={<LazyRoute><CollegeComparePage /></LazyRoute>} />
             <Route path="/colleges/shortlist" element={<LazyRoute><CollegeShortlistPage /></LazyRoute>} />
+            <Route path="/colleges/verify" element={<LazyRoute><CollegeVerifyPage /></LazyRoute>} />
+            <Route path="/verify" element={<Navigate to="/colleges/verify" replace />} />
+            <Route path="/colleges/counselling" element={<LazyRoute><CounsellingHubPage /></LazyRoute>} />
+            <Route path="/colleges/counselling/:system" element={<LazyRoute><CounsellingHubPage /></LazyRoute>} />
+            <Route path="/colleges/data-and-methods" element={<LazyRoute><TransparencyPage /></LazyRoute>} />
+            <Route path="/colleges/transparency" element={<Navigate to="/colleges/data-and-methods" replace />} />
             <Route path="/colleges/:slug" element={<LazyRoute><CollegeDetailPage /></LazyRoute>} />
             <Route path="/universities" element={<LazyRoute><CollegesPage /></LazyRoute>} />
             <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />

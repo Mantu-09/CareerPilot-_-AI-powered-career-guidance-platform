@@ -886,68 +886,111 @@ export async function approveCandidate(req: AuthRequest, res: Response) {
       );
 
       // 2. Import held payload if it contains rankings or placements
-      if (payload.ranking_body || payload.category || payload.rank || payload.rank_band) {
-        // Resolve source
-        const year = payload.year || 2025;
+      const disciplinesToLink: Array<{
+        category: string;
+        year: number;
+        rank: number | null;
+        rankBand: string | null;
+        score: number | null;
+        file?: string;
+      }> = [];
+
+      if (Array.isArray(payload.disciplines) && payload.disciplines.length > 0) {
+        for (const d of payload.disciplines) {
+          const numRank = parseInt(d.rank, 10);
+          disciplinesToLink.push({
+            category: d.category || 'overall',
+            year: d.year ? Number(d.year) : (payload.year || 2025),
+            rank: !isNaN(numRank) ? numRank : null,
+            rankBand: d.rankBand || (isNaN(numRank) && d.rank ? String(d.rank).trim() : null),
+            score: d.score ? parseFloat(d.score) : null,
+            file: d.file,
+          });
+        }
+      } else if (payload.ranking_body || payload.category || payload.rank || payload.rank_band) {
+        const numRank = parseInt(payload.rank, 10);
+        disciplinesToLink.push({
+          category: payload.category || 'overall',
+          year: payload.year ? Number(payload.year) : 2025,
+          rank: !isNaN(numRank) ? numRank : null,
+          rankBand: payload.rank_band || (isNaN(numRank) && payload.rank ? String(payload.rank).trim() : null),
+          score: payload.score ? parseFloat(payload.score) : null,
+          file: payload.file,
+        });
+      }
+
+      if (disciplinesToLink.length > 0) {
+        // Resolve canonical NIRF source
         const sourceRows = await selectRows<{ id: string }>(
           sequelize,
-          `INSERT INTO cf_sources (id, source_name, source_url, document_type, academic_year, retrieved_at, created_at, updated_at)
-           VALUES (gen_random_uuid(), :name, :url, 'approved_match_nirf', :yearStr, NOW(), NOW(), NOW())
-           RETURNING id`,
-          {
-            name: `NIRF ${year} (${payload.category || 'Overall'})`,
-            url: payload.source_url || 'https://www.nirfindia.org',
-            yearStr: String(year),
-          },
+          `SELECT id FROM cf_sources WHERE authority_role = 'ranking' LIMIT 1`,
+          {},
           { transaction },
         );
-        const sourceId = sourceRows[0].id;
+        const sourceId = sourceRows[0]?.id || '6f928312-9c06-4a0c-88fa-42f4bd34f930';
 
-        await execStatement(
-          sequelize,
-          `INSERT INTO cf_rankings (
-             id, college_id, ranking_body, year, category, rank, rank_band, score,
-             source_id, verified_status, created_at, updated_at
-           ) VALUES (
-             gen_random_uuid(), :collegeId::uuid, :rankingBody, :year, :category,
-             :rank, :rankBand, :score, :sourceId::uuid, 'official_source', NOW(), NOW()
-           )
-           ON CONFLICT (college_id, ranking_body, year, category) DO UPDATE
-           SET rank = EXCLUDED.rank, rank_band = EXCLUDED.rank_band, score = EXCLUDED.score,
-               updated_at = NOW()`,
-          {
-            collegeId: targetCollegeId,
-            rankingBody: payload.ranking_body || 'NIRF',
-            year: Number(year),
-            category: payload.category || 'overall',
-            rank: payload.rank ? Number(payload.rank) : null,
-            rankBand: payload.rank_band || null,
-            score: payload.score ? parseFloat(payload.score) : null,
-            sourceId,
-          },
-          { transaction },
-        );
+        let bestRank: number | null = null;
+        let bestBand: string | null = null;
+        let maxYear = 2025;
 
-        // Update college latest NIRF fields
-        if (payload.rank || payload.rank_band) {
+        for (const item of disciplinesToLink) {
           await execStatement(
             sequelize,
-            `UPDATE cf_colleges
-             SET is_nirf_ranked = true,
-                 latest_nirf_rank = COALESCE(:rank, latest_nirf_rank),
-                 latest_nirf_band = COALESCE(:rankBand, latest_nirf_band),
-                 latest_nirf_year = GREATEST(latest_nirf_year, :year),
-                 updated_at = NOW()
-             WHERE id = :collegeId::uuid`,
+            `INSERT INTO cf_rankings (
+               id, college_id, ranking_body, year, category, rank, rank_band, score,
+               source_id, source_ref, method, confidence, verified_status, created_at, updated_at
+             ) VALUES (
+               gen_random_uuid(), :collegeId::uuid, 'NIRF', :year, :category,
+               :rank, :rankBand, :score, :sourceId::uuid, :sourceRef, 'official_table', 1.0, 'official_source', NOW(), NOW()
+             )
+             ON CONFLICT (college_id, ranking_body, year, category) DO UPDATE
+             SET rank = EXCLUDED.rank, rank_band = EXCLUDED.rank_band, score = EXCLUDED.score,
+                 source_id = EXCLUDED.source_id, source_ref = EXCLUDED.source_ref,
+                 verified_status = 'official_source', updated_at = NOW()`,
             {
               collegeId: targetCollegeId,
-              rank: payload.rank ? Number(payload.rank) : null,
-              rankBand: payload.rank_band || null,
-              year: Number(year),
+              year: item.year,
+              category: item.category,
+              rank: item.rank,
+              rankBand: item.rankBand,
+              score: item.score,
+              sourceId,
+              sourceRef: `discipline=${item.category};file=${item.file || 'unknown'}`,
             },
             { transaction },
           );
+
+          if (item.rank !== null) {
+            if (bestRank === null || item.rank < bestRank) {
+              bestRank = item.rank;
+            }
+          }
+          if (item.rankBand) {
+            bestBand = item.rankBand;
+          }
+          if (item.year > maxYear) {
+            maxYear = item.year;
+          }
         }
+
+        // Update college latest NIRF fields
+        await execStatement(
+          sequelize,
+          `UPDATE cf_colleges
+           SET is_nirf_ranked = true,
+               latest_nirf_rank = COALESCE(:bestRank, latest_nirf_rank),
+               latest_nirf_band = COALESCE(:bestBand, latest_nirf_band),
+               latest_nirf_year = GREATEST(latest_nirf_year, :maxYear),
+               updated_at = NOW()
+           WHERE id = :collegeId::uuid`,
+          {
+            collegeId: targetCollegeId,
+            bestRank,
+            bestBand,
+            maxYear,
+          },
+          { transaction },
+        );
       }
 
       // 3. Write to cf_change_log

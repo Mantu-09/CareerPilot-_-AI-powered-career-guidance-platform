@@ -7,16 +7,22 @@ const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
-const pool = new Pool({
-  host: 'REDACTED.pooler.supabase.com',
-  port: 6543,
-  database: 'postgres',
-  user: 'postgres.REDACTED_PROJECT_REF',
-  password: 'CHANGE_THIS_DB_PASSWORD',
-  ssl: { rejectUnauthorized: false },
-  connectionTimeoutMillis: 30000,
-  query_timeout: 60000,
-});
+// SECURITY: Never hardcode credentials. Set $PROD_POOLER_URL or individual
+// DB_* env vars before running this script.
+const pool = new Pool(
+  process.env.PROD_POOLER_URL
+    ? { connectionString: process.env.PROD_POOLER_URL, ssl: { rejectUnauthorized: false } }
+    : {
+        host:     process.env.DB_HOST     || 'localhost',
+        port:     parseInt(process.env.DB_PORT || '6543'),
+        database: process.env.DB_NAME     || 'postgres',
+        user:     process.env.DB_USER     || 'postgres',
+        password: process.env.DB_PASSWORD || '',
+        ssl:      { rejectUnauthorized: false },
+        connectionTimeoutMillis: 30000,
+        query_timeout: 60000,
+      }
+);
 
 const MIGRATIONS = [
   'ai-vector-migration.sql',

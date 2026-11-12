@@ -338,6 +338,7 @@ describe('College Predictor — Offline Unit Tests (Prompt 8)', () => {
         closing_rank: 10000,
         source_name: 'JoSAA Official Cutoffs',
         verified_status: 'verified',
+        rank_basis: 'common_rank',
       },
       // College 1, CSE (2024 Round 1: closing 7,500)
       {
@@ -362,6 +363,7 @@ describe('College Predictor — Offline Unit Tests (Prompt 8)', () => {
         closing_rank: 7500,
         source_name: 'JoSAA Official Cutoffs',
         verified_status: 'verified',
+        rank_basis: 'common_rank',
       },
       // College 1, CSE (2023 Round 6: closing 12,000)
       {
@@ -386,6 +388,7 @@ describe('College Predictor — Offline Unit Tests (Prompt 8)', () => {
         closing_rank: 12000,
         source_name: 'JoSAA Official Cutoffs',
         verified_status: 'verified',
+        rank_basis: 'common_rank',
       },
       // College 2, ECE (2024 Round 6: closing 8,200 -> Target for rank 8000)
       {
@@ -410,6 +413,7 @@ describe('College Predictor — Offline Unit Tests (Prompt 8)', () => {
         closing_rank: 8200,
         source_name: 'JAC Delhi Cutoffs',
         verified_status: 'verified',
+        rank_basis: 'common_rank',
       },
       // College 3, Mech (2024 Round 6: closing 6,500 -> Reach for rank 8000 [ratio 8000/6500 = 1.23 <= 1.25])
       {
@@ -434,6 +438,7 @@ describe('College Predictor — Offline Unit Tests (Prompt 8)', () => {
         closing_rank: 6500,
         source_name: 'JAC Delhi Cutoffs',
         verified_status: 'verified',
+        rank_basis: 'common_rank',
       },
     ];
 
@@ -594,6 +599,188 @@ describe('College Predictor — Offline Unit Tests (Prompt 8)', () => {
       const { error: err2 } = predictorInputSchema.validate(missingHomeState);
       assert.ok(err2);
       assert.ok(err2.message.includes('Home state is required'));
+    });
+  });
+
+  // ── 12. RANK BASIS AWARENESS & PREDICTOR SAFETY ───────────────────────────
+
+  describe('12. Rank Basis Awareness & Predictor Safety', () => {
+    const sampleColleges: RawCutoffRecord[] = [
+      // 1. OPEN Common Rank (CRL)
+      {
+        id: 'c-open',
+        college_id: 'col-iitb',
+        college_name: 'Indian Institute of Technology Bombay',
+        college_slug: 'iit-bombay',
+        college_state: 'Maharashtra',
+        latest_nirf_rank: 3,
+        program_id: 'p-cse',
+        program_name: 'Computer Science and Engineering',
+        program_stream: 'Engineering',
+        degree_level: 'UG',
+        exam: 'JEE-Advanced',
+        counselling_body: 'JoSAA',
+        year: 2026,
+        round: 'Round 1',
+        quota: 'AI',
+        seat_category: 'OPEN',
+        gender_pool: 'Gender-Neutral',
+        opening_rank: 1,
+        closing_rank: 68,
+        source_name: 'JoSAA Official Cutoffs',
+        verified_status: 'unverified',
+        rank_basis: 'common_rank',
+      },
+      // 2. OBC-NCL Category Rank
+      {
+        id: 'c-obc',
+        college_id: 'col-iitb',
+        college_name: 'Indian Institute of Technology Bombay',
+        college_slug: 'iit-bombay',
+        college_state: 'Maharashtra',
+        latest_nirf_rank: 3,
+        program_id: 'p-cse-obc',
+        program_name: 'Computer Science and Engineering (OBC)',
+        program_stream: 'Engineering',
+        degree_level: 'UG',
+        exam: 'JEE-Advanced',
+        counselling_body: 'JoSAA',
+        year: 2026,
+        round: 'Round 1',
+        quota: 'AI',
+        seat_category: 'OBC-NCL',
+        gender_pool: 'Gender-Neutral',
+        opening_rank: 10,
+        closing_rank: 50,
+        source_name: 'JoSAA Official Cutoffs',
+        verified_status: 'unverified',
+        rank_basis: 'category_rank',
+      },
+      // 3. PwD Seat (NULL rank_basis)
+      {
+        id: 'c-pwd',
+        college_id: 'col-iitb',
+        college_name: 'Indian Institute of Technology Bombay',
+        college_slug: 'iit-bombay',
+        college_state: 'Maharashtra',
+        latest_nirf_rank: 3,
+        program_id: 'p-cse-pwd',
+        program_name: 'Computer Science and Engineering (PwD)',
+        program_stream: 'Engineering',
+        degree_level: 'UG',
+        exam: 'JEE-Advanced',
+        counselling_body: 'JoSAA',
+        year: 2026,
+        round: 'Round 1',
+        quota: 'AI',
+        seat_category: 'OPEN (PwD)',
+        gender_pool: 'Gender-Neutral',
+        opening_rank: 1,
+        closing_rank: 5,
+        source_name: 'JoSAA Official Cutoffs',
+        verified_status: 'unverified',
+        rank_basis: null, // PwD seat has null rank_basis
+      },
+    ];
+
+    it('evaluates common_rank rows against student common CRL rank', () => {
+      const input: PredictorInput = {
+        exam: 'JEE-Advanced',
+        rank: 50, // CRL rank 50 <= 0.85 * 68 (57.8) -> Safe
+        category: 'OPEN',
+        homeState: 'Maharashtra',
+        genderPool: 'Gender-Neutral',
+      };
+
+      const result = groupAndBucketCutoffs(sampleColleges, input);
+      assert.strictEqual(result.items.length, 1);
+      assert.strictEqual(result.items[0].bucket, 'safe');
+      assert.strictEqual(result.items[0].primary_closing_rank, 68);
+      assert.ok(result.items[0].how_we_calculated.includes('Common Rank (CRL) 50'));
+    });
+
+    it('evaluates category_rank rows against student categoryRank when provided', () => {
+      const input: PredictorInput = {
+        exam: 'JEE-Advanced',
+        rank: 500, // CRL 500 (would be excluded if compared against closing 50)
+        categoryRank: 35, // Category rank 35 <= 0.85 * 50 (42.5) -> Safe
+        category: 'OBC-NCL',
+        homeState: 'Maharashtra',
+        genderPool: 'Gender-Neutral',
+      };
+
+      const result = groupAndBucketCutoffs(sampleColleges, input);
+      assert.strictEqual(result.items.length, 1);
+      assert.strictEqual(result.items[0].bucket, 'safe');
+      assert.strictEqual(result.items[0].primary_closing_rank, 50);
+      assert.ok(result.items[0].how_we_calculated.includes('Category Rank 35'));
+    });
+
+    it('excludes category_rank rows when categoryRank is missing and explains why in notices', () => {
+      const input: PredictorInput = {
+        exam: 'JEE-Advanced',
+        rank: 500, // CRL provided
+        // categoryRank NOT provided
+        category: 'OBC-NCL',
+        homeState: 'Maharashtra',
+        genderPool: 'Gender-Neutral',
+      };
+
+      const result = groupAndBucketCutoffs(sampleColleges, input);
+      assert.strictEqual(result.items.length, 0); // Excluded!
+      assert.strictEqual(result.summary.excluded_missing_category_rank, 1);
+      assert.ok(result.summary.notices);
+      assert.ok(result.summary.notices.some((n) => n.includes('Category Rank') && n.includes('JoSAA')));
+    });
+
+    it('strictly excludes rows with NULL or unknown rank_basis (such as PwD seats)', () => {
+      const input: PredictorInput = {
+        exam: 'JEE-Advanced',
+        rank: 2,
+        category: 'OPEN (PwD)',
+        homeState: 'Maharashtra',
+        genderPool: 'Gender-Neutral',
+      };
+
+      const result = groupAndBucketCutoffs(sampleColleges, input);
+      assert.strictEqual(result.items.length, 0); // Excluded!
+      assert.strictEqual(result.summary.excluded_unknown_rank_basis, 1);
+      assert.ok(result.summary.notices);
+      assert.ok(result.summary.notices.some((n) => n.includes('specialized or undefined rank basis')));
+    });
+
+    it('validates schema with optional categoryRank and rejects invalid categoryRank values', () => {
+      // Valid with categoryRank
+      const { error: err1, value: val1 } = predictorInputSchema.validate({
+        exam: 'JEE Main',
+        rank: 10000,
+        categoryRank: 2500,
+        category: 'obc',
+        homeState: 'Delhi',
+      });
+      assert.strictEqual(err1, undefined);
+      assert.strictEqual(val1.categoryRank, 2500);
+
+      // Valid with null categoryRank
+      const { error: err2 } = predictorInputSchema.validate({
+        exam: 'JEE Main',
+        rank: 10000,
+        categoryRank: null,
+        category: 'general',
+        homeState: 'Delhi',
+      });
+      assert.strictEqual(err2, undefined);
+
+      // Rejects non-positive categoryRank
+      const { error: err3 } = predictorInputSchema.validate({
+        exam: 'JEE Main',
+        rank: 10000,
+        categoryRank: 0,
+        category: 'obc',
+        homeState: 'Delhi',
+      });
+      assert.ok(err3);
+      assert.ok(err3.message.includes('Category rank must be a positive integer'));
     });
   });
 });

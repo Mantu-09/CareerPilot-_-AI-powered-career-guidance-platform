@@ -20,6 +20,10 @@ export interface CfAdvisorMessageAttributes {
   sources?: any | null;
   followUpSuggestions?: string[] | null;
   tokensUsed?: number | null;
+  structuredClaims?: any[] | null;
+  groundedFacts?: any[] | null;
+  language?: string | null;
+  agentVersion?: string | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -33,6 +37,10 @@ export type CfAdvisorMessageCreationAttributes = Optional<
   | 'sources'
   | 'followUpSuggestions'
   | 'tokensUsed'
+  | 'structuredClaims'
+  | 'groundedFacts'
+  | 'language'
+  | 'agentVersion'
   | 'createdAt'
   | 'updatedAt'
 >;
@@ -51,6 +59,10 @@ export class CfAdvisorMessage
   declare sources: any | null;
   declare followUpSuggestions: string[] | null;
   declare tokensUsed: number | null;
+  declare structuredClaims: any[] | null;
+  declare groundedFacts: any[] | null;
+  declare language: string | null;
+  declare agentVersion: string | null;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -105,6 +117,29 @@ CfAdvisorMessage.init(
       type: DataTypes.INTEGER,
       allowNull: true,
       defaultValue: 0,
+    },
+    structuredClaims: {
+      type: DataTypes.JSONB,
+      allowNull: true,
+      defaultValue: [],
+      field: 'structured_claims',
+    },
+    groundedFacts: {
+      type: DataTypes.JSONB,
+      allowNull: true,
+      defaultValue: [],
+      field: 'grounded_facts',
+    },
+    language: {
+      type: DataTypes.STRING(20),
+      allowNull: true,
+      defaultValue: 'en',
+    },
+    agentVersion: {
+      type: DataTypes.STRING(20),
+      allowNull: true,
+      defaultValue: 'v2',
+      field: 'agent_version',
     },
   },
   {

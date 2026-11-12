@@ -129,7 +129,7 @@ describe('Prompt 12: Frontend SEO & Programmatic Listing Suite', () => {
         nirfCount: 15,
         topInstitutions: ['IIT Delhi', 'AIIMS New Delhi'],
       });
-      expect(intro).toContain('120 verified higher education institutions in Delhi');
+      expect(intro).toContain('120 AISHE-listed higher education institutions in Delhi');
       expect(intro).toContain('15 institutions recognized in official NIRF rankings');
       expect(intro).toContain('IIT Delhi, AIIMS New Delhi');
     });

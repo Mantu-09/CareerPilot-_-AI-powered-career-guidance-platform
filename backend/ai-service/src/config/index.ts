@@ -1,4 +1,4 @@
-import dotenv from 'dotenv';
+﻿import dotenv from 'dotenv';
 import path from 'path';
 // Load from ai-service dir first, fall back to parent backend dir
 dotenv.config();
@@ -22,8 +22,8 @@ export const config = {
   // Google Gemini (primary LLM + embeddings)
   gemini: {
     apiKey: process.env.GEMINI_API_KEY || '',
-    model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
-    embeddingModel: process.env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-001',
+    model: process.env.GEMINI_MODEL || 'gemini-3.6-flash',
+    embeddingModel: process.env.GEMINI_EMBEDDING_MODEL || 'gemini-embedding-2',
     embeddingDimensions: 768,
     maxOutputTokens: 2048,
     temperature: 0.7,

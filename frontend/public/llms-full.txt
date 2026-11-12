@@ -1,0 +1,61 @@
+# CareerPilot College Finder — Full Context & Technical Specification
+
+## 1. System Mission & Philosophy
+CareerPilot College Finder solves the widespread information asymmetry and predatory lead generation in Indian higher education admissions. Families are frequently targeted by commercial college admission agents misrepresenting admission probabilities and placement figures. CareerPilot operates on an uncompromising charter of statutory data provenance, open statistical models, and zero student lead monetization.
+
+## 2. Statistical Predictor v2 Methodology
+- **Log-Normal Closing Rank Formulation**:
+  Closing ranks across entrance examinations (JEE Advanced, JEE Main, NEET UG, CLAT, MHT-CET, KCET, WBJEE) operate on multiplicative scales. Residuals follow a log-normal distribution:
+  ln(R) ~ N(mu, sigma^2)
+- **Empirical Bayes Variance Shrinkage**:
+  To stabilize short or sparse time-series (institutions with fewer than 3 counselling cycles), sample variance is shrunk towards branch group (CSE, ECE, Mech, Civil, Chem) and institutional tier priors:
+  sigma^2 = ((N - 1) * s^2 + nu_0 * sigma_prior^2) / ((N - 1) + nu_0)
+- **Monotonicity Guarantee**:
+  Cumulative distribution function evaluation ensures that for candidate rank R1 < R2 (better rank), P(Admission | R1) >= P(Admission | R2) across every choice.
+- **Empirical Backtest Accuracy (from BACKTEST.md, C6 Calibrated)**:
+  - Out-of-Sample Leave-One-Year-Out (LOYO) 3-Yr Pooled (2024–2026, 313,379 probes): Brier Score 0.1664 vs baseline 0.1768 (+5.88% out-of-sample improvement), 80% coverage 79.9%.
+  - Walk-Forward Evaluation: 2024->2025 improves +5.54% (0.1628 vs 0.1723, 74.1% coverage); 2024+2025->2026 clean out-of-sample improves +12.47% (0.1574 vs 0.1798, 81.3% coverage, ECE 3.73%).
+  - Calibration Scope & Honesty: Production model (`v2.1-calibrated-2026`, `k = 1.55` + 25-quantile PAV) was fitted on 2024–2025; hence 2024 (-2.39%) and 2025 (+7.70%) "after" numbers are in-sample for calibration, only 2026 (+12.47%) is a clean out-of-sample test, and the model beats the 15% baseline in 2 of 3 years (2025 and 2026) while trailing the baseline in 2024 under every protocol (-3.19% LOYO OOS, -5.43% uncalibrated, -2.39% in-sample calibration).
+  - Empirical Bands: Safe (`P >= 85%`, observed 92.9% [marginal 85–89%: 88.8%], about 9 in 10 admitted); Likely (`60%–84%`, observed 74.7%, about 7–8 in 10 admitted — separated from Safe); Target (`35%–59%`, 49.4%); Reach (`< 35%`, 21.3%).
+  - Strict Refusal Policy: Every exam without multi-year full national coverage (including NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET, CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) and all 7,183 `< 2`-cycle series return `status: insufficient_data` with zero percentages. Runtime enforces exact DB-to-code `model_version`, `variance_inflation_factor`, and `calibration_checksum` matching.
+
+## 3. Counselling Systems & Cutoff Architecture
+- **JoSAA / CSAB**:
+  Opening and Closing Ranks for OPEN seats represent Common Rank List (CRL).
+  Opening and Closing Ranks for EWS, OBC-NCL, SC, and ST represent Category Rank.
+  Candidate CRL ranks are never evaluated against Category Rank cutoffs.
+- **MCC NEET UG**:
+  Derived from round-wise allotment lists with mandatory methodology disclaimer: "Derived from candidate allotment lists; MCC does not publish consolidated closing rank tables".
+- **State Counselling Waves**:
+  MHT-CET (Maharashtra State Quota + All India JEE), KCET (Karnataka CET), TNEA (Tamil Nadu Engineering Admissions 200-mark normalized aggregate), WBJEE (West Bengal Joint Entrance Examinations), UPTAC (AKTU Uttar Pradesh).
+- **Law & Central Universities**:
+  Consortium of NLUs CLAT round-wise closing ranks, NLU Delhi AILET cutoffs, and DU CSAS CUET UG normalized subject aggregate cutoffs.
+
+## 4. True Cost, ROI, and Placements
+- Sourced from official NIRF Data Capturing System (DCS) reports, audited using automated number-to-words cross-verification.
+- Net 4-year tuition fee calculated from official fee regulatory committee (FRC) filings and institutional notifications.
+- Net Return and Debt-Payback duration in years computed directly without speculative salary growth multipliers.
+
+## 5. DPDP Compliance & Privacy Guarantees
+- Digital Personal Data Protection (DPDP) Act, 2023 compliance.
+- Ephemeral scorecard parsing: Uploaded JEE Main and NEET scorecards are parsed in memory and discarded immediately without persistent file storage.
+- Atomic Data Erasure: Users can purge all saved preferences, chat messages, and search histories via DELETE /colleges/user/data.
+- Minimum-Count Suppression (k >= 5): Student campus insight surveys enforce a strict k >= 5 minimum response threshold before aggregate metrics or comments are displayed.
+
+## 6. Public API Specifications
+- Base Path: `https://api.careerpilot.in/api/v1/colleges/public/v1`
+- Rate Limit: 60 requests per minute per IP (`cfPublicApiLimiter`).
+- Headers: Attribution requested, not enforced. Recommended: `User-Agent: <YourAssistantName>` or `X-Attribution: CareerPilot College Finder`. All responses include `X-Data-Policy: Government Open Data & Statutory Filings; https://careerpilot.in/colleges/data-and-methods`.
+- Output: Standard JSON with ISO 8601 timestamps and primary source IDs.
+
+## 7. Honest Platform Data Coverage
+- **Total Master Institutions**: 71,024 statutory records in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
+- **Cutoffs**: 314,350 rows across 5 years (2022–2026); JoSAA/CSAB (132 institutions, 312,986 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+- **AICTE & JoSAA Programs**: 1,173 approved degree programs with 997 multi-year intake records in `cf_program_intake_history`.
+- **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
+- **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).
+- **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).
+- **Vector Embeddings**: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
+- **Accreditations**: 45 accreditation records in `cf_accreditations` covering 38 distinct institutions across 7 bodies (NAAC: 8, BCI: 28, NBA: 5, INC: 1, COA: 1, NMC: 1, PCI: 1; grades live in `cf_accreditations.grade`, sample coverage only).
+- **Scam Shield**: 37 records in `cf_recognition_lists` (32 fake universities and 5 unapproved institutes) with statutory warnings.
+- **Registered Sources**: 45 statutory sources in `cf_sources`.

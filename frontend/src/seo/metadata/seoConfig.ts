@@ -109,6 +109,310 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ])
   },
 
+  // COLLEGE PREDICTOR
+  '/colleges/predictor': {
+    title: 'College Predictor 2026 | Admission Chances by Rank & Category',
+    description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
+    keywords: [
+      'college predictor 2026',
+      'jee main college predictor',
+      'neet college predictor',
+      'admission probability',
+      'cutoff rank predictor',
+      'josaa college predictor'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/predictor`,
+    onPage: {
+      h1: 'College Admission Chance Predictor',
+      h2: [
+        'Calculate Admission Odds Across Safe, Target, and Reach Bands',
+        'Official Historical Cutoffs from JoSAA, MCC, and State Counselling Authorities',
+        'Transparent Statistical Models Calibrated on Verified Allocations'
+      ],
+      primaryKeyword: 'college predictor 2026',
+      lsiKeywords: ['jee main college predictor', 'neet college predictor', 'cutoff rank predictor']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Predictor', url: `${BASE_URL}/colleges/predictor` }
+    ])
+  },
+
+  // PREDICTOR METHODOLOGY
+  '/colleges/predictor/methodology': {
+    title: 'Predictor Methodology & Calibration | CareerPilot',
+    description: 'Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation.',
+    keywords: [
+      'college predictor methodology',
+      'cutoff prediction model',
+      'brier score calibration',
+      'admission chance algorithm'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/colleges/predictor/methodology`,
+    onPage: {
+      h1: 'College Predictor Mathematical & Empirical Methodology',
+      h2: [
+        'Historical Round Shift Modelling',
+        'Variance Calibration and Confidence Intervals',
+        'Zero-Hallucination Grounding on Government Gazette Cutoffs'
+      ],
+      primaryKeyword: 'college predictor methodology',
+      lsiKeywords: ['cutoff prediction model', 'brier score calibration', 'admission probability algorithm']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Methodology', url: `${BASE_URL}/colleges/predictor/methodology` }
+    ])
+  },
+
+  // COUNSELLING COPILOT HUB
+  '/colleges/counselling': {
+    title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
+    description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
+    keywords: [
+      'counselling copilot 2026',
+      'josaa counselling guide',
+      'neet counselling 2026',
+      'choice filling strategy',
+      'seat allocation guide'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/counselling`,
+    onPage: {
+      h1: 'Central & State Counselling Authority Guides',
+      h2: [
+        'Choice List Optimization and Locking Deadlines',
+        'Category, Quota, and Domicile Seat Reservation Rules',
+        'Seat Matrix Reconciliation Across 9 Major Admission Systems'
+      ],
+      primaryKeyword: 'counselling copilot 2026',
+      lsiKeywords: ['josaa counselling guide', 'neet counselling', 'choice filling strategy']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Counselling', url: `${BASE_URL}/colleges/counselling` }
+    ])
+  },
+
+  // TRANSPARENCY & DATA SOURCES
+  '/colleges/data-and-methods': {
+    title: 'Data Sources & Methodology | CareerPilot College Finder',
+    description: 'Open provenance documentation for CareerPilot College Finder: official sources, licenses, attribution, SHA-256 digests, and update pipelines.',
+    keywords: [
+      'college data sources',
+      'nirf data methodology',
+      'josaa official cutoffs source',
+      'careerpilot neutrality charter',
+      'open education data'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
+    onPage: {
+      h1: 'Data Sources, Provenance & Neutrality Charter',
+      h2: [
+        'Official Statutory & Regulatory Authority Sources',
+        'Licensing, Attribution & Non-Commercial Data Policy',
+        'Neutrality Commitment: Zero Paid Placement or Promoted Listings'
+      ],
+      primaryKeyword: 'college data sources',
+      lsiKeywords: ['college finder methodology', 'josaa data provenance', 'open education data']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Data & Methods', url: `${BASE_URL}/colleges/data-and-methods` }
+    ])
+  },
+
+  '/colleges/transparency': {
+    title: 'Data Transparency & Neutrality Statement | CareerPilot',
+    description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
+    keywords: [
+      'data transparency statement',
+      'neutrality charter',
+      'unbiased college guide',
+      'careerpilot governance'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
+    robots: 'noindex, follow',
+    onPage: {
+      h1: 'Institutional Neutrality Charter & Governance',
+      h2: [
+        'Strict Wall Between Commercial Operations and Recommendation Logic',
+        'Independent Verification and Open Corrections Log',
+        'Student-First Principles Grounded in Government Data'
+      ],
+      primaryKeyword: 'data transparency statement',
+      lsiKeywords: ['neutrality charter', 'unbiased college recommendations', 'open college data']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Transparency', url: `${BASE_URL}/colleges/transparency` }
+    ])
+  },
+
+  // MANAGEMENT PROFILE FIT
+  '/colleges/management/profile-fit': {
+    title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
+    description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
+    keywords: [
+      'mba profile fit evaluator',
+      'iim composite score calculator',
+      'cat percentile shortlisting',
+      'b-school admission chances',
+      'xlri profile evaluator'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/management/profile-fit`,
+    onPage: {
+      h1: 'MBA & B-School Composite Score & Profile Fit Evaluator',
+      h2: [
+        'Official Selection Criteria for Premier Management Institutes',
+        'Academic Diversity and Work Experience Weight Analysis',
+        'Target Composite Scores for PI Shortlisting'
+      ],
+      primaryKeyword: 'mba profile fit evaluator',
+      lsiKeywords: ['iim composite score calculator', 'cat percentile shortlisting', 'b-school admission chances']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Management Profile Fit', url: `${BASE_URL}/colleges/management/profile-fit` }
+    ])
+  },
+
+  // COLLEGE COMPARISON
+  '/colleges/compare': {
+    title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
+    description: 'Direct side-by-side comparison of Indian colleges. Compare verified NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
+    keywords: [
+      'compare colleges india',
+      'college comparison tool',
+      'iit vs nit comparison',
+      'compare fees and placements',
+      'nirf side-by-side comparison'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/compare`,
+    onPage: {
+      h1: 'Multi-College Side-by-Side Comparison Engine',
+      h2: [
+        'Objective Data Comparison on NIRF, AICTE, and NAAC Metrics',
+        'Annual Tuition vs Median Placement Package ROI Ratio',
+        'Branch-wise Cutoff Comparison Across Rounds'
+      ],
+      primaryKeyword: 'compare colleges india',
+      lsiKeywords: ['college comparison tool', 'compare fees and placements', 'side by side college comparison']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Compare', url: `${BASE_URL}/colleges/compare` }
+    ])
+  },
+
+  // COLLEGE ADVISOR
+  '/colleges/advisor': {
+    title: 'AI College Fit Advisor | Personalized College Recommendations',
+    description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
+    keywords: [
+      'college advisor',
+      'personalized college finder',
+      'college recommendation system',
+      'best colleges for my rank'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/advisor`,
+    robots: 'noindex, follow',
+    onPage: {
+      h1: 'AI College Fit & Preference Matcher',
+      h2: [
+        'Multi-Parametric Recommendation Engine',
+        'Balance Academic Quality, Affordability, and Career Outcomes',
+        'Personalized Shortlist Export and Tracking'
+      ],
+      primaryKeyword: 'college advisor',
+      lsiKeywords: ['personalized college finder', 'college recommendation system', 'best colleges for my rank']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Advisor', url: `${BASE_URL}/colleges/advisor` }
+    ])
+  },
+
+  // VERIFICATION PORTAL
+  '/colleges/verify': {
+    title: 'College Data Verification & Institutional Claims | CareerPilot',
+    description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
+    keywords: [
+      'college verification portal',
+      'report college data correction',
+      'institutional claim verification',
+      'official data audit'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/verify`,
+    onPage: {
+      h1: 'Institutional Verification & Correction Request Portal',
+      h2: [
+        'Submit Verified Statutory Notifications with Proof Documents',
+        'Track Open Correction Requests and Audit Logs',
+        'Community-Driven Data Integrity for Indian Higher Education'
+      ],
+      primaryKeyword: 'college verification portal',
+      lsiKeywords: ['report college data correction', 'institutional claim verification', 'official data audit']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'College Finder', url: `${BASE_URL}/colleges` },
+      { name: 'Verify', url: `${BASE_URL}/colleges/verify` }
+    ])
+  },
+
+  '/verify': {
+    title: 'Institutional Verification & Data Claims | CareerPilot',
+    description: 'Official verification portal for college administrators and students to validate higher education credentials.',
+    keywords: [
+      'institutional verification portal',
+      'verify college data',
+      'higher education audit'
+    ],
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/colleges/verify`,
+    robots: 'noindex, follow',
+    onPage: {
+      h1: 'CareerPilot Institutional Data Verification Portal',
+      h2: [
+        'Verify College Profiles Against Official Gazettes',
+        'Transparency First Higher Education Registry'
+      ],
+      primaryKeyword: 'institutional verification portal',
+      lsiKeywords: ['verify college data', 'higher education audit']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Verify', url: `${BASE_URL}/colleges/verify` }
+    ])
+  },
+
   // AI CAREER GUIDE / CHATBOT
   '/ai-chat': {
     title: 'AI Career Guide | Personalized Answers 24x7',

@@ -129,8 +129,8 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
     : `Top Colleges in ${stateName} (2025 Rankings & Fees) | CareerPilot`;
 
   const metaDesc = streamName
-    ? `Browse ${totalCount.toLocaleString()} verified ${streamName} colleges in ${stateName}. Official NIRF ranking history, entrance cutoffs, tuition fees, and placement packages.`
-    : `Explore ${totalCount.toLocaleString()} accredited colleges and universities in ${stateName}. Compare verified NIRF rankings, fee structures, cutoffs, and placements.`;
+    ? `Browse ${totalCount.toLocaleString()} AISHE-listed ${streamName} colleges in ${stateName}. Official NIRF ranking history, entrance cutoffs, tuition fees, and placement packages.`
+    : `Explore ${totalCount.toLocaleString()} colleges and universities in ${stateName}. Compare official NIRF rankings, fee structures, cutoffs, and placements.`;
 
   // Deterministic fact-grounded intro text
   const introText = generateDeterministicStateIntro(stateName, stats, streamName);
@@ -160,7 +160,7 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
     const questions: Array<{ question: string; answer: string }> = [
       {
         question: `How many colleges are located in ${stateName}?`,
-        answer: `According to verified AISHE data, there are ${totalCount.toLocaleString()} institutions in ${stateName}${
+        answer: `According to AISHE statutory records, there are ${totalCount.toLocaleString()} institutions in ${stateName}${
           streamName ? ` offering ${streamName} programs` : ''
         }.`,
       },
@@ -172,9 +172,9 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
             : `Leading colleges in ${stateName} are accredited by regulatory bodies and listed in official rankings.`,
       },
       {
-        question: 'Are fee structures and cutoffs verified?',
+        question: 'Where do fee structures and cutoffs come from?',
         answer:
-          'Yes, fee structures, cutoff closing ranks, and placement statistics on CareerPilot are verified from official NIRF, AISHE, and institutional reports.',
+          'Fee structures, cutoff closing ranks, and placement statistics on CareerPilot are sourced from archived NIRF, AISHE, JoSAA/MCC, and institutional filings.',
       },
     ];
     return generateFaqJsonLd(questions);
@@ -295,7 +295,7 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
             )}
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               <Award className="w-3.5 h-3.5 text-amber-400" />
-              AISHE &amp; NIRF Verified
+              AISHE &amp; NIRF Sourced
             </span>
           </div>
 
@@ -369,7 +369,7 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
           <div className="py-20 flex flex-col items-center justify-center">
             <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-3" />
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-              Loading verified institutions in {stateName}...
+              Loading institutions in {stateName}...
             </p>
           </div>
         )}

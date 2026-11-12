@@ -51,8 +51,8 @@ test('CF_INSTITUTION_CATEGORIES has 3 entries', () => {
   assert.equal(CF_INSTITUTION_CATEGORIES.length, 3);
 });
 
-test('CF_DEGREE_LEVELS has 4 entries', () => {
-  assert.equal(CF_DEGREE_LEVELS.length, 4);
+test('CF_DEGREE_LEVELS has 6 entries', () => {
+  assert.equal(CF_DEGREE_LEVELS.length, 6);
 });
 
 test('CF_FEE_TYPES has 4 entries', () => {
@@ -71,8 +71,9 @@ test('CF_VERIFIED_STATUSES includes official_source', () => {
   assert.ok(CF_VERIFIED_STATUSES.includes('official_source'));
 });
 
-test('CF_COLLEGE_STATUSES has 2 entries', () => {
-  assert.equal(CF_COLLEGE_STATUSES.length, 2);
+test('CF_COLLEGE_STATUSES has 3 entries', () => {
+  assert.equal(CF_COLLEGE_STATUSES.length, 3);
+  assert.ok(CF_COLLEGE_STATUSES.includes('duplicate'));
 });
 
 test('CF_SOURCE_TYPES has 7 entries', () => {

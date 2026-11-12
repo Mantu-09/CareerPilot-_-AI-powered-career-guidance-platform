@@ -20,6 +20,16 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 
+// Auto-load .env.dev when present for test safety
+const fsMod = require('fs');
+const testDevEnv = path.join(__dirname, '../../../.env.dev');
+const testDevEnvRoot = path.join(__dirname, '../../../../../.env.dev');
+if (fsMod.existsSync(testDevEnv)) {
+  dotenv.config({ path: testDevEnv, override: true });
+} else if (fsMod.existsSync(testDevEnvRoot)) {
+  dotenv.config({ path: testDevEnvRoot, override: true });
+}
+
 const LOCAL_HOSTS = new Set([
   'localhost',
   '127.0.0.1',
