@@ -332,8 +332,8 @@ Activate feature flags sequentially in the production configuration (e.g. Render
 | **5** | `CF_ROI_ENABLED`<br>`CF_INDEX_COLLEGES` *(Vercel)* | `true`<br>`true` | Enables fees, NIRF placement salaries, ROI calculator, and **Frontend Public SEO Indexing**. Set `CF_INDEX_COLLEGES=true` in Vercel Production Environment, trigger deployment, and execute Section 6.1 live Googlebot verification. |
 | **6** | `CF_ACCREDITATION_ENABLED` | `true` | Enables NAAC, NBA, and Scam Shield checks |
 | **7** | `CF_HUBS_ENABLED` | `true` | Enables 9 counselling hub portals and document checklists |
-| **8** | `CF_AI_ENABLED` | `true` | Enables conversational college advisor |
-| **9** | `CF_AGENT_V2` | `true` | Switches advisor to Phase 12 Agent v2 tool-using engine |
+| **8** | `CF_AI_ENABLED` | `false` *(off until paid-key/quota decision)* | Enables conversational college advisor. **Kept OFF (`false`) by default until a paid Gemini API key / quota allocation decision is finalized.** |
+| **9** | `CF_AGENT_V2` | `false` *(enable alongside Stage 8)* | Switches advisor to Phase 12 Agent v2 tool-using engine (activated with `CF_AI_ENABLED=true` once quota/paid-key decision is approved). |
 | **10** | `CF_TRANSPARENCY_ENABLED` | `true` | Enables `/colleges/data-and-methods` transparency page |
 | **11** | `CF_ROLLOUT_PERCENTAGE` | `5` &rarr; `50` &rarr; `100` | Staged traffic rollout (see Section 8) |
 

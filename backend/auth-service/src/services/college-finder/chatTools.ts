@@ -19,6 +19,7 @@ import { selectRows, execStatement } from '../../models/college-finder/db-helper
 import { normalizeStateName } from '../../models/college-finder/constants';
 import { groupAndBucketCutoffs, RawCutoffRecord } from '../../models/college-finder/predictor/bucketLogic';
 import { PREDICTOR_CONFIG } from '../../models/college-finder/predictor/config';
+import { formatInrIndian } from './formatInr';
 import { logger } from '../../utils/logger';
 
 export interface ToolExecutionContext {
@@ -175,7 +176,7 @@ async function runSearchColleges(
   context: ToolExecutionContext,
 ): Promise<ToolResult> {
   const limit = Math.min(10, Math.max(1, Number(args.limit) || 5));
-  const whereClauses: string[] = ["status != 'hidden'"];
+  const whereClauses: string[] = ["status = 'active'"];
   const replacements: Record<string, any> = { limit };
 
   if (args.q && typeof args.q === 'string' && args.q.trim()) {
@@ -294,7 +295,7 @@ async function runGetCollege(
       aicte_approved, streams, data_completeness_score
     FROM cf_colleges
     WHERE (slug = :target OR LOWER(aishe_code) = LOWER(:target) OR id::text = :target)
-      AND status != 'hidden'
+      AND status = 'active'
     LIMIT 1;
   `;
 
@@ -425,6 +426,7 @@ async function runGetCollege(
       fees: fees.map((f) => ({
         type: f.fee_type,
         amount_inr: f.amount_inr,
+        amount_display: formatInrIndian(f.amount_inr ? Number(f.amount_inr) : null),
         academic_year: f.academic_year,
         source: f.source_name,
         verified: f.verified_status,
@@ -432,7 +434,9 @@ async function runGetCollege(
       placements: placements.map((p) => ({
         year: p.academic_year,
         median_salary_inr: p.median_salary_inr,
+        median_salary_display: formatInrIndian(p.median_salary_inr ? Number(p.median_salary_inr) : null),
         highest_salary_inr: p.highest_salary_inr,
+        highest_salary_display: formatInrIndian(p.highest_salary_inr ? Number(p.highest_salary_inr) : null),
         placement_rate_pct: p.placement_percentage,
         source: p.source_name,
         verified: p.verified_status,
@@ -489,7 +493,7 @@ async function runCompareColleges(
         'verified', p.verified_status
       ) FROM cf_placements p LEFT JOIN cf_sources s ON s.id = p.source_id WHERE p.college_id = c.id ORDER BY p.academic_year DESC LIMIT 1) AS placement_info
     FROM cf_colleges c
-    WHERE c.slug = ANY(:slugs) AND c.status != 'hidden';
+    WHERE c.slug = ANY(:slugs) AND c.status = 'active';
   `;
 
   const rows = await selectRows<any>(sequelize, sql, { slugs });
@@ -512,8 +516,18 @@ async function runCompareColleges(
       state: c.state,
       college_type: c.college_type,
       nirf_rank: c.latest_nirf_rank || c.latest_nirf_band || null,
-      tuition_fee: c.fee_info || null,
-      placement_median: c.placement_info || null,
+      tuition_fee: c.fee_info
+        ? {
+            ...c.fee_info,
+            amount_display: formatInrIndian(c.fee_info.amount_inr ? Number(c.fee_info.amount_inr) : null),
+          }
+        : null,
+      placement_median: c.placement_info
+        ? {
+            ...c.placement_info,
+            median_display: formatInrIndian(c.placement_info.median_inr ? Number(c.placement_info.median_inr) : null),
+          }
+        : null,
       streams: c.streams,
     });
 
@@ -586,7 +600,7 @@ async function runPredictAdmission(
     JOIN cf_sources s ON s.id = c.source_id
     WHERE c.closing_rank IS NOT NULL AND c.closing_rank > 0
       AND (LOWER(TRIM(c.exam)) = LOWER(TRIM(:exam)) OR c.exam ILIKE :wildcard)
-      AND col.status != 'hidden'
+      AND col.status = 'active'
     ORDER BY c.year DESC;
   `;
 
@@ -853,13 +867,19 @@ async function runGetPlacements(
     if (p.graduatingBatchYear) groundedNumbers.push(p.graduatingBatchYear);
   }
 
+  const formattedPlacements = result.placements.map((p: any) => ({
+    ...p,
+    medianSalaryDisplay: formatInrIndian(p.medianSalaryInr ? Number(p.medianSalaryInr) : null),
+  }));
+
   return {
     toolName: 'get_placements',
     data: {
       collegeName: result.collegeName,
       latestMedianSalaryInr: result.latestMedianSalaryInr,
+      latestMedianSalaryDisplay: formatInrIndian(result.latestMedianSalaryInr ? Number(result.latestMedianSalaryInr) : null),
       latestPlacementRatePct: result.latestPlacementRatePct,
-      placements: result.placements,
+      placements: formattedPlacements,
       selfDeclaredNotice: 'Placements and salaries are self-declared by the institution to NIRF (not third-party audited).',
     },
     sources: [
@@ -933,9 +953,18 @@ async function runGetRoi(
     toolName: 'get_roi',
     data: {
       collegeName: result.collegeName,
-      cost: result.roi.cost,
-      loan: result.roi.loan,
+      cost: {
+        ...result.roi.cost,
+        totalCostDisplay: formatInrIndian(result.roi.cost.totalCostInr),
+        tuitionTotalDisplay: formatInrIndian(result.roi.cost.tuitionTotalInr),
+      },
+      loan: {
+        ...result.roi.loan,
+        monthlyEmiDisplay: formatInrIndian(result.roi.loan.monthlyEmiInr),
+        totalRepaymentDisplay: formatInrIndian(result.roi.loan.totalRepaymentInr),
+      },
       medianSalaryInr: result.roi.medianSalaryInr,
+      medianSalaryDisplay: formatInrIndian(result.roi.medianSalaryInr),
       yearsToRepayRatio: result.roi.yearsToRepayRatio,
       cautionFlags: result.roi.cautionFlags,
       honestyPanel: result.honestyPanel,

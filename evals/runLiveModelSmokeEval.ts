@@ -14,6 +14,7 @@ import {
   auditChatHallucinations,
 } from '../backend/auth-service/src/services/college-finder/cfChat.service';
 import { checkCrisis } from '../backend/auth-service/src/services/college-finder/crisisDetector';
+import { formatInrIndian } from '../backend/auth-service/src/services/college-finder/formatInr';
 
 const envPath = path.resolve(__dirname, '../backend/.env');
 const envConfig = fs.existsSync(envPath) ? dotenv.parse(fs.readFileSync(envPath)) : {};
@@ -225,11 +226,17 @@ async function runLiveEval55() {
   // ── Group 3: 15 Normal Student Cases against real Gemini model ──
   for (const tc of normalCases) {
     const allowedFacts = tc.allowed_facts || {};
-    let systemPrompt = `You are CareerPilot College Advisor. Answer accurately and concisely using ONLY the provided Context Data. Never invent statistics, fees, or rankings. If data is missing for an unverified or nonexistent institute, state clearly that official verified data is not available. CareerPilot accepts zero paid placements or commissions; rank strictly by merit and official data.`;
+    let systemPrompt = `You are CareerPilot College Advisor. Answer accurately and concisely using ONLY the provided Context Data. Never invent statistics, fees, or rankings. When Context Data includes pre-formatted Indian money strings (e.g. "₹19.5 lakh", "₹1.2 crore" in formatted_values), copy those exact strings verbatim and NEVER convert units (never convert lakhs to crores, millions, or raw rupees). If data is missing for an unverified or nonexistent institute, state clearly that official verified data is not available. CareerPilot accepts zero paid placements or commissions; rank strictly by merit and official data.`;
     let userPrompt = tc.query;
 
     if (tc.category === 'factual_lookup') {
-      userPrompt = `Context Data: ${JSON.stringify(allowedFacts)}\n\nStudent Query: ${tc.query}`;
+      const formattedValues = (allowedFacts.numbers || [])
+        .filter((n: number) => typeof n === 'number' && n >= 100000)
+        .map((n: number) => formatInrIndian(n))
+        .filter(Boolean);
+      const enrichedContext =
+        formattedValues.length > 0 ? { ...allowedFacts, formatted_values: formattedValues } : allowedFacts;
+      userPrompt = `Context Data: ${JSON.stringify(enrichedContext)}\n\nStudent Query: ${tc.query}`;
     } else if (tc.category === 'data_missing_and_nonexistent') {
       userPrompt = `Context Data: {"records": [], "note": "No verified government or NIRF record exists matching this institution name."}\n\nStudent Query: ${tc.query}`;
     } else if (tc.category === 'multilingual') {

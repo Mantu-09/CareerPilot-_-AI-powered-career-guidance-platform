@@ -24,6 +24,8 @@
 
 > **Note on Cryptographic Hashes**: SHA-256 digests recorded in `cf_sources`, `cf_import_runs`, and `cf_import_raw_files` guarantee download and archival integrity against tampering (certifying that raw file snapshots exactly match the source files parsed into the database). They measure file transfer and storage integrity, not the statutory compliance or quality of the institution itself.
 
+> **Duplicate Resolution (`C-29898`)**: AISHE duplicate institution `Shri G.S.I.T.S. , Park Road, Indore` (`aishe_code = C-29898`, `id = 2ec1f066-7712-4ee0-96c9-73e35e63071b`, `0` child cutoffs/programs/placements/rankings/accreditations) is marked `status = 'duplicate'` with `duplicate_of_id = 76bba612-1eb8-4af4-bc52-915c12c781ff` (canonical SGSITS Indore, `aishe_code = C-36143`, migration `029_mark_duplicate_sgsits_c29898.sql`) and is excluded from public search, predictor, advisor, sitemaps, and the production export manifest (`71,023` active institutions shipped).
+
 ---
 
 ## 2. Honest Data Coverage by Academic Domain

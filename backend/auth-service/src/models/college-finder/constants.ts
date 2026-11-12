@@ -31,7 +31,7 @@ export const CF_VERIFIED_STATUSES = ['official_source', 'verified', 'unverified'
 export type CfVerifiedStatus = typeof CF_VERIFIED_STATUSES[number];
 
 // ── College status ───────────────────────────────────────────
-export const CF_COLLEGE_STATUSES = ['active', 'hidden'] as const;
+export const CF_COLLEGE_STATUSES = ['active', 'hidden', 'duplicate'] as const;
 export type CfCollegeStatus = typeof CF_COLLEGE_STATUSES[number];
 
 // ── Import source types ──────────────────────────────────────

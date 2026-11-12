@@ -23,6 +23,7 @@
 import sequelize from '../../config/database';
 import { selectRows } from '../../models/college-finder/db-helpers';
 import { normalizeStateName } from '../../models/college-finder/constants';
+import { formatInrIndian } from './formatInr';
 import { logger } from '../../utils/logger';
 import { groupAndBucketCutoffs, RawCutoffRecord } from '../../models/college-finder/predictor/bucketLogic';
 import { PREDICTOR_CONFIG } from '../../models/college-finder/predictor/config';
@@ -373,7 +374,7 @@ export async function runAgentV2Tool(
     // 1. search_colleges
     case 'search_colleges': {
       const limit = Math.min(10, Math.max(1, Number(args.limit) || 5));
-      const whereClauses: string[] = ["status != 'hidden'"];
+      const whereClauses: string[] = ["status = 'active'"];
       const replacements: Record<string, any> = { limit };
 
       if (args.q && typeof args.q === 'string' && args.q.trim()) {
@@ -442,13 +443,16 @@ export async function runAgentV2Tool(
           (SELECT COALESCE(median_salary_inr, median_package_inr) FROM cf_placements WHERE college_id = c.id ORDER BY graduating_batch_year DESC NULLS LAST LIMIT 1) as median_salary,
           (SELECT graduating_batch_year FROM cf_placements WHERE college_id = c.id ORDER BY graduating_batch_year DESC LIMIT 1) as placement_year
         FROM cf_colleges c
-        WHERE c.slug = :slugOrCode OR c.aishe_code = :slugOrCode
+        WHERE (c.slug = :slugOrCode OR c.aishe_code = :slugOrCode)
+          AND c.status = 'active'
         LIMIT 1;
       `;
       const rows = await selectRows<any>(sequelize, sql, { slugOrCode });
       const college = rows[0] || null;
 
       if (college) {
+        college.tuition_fee_display = formatInrIndian(college.tuition_fee ? Number(college.tuition_fee) : null);
+        college.median_salary_display = formatInrIndian(college.median_salary ? Number(college.median_salary) : null);
         factBuilder.addName(college.name, `fact:${college.slug}:name`, 'AISHE');
         if (college.latest_nirf_rank) {
           factBuilder.addNumber(college.latest_nirf_rank, `fact:${college.slug}:nirf_rank`, 'NIRF 2025');
@@ -648,7 +652,8 @@ export async function runAgentV2Tool(
           (SELECT amount_inr FROM cf_fees WHERE college_id = c.id AND fee_type IN ('tuition', 'total_course') ORDER BY academic_year DESC LIMIT 1) as tuition_fee,
           (SELECT COALESCE(median_salary_inr, median_package_inr) FROM cf_placements WHERE college_id = c.id ORDER BY graduating_batch_year DESC NULLS LAST LIMIT 1) as median_salary
         FROM cf_colleges c
-        WHERE c.slug ILIKE :q OR c.name ILIKE :q OR c.id::text = :q
+        WHERE (c.slug ILIKE :q OR c.name ILIKE :q OR c.id::text = :q)
+          AND c.status = 'active'
         LIMIT 1;
       `;
       const colRows = await selectRows<any>(sequelize, collegeSql, { q: `%${queryName}%` });
@@ -689,9 +694,19 @@ export async function runAgentV2Tool(
           found: true,
           collegeName: college.name,
           slug: college.slug,
-          cost: { annualTuitionInr: annualTuition, totalCostInr: totalDegreeCost, durationYears },
+          cost: {
+            annualTuitionInr: annualTuition,
+            annualTuitionDisplay: formatInrIndian(annualTuition),
+            totalCostInr: totalDegreeCost,
+            totalCostDisplay: formatInrIndian(totalDegreeCost),
+            durationYears,
+          },
           medianSalaryInr: medianSalary,
-          loan: roiCalc.loan,
+          medianSalaryDisplay: formatInrIndian(medianSalary),
+          loan: {
+            ...roiCalc.loan,
+            monthlyEmiDisplay: formatInrIndian(roiCalc.loan.monthlyEmiInr),
+          },
           yearsToRepayRatio: roiCalc.yearsToRepayRatio,
           cautions: roiCalc.cautionFlags,
           selfDeclaredNotice: 'Placements are self-declared to NIRF; fees are subject to revision per institute notification.',
@@ -713,7 +728,8 @@ export async function runAgentV2Tool(
                p.graduates as graduating_minimum_time, p.placed, COALESCE(p.median_salary_inr, p.median_package_inr) as median_salary, p.higher_studies
         FROM cf_colleges c
         JOIN cf_placements p ON p.college_id = c.id
-        WHERE c.slug ILIKE :q OR c.name ILIKE :q OR c.id::text = :q
+        WHERE (c.slug ILIKE :q OR c.name ILIKE :q OR c.id::text = :q)
+          AND c.status = 'active'
         ORDER BY p.graduating_batch_year DESC, p.level ASC
         LIMIT 6;
       `;
@@ -744,6 +760,11 @@ export async function runAgentV2Tool(
         }
       });
 
+      const formattedPlacements = rows.map((r) => ({
+        ...r,
+        median_salary_display: formatInrIndian(r.median_salary ? Number(r.median_salary) : null),
+      }));
+
       result = {
         toolName,
         data: {
@@ -751,7 +772,8 @@ export async function runAgentV2Tool(
           collegeName: college.name,
           slug: college.slug,
           latestMedianSalaryInr: rows[0].median_salary ? Number(rows[0].median_salary) : null,
-          placements: rows,
+          latestMedianSalaryDisplay: formatInrIndian(rows[0].median_salary ? Number(rows[0].median_salary) : null),
+          placements: formattedPlacements,
           selfDeclaredNotice: 'Placements are self-declared by the institution to NIRF.',
         },
         sources: [{ title: 'NIRF Data Capturing System (DCS)', type: 'official_disclosures' }],
@@ -769,6 +791,7 @@ export async function runAgentV2Tool(
           (SELECT COALESCE(median_salary_inr, median_package_inr) FROM cf_placements WHERE college_id = c.id ORDER BY graduating_batch_year DESC NULLS LAST LIMIT 1) as median_salary
         FROM cf_colleges c
         WHERE c.slug = ANY(ARRAY[:slugs]::text[])
+          AND c.status = 'active'
         ORDER BY c.latest_nirf_rank ASC NULLS LAST;
       `;
       const rows = await selectRows<any>(sequelize, sql, { slugs });
@@ -780,10 +803,16 @@ export async function runAgentV2Tool(
         if (r.median_salary) factBuilder.addNumber(Number(r.median_salary), `fact:compare:${r.slug}:salary`, 'NIRF DCS');
       });
 
+      const formattedRows = rows.map((r) => ({
+        ...r,
+        tuition_fee_display: formatInrIndian(r.tuition_fee ? Number(r.tuition_fee) : null),
+        median_salary_display: formatInrIndian(r.median_salary ? Number(r.median_salary) : null),
+      }));
+
       result = {
         toolName,
-        data: { count: rows.length, colleges: rows },
-        comparisonData: { colleges: rows },
+        data: { count: formattedRows.length, colleges: formattedRows },
+        comparisonData: { colleges: formattedRows },
         sources: [{ title: 'Comparative National Institutional Matrix (NIRF & AISHE)', type: 'official_comparison' }],
         groundedFacts: factBuilder.build(),
       };
@@ -796,7 +825,8 @@ export async function runAgentV2Tool(
       const colSql = `
         SELECT c.id, c.name, c.slug, c.ugc_recognised, c.aicte_approved
         FROM cf_colleges c
-        WHERE c.slug ILIKE :q OR c.name ILIKE :q OR c.id::text = :q
+        WHERE (c.slug ILIKE :q OR c.name ILIKE :q OR c.id::text = :q)
+          AND c.status = 'active'
         LIMIT 1;
       `;
       const colRows = await selectRows<any>(sequelize, colSql, { q: `%${q}%` });

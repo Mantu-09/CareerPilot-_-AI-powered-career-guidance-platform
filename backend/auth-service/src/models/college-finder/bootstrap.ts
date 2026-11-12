@@ -143,8 +143,11 @@ export async function runCfBootstrap(seq: Sequelize): Promise<void> {
   await safeExec(seq, 'chk_cf_colleges_institution_category',
     `DO $$ BEGIN ALTER TABLE cf_colleges ADD CONSTRAINT chk_cf_colleges_institution_category CHECK (institution_category IN ('college','university','standalone')); EXCEPTION WHEN duplicate_object THEN NULL; END $$;`);
 
+  await safeExec(seq, 'cf_colleges.duplicate_of_id column',
+    'ALTER TABLE cf_colleges ADD COLUMN IF NOT EXISTS duplicate_of_id UUID REFERENCES cf_colleges(id) ON DELETE SET NULL;');
+
   await safeExec(seq, 'chk_cf_colleges_status',
-    `DO $$ BEGIN ALTER TABLE cf_colleges ADD CONSTRAINT chk_cf_colleges_status CHECK (status IN ('active','hidden')); EXCEPTION WHEN duplicate_object THEN NULL; END $$;`);
+    `DO $$ BEGIN ALTER TABLE cf_colleges ADD CONSTRAINT chk_cf_colleges_status CHECK (status IN ('active','hidden','duplicate')); EXCEPTION WHEN duplicate_object THEN NULL; END $$;`);
 
   await safeExec(seq, 'chk_cf_colleges_streams_source',
     `DO $$ BEGIN ALTER TABLE cf_colleges ADD CONSTRAINT chk_cf_colleges_streams_source CHECK (streams_source IS NULL OR streams_source IN ('verified','inferred_from_name')); EXCEPTION WHEN duplicate_object THEN NULL; END $$;`);

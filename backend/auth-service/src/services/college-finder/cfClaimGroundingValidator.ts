@@ -11,6 +11,7 @@
  */
 
 import { GroundedFactsRegistry, GroundedFactEntry } from './cfAgentV2Tools';
+import { findUngroundedNumbers } from './formatInr';
 import { logger } from '../../utils/logger';
 
 export interface StructuredClaim {
@@ -174,14 +175,7 @@ export function validateStructuredClaims(
   let neutralizedCount = 0;
 
   for (const claim of claims) {
-    const claimNumbers = extractNumbersFromText(claim.text);
-    const ungroundedNumbers = claimNumbers.filter((num) => {
-      // Check if num or close rounded variant is allowed
-      if (allowedNumbers.has(num)) return false;
-      if (allowedNumbers.has(Math.round(num))) return false;
-      if (allowedNumbers.has(Math.floor(num))) return false;
-      return true;
-    });
+    const ungroundedNumbers = findUngroundedNumbers(claim.text, allowedNumbers);
 
     if (ungroundedNumbers.length > 0) {
       logger.warn('[Claim Grounding] Ungrounded numbers detected in claim:', {

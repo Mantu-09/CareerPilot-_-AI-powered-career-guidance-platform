@@ -108,7 +108,7 @@ export async function smartSearchColleges(req: Request, res: Response): Promise<
         SELECT median_salary FROM cf_placements
         WHERE college_id = c.id ORDER BY academic_year DESC LIMIT 1
       ) p ON true
-      WHERE c.id = ANY(ARRAY[:collegeIds]::uuid[]);
+      WHERE c.id = ANY(ARRAY[:collegeIds]::uuid[]) AND c.status = 'active';
     `;
 
     const rawRows = await selectRows<any>(sequelize, hydrationSql, { collegeIds });

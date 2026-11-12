@@ -408,7 +408,7 @@ export class CfPredictorController {
         JOIN cf_sources s ON s.id = c.source_id
         WHERE ((c.closing_rank IS NOT NULL AND c.closing_rank > 0) OR (c.closing_score IS NOT NULL AND c.closing_score >= 0))
           AND (LOWER(TRIM(c.exam)) = LOWER(TRIM(:exam)) OR c.exam ILIKE :wildcard)
-          AND col.status != 'hidden'
+          AND col.status = 'active'
         ORDER BY c.year DESC;
       `;
 

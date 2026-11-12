@@ -478,7 +478,7 @@ export async function predictCollegesV2(
       AND p.gender_pool IN (:eligibleGenderPools)
       ${input.collegeId ? 'AND p.college_id = :collegeId' : ''}
       ${input.quota ? 'AND UPPER(p.quota) = UPPER(:quota)' : ''}
-      AND c.status != 'hidden';
+      AND c.status = 'active';
   `;
 
   const rows = await selectRows<RawParamJoinedRow>(seq, sql, {

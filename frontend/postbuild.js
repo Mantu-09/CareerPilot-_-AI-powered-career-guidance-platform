@@ -201,6 +201,8 @@ bodyContent: `
   },
   {
     path: '/colleges/predictor',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -217,6 +219,8 @@ bodyContent: `
   },
   {
     path: '/colleges/predictor/methodology',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'Predictor Methodology & Calibration | CareerPilot',
     description: 'Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -232,6 +236,8 @@ bodyContent: `
   },
   {
     path: '/colleges/counselling',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
     description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -247,6 +253,8 @@ bodyContent: `
   },
   {
     path: '/colleges/data-and-methods',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'Data Sources & Methodology | CareerPilot College Finder',
     description: 'Open provenance documentation for CareerPilot College Finder: official sources, licenses, attribution, SHA-256 digests, and update pipelines.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -279,6 +287,8 @@ bodyContent: `
   },
   {
     path: '/colleges/management/profile-fit',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
     description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -294,6 +304,8 @@ bodyContent: `
   },
   {
     path: '/colleges/compare',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
     description: 'Direct side-by-side comparison of Indian colleges. Compare official NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -326,6 +338,8 @@ bodyContent: `
   },
   {
     path: '/colleges/verify',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'College Data Verification & Institutional Claims | CareerPilot',
     description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -1602,22 +1616,70 @@ async function prerenderAll() {
           path: cPath,
           title: cTitle,
           description: cDesc,
-          robots: 'index, follow',
+          noindex: !CF_INDEX_COLLEGES,
+          robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
           schema: cSchema,
           h1: c.name,
           bodyContent: cBody
         };
 
-        const cHtml = buildRouteHtml(baseHtml, cRoute, false);
+        const cHtml = buildRouteHtml(baseHtml, cRoute, !CF_INDEX_COLLEGES);
         fs.writeFileSync(path.join(cDir, 'index.html'), cHtml, 'utf8');
         collegePrerenderCount++;
       }
-      console.log(`  ✅ Prerendered ${collegePrerenderCount} college detail pages with CollegeOrUniversity JSON-LD & index,follow.`);
+      console.log(`  ✅ Prerendered ${collegePrerenderCount} college detail pages with robots=${CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow'}.`);
     } catch (err) {
       console.error('  ⚠️  Error prerendering indexable colleges:', err.message);
     }
   } else {
     console.warn(`  ⚠️  indexable-colleges.json not found at ${indexableCollegesPath}`);
+  }
+
+  // Gate sitemaps and robots.txt behind single launch flag CF_INDEX_COLLEGES
+  const buildSitemapCollegesPath = path.join(buildDir, 'sitemap-colleges.xml');
+  const buildSitemapsDir = path.join(buildDir, 'sitemaps');
+  const buildSitemapXmlPath = path.join(buildDir, 'sitemap.xml');
+  const buildRobotsTxtPath = path.join(buildDir, 'robots.txt');
+  const collegesSitemapDirective = `Sitemap: ${BASE_URL}/sitemap-colleges.xml`;
+
+  if (!CF_INDEX_COLLEGES) {
+    if (fs.existsSync(buildSitemapCollegesPath)) {
+      fs.unlinkSync(buildSitemapCollegesPath);
+    }
+    if (fs.existsSync(buildSitemapsDir)) {
+      for (const file of fs.readdirSync(buildSitemapsDir)) {
+        if (/^colleges-\d+\.xml$/i.test(file)) {
+          fs.unlinkSync(path.join(buildSitemapsDir, file));
+        }
+      }
+    }
+    if (fs.existsSync(buildSitemapXmlPath)) {
+      let mainSitemap = fs.readFileSync(buildSitemapXmlPath, 'utf8');
+      mainSitemap = mainSitemap.replace(/\s*<!-- College Finder Core Public Routes -->\s*/g, '\n');
+      mainSitemap = mainSitemap.replace(/\s*<url>\s*<loc>https:\/\/careerpilot\.software\/colleges(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, '');
+      fs.writeFileSync(buildSitemapXmlPath, mainSitemap, 'utf8');
+    }
+    if (fs.existsSync(buildRobotsTxtPath)) {
+      let robotsTxt = fs.readFileSync(buildRobotsTxtPath, 'utf8');
+      robotsTxt = robotsTxt
+        .split(/\r?\n/)
+        .filter((line) => line.trim() !== collegesSitemapDirective)
+        .join('\n');
+      fs.writeFileSync(buildRobotsTxtPath, robotsTxt, 'utf8');
+    }
+    console.log('  🔒 CF_INDEX_COLLEGES=false: removed build/sitemap-colleges.xml, pruned /colleges from build/sitemap.xml & build/robots.txt.');
+  } else {
+    if (fs.existsSync(buildRobotsTxtPath)) {
+      let robotsTxt = fs.readFileSync(buildRobotsTxtPath, 'utf8');
+      if (!robotsTxt.includes(collegesSitemapDirective)) {
+        robotsTxt = robotsTxt.replace(
+          `Sitemap: ${BASE_URL}/sitemap.xml`,
+          `Sitemap: ${BASE_URL}/sitemap.xml\n${collegesSitemapDirective}`
+        );
+        fs.writeFileSync(buildRobotsTxtPath, robotsTxt, 'utf8');
+      }
+    }
+    console.log('  🌐 CF_INDEX_COLLEGES=true: College Finder sitemap & robots.txt directive enabled.');
   }
 
   console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');

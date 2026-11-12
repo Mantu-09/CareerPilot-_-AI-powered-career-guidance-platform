@@ -22,6 +22,7 @@ import {
 } from '../../models/college-finder/advisor/scoring';
 import { ADVISOR_CONFIG } from '../../models/college-finder/advisor/config';
 import { CfAiUsage } from '../../models/college-finder/CfAiUsage.model';
+import { formatInrIndian } from './formatInr';
 import { logger } from '../../utils/logger';
 
 export interface AdvisorRecommendationItem {
@@ -103,6 +104,7 @@ export function buildGroundedContext(
     typeof college.median_salary === 'number' && college.median_salary > 0
       ? {
           value: college.median_salary,
+          display: formatInrIndian(college.median_salary),
           year: college.placement_year || '2024',
           source: college.placement_source || 'NIRF / Institutional Report',
           verified: college.placement_verified || 'verified',
@@ -113,6 +115,7 @@ export function buildGroundedContext(
     typeof college.annual_fee === 'number' && college.annual_fee > 0
       ? {
           value: college.annual_fee,
+          display: formatInrIndian(college.annual_fee),
           year: college.fee_year || '2024-25',
           source: college.fee_source || 'State Fee Regulatory Authority',
           verified: college.fee_verified || 'unverified',

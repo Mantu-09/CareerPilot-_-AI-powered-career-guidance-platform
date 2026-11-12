@@ -135,7 +135,6 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://careerpilot.software/sitemap.xml
-Sitemap: https://careerpilot.software/sitemap-colleges.xml
 Sitemap: https://careerpilot.software/sitemap-teachers.xml
 Sitemap: https://careerpilot.software/sitemap-accommodation.xml
 Sitemap: https://careerpilot.software/sitemap-jobs.xml

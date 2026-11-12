@@ -68,7 +68,7 @@ async function main() {
       const shippedCount = parseInt(filteredRes.rows[0].shipped, 10);
       filter = "is_fixture = FALSE AND status = 'active'";
       shippedCountStr = `${shippedCount.toLocaleString()} (dev: ${totalCount.toLocaleString()})`;
-      notes = `Excludes is_fixture = TRUE test fixtures (${shippedCount.toLocaleString()} statutory institutions; ${totalCount - shippedCount} fixture(s) excluded)`;
+      notes = `Excludes is_fixture = TRUE fixtures and non-active/duplicate rows (e.g. SGSITS duplicate C-29898); ${shippedCount.toLocaleString()} active institutions shipped`;
     } else if (table === 'cf_cutoffs') {
       filter = 'ALL';
       notes = 'JoSAA, MCC (allotment-derived unverified), State & Law cutoffs parsed from archived HTML/JSON snapshots';
