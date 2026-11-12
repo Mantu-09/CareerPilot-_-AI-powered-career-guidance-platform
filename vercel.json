@@ -3,7 +3,7 @@
   "framework": "vite",
   "buildCommand": "cd frontend && CI=false npm run build:nocheck",
   "outputDirectory": "frontend/build",
-  "installCommand": "cd frontend && npm install --legacy-peer-deps",
+  "installCommand": "cd frontend && npm ci --include=dev",
   "redirects": [
     {
       "source": "/universities/:path*",

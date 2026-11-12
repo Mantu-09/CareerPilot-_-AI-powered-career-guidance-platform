@@ -16,11 +16,11 @@
 | **Marked Dev Fixtures (`is_fixture = true`)** | **3** | 0 | `C-NURSE-01`, `C-NURSE-02`, `S-8001` | 🛡️ Excluded from prod |
 | **Duplicate AISHE Codes** | **0** | Multiple | Enforced unique index on `aishe_code` | ✅ 0 Duplicates |
 | **Duplicate URL Slugs** | **0** | Multiple | Enforced unique index on `slug` | ✅ 0 Collisions |
-| **Total Cutoff Rows (`cf_cutoffs`)** | **309,828** | 0 | 5 Years (2022–2026) Official JoSAA, MCC, State & Law | ✅ Statutory record matched |
+| **Total Cutoff Rows (`cf_cutoffs`)** | **314,350** | 0 | 5 Years (2022–2026) Official JoSAA, MCC, State & Law | ✅ Statutory record matched |
 | **Total Registered Sources (`cf_sources`)** | **45** | 0 | 100% Primary Statutory Authorities | ✅ Statutory record matched |
 | **NIRF Rankings (`cf_rankings`)** | **707** | — | 406 distinct institutions | ✅ Statutory record matched |
 | **Vector Embeddings (`cf_college_embeddings`)** | **328** | — | 328 distinct institutions (`vector(768)`, `college-finder-v2`) | ✅ Synchronized |
-| **Predictor v2.1 Brier Score (LOYO Out-of-Sample)** | **0.1668** | 0.1769 | **+5.71% LOYO OOS** (Clean 2026 OOS: **0.1578**, +12.29%; beats baseline 2 of 3 yrs; trails in 2024) | ✅ C6 Honest OOS |
+| **Predictor v2.1 Brier Score (LOYO Out-of-Sample)** | **0.1664** | 0.1768 | **+5.88% LOYO OOS** (Clean 2026 OOS: **0.1574**, +12.47%; beats baseline 2 of 3 yrs; trails in 2024) | ✅ C6 Honest OOS |
 
 > **Note on Cryptographic Hashes**: SHA-256 digests recorded in `cf_sources`, `cf_import_runs`, and `cf_import_raw_files` guarantee download and archival integrity against tampering (certifying that raw file snapshots exactly match the source files parsed into the database). They measure file transfer and storage integrity, not the statutory compliance or quality of the institution itself.
 
@@ -31,9 +31,9 @@
 ### Domain 1: Engineering (National & State Counselling)
 - **Primary Entrance Exams**: JEE Advanced, JEE Main, MHT-CET, KCET, TNEA, WBJEE, UPTAC.
 - **Institutions Covered**:
-  - **JoSAA / CSAB**: 125 unique institutions (23 IITs, 32 NITs/IIEST, 26 IIITs, 44 GFTIs/CFTIs/SPAs) linked via 128 AISHE crosswalk entries (`scheme = 'JOSAA'`).
+  - **JoSAA / CSAB**: 132 unique institutions (23 IITs, 32 NITs/IIEST, 26 IIITs, 51 GFTIs/CFTIs/SPAs) linked via 136 AISHE crosswalk entries (`scheme = 'JOSAA'`).
   - **State Engineering CAPs**: Top autonomous state engineering institutions across Maharashtra, Karnataka, Tamil Nadu, West Bengal, and Uttar Pradesh.
-  - **AICTE Seat Matrix**: 1,121 approved programs with 997 sanctioned intake records and multi-year trend tracking across audited institutions.
+  - **AICTE Seat Matrix**: 1,173 approved programs with 997 sanctioned intake records and multi-year trend tracking across audited institutions.
 - **Cutoffs Depth**:
   - **5 Years Ingested from Archived Snapshots**: 2022 (`ddlroundno` 1–6), 2023 (`ddlroundno` 1–6), 2024 (`ddlroundno` 1–5 in archived HTML dropdown), 2025 (`ddlroundno` 1–6), 2026 (`ddlroundno` 1–5 in archived HTML dropdown). Round counts cite the archived snapshot dropdown options only.
   - **Rank Basis Attribution**:
@@ -85,28 +85,28 @@
 
 ## 3. Statistical Predictor Accuracy Summary (Honest LOYO, Walk-Forward & Clean 2026)
 
-Production variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration were fitted on 2024 and 2025. Consequently, **2024 and 2025 "after" numbers for the shipped model are in-sample for calibration; only 2026 (`+12.29%`, `0.1578` vs baseline `0.1800`, 80% coverage `81.2%`) is a clean out-of-sample test**, and the model **beats the baseline in 2 of 3 years** (2025 and 2026) while **trailing the baseline in 2024 under every protocol** (`-3.37%` LOYO OOS, `-5.72%` uncalibrated, `-2.58%` in-sample calibration). Clean Leave-One-Year-Out (LOYO) out-of-sample pooled Brier is **0.1668** vs Baseline **0.1769** (**+5.71%**; 80% coverage **79.9%**); causal walk-forward improves `+5.57%` (`2024->2025`) and `+12.29%` (`2024+2025->2026`). Empirical Safe (`>= 85%`, observed `92.9%`, marginal `[85, 90%)` = `88.8%`) is separated from Likely (`60–84%`, observed `74.6%`).
+Production variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration were fitted on 2024 and 2025. Consequently, **2024 and 2025 "after" numbers for the shipped model are in-sample for calibration; only 2026 (`+12.47%`, `0.1574` vs baseline `0.1798`, 80% coverage `81.3%`) is a clean out-of-sample test**, and the model **beats the baseline in 2 of 3 years** (2025 and 2026) while **trailing the baseline in 2024 under every protocol** (`-3.19%` LOYO OOS, `-5.43%` uncalibrated, `-2.39%` in-sample calibration). Clean Leave-One-Year-Out (LOYO) out-of-sample pooled Brier is **0.1664** vs Baseline **0.1768** (**+5.88%**; 80% coverage **79.9%**); causal walk-forward improves `+5.54%` (`2024->2025`) and `+12.47%` (`2024+2025->2026`). Empirical Safe (`>= 85%`, observed `92.9%`, marginal `[85, 90%)` = `88.8%`) is separated from Likely (`60–84%`, observed `74.7%`).
 
 | Metric | 2024 (`AFTER` = In-Sample Cal) | 2025 (`AFTER` = In-Sample Cal) | **2026 (Clean Out-of-Sample)** | **LOYO 3-Yr Out-of-Sample** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Baseline 15% Rule Brier** | 0.1781 | 0.1726 | **0.1800** | **0.1769** |
-| **Predictor BEFORE C6 Brier ($k=1.0$)** | 0.1882 (-5.71%) | 0.1669 (+3.32%) | 0.1620 (+9.99%) | — |
-| **Predictor AFTER / Held-Out Brier** | 0.1827 (-2.58%) [in-sample]; LOYO OOS: 0.1841 (-3.37%) | 0.1594 (+7.67%) [in-sample]; LOYO OOS: 0.1606 (+6.96%) | **0.1578 (+12.29%)** | **0.1668 (+5.71%)** |
-| **80% Interval Coverage** | 69.7% -> 82.5% (LOYO OOS: 83.0%) | 60.5% -> 77.6% (LOYO OOS: 75.6%) | 63.6% -> **81.2%** | **79.9%** (nominal 80%) |
+| **Baseline 15% Rule Brier** | 0.1781 | 0.1723 | **0.1798** | **0.1768** |
+| **Predictor BEFORE C6 Brier ($k=1.0$)** | 0.1878 (-5.43%) | 0.1664 (+3.43%) | 0.1615 (+10.19%) | — |
+| **Predictor AFTER / Held-Out Brier** | 0.1824 (-2.39%) [in-sample]; LOYO OOS: 0.1838 (-3.19%) | 0.1590 (+7.70%) [in-sample]; LOYO OOS: 0.1603 (+6.96%) | **0.1574 (+12.47%)** | **0.1664 (+5.88%)** |
+| **80% Interval Coverage** | 69.9% -> 82.6% (LOYO OOS: 83.1%) | 60.7% -> 77.8% (LOYO OOS: 75.3%) | 63.7% -> **81.3%** | **79.9%** (nominal 80%) |
 
 ---
 
 ## 4. Concurrency & Performance Load Test Summary
 
-Evaluated at 25 concurrent virtual users across core application database operations:
+Evaluated at 25 concurrent virtual users across core application database operations (`loadTest.ts`, two consecutive runs after C8 startup-warm & 10-min TTL coalescing cache):
 
 | Endpoint / Operation | Total Requests | RPS | p50 Latency | p95 Latency | p99 Latency | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Search Suggest (Autocomplete)** | 100/100 | 719.4 | **9.3 ms** | **90.5 ms** | 131.0 ms | ✅ PASS |
-| **Faceted College Search** | 100/100 | 2272.7 | **10.3 ms** | **18.0 ms** | 19.7 ms | ✅ PASS |
-| **College Detail Profile** | 100/100 | 1694.9 | **11.3 ms** | **27.7 ms** | 29.9 ms | ✅ PASS |
-| **Predictor v2 Odds Engine** | 50/50 | 60.0 | **89.5 ms** | **478.1 ms** | 493.7 ms | ⚠️ HIGH LATENCY (10-worker concurrent post-C6; single-request warm: 27–72 ms; pre-C6 claim on 1,420 params without per-call `SELECT DISTINCT` scan was 229.4 RPS / 71.9 ms p95) |
-| **Transparency Data Aggregator** | 50/50 | 1000.0 | **6.9 ms** | **23.5 ms** | 24.3 ms | ✅ PASS |
+| **Search Suggest (Autocomplete)** | 100/100 | 1063.8 / 1562.5 | **7.5 / 5.3 ms** | **67.7 / 43.2 ms** | 70.6 / 44.8 ms | ✅ PASS |
+| **Faceted College Search** | 100/100 | 4000.0 / 4545.5 | **6.0 / 5.3 ms** | **8.1 / 6.4 ms** | 8.8 / 7.1 ms | ✅ PASS |
+| **College Detail Profile** | 100/100 | 1923.1 / 2564.1 | **11.0 / 9.5 ms** | **21.8 / 15.1 ms** | 23.5 / 16.5 ms | ✅ PASS |
+| **Predictor v2 Odds Engine (25 VUs)** | 100/100 | 202.4 / 230.9 | **117.5 / 100.3 ms** | **135.6 / 114.4 ms** | 138.0 / 129.4 ms | ✅ PASS (<200 ms p95; Run 1 / Run 2) |
+| **Transparency Data Aggregator** | 50/50 | 1087.0 / 1666.7 | **7.6 / 5.1 ms** | **14.0 / 9.7 ms** | 25.1 / 10.0 ms | ✅ PASS |
 
 ---
 

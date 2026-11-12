@@ -156,7 +156,6 @@ export async function getTransparencyData(): Promise<TransparencyReport> {
     { category: 'NIELIT Regional Campus Missing in AISHE', institutionName: 'National Institute of Electronics and Information Technology, Patna (Bihar)', skippedRows: 79, cycles: '2025–2026', status: 'Excluded (Unresolved)', note: 'No Bihar NIELIT record in AISHE catalog; guarded against cross-state Ajmer/Ropar matches.' },
     { category: 'NIELIT Regional Campus Missing in AISHE', institutionName: 'National Institute of Electronics and Information Technology, Calicut', skippedRows: 30, cycles: '2026', status: 'Excluded (Unresolved)', note: 'No Kerala NIELIT record in AISHE catalog; guarded against cross-state Ajmer/Aizawl matches.' },
     { category: 'NIELIT Regional Campus Missing in AISHE', institutionName: 'National Institute of Electronics and Information Technology, Kohima', skippedRows: 30, cycles: '2026', status: 'Excluded (Unresolved)', note: 'No Nagaland NIELIT record in AISHE catalog; guarded against cross-state Ajmer/Ropar matches.' },
-    { category: 'Pending Sign-Off (7 Exact AISHE Matches)', institutionName: 'Tezpur Univ SoE, Guru Ghasidas Univ (2 strings), Dr. H.S. Gour IET, IIIT Naya Raipur, Allahabad JK Inst, CU Jharkhand, SGSITS Indore', skippedRows: 4522, cycles: '2022–2026', status: 'Awaiting Manual Review', note: 'Quarantined out of production cutoffs (7,597 total unresolved JoSAA rows across 14 raw strings) until reviewer approves exact AISHE links.' },
   ];
 
   const statutorySources: TransparencySourceItem[] = [
@@ -279,16 +278,16 @@ export async function getTransparencyData(): Promise<TransparencyReport> {
     backtestAccuracy: {
       model: 'v2.1-calibrated-2026',
       date: '2026-11-12',
-      brierScore2026: 0.1578,
-      baselineBrier2026: 0.1800,
-      brierScore3Year: 0.1668,
-      baselineBrier3Year: 0.1769,
-      improvementPercent: 5.71,
-      improvementPercent2026: 12.29,
+      brierScore2026: 0.1574,
+      baselineBrier2026: 0.1798,
+      brierScore3Year: 0.1664,
+      baselineBrier3Year: 0.1768,
+      improvementPercent: 5.88,
+      improvementPercent2026: 12.47,
       coverage80PercentInterval: 79.9,
-      coverage2026Untouched: 81.2,
+      coverage2026Untouched: 81.3,
       yearsBeatingBaseline: '2 of 3 years (2025, 2026; trails the baseline in 2024 under every protocol)',
-      holdoutYears: 'LOYO & Walk-Forward (2024–2026); for production weights, 2024/2025 after-calibration metrics are in-sample, only 2026 (+12.29%) is a clean out-of-sample test, and the model trails the baseline in 2024 under every protocol (-3.37% LOYO OOS, -5.72% uncalibrated, -2.58% in-sample)',
+      holdoutYears: 'LOYO & Walk-Forward (2024–2026); for production weights, 2024/2025 after-calibration metrics are in-sample, only 2026 (+12.47%) is a clean out-of-sample test, and the model trails the baseline in 2024 under every protocol (-3.19% LOYO OOS, -5.43% uncalibrated, -2.39% in-sample)',
     },
     correctionsLog,
     knownCoverageGaps,

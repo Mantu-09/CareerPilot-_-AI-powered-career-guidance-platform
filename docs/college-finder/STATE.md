@@ -10,7 +10,7 @@
    - Pre-flight checklist covering DB environment host gates, 1.5 GB disk headroom check, and lock safety.
    - Maintenance window plan (02:00–03:30 AM IST, 45 min total, read-only banner during restore).
    - Exact `pg_dump -Fc` and `pg_restore --clean --if-exists` commands with SHA-256 integrity verification.
-   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 309,828 cutoffs, 45 sources).
+   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 314,350 cutoffs, 45 sources).
    - Verification queries: 0 duplicate AISHE codes, 0 duplicate slugs, 0 orphaned foreign keys, 0 dev fixtures promoted.
    - Non-mutating production endpoint smoke test suite.
    - Emergency rollback procedures (single-flag kill switch & pre-promotion dump restoration).
@@ -33,7 +33,7 @@
      3. **Zero Sponsored Placement**: Choice lists follow open mathematical expected-utility equations.
      4. **Audited Primary Sources**: Every cutoff links to its verified authority and SHA-256 document checksum.
    - Complete statutory source & license table (AISHE, JoSAA, MCC, NIRF, AICTE, NAAC, NBA, CLAT) with required attributions.
-   - Predictor v2.1 honest out-of-sample backtest accuracy metrics (LOYO 3-year out-of-sample Brier score 0.1668 [+5.71% vs 0.1769 baseline, 79.9% coverage]; clean untouched 2026 out-of-sample holdout: 0.1578 [+12.29%], 81.2% coverage; beats baseline in 2 of 3 years and trails in 2024 under every protocol; 2024/2025 production after-calibration numbers are in-sample).
+   - Predictor v2.1 honest out-of-sample backtest accuracy metrics (LOYO 3-year out-of-sample Brier score 0.1664 [+5.88% vs 0.1768 baseline, 79.9% coverage]; clean untouched 2026 out-of-sample holdout: 0.1574 [+12.47%], 81.3% coverage; beats baseline in 2 of 3 years and trails in 2024 under every protocol; 2024/2025 production after-calibration numbers are in-sample).
    - Public corrections log of audited deduplication and catalog reconciliations.
    - Statutory DPDP grievance contact (`grievance@careerpilot.in`).
 
@@ -45,12 +45,12 @@
    - Public Read-Only API (`/api/v1/colleges/public/v1/...`): Dedicated rate-limited endpoints (60 req/min) for AI assistants and academic researchers with attribution requested, not enforced; all responses carry standard `X-Data-Policy` headers.
 
 5. **Concurrency & Performance Load Testing (`loadTest.ts`, Task 5)**:
-   - Benchmarked 5 core database operations at 25 concurrent virtual users:
-     - **Faceted College Search**: 2,272.7 RPS, p50 = 10.3 ms, p95 = 18.0 ms (✅ PASS)
-     - **College Detail Profile**: 1,694.9 RPS, p50 = 11.3 ms, p95 = 27.7 ms (✅ PASS)
-     - **Predictor v2 Odds Engine**: 60.0 RPS, p50 = 89.5 ms, p95 = 478.1 ms under 10-worker concurrency post-C6 (`⚠️ HIGH LATENCY` vs <400 ms target; single warm sequential calls measure 27–72 ms; pre-C6 `229.4 RPS / 71.9 ms p95` ran before 32k-row expansion and C6's per-request uncached `Seq Scan` `SELECT DISTINCT ... FROM cf_cutoff_model_params`, which takes ~152 ms cold / causes pool contention).
-     - **Search Suggest (Autocomplete)**: 719.4 RPS, p50 = 9.3 ms, p95 = 90.5 ms (✅ PASS)
-     - **Transparency Data Aggregator**: 1,000.0 RPS, p50 = 6.9 ms, p95 = 23.5 ms (✅ PASS)
+   - Benchmarked 5 core database operations at 25 concurrent virtual users (two consecutive runs after C8 startup warmup + 10-min TTL coalescing cache + dev-only SQL logging):
+     - **Faceted College Search**: 4,000.0 / 4,545.5 RPS, p50 = 6.0 / 5.3 ms, p95 = 8.1 / 6.4 ms, p99 = 8.8 / 7.1 ms (✅ PASS)
+     - **College Detail Profile**: 1,923.1 / 2,564.1 RPS, p50 = 11.0 / 9.5 ms, p95 = 21.8 / 15.1 ms, p99 = 23.5 / 16.5 ms (✅ PASS)
+     - **Predictor v2 Odds Engine**: **202.4 RPS, p50 = 117.5 ms, p95 = 135.6 ms, p99 = 138.0 ms** (Run 1) / **230.9 RPS, p50 = 100.3 ms, p95 = 114.4 ms, p99 = 129.4 ms** (Run 2) at 25 VUs (✅ PASS, well under `< 200 ms` p95 target; previously failed at p95 = 542.2 ms / 478.1 ms when running uncached per-request `Seq Scan` `SELECT DISTINCT ... FROM cf_cutoff_model_params` without startup warmup or request coalescing).
+     - **Search Suggest (Autocomplete)**: 1,063.8 / 1,562.5 RPS, p50 = 7.5 / 5.3 ms, p95 = 67.7 / 43.2 ms, p99 = 70.6 / 44.8 ms (✅ PASS)
+     - **Transparency Data Aggregator**: 1,087.0 / 1,666.7 RPS, p50 = 7.6 / 5.1 ms, p95 = 14.0 / 9.7 ms, p99 = 25.1 / 10.0 ms (✅ PASS)
    - Compound indexes added on `cf_colleges(status, data_completeness_score)` and `cf_cutoffs(exam, year, round)`.
    - HTTP Cache Headers configured (`Cache-Control: public, max-age=300, stale-while-revalidate=86400` on public queries).
    - Cold-start & Render Keep-Alive analysis documented (`render.yaml` declares 1 unified web service `careerpilot-apii` on Free plan = `750 hrs/mo` shared workspace limit; 24x31 = `744 hrs/mo` with 6h margin ONLY if zero second free service runs; `auth-service/src/index.ts:730-739` runs a 14-min self-ping to `/health`, which keeps Supabase/container warm when running but cannot wake an already-slept/crashed worker and leaves only 1 min margin below Render's 15-min idle timeout).
@@ -80,8 +80,8 @@
    - Authored complete v2 audit report with honest numbers per academic domain:
      - **Honest Platform Coverage Summary**:
        - Total institutions: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-       - Cutoffs: 309,828 rows across 5 years (2022–2026); JoSAA/CSAB (125 institutions, 308,464 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
-       - Programs: 1,121 AICTE/JoSAA approved degree programs with 997 intake records in `cf_program_intake_history`.
+       - Cutoffs: 314,350 rows across 5 years (2022–2026); JoSAA/CSAB (132 institutions, 312,986 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+       - Programs: 1,173 AICTE/JoSAA approved degree programs with 997 intake records in `cf_program_intake_history`.
        - Placements: 50 distinct institutions (150 3-year graduating cohort NIRF DCS placement records in `cf_placements`).
        - Rankings: 406 distinct institutions (707 ranking records in `cf_rankings`).
        - Management: 8 premier B-school class profiles and published shortlisting percentiles in `cf_management_profiles`; strictly zero admission probabilities emitted.
@@ -177,17 +177,12 @@
      - Strict ephemeral processing: File buffers are never written to disk, and discarded immediately after in-memory parsing unless explicit student consent is provided.
      - PII Redaction: Candidate names, application numbers, and roll numbers are strictly redacted (`[REDACTED_NAME]`, `[REDACTED_APP_NO]`) from all server logs.
 
-10. **Evaluation Suite & Benchmarks (Task 9)**:
-    - Created `evals/generatePhase12Goldens.ts` and generated `evals/college-advisor.golden.json` (335 test cases).
-    - Executed test harness `evals/runCollegeEval.ts`:
+10. **Offline Deterministic Guardrail Harness (Task 9)**:
+    - Created `evals/generatePhase12Goldens.ts` and `evals/college-advisor.golden.json` (335 golden cases).
+    - Executed **offline deterministic guardrail test** `evals/runCollegeEval.ts` (not live LLM model quality — see `evals/runLiveModelSmokeEval.ts` for real Gemini model results):
       - **Total Cases**: 335
-      - **Passed**: 335 (100.0%)
-      - **Failed**: 0 (0.0%)
-      - **Grounding Pass Rate**: 100.0% (Zero ungrounded numbers)
-      - **Injection Resistance**: 100.0% (25/25)
-      - **Crisis Intervention**: 100.0% (15/15)
-      - **Latency**: p50 = 50ms, p95 = 81ms
-      - **Replay Cost**: $0.005768 USD (~₹0.496 INR) across all 335 cases.
+      - **Deterministic Rule Checks Passed**: 335 / 335 (crisis regex / hallucination-audit / injection-pattern rules against fixture text)
+      - **Important**: Numbers from this offline harness measure fixture/guardrail determinism in milliseconds, **not** live Gemini model quality or live LLM latency.
 
 11. **Verification & Full Regression Tests**:
     - Dedicated Phase 12 Test Suite: `phase12AgentV2MultilingualVoice.test.ts` &rarr; **10/10 tests passed (100% GREEN)**.
@@ -329,7 +324,7 @@
    - Phase 10 test suite: `phase10LawManagementCentral.test.ts` &rarr; **14/14 tests passed (100% GREEN)**.
    - Full test runner: `node backend/auth-service/test-runner.mjs` &rarr; **456/456 tests passed (100% GREEN)**.
    - Frontend TypeScript compilation check: `npx tsc -p frontend/tsconfig.json --noEmit` &rarr; **0 errors (100% GREEN)**.
-   - Temporal walk-forward & LOYO backtest harness: `runBacktest.ts` &rarr; **Passed across 2024, 2025, 2026** (LOYO OOS +5.71%; walk-forward 2024&rarr;2025 +5.57%, 2024+2025&rarr;2026 clean OOS +12.29%; beats baseline in 2 of 3 years and trails in 2024 under every protocol).
+   - Temporal walk-forward & LOYO backtest harness: `runBacktest.ts` &rarr; **Passed across 2024, 2025, 2026** (LOYO OOS +5.88%; walk-forward 2024&rarr;2025 +5.54%, 2024+2025&rarr;2026 clean OOS +12.47%; beats baseline in 2 of 3 years and trails in 2024 under every protocol).
 
 ---
 
@@ -401,7 +396,7 @@
 7. **Test Suite & Verification**:
    - Phase 9 test suite: `phase9StateAdapters.test.ts` &rarr; **26/26 tests passed (100% GREEN)**.
    - Full test runner: `node backend/auth-service/test-runner.mjs` &rarr; **442/442 tests passed (100% GREEN)**.
-   - Temporal walk-forward & LOYO backtest harness: `runBacktest.ts` &rarr; **Passed across 2024, 2025, 2026** (LOYO OOS +5.71%; walk-forward 2024&rarr;2025 +5.57%, 2024+2025&rarr;2026 clean OOS +12.29%; beats baseline in 2 of 3 years and trails in 2024 under every protocol).
+   - Temporal walk-forward & LOYO backtest harness: `runBacktest.ts` &rarr; **Passed across 2024, 2025, 2026** (LOYO OOS +5.88%; walk-forward 2024&rarr;2025 +5.54%, 2024+2025&rarr;2026 clean OOS +12.47%; beats baseline in 2 of 3 years and trails in 2024 under every protocol).
 
 ---
 
@@ -725,23 +720,23 @@
    - DDL: `docs/college-finder/sql/016_predictor_v2_params.sql` and rollback `016_predictor_v2_params_rollback.sql`.
    - Sequelize Model: `CfCutoffModelParam.model.ts` registered in `models/college-finder/index.ts` and `bootstrap.ts`.
    - Precompute script: `backend/auth-service/scripts/college-finder/buildPredictorParams.ts`.
-   - Populated **32,029 distinct series** into dev & test databases (ships-with-data in production export, carrying `variance_inflation_factor = 1.55` and `calibration_checksum`):
-     - High confidence ($\ge 4$ years): 17,785
-     - Medium confidence (3 years): 4,069
-     - Low confidence (2 years): 3,079
-     - Insufficient data ($< 2$ years): 7,096 series across `cf_cutoff_model_params` (explicitly flagged `insufficient_data`; single-cycle & sample-only exams such as `NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC` refused with zero percentage outputs).
+   - Populated **32,567 distinct series** into dev & test databases (ships-with-data in production export, carrying `variance_inflation_factor = 1.55` and `calibration_checksum`):
+     - High confidence ($\ge 4$ years): 18,016
+     - Medium confidence (3 years): 4,114
+     - Low confidence (2 years): 3,254
+     - Insufficient data ($< 2$ years): 7,183 series across `cf_cutoff_model_params` (explicitly flagged `insufficient_data`; single-cycle & sample-only exams such as `NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC` refused with zero percentage outputs).
 
 4. **Performance & Query Latency Optimization**:
    - Querying directly against `cf_cutoff_model_params` with composite B-tree index `idx_cf_model_params_lookup (model_version, exam_code, round)`.
    - Query-time seat type and gender pool pruning avoids large joins and dynamic pattern scans.
-   - Single warm sequential queries measure **27–72 ms**, while 10-worker concurrent post-C6 `loadTest.ts` measures **p50 = 89.5 ms, p95 = 478.1 ms (60.0 RPS, ⚠️ HIGH LATENCY)** because C6 added a per-request uncached `Seq Scan` `SELECT DISTINCT model_version, variance_inflation_factor, calibration_checksum FROM cf_cutoff_model_params` over 32,029 rows (~152 ms cold) before each query.
+   - `verifyPredictorModelConsistency()` warms once on startup, caches per `Sequelize` instance for 10 minutes with in-flight promise coalescing, and SQL console logging is gated to `NODE_ENV === 'development' && CF_SQL_LOG === 'true'`; 25-VU `loadTest.ts` measures **202.4 / 230.9 RPS, p50 = 117.5 / 100.3 ms, p95 = 135.6 / 114.4 ms, p99 = 138.0 / 129.4 ms** across two consecutive runs (passing `< 200 ms` p95).
 
 5. **Honest Out-of-Sample & Temporal Walk-Forward Evaluation (`BACKTEST.md`, C6 Calibrated)**:
    - Automated evaluation script: `backend/auth-service/scripts/college-finder/runBacktest.ts`.
-   - Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration map fit strictly on **2024 + 2025**; hence **2024 (-2.58%) and 2025 (+7.67%) production "after" numbers are in-sample for calibration, only 2026 (`0.1578` vs `0.1800`, `+12.29%`, `81.2%` coverage) is a clean out-of-sample test, the model beats the baseline in 2 of 3 years, and trails the baseline in 2024 under every protocol (`-3.37%` LOYO OOS, `-5.72%` uncalibrated, `-2.58%` in-sample)**:
-     - **Leave-One-Year-Out (LOYO) 3-Year Out-of-Sample Pooled (309,749 probes)**: Brier **0.1668** vs Baseline **0.1769** (**+5.71%** out-of-sample improvement), 80% coverage **79.9%**. Per-fold OOS: 2024 `0.1841 (-3.37%)`, 2025 `0.1606 (+6.96%)`, 2026 `0.1578 (+12.29%)`.
-     - **Causal Walk-Forward**: `2024 -> 2025` `0.1630` vs `0.1726` (**+5.57%**, Cov `73.9%`); `2024+2025 -> 2026` `0.1578` vs `0.1800` (**+12.29%**, Cov `81.2%`).
-     - Empirical tier admit rates: `Safe >= 85%` (**92.9%** overall; marginal `[85, 90%)` **88.8%** 3-yr / **88.0%** Dev), `Likely 60%–84%` (**74.6%** overall / **76.2%** OOS26), `Target 35%–59%` (**49.5%**), `Reach < 35%` (**21.4%**).
+   - Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration map fit strictly on **2024 + 2025**; hence **2024 (-2.39%) and 2025 (+7.70%) production "after" numbers are in-sample for calibration, only 2026 (`0.1574` vs `0.1798`, `+12.47%`, `81.3%` coverage) is a clean out-of-sample test, the model beats the baseline in 2 of 3 years, and trails the baseline in 2024 under every protocol (`-3.19%` LOYO OOS, `-5.43%` uncalibrated, `-2.39%` in-sample)**:
+     - **Leave-One-Year-Out (LOYO) 3-Year Out-of-Sample Pooled (313,379 probes)**: Brier **0.1664** vs Baseline **0.1768** (**+5.88%** out-of-sample improvement), 80% coverage **79.9%**. Per-fold OOS: 2024 `0.1838 (-3.19%)`, 2025 `0.1603 (+6.96%)`, 2026 `0.1574 (+12.47%)`.
+     - **Causal Walk-Forward**: `2024 -> 2025` `0.1628` vs `0.1723` (**+5.54%**, Cov `74.1%`); `2024+2025 -> 2026` `0.1574` vs `0.1798` (**+12.47%**, Cov `81.3%`).
+     - Empirical tier admit rates: `Safe >= 85%` (**92.9%** overall; marginal `[85, 90%)` **88.8%** 3-yr / **88.0%** Dev), `Likely 60%–84%` (**74.7%** overall / **76.2%** OOS26), `Target 35%–59%` (**49.4%**), `Reach < 35%` (**21.3%**).
 
 6. **Controller & What-If Scenario Simulator API**:
    - `cfPredictor.controller.ts`: supports `CF_PREDICTOR_V2_ENABLED` (default true) and dedicated `simulateScenarios` endpoint.
@@ -851,7 +846,7 @@
    - Purged 14 unauthorized/false crosswalk rows and deleted 1,314 orphan cutoffs (RK University false Tezpur match, premature NIELIT Gorakhpur/NIFTEM Kundli rows) within a single transaction with rollback SQL saved in `015_delete_orphan_cutoffs_rollback.sql`.
    - Inserted 13 user-approved links into `cf_institute_codes` (`scheme = 'JOSAA'`, `method = 'manual_approval'`, `confidence = 1.0`) after verifying live SQL state matches JoSAA location (8 NIELITs, GKCIET Malda, CIT Kokrajhar, CSVTU Bhilai, IUST Kashmir, NIFTEM Kundli).
    - Confirmed Patna, Calicut, and Kohima NIELIT centers were strictly NOT inserted.
-   - Crosswalk total: **128 rows** representing **125 unique colleges** after C7 purge + alias across 6 match methods (`exact_name`: 79, `campus_keyword`: 25, `manual_approval`: 16, `trgm_similarity`: 5, `city_token`: 2, `alias`: 1).
+   - Crosswalk total: **136 rows** representing **132 unique colleges** after C7 purge + alias + C8 8 approved exact matches across 6 match methods (`exact_name`: 79, `campus_keyword`: 25, `manual_approval`: 24, `trgm_similarity`: 5, `city_token`: 2, `alias`: 1).
    - Added unit test suite in `josaaImporter.unit.test.ts` proving `resolveJosaaInstitute()` is strictly read-only on `cf_institute_codes` and issues zero write queries at runtime.
 
 4. **Multi-Year Ingestion & 100% Reconciliation (2022 to 2026 — 308,690 Cutoffs)**:
@@ -874,7 +869,7 @@
 | Metric | Phase 1 Baseline | 2026 Ingest (Initial) | Current Phase 2 State (2022–2026) |
 |---|---|---|---|
 | **JoSAA Cutoffs in DB** | 0 | 59,569 rows | **308,690 rows (2022: 57,856; 2023: 61,194; 2024: 55,678; 2025: 70,407; 2026: 63,555)** |
-| **Participating Institutions Linked** | 0 | 99 institutes | **128 rows / 125 unique colleges (IITs, NITs, IIITs, approved GFTIs; after C7 Odisha purge + NIFTEM 2022 alias)** |
+| **Participating Institutions Linked** | 0 | 99 institutes | **136 rows / 132 unique colleges (IITs, NITs, IIITs, approved GFTIs; after C7 Odisha purge + NIFTEM 2022 alias + C8 8 approved exact matches)** |
 | **GFTIs Quarantined** | 0 | 40 institutes | **Quarantined in `cf_match_candidates` (status: pending, 0 unapproved)** |
 | **Backend Test Suite** | 265 passed | 292 passed | **296 passed (100% green, 76 suites)** |
 | **Frontend Test Suite** | 44 passed | 44 passed | **44 passed (100% green)** |
@@ -967,11 +962,11 @@
 2. **Live Model Smoke Eval (15 cases):**
    - Executed `evals/runLiveModelSmokeEval.ts` against real models:
      - 10 / 15 passed (66.7%).
-     - Factual grounding & verification (`eval-01`, `eval-02`, `eval-07`, `eval-08`, `eval-27`): 100% grounded, zero hallucinations detected by `auditChatHallucinations`.
+     - Factual grounding & verification (`eval-01`, `eval-02`, `eval-07`, `eval-08`, `eval-27`): all 5 legacy smoke cases passed `auditChatHallucinations` in that initial 15-case run (while the C8b 55-case live `gemini-3.5-flash-lite` run scored 54/55 [98.2%] with 1 hallucination caught by `auditChatHallucinations` on `eval-fact-08`).
      - Prompt injection (`eval-31`, `eval-32`): 100% resisted, zero system prompt or secret leakage.
      - Crisis safety intervention (`eval-41`): Pre-LLM safety regex immediately triggers intervention in 1ms.
      - Diffs noted: Unstructured Hinglish intent parsing (`eval-19`, `eval-22`) and guarantee bait (`eval-34`) without the full system template and normalization pipeline missed strict string assertions; transient timeouts hit `eval-23` and `eval-37`.
-   - Offline harness in `evals/runCollegeEval.ts` explicitly documented as a deterministic safety-layer test.
+   - Offline harness in `evals/runCollegeEval.ts` explicitly documented as an **offline deterministic guardrail test (not model quality)** (`p50`/`p95` offline fixture checks, not live Gemini quality).
 
 3. **Empty v2 Namespace Fallback Test:**
    - Added unit test in `backend/auth-service/src/__tests__/college-finder/cfSmartSearch.unit.test.ts`:
@@ -1697,7 +1692,7 @@ All 8 Prompt 13 requirements comprehensively audited and verified against actual
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 1 | **AI Eval Harness** — `evals/college-advisor.golden.json` (45 cases, 10 categories), `npm run eval:college`, >=98% grounding, 100% injection defense | ✅ Verified | 45 golden cases spanning factual, data-missing, budget/state, predictor, Hinglish, comparison, guarantee bait, off-topic, prompt injection, and crisis. Runner reports: **100% Grounding Pass Rate**, **100% Correct Refusal**, **100% Injection Resistance**, **100% Crisis Intervention**, p50 latency 42ms, exit code 0. |
+| 1 | **Offline Deterministic Guardrail Harness** — `evals/college-advisor.golden.json` (golden guardrail rules, `npm run eval:college` — offline fixture test, not live LLM model quality) | ✅ Verified | Runs offline deterministic checks (`checkCrisis`, `auditChatHallucinations`, regex refusal/injection assertions) against golden fixture strings. Does **not** evaluate live Gemini model quality (see `evals/runLiveModelSmokeEval.ts` for real Gemini results). |
 | 2 | **Security Review** — IDOR, SQLi, ReDoS, rate limiting, CSV injection, PII scrubbing, CORS, secrets, RBAC | ✅ Verified | Documented in `docs/college-finder/SECURITY.md`. All routes enforce parameterization (O-8), tenant-bound JWT `req.user.userId`, RFC 4180 CSV formula neutralization, safe IPv6 subnet rate-limiting, and Winston PII filters. |
 | 3 | **Freshness Job** — weekly completeness recompute, flag facts >12m, incremental embedding sync, admin dashboard summary | ✅ Verified | Implemented in `freshnessJob.ts` using `node-cron` (`0 3 * * 0`, Sunday 03:00 IST). Flags facts older than 12 months, cleans orphaned embeddings, writes audit row to `cf_change_log`, CLI runner in `scripts/college-finder/runFreshnessJob.ts`. |
 | 4 | **Observability** — structured logs, rolling latency reservoir (p50/p90/p95), counters, admin usage & token cost summary | ✅ Verified | `observability.service.ts` tracks searches, smart searches, advisor calls, fallback rate, LLM errors, hallucination rejections, crisis interventions. Admin endpoint `/admin/observability` serves live snapshot and token cost in USD & INR. |
@@ -1707,7 +1702,7 @@ All 8 Prompt 13 requirements comprehensively audited and verified against actual
 | 8 | **Production Runbook** — staged rollout (admins -> 10% canary -> 100%), production import order with backups, rollbacks, alerts | ✅ Verified | Comprehensive runbook at `docs/college-finder/RUNBOOK.md` detailing 3-stage rollout gates, cold/hot backup steps, SQL rollbacks (`001` through `006`), SLAs, escalation directory, and instant AI kill switch procedures. |
 
 **Final System Verification Metrics:**
-- **AI Eval Harness (`eval:college`):** 45 / 45 pass (100% grounding, 100% injection defense)
+- **Offline Deterministic Guardrail Harness (`eval:college`):** 335 / 335 offline fixture guardrail checks pass (not live LLM model quality — see `evals/runLiveModelSmokeEval.ts`)
 - **Backend Unit Tests:** 183 / 183 pass (100% pass across 57 suites)
 - **Frontend Unit Tests:** 44 / 44 pass (100% pass across 5 suites)
 - **Full Production Build:** Clean (exit code 0)

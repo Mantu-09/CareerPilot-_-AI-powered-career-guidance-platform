@@ -212,7 +212,7 @@ export const PredictorMethodologyPage: React.FC = () => {
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
               <span>
-                <strong>Official JoSAA Archives (2022–2026):</strong> 308,464 opening and closing ranks across 28 counselling rounds with cryptographic SHA-256 provenance.
+                <strong>Official JoSAA Archives (2022–2026):</strong> 312,986 opening and closing ranks across 28 counselling rounds with cryptographic SHA-256 provenance.
               </span>
             </div>
             <div className="flex items-start gap-2">
@@ -224,7 +224,7 @@ export const PredictorMethodologyPage: React.FC = () => {
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
               <span>
-                <strong>Honest Out-of-Sample Accuracy (LOYO &amp; Walk-Forward):</strong> Production variance inflation (<code>k = 1.55</code>) and PAV calibration are fitted on 2024–2025; consequently, <strong>2024 and 2025 &ldquo;after&rdquo; numbers are in-sample for calibration, only 2026 (<code>0.1578</code> vs baseline <code>0.1800</code>, <code>+12.29%</code>, <code>81.2%</code> 80% coverage) is a clean out-of-sample test, and the model beats the baseline in 2 of 3 years</strong> (2025 and 2026) while <strong>trailing the baseline in 2024 under every protocol</strong> (<code>-3.37%</code> LOYO OOS, <code>-5.72%</code> uncalibrated, <code>-2.58%</code> in-sample). Under strict Leave-One-Year-Out (LOYO) validation across all 3 years (<code>309,749</code> probes), out-of-sample Brier improves by <strong>+5.71%</strong> (<code>0.1668</code> vs <code>0.1769</code>, <code>79.9%</code> coverage); causal walk-forward improves <code>+5.57%</code> (<code>2024&rarr;2025</code>) and <code>+12.29%</code> (<code>2024+2025&rarr;2026</code>). Empirical band admit rates are <strong>92.9% (Safe &ge; 85%)</strong>, <strong>74.6% (Likely 60–84%)</strong>, <strong>49.5% (Target 35–59%)</strong>, and <strong>21.4% (Reach &lt; 35%)</strong>.
+                <strong>Honest Out-of-Sample Accuracy (LOYO &amp; Walk-Forward):</strong> Production variance inflation (<code>k = 1.55</code>) and PAV calibration are fitted on 2024–2025; consequently, <strong>2024 and 2025 &ldquo;after&rdquo; numbers are in-sample for calibration, only 2026 (<code>0.1574</code> vs baseline <code>0.1798</code>, <code>+12.47%</code>, <code>81.3%</code> 80% coverage) is a clean out-of-sample test, and the model beats the baseline in 2 of 3 years</strong> (2025 and 2026) while <strong>trailing the baseline in 2024 under every protocol</strong> (<code>-3.19%</code> LOYO OOS, <code>-5.43%</code> uncalibrated, <code>-2.39%</code> in-sample). Under strict Leave-One-Year-Out (LOYO) validation across all 3 years (<code>313,379</code> probes), out-of-sample Brier improves by <strong>+5.88%</strong> (<code>0.1664</code> vs <code>0.1768</code>, <code>79.9%</code> coverage); causal walk-forward improves <code>+5.54%</code> (<code>2024&rarr;2025</code>) and <code>+12.47%</code> (<code>2024+2025&rarr;2026</code>). Empirical band admit rates are <strong>92.9% (Safe &ge; 85%)</strong>, <strong>74.7% (Likely 60–84%)</strong>, <strong>49.4% (Target 35–59%)</strong>, and <strong>21.3% (Reach &lt; 35%)</strong>.
               </span>
             </div>
           </div>

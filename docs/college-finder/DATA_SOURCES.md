@@ -23,7 +23,7 @@
       - 2024: 5 archived rounds (`ddlroundno` 1–5 in archived snapshot dropdown)
       - 2023: 6 archived rounds (`ddlroundno` 1–6 in archived snapshot dropdown)
       - 2022: 6 archived rounds (`ddlroundno` 1–6 in archived snapshot dropdown)
-  - Total cutoffs in database: 309,828 rows (308,464 JoSAA across 125 approved institutions + 1,270 MCC NEET-UG allotment-derived + 94 State/Law/CUET sample rows); 100% `verified_status = 'unverified'`.
+  - Total cutoffs in database: 314,350 rows (312,986 JoSAA across 132 approved institutions + 1,270 MCC NEET-UG allotment-derived + 94 State/Law/CUET sample rows); 100% `verified_status = 'unverified'`.
   - `terms_checked_at`: `null` (unverified terms of service)
   - `robots_allowed`: `unknown` (pending user terms check)
   - Default gating: `CF_JOSAA_FETCH_ENABLED=false` (manual file placement or explicit opt-in only)
@@ -34,7 +34,7 @@
   - `EWS`, `OBC-NCL`, `SC`, `ST` ➔ `category_rank` (evaluated strictly against candidate Category Rank)
   - `OPEN (PwD)`, `EWS (PwD)`, `OBC-NCL (PwD)`, `SC (PwD)`, `ST (PwD)` ➔ `NULL` (`unknown` / unstated standard rank basis; excluded from standard rank predictor)
   - Any unstated seat type ➔ `NULL` (`unknown`)
-- **Scope:** IITs (JEE Advanced), NITs, IIITs, GFTIs (JEE Main) — 125 unique institutions linked in AISHE (128 crosswalk rows)
+- **Scope:** IITs (JEE Advanced), NITs, IIITs, GFTIs (JEE Main) — 132 unique institutions linked in AISHE (136 crosswalk rows)
 - **Format:** Opening Rank / Closing Rank per institute × branch × category × quota × gender pool × round
 - **Availability:** Archived HTML snapshots saved locally from `josaa.admissions.nic.in` inspect the `<select name="ctl00$ContentPlaceHolder1$ddlroundno">` dropdown: archived 2026 and 2024 snapshot dropdowns contain options `1` to `5` (no Round 6 option present in the archived dropdowns); archived 2022, 2023, and 2025 snapshot dropdowns contain options `1` to `6`. (Evidence cited from archived snapshot HTML dropdowns only, not externally verified against live JoSAA notices.)
 - **Staging Target:** `docs/college-finder/imports/josaa/raw/<year>/josaa_<year>_round_<round>.html`
@@ -124,17 +124,17 @@
 
 JoSAA raw institute names are resolved to AISHE records using `resolveJosaaInstitute()` in `josaaInstituteResolver.ts`. Resolved links are stored in `cf_institute_codes` (`scheme = 'JOSAA'`). At runtime, the resolver is strictly **read-only** on `cf_institute_codes` — new crosswalk links can only be written via reviewed and approved migration scripts.
 
-The 128 active JoSAA crosswalk rows map to 125 unique AISHE colleges using 6 distinct matching methods (after C7 removed the false Odisha -> ICT Mumbai `exact_name` link and added the NIFTEM Thanjavur 2022 `alias`):
+The 136 active JoSAA crosswalk rows map to 132 unique AISHE colleges using 6 distinct matching methods (after C7 removed the false Odisha -> ICT Mumbai `exact_name` link, added the NIFTEM Thanjavur 2022 `alias`, and C8 approved 8 exact AISHE matches across 7 institutions):
 
 | Match Method | Definition | Implementation Location | Crosswalk Row Count |
 |---|---|---|---|
 | `exact_name` | Direct equality between normalized JoSAA institute name (or base name stripped of city/district tokens) and normalized AISHE catalog name. | `josaaInstituteResolver.ts` (lines 314–340) | 79 |
 | `campus_keyword` | Deterministic campus and alias keyword matching for IITs, NITs, and IIITs against canonical AISHE college records. | `josaaInstituteResolver.ts` (lines 188–283) | 25 |
-| `manual_approval` | Manually reviewed and user-approved mappings, verified against live SQL state before insertion into `cf_institute_codes`. | `insertUserApprovedLinks.ts` | 16 |
+| `manual_approval` | Manually reviewed and user-approved mappings, verified against live SQL state before insertion into `cf_institute_codes`. | `insertUserApprovedLinks.ts` / `approveC8JosaaMatches.ts` | 24 |
 | `trgm_similarity` | PostgreSQL `pg_trgm` trigram similarity match with score $\ge 0.88$, safe runner-up margin $> 0.03$, and generic-name filter guard. | `josaaInstituteResolver.ts` (lines 368–404) | 5 |
 | `city_token` | Location-based disambiguation using city or district tokens when a base name matches multiple records (e.g. SPAs). | `josaaInstituteResolver.ts` (lines 342–366) | 2 |
 | `alias` | Reviewed historical source-string alias (e.g. `NIFTEM - Thanjavur` 2022 snapshot string). | `cf_institute_codes` (`alias`) | 1 |
-| **Total** | | | **128** |
+| **Total** | | | **136** |
 
 ##### Token Discrepancy Audit for `campus_keyword` & `trgm_similarity`
 A comprehensive SQL audit of all 30 rows matched via `campus_keyword` (25) or `trgm_similarity` (5) identified exactly 10 rows where a non-stopword token in the JoSAA name did not appear verbatim in the AISHE `college_name`, `state`, or `district`. In all 10 cases, the difference is an acronym, transliteration, sub-locality, or source typo rather than a geographic mismatch:
@@ -152,26 +152,18 @@ A comprehensive SQL audit of all 30 rows matched via `campus_keyword` (25) or `t
 | 9 | `trgm_similarity` | Indian Institute of Handloom Technology(IIHT), Varanasi | INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, VARANASI (Varanasi, Uttar Pradesh) | `iiht` | Acronym: `IIHT` is the acronym in JoSAA name. Valid match. |
 | 10 | `trgm_similarity` | International Institute of Information Technology, Bhubaneswar | INTERNATIONAL INSTITUTE OF INFORMATION TECHNOLOGY BHUBANESHWAR (Khordha, Odisha) | `bhubaneswar` | Transliteration variation: `Bhubaneswar` vs `Bhubaneshwar` in Khordha district. Valid match. |
 
-##### Known JoSAA Coverage Gaps (14 Unresolved Raw Names / 7,597 Excluded Rows)
-Across all 28 JoSAA HTML snapshots (`316,061` parsed rows), `308,464` rows map to 125 AISHE-verified institutions while **7,597 rows across 14 unresolved raw institute names (13 distinct institutions)** remain intentionally quarantined/excluded to prevent off-campus or cross-state contamination:
+##### Known JoSAA Coverage Gaps (6 Unresolved Raw Names / 3,075 Excluded Rows)
+Across all 28 JoSAA HTML snapshots (`316,061` parsed rows), `312,986` rows map to 132 AISHE-verified institutions while **3,075 rows across 6 unresolved raw institute names** remain intentionally quarantined/excluded to prevent off-campus or cross-state contamination (after C8 approved the 8 exact AISHE matches / 4,522 rows):
 
 | Raw JoSAA Institute Name | Cycles | Skipped Rows | Gap Policy & Status |
 |---|---|---:|---|
 | Birla Institute of Technology, Patna Off-Campus | 2023–2026 | 1,548 | Separate off-campus (no Bihar AISHE row; never link to BIT Mesra `U-0202`) |
-| School of Engineering, Tezpur University, Napaam, Tezpur | 2022–2026 | 1,142 | Exact AISHE match (`U-0056`); awaiting reviewer sign-off |
 | Birla Institute of Technology, Deoghar Off-Campus | 2023–2026 | 1,077 | Separate off-campus (no Deoghar AISHE row; never link to BIT Mesra `U-0202`) |
-| School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur | 2024–2026 | 842 | Exact AISHE match (`U-0085`); awaiting reviewer sign-off |
-| Institute of Engineering and Technology, Dr. H. S. Gour University. Sagar (A Central University) | 2023–2026 | 666 | Exact AISHE match (`U-0271`); awaiting reviewer sign-off |
-| International Institute of Information Technology, Naya Raipur | 2022–2026 | 611 | Exact AISHE match (`U-0970`); awaiting reviewer sign-off |
-| Institute of Technology, Guru Ghasidas Vishwavidyalaya (A Central University), Bilaspur, (C.G.) | 2022–2023 | 461 | Exact AISHE match (`U-0085`); awaiting reviewer sign-off |
-| J.K. Institute of Applied Physics & Technology, Department of Electronics & Communication, University of Allahabad- Allahabad | 2022–2026 | 369 | Exact AISHE match (`U-0548`); awaiting reviewer sign-off |
-| CU Jharkhand | 2024–2026 | 332 | Exact AISHE match (`U-0204`); awaiting reviewer sign-off |
 | Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar | 2022–2026 | 311 | Purged & excluded (previously mislinked to ICT Mumbai `U-0308`; no Odisha AISHE row) |
-| Shri G. S. Institute of Technology and Science Indore | 2025–2026 | 99 | Exact AISHE match (`C-36143`); awaiting reviewer sign-off |
 | National Institute of Electronics and Information Technology, Patna (Bihar) | 2025–2026 | 79 | No Bihar NIELIT row in AISHE catalog; stays unresolved |
 | National Institute of Electronics and Information Technology, Calicut | 2026 | 30 | No Kerala NIELIT row in AISHE catalog; stays unresolved |
 | National Institute of Electronics and Information Technology, Kohima | 2026 | 30 | No Nagaland NIELIT row in AISHE catalog; stays unresolved |
-| **Total Excluded / Quarantined** | **2022–2026** | **7,597** | **Zero silent off-campus contamination (`308,464 + 7,597 = 316,061`)** |
+| **Total Excluded / Quarantined** | **2022–2026** | **3,075** | **Zero silent off-campus contamination (`312,986 + 3,075 = 316,061`)** |
 
 ### MCC (Medical Counselling)
 - **Status:** **2026 ROUND 1 PILOT LOADED (Dev Database Only)**

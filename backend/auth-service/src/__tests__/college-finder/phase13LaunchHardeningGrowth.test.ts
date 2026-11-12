@@ -135,12 +135,12 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
     assert.ok(pillarTitles.includes('Zero Sponsored Placement in Choice Lists'), 'Must contain Zero Sponsored Placement pillar');
 
     // Backtest metrics (Honest Out-of-Sample LOYO + clean untouched 2026 evaluation)
-    assert.strictEqual(report.backtestAccuracy.brierScore2026, 0.1578);
-    assert.strictEqual(report.backtestAccuracy.baselineBrier2026, 0.18);
-    assert.strictEqual(report.backtestAccuracy.brierScore3Year, 0.1668);
-    assert.strictEqual(report.backtestAccuracy.improvementPercent, 5.71);
+    assert.strictEqual(report.backtestAccuracy.brierScore2026, 0.1574);
+    assert.strictEqual(report.backtestAccuracy.baselineBrier2026, 0.1798);
+    assert.strictEqual(report.backtestAccuracy.brierScore3Year, 0.1664);
+    assert.strictEqual(report.backtestAccuracy.improvementPercent, 5.88);
     assert.strictEqual(report.backtestAccuracy.coverage80PercentInterval, 79.9);
-    assert.strictEqual((report.backtestAccuracy as any).coverage2026Untouched, 81.2);
+    assert.strictEqual((report.backtestAccuracy as any).coverage2026Untouched, 81.3);
     assert.strictEqual(
       (report.backtestAccuracy as any).yearsBeatingBaseline,
       '2 of 3 years (2025, 2026; trails the baseline in 2024 under every protocol)'

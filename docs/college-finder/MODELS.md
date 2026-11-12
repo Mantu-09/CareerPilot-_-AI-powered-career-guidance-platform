@@ -178,13 +178,12 @@ Returns HTTP 206 if Gemini passes but Groq fails (degraded), or 503 if all fail.
 
 ---
 
-## Eval Suite Results (Phase 0)
+## Offline Deterministic Guardrail Suite (Phase 0 Baseline)
 
-The 45-case golden eval harness (`evals/runCollegeEval.ts`) runs against fixture data — it does **not** make live LLM calls. All 45 cases pass via the deterministic evaluation path.
+> [!NOTE]
+> `evals/runCollegeEval.ts` (`npm run eval:college`) is an **offline deterministic guardrail test (not model quality)** — it tests crisis regex interception, hallucination auditing, and prompt-injection rules against fixture responses without calling a live LLM.
 
-No eval diff recorded between pre-Phase-0 and post-Phase-0 because:
-1. The eval harness does not call Gemini live
-2. The model change affects only the production fallback defaults in code
-3. Retrieval (pgvector similarity) is unchanged — both namespaces use 768 dims
-
-**Live eval (requires real API keys):** Run after re-embedding completes with `gemini-embedding-2`.
+No live-LLM eval diff was recorded in Phase 0 because:
+1. `evals/runCollegeEval.ts` is an offline deterministic guardrail harness (no live Gemini API calls)
+2. Model fallback defaults affect runtime generation only (see `evals/runLiveModelSmokeEval.ts` for real Gemini live evaluation)
+3. Retrieval (pgvector similarity) uses 768-dim `gemini-embedding-2` across both namespaces

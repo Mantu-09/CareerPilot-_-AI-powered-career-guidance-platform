@@ -76,6 +76,27 @@ import {
 
 const router = Router();
 
+/**
+ * Runtime feature-flag gate matching docs/college-finder/PROMOTE.md Stage 0-10.
+ * When any flag is explicitly 'false', returns clean 503 JSON without touching DB.
+ */
+const requireCfFlag = (envVar: string, featureLabel: string) => {
+  return (_req: Request, res: Response, next: NextFunction) => {
+    if (process.env[envVar] === 'false') {
+      return res.status(503).json({
+        success: false,
+        code: 'FEATURE_DISABLED',
+        flag: envVar,
+        message: `${featureLabel} is currently disabled by feature flag (${envVar}=false).`,
+      });
+    }
+    return next();
+  };
+};
+
+// Master College Finder kill switch (Stage 0)
+router.use(requireCfFlag('CF_ENABLED', 'College Finder'));
+
 // ==========================================
 // Public Discovery, Autocomplete, Filters & Compare
 // ==========================================
@@ -83,6 +104,7 @@ const router = Router();
 // 1. Rapid typeahead autocomplete suggestions (stricter rate limit: 60/min)
 router.get(
   ['/search/suggest', '/suggest'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfSuggestLimiter,
   validate({ query: suggestQuerySchema }),
   CollegeFinderController.suggestColleges,
@@ -91,6 +113,7 @@ router.get(
 // 2. Filter facet choices with counts (MUST precede :slugOrId to prevent shadowing)
 router.get(
   ['/colleges/filters', '/facets'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfPublicLimiter,
   CollegeFinderController.getFilterOptions,
 );
@@ -98,6 +121,7 @@ router.get(
 // 2b. Phase 6: Specialisation 'Offers' Facets with live counts
 router.get(
   ['/colleges/facets/offers', '/facets/offers'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfPublicLimiter,
   CfClaimController.getOffersFacets,
 );
@@ -106,6 +130,7 @@ router.get(
 // Stricter rate limit: 30/min
 router.get(
   ['/colleges/compare', '/compare'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfCompareLimiter,
   validate({ query: compareQuerySchema }),
   CollegeFinderController.compareColleges,
@@ -113,6 +138,7 @@ router.get(
 
 router.post(
   ['/colleges/compare', '/compare'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfCompareLimiter,
   validate({ body: compareBodySchema }),
   CollegeFinderController.compareColleges,
@@ -215,6 +241,7 @@ router.post(
 // 4b. Scorecard & Rank Card Multimodal Extraction (Phase 12 Task 8)
 router.post(
   ['/colleges/scorecard/parse', '/scorecard/parse'],
+  requireCfFlag('CF_AI_ENABLED', 'AI Advisor & Scorecard Parser'),
   cfAdvisorLimiter,
   optionalAuthenticate,
   CfAdvisorController.parseScorecard,
@@ -223,6 +250,7 @@ router.post(
 // 5. Tool-using, streaming College Advisor Chat (Prompt 9)
 router.post(
   ['/colleges/college-advisor/chat', '/college-advisor/chat'],
+  requireCfFlag('CF_AI_ENABLED', 'AI Advisor'),
   authenticate,
   cfChatLimiter,
   validate({ body: advisorChatSchema }),
@@ -371,12 +399,14 @@ router.post(
 // Public Verification Endpoint (supports collegeId, name, or brochure text)
 router.get(
   ['/verify', '/colleges/verify'],
+  requireCfFlag('CF_ACCREDITATION_ENABLED', 'Accreditation and Scam Shield'),
   cfPublicLimiter,
   CfRecognitionController.verify,
 );
 
 router.post(
   ['/verify', '/colleges/verify'],
+  requireCfFlag('CF_ACCREDITATION_ENABLED', 'Accreditation and Scam Shield'),
   cfPublicLimiter,
   CfRecognitionController.verify,
 );
@@ -384,6 +414,7 @@ router.post(
 // Public College Accreditations Detail
 router.get(
   ['/colleges/:id/accreditations', '/:id/accreditations'],
+  requireCfFlag('CF_ACCREDITATION_ENABLED', 'Accreditation and Scam Shield'),
   cfPublicLimiter,
   CfRecognitionController.getCollegeAccreditations,
 );
@@ -391,6 +422,7 @@ router.get(
 // Public Corrections Submission (48-hour response SLA)
 router.post(
   ['/corrections', '/colleges/corrections'],
+  requireCfFlag('CF_ACCREDITATION_ENABLED', 'Accreditation and Scam Shield'),
   cfPublicLimiter,
   CfRecognitionController.submitCorrection,
 );
@@ -420,6 +452,7 @@ router.post(
 // Public College Fees Detail
 router.get(
   ['/colleges/:id/fees', '/:id/fees'],
+  requireCfFlag('CF_ROI_ENABLED', 'College Fees and ROI'),
   cfPublicLimiter,
   CfRoiController.getCollegeFeesHandler,
 );
@@ -427,6 +460,7 @@ router.get(
 // Public College Placements Detail
 router.get(
   ['/colleges/:id/placements', '/:id/placements'],
+  requireCfFlag('CF_ROI_ENABLED', 'College Placements and ROI'),
   cfPublicLimiter,
   CfRoiController.getCollegePlacementsHandler,
 );
@@ -434,6 +468,7 @@ router.get(
 // Public College ROI Analysis & Loan Calculator
 router.get(
   ['/colleges/:id/roi', '/:id/roi'],
+  requireCfFlag('CF_ROI_ENABLED', 'College Fees and ROI'),
   cfPublicLimiter,
   CfRoiController.getCollegeRoiHandler,
 );
@@ -665,6 +700,7 @@ router.get(
 // 1. Available exams, counselling bodies, and years present in cf_cutoffs
 router.get(
   ['/colleges/predictor/exams', '/predictor/exams'],
+  requireCfFlag('CF_PREDICTOR_ENABLED', 'College Predictor'),
   cfPredictorLimiter,
   CfPredictorController.getAvailableExams,
 );
@@ -672,6 +708,7 @@ router.get(
 // 2. Probability prediction & grounded choice-filling strategy
 router.post(
   ['/colleges/predictor', '/predictor'],
+  requireCfFlag('CF_PREDICTOR_ENABLED', 'College Predictor'),
   cfPredictorLimiter,
   validate({ body: predictorInputSchema }),
   CfPredictorController.predictColleges,
@@ -680,6 +717,7 @@ router.post(
 // 3. What-if Scenario Simulator (Predictor v2)
 router.post(
   ['/colleges/predictor/scenarios', '/predictor/scenarios'],
+  requireCfFlag('CF_PREDICTOR_ENABLED', 'College Predictor'),
   cfPredictorLimiter,
   validate({ body: predictorScenarioSchema }),
   CfPredictorController.simulateScenarios,
@@ -690,11 +728,13 @@ router.post(
 // ==========================================
 router.get(
   ['/colleges/management/profiles', '/management/profiles'],
+  requireCfFlag('CF_PREDICTOR_ENABLED', 'Management Profile Fit'),
   cfPublicLimiter,
   CfManagementController.getProfiles,
 );
 router.post(
   ['/colleges/management/profile-fit', '/management/profile-fit'],
+  requireCfFlag('CF_PREDICTOR_ENABLED', 'Management Profile Fit'),
   cfPredictorLimiter,
   CfManagementController.evaluateProfileFit,
 );
@@ -718,11 +758,13 @@ router.get(
 // 2. Counselling Hubs
 router.get(
   ['/colleges/counselling/hubs', '/counselling/hubs'],
+  requireCfFlag('CF_HUBS_ENABLED', 'Counselling Hubs'),
   cfPublicLimiter,
   CfActionabilityController.listCounsellingHubs,
 );
 router.get(
   ['/colleges/counselling/hubs/:system', '/counselling/hubs/:system'],
+  requireCfFlag('CF_HUBS_ENABLED', 'Counselling Hubs'),
   cfPublicLimiter,
   CfActionabilityController.getCounsellingHub,
 );
@@ -829,6 +871,7 @@ router.put(
 // 2. Choice List Optimizer
 router.post(
   ['/colleges/counselling/optimize', '/counselling/optimize'],
+  requireCfFlag('CF_COPILOT_ENABLED', 'Counselling Copilot'),
   cfPredictorLimiter,
   CfCounsellingController.optimizeChoices,
 );
@@ -883,11 +926,13 @@ router.post(
 // 7. Counselling Timeline Events & Calendar Export
 router.get(
   ['/colleges/counselling/events', '/counselling/events'],
+  requireCfFlag('CF_COPILOT_ENABLED', 'Counselling Copilot'),
   cfPublicLimiter,
   CfCounsellingController.listEvents,
 );
 router.get(
   ['/colleges/counselling/events/export-ics', '/counselling/events/export-ics'],
+  requireCfFlag('CF_COPILOT_ENABLED', 'Counselling Copilot'),
   cfPublicLimiter,
   CfCounsellingController.exportIcsCalendar,
 );
@@ -933,6 +978,7 @@ router.get(
 // 4. Paginated faceted search across all 71,024 institutions
 router.get(
   ['/colleges', '/'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfPublicLimiter,
   validate({ query: searchQuerySchema }),
   CollegeFinderController.searchColleges,
@@ -942,6 +988,7 @@ router.get(
 // GET /api/v1/cf/facts/:table/:id/receipt
 router.get(
   '/facts/:table/:id/receipt',
+  requireCfFlag('CF_ACCREDITATION_ENABLED', 'Accreditation and trust receipt'),
   cfPublicLimiter,
   CfTrustReceiptController.getFactReceipt,
 );
@@ -1034,6 +1081,7 @@ router.get(
 // 5. Full college profile (lookup by slug, aisheCode, or UUID)
 router.get(
   ['/colleges/:slugOrId', '/:slug'],
+  requireCfFlag('CF_CATALOG_ENABLED', 'College Finder catalog'),
   cfPublicLimiter,
   validate({ params: detailParamSchema }),
   CollegeFinderController.getCollegeDetail,

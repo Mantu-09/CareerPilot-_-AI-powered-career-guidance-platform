@@ -321,9 +321,9 @@ export const TransparencyPage: React.FC = () => {
 
             {/* Known Coverage Gaps (Quarantined Unresolved JoSAA Rows) */}
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8 overflow-hidden">
-              <h2 className="text-xl font-bold text-slate-900 mb-2">Known Coverage Gaps &amp; Excluded JoSAA Institutions (7,597 Rows)</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-2">Known Coverage Gaps &amp; Excluded JoSAA Institutions (3,075 Rows)</h2>
               <p className="text-sm text-slate-600 mb-4">
-                To prevent off-campus or cross-state data contamination, 14 unresolved raw JoSAA names (7,597 rows out of 316,061 parsed across 28 snapshots) are intentionally excluded from production cutoffs until exact statutory AISHE identities are verified or approved:
+                To prevent off-campus or cross-state data contamination, 6 unresolved raw JoSAA names (3,075 rows out of 316,061 parsed across 28 snapshots) are intentionally excluded from production cutoffs until exact statutory AISHE identities are verified or approved:
               </p>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
@@ -365,28 +365,28 @@ export const TransparencyPage: React.FC = () => {
               {/* Accuracy Key Metrics (Honest Out-of-Sample LOYO & Clean Untouched 2026) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                 <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-blue-700">0.1668</span>
+                  <span className="block text-2xl font-black text-blue-700">0.1664</span>
                   <span className="text-xs font-semibold text-blue-900">LOYO Out-of-Sample Brier</span>
-                  <span className="block text-[11px] text-blue-600 mt-1">Clean 2026 OOS: 0.1578 (vs 0.1800)</span>
+                  <span className="block text-[11px] text-blue-600 mt-1">Clean 2026 OOS: 0.1574 (vs 0.1798)</span>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-emerald-700">+5.71%</span>
+                  <span className="block text-2xl font-black text-emerald-700">+5.88%</span>
                   <span className="text-xs font-semibold text-emerald-900">LOYO OOS Brier Improvement</span>
-                  <span className="block text-[11px] text-emerald-600 mt-1">Beats baseline in 2 of 3 yrs (2026 OOS: +12.29%)</span>
+                  <span className="block text-[11px] text-emerald-600 mt-1">Beats baseline in 2 of 3 yrs (2026 OOS: +12.47%)</span>
                 </div>
                 <div className="bg-purple-50 border border-purple-200 rounded-xl p-4 text-center">
                   <span className="block text-2xl font-black text-purple-700">79.9%</span>
                   <span className="text-xs font-semibold text-purple-900">LOYO 80% Interval Coverage</span>
-                  <span className="block text-[11px] text-purple-600 mt-1">Clean 2026 OOS: 81.2% (nominal 80%)</span>
+                  <span className="block text-[11px] text-purple-600 mt-1">Clean 2026 OOS: 81.3% (nominal 80%)</span>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-amber-700">309,749</span>
+                  <span className="block text-2xl font-black text-amber-700">313,379</span>
                   <span className="text-xs font-semibold text-amber-900">Holdout Probe Predictions</span>
-                  <span className="block text-[11px] text-amber-600 mt-1">Walk-forward 24→25: +5.57%, 24+25→26: +12.29%</span>
+                  <span className="block text-[11px] text-amber-600 mt-1">Walk-forward 24→25: +5.54%, 24+25→26: +12.47%</span>
                 </div>
               </div>
               <p className="text-xs text-slate-500 mb-8">
-                Methodological honesty note: On the shipped production weights (calibrated on 2024–2025), 2024 and 2025 &ldquo;after&rdquo; metrics are in-sample for calibration; only 2026 (+12.29%) is a clean out-of-sample test. The model beats the 15% baseline in 2 of 3 years (2025 and 2026) and trails the baseline in 2024 under every protocol (-3.37% LOYO OOS, -5.72% uncalibrated, -2.58% in-sample calibration).
+                Methodological honesty note: On the shipped production weights (calibrated on 2024–2025), 2024 and 2025 &ldquo;after&rdquo; metrics are in-sample for calibration; only 2026 (+12.47%) is a clean out-of-sample test. The model beats the 15% baseline in 2 of 3 years (2025 and 2026) and trails the baseline in 2024 under every protocol (-3.19% LOYO OOS, -5.43% uncalibrated, -2.39% in-sample calibration).
               </p>
 
               {/* Mathematical Foundations */}

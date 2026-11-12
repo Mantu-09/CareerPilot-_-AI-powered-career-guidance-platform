@@ -26,11 +26,8 @@ services:
     plan: free
     rootDir: .
     buildCommand: >
-      cd backend/notes-service && npm install && npm run build &&
-      cd ../accommodation-service && npm install && npm run build &&
-      cd ../ai-service && npm install && npm run build &&
-      cd ../shared && npm install && npm run build &&
-      cd ../auth-service && npm install && npm run build
+      cd backend && npm ci --include=dev &&
+      npm --workspace=@careerpilot/auth-service run build
     startCommand: node backend/auth-service/dist/index.js
     healthCheckPath: /health
     envVars:

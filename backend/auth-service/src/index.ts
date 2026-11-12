@@ -638,8 +638,12 @@ io.on('connection', (socket: any) => {
       logger.warn('⚠️ Jobs migrations skipped:', ppoErr.message);
     }
 
-    // Sync database tables (includes new dashboard models)
-    await sequelize.sync();
+    // Sync database tables only outside production (production uses schema migrations / explicit bootstrap)
+    if (process.env.NODE_ENV !== 'production') {
+      await sequelize.sync();
+    } else {
+      logger.info('ℹ️ sequelize.sync() skipped in production mode');
+    }
     // Ensure dashboard tables exist
     try {
       await sequelize.query(`
@@ -719,6 +723,15 @@ io.on('connection', (socket: any) => {
       }
     } else {
       logger.info('ℹ️ College Finder DB skipped (production, CF_DB_BOOTSTRAP not set)');
+    }
+
+    // ─── Warm predictor model consistency cache once at startup (10m TTL) ─
+    try {
+      const { verifyPredictorModelConsistency } = require('./models/college-finder/predictor/probabilisticPredictor');
+      await verifyPredictorModelConsistency(sequelize);
+      logger.info('✅ Predictor model consistency verified and cached (10m TTL)');
+    } catch (predErr: any) {
+      logger.warn('⚠️ Predictor consistency warmup skipped (non-fatal):', predErr.message);
     }
 
     httpServer.listen(PORT, '0.0.0.0', () => {

@@ -464,6 +464,9 @@ export function validatePublicContentAgainstDb(
     assertForbidden(file, 'No partially in-sample +6.24% pooled headline claim', content, /\+?6\.24%|81\.7%\s*\(Safe/i);
     assertForbidden(file, 'No stale 0.1617 / 63.9% pre-C6 Brier claim', content, /0\.1617|63\.9%/);
     assertForbidden(file, 'No stale pre-C7-purge 0.1667 / +5.77% / 310,104 claim', content, /0\.1667|\+?5\.77%|310,?104|308,?740|32,?053|310,?035/);
+    assertForbidden(file, 'No stale pre-C8-approval 0.1668 / +5.71% / +12.29% / 309,828 / 32,029 claim', content, /0\.1668|\+?5\.71%|\+?12\.29%|309,?828|308,?464|32,?029/);
+    assertForbidden(file, 'No "100% grounding" claim from offline guardrail harness', content, /100(?:\.0)?%\s*(?:grounding|grounded)|grounding\s*pass\s*rate[:*\s]*100/i);
+    assertForbidden(file, 'No offline guardrail latency passed off as LLM eval latency', content, /p50\s*=\s*50\s*ms|p95\s*=\s*81\s*ms|p50\s+latency\s+42\s*ms/i);
 
     if (file === 'frontend/public/llms.txt' || file === 'frontend/public/llms-full.txt') {
       checkCoverageNumbers(file, content, true);
@@ -669,6 +672,7 @@ export async function runVerifyPublicClaims(
     'frontend/public/llms.txt',
     'frontend/public/llms-full.txt',
     'docs/college-finder/STATE.md',
+    'docs/college-finder/MODELS.md',
     'docs/college-finder/AUDIT_V2.md',
     'docs/college-finder/PROMOTE.md',
     'frontend/postbuild.js',

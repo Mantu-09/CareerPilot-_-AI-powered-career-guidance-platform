@@ -110,53 +110,103 @@ export function assessExamCoveragePolicy(
   };
 }
 
+const PREDICTOR_CONSISTENCY_TTL_MS = 10 * 60 * 1000;
+const consistencyCacheBySeq = new WeakMap<Sequelize, Map<string, number>>();
+const inFlightConsistencyBySeq = new WeakMap<Sequelize, Map<string, Promise<void>>>();
+let cacheGeneration = 0;
+
+export function clearPredictorConsistencyCache(): void {
+  // WeakMap cannot be cleared wholesale, so bump generation counter
+  cacheGeneration++;
+}
+
 /**
  * Runtime integrity gate: guarantees cf_cutoff_model_params rows in DB exactly match
- * code constants (modelVersion, VARIANCE_INFLATION_FACTOR, CALIBRATION_KNOTS checksum).
+ * compiled code constants (modelVersion, VARIANCE_INFLATION_FACTOR, CALIBRATION_KNOTS checksum).
+ * Checks against DB at most once per 10 minutes per Sequelize instance & spec checksum,
+ * coalescing concurrent callers so cache misses/TTL expiries never stampede DB.
  */
 export async function verifyPredictorModelConsistency(
   seq: Sequelize = sequelize,
   expectedSpec: ModelSpecSignature = CURRENT_MODEL_SPEC,
+  options: { bypassCache?: boolean } = {},
 ): Promise<void> {
   const expectedChecksum = computeModelParamsChecksum(expectedSpec);
-  const rows = await selectRows<{
-    model_version: string;
-    variance_inflation_factor: number | null;
-    calibration_checksum: string | null;
-  }>(
-    seq,
-    `SELECT DISTINCT model_version, variance_inflation_factor, calibration_checksum
-     FROM cf_cutoff_model_params;`,
-    {},
-  );
-
-  if (rows.length === 0) {
-    throw new ModelVersionMismatchError(
-      'Predictor model parameters table (cf_cutoff_model_params) is empty; refusing to serve odds.',
-    );
+  const cacheKey = `${cacheGeneration}:${expectedSpec.modelVersion}:${expectedSpec.varianceInflationFactor}:${expectedChecksum}`;
+  if (!options.bypassCache) {
+    const seqMap = consistencyCacheBySeq.get(seq);
+    const expiresAt = seqMap?.get(cacheKey);
+    if (expiresAt !== undefined && Date.now() < expiresAt) {
+      return;
+    }
+    const existingFlight = inFlightConsistencyBySeq.get(seq)?.get(cacheKey);
+    if (existingFlight) {
+      return existingFlight;
+    }
   }
 
-  if (rows.length > 1) {
-    throw new ModelVersionMismatchError(
-      `Multiple or inconsistent model versions present in cf_cutoff_model_params (${rows.map((r) => r.model_version).join(', ')}); refusing to serve odds.`,
+  const runCheck = async () => {
+    const rows = await selectRows<{
+      model_version: string;
+      variance_inflation_factor: number | null;
+      calibration_checksum: string | null;
+    }>(
+      seq,
+      `SELECT DISTINCT model_version, variance_inflation_factor, calibration_checksum
+       FROM cf_cutoff_model_params;`,
+      {},
     );
+
+    if (rows.length === 0) {
+      throw new ModelVersionMismatchError(
+        'Predictor model parameters table (cf_cutoff_model_params) is empty; refusing to serve odds.',
+      );
+    }
+
+    if (rows.length > 1) {
+      throw new ModelVersionMismatchError(
+        `Multiple or inconsistent model versions present in cf_cutoff_model_params (${rows.map((r) => r.model_version).join(', ')}); refusing to serve odds.`,
+      );
+    }
+
+    const dbRow = rows[0];
+    const dbVif = dbRow.variance_inflation_factor !== null && dbRow.variance_inflation_factor !== undefined
+      ? Number(dbRow.variance_inflation_factor)
+      : NaN;
+
+    if (
+      dbRow.model_version !== expectedSpec.modelVersion ||
+      !Number.isFinite(dbVif) ||
+      Math.abs(dbVif - expectedSpec.varianceInflationFactor) > 1e-9 ||
+      dbRow.calibration_checksum !== expectedChecksum
+    ) {
+      throw new ModelVersionMismatchError(
+        `Model version / calibration parameter mismatch between code (${expectedSpec.modelVersion}, k=${expectedSpec.varianceInflationFactor}, sig=${expectedChecksum.slice(0, 12)}) and DB (${dbRow.model_version}, k=${dbRow.variance_inflation_factor}, sig=${String(dbRow.calibration_checksum || 'null').slice(0, 12)}); refusing to serve odds.`,
+      );
+    }
+
+    let seqMap = consistencyCacheBySeq.get(seq);
+    if (!seqMap) {
+      seqMap = new Map<string, number>();
+      consistencyCacheBySeq.set(seq, seqMap);
+    }
+    seqMap.set(cacheKey, Date.now() + PREDICTOR_CONSISTENCY_TTL_MS);
+  };
+
+  if (options.bypassCache) {
+    return runCheck();
   }
 
-  const dbRow = rows[0];
-  const dbVif = dbRow.variance_inflation_factor !== null && dbRow.variance_inflation_factor !== undefined
-    ? Number(dbRow.variance_inflation_factor)
-    : NaN;
-
-  if (
-    dbRow.model_version !== expectedSpec.modelVersion ||
-    !Number.isFinite(dbVif) ||
-    Math.abs(dbVif - expectedSpec.varianceInflationFactor) > 1e-9 ||
-    dbRow.calibration_checksum !== expectedChecksum
-  ) {
-    throw new ModelVersionMismatchError(
-      `Model version / calibration parameter mismatch between code (${expectedSpec.modelVersion}, k=${expectedSpec.varianceInflationFactor}, sig=${expectedChecksum.slice(0, 12)}) and DB (${dbRow.model_version}, k=${dbRow.variance_inflation_factor}, sig=${String(dbRow.calibration_checksum || 'null').slice(0, 12)}); refusing to serve odds.`,
-    );
+  let flightMap = inFlightConsistencyBySeq.get(seq);
+  if (!flightMap) {
+    flightMap = new Map<string, Promise<void>>();
+    inFlightConsistencyBySeq.set(seq, flightMap);
   }
+  const promise = runCheck().finally(() => {
+    flightMap?.delete(cacheKey);
+  });
+  flightMap.set(cacheKey, promise);
+  return promise;
 }
 
 export interface PredictorV2Input {

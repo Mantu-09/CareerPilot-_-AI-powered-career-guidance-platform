@@ -4,7 +4,7 @@
   "description": "Authentication and User Management Service",
   "main": "dist/index.js",
   "scripts": {
-    "prebuild": "cd ../notes-service && npm install && npx tsc && cd ../accommodation-service && npm install && npx tsc && cd ../ai-service && npm install && npx tsc",
+    "prebuild": "cd ../shared && npx tsc && cd ../notes-service && npx tsc && cd ../accommodation-service && npx tsc && cd ../ai-service && npx tsc",
     "build": "tsc",
     "postbuild": "node -e \"const fs=require('fs'); fs.cpSync('../notes-service/dist','dist/notes-service',{recursive:true}); fs.cpSync('../accommodation-service/dist','dist/accommodation-service',{recursive:true}); fs.cpSync('../ai-service/dist','dist/ai-service',{recursive:true}); console.log('âœ… All service dists copied');\"",
     "dev": "nodemon --exec ts-node src/index.ts",

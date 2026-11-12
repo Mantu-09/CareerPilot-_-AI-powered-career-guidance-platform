@@ -68,6 +68,10 @@ describe('Suite 45: Public Claims vs Live Database Metrics Reconciliation', () =
         label: 'MCC labeled verified',
         mutated: cleanLlms.replace(/1,270 allotment-derived unverified rows/i, '1,270 verified allotment rows'),
       },
+      {
+        label: '100% grounding offline claim',
+        mutated: `${cleanLlms}\n- Grounding Pass Rate: 100% grounding (p50 = 50ms)\n`,
+      },
     ];
 
     for (const variant of badVariants) {

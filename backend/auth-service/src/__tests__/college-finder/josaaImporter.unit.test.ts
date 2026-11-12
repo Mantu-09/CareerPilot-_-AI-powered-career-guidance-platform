@@ -584,5 +584,133 @@ describe('JoSAA Ingestion Unit Tests (Phase 2)', () => {
         );
       }
     });
+
+    it('resolves each of the 8 C8-approved JoSAA names strictly to its target college_id and keeps the 6 gap institutions unresolved', async () => {
+      const { resolveJosaaInstitute, clearResolutionCache } = require('../../services/college-finder/josaaInstituteResolver');
+      const { normalizeInstitutionName } = require('../../models/college-finder/institutionNameMatcher');
+
+      const approvedTargets: Array<{ raw: string; id: string; name: string }> = [
+        {
+          raw: 'School of Engineering, Tezpur University, Napaam, Tezpur',
+          id: 'ed81966d-9cf0-48e8-a97c-2f12eb80f47a',
+          name: 'TEZPUR UNIVERSITY',
+        },
+        {
+          raw: 'School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur',
+          id: '0f72a74d-6406-4de4-91f9-7a8f370fc1e1',
+          name: 'GURU GHASIDAS VISHWAVIDYALAYA, BILASPUR',
+        },
+        {
+          raw: 'Institute of Technology, Guru Ghasidas Vishwavidyalaya (A Central University), Bilaspur, (C.G.)',
+          id: '0f72a74d-6406-4de4-91f9-7a8f370fc1e1',
+          name: 'GURU GHASIDAS VISHWAVIDYALAYA, BILASPUR',
+        },
+        {
+          raw: 'Institute of Engineering and Technology, Dr. H. S. Gour University. Sagar (A Central University)',
+          id: '53ed8fbc-f7c3-4b79-b748-d5053f837a96',
+          name: 'Dr. H. S. Gour Vishwavidyalaya, Sagar',
+        },
+        {
+          raw: 'International Institute of Information Technology, Naya Raipur',
+          id: 'db46e8a3-a8fe-46b8-9c11-e2645097a8cc',
+          name: 'Dr. Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur',
+        },
+        {
+          raw: 'J.K. Institute of Applied Physics & Technology, Department of Electronics & Communication, University of Allahabad- Allahabad',
+          id: 'fd0b6913-b35b-45e4-9e9a-0c9520b77d56',
+          name: 'ALLAHABAD UNIVERSITY, ALLAHABAD',
+        },
+        {
+          raw: 'CU Jharkhand',
+          id: '3f108f60-277c-467e-a0b6-ac4f08b746f1',
+          name: 'CENTRAL UNIVERSITY OF JHARKHAND, RANCHI',
+        },
+        {
+          raw: 'Shri G. S. Institute of Technology and Science Indore',
+          id: '76bba612-1eb8-4af4-bc52-915c12c781ff',
+          name: 'Shri G. S. Institute of Technology & Science, 23,Park Road, Indore - 452003',
+        },
+      ];
+
+      const crosswalkByCode = new Map(
+        approvedTargets.map((t) => [normalizeInstitutionName(t.raw), t]),
+      );
+
+      const seqApproved: any = {
+        query: async (sqlText: string, opts: any) => {
+          const reps = opts?.replacements || {};
+          if (sqlText.includes('FROM cf_institute_codes')) {
+            const hit = crosswalkByCode.get(reps.code) || approvedTargets.find((t) => t.raw.trim().toLowerCase() === reps.raw);
+            return hit ? [{ college_id: hit.id, college_name: hit.name, match_confidence: 1.0, match_method: 'manual_approval' }] : [];
+          }
+          if (sqlText.includes('FROM cf_colleges')) {
+            if (reps.normName && reps.normName.includes('bit') || String(reps.normName || '').includes('birla institute of technology')) {
+              return [
+                {
+                  id: '89c5d575-cd52-4d66-ab54-4e1400545434',
+                  name: 'Birla Institute of Technology, Ranchi',
+                  name_normalized: 'birla institute of technology ranchi',
+                  state: 'jharkhand',
+                  district: 'Ranchi',
+                  city: null,
+                  sim: 0.78,
+                },
+              ];
+            }
+            if (String(reps.normName || '').includes('chemical technology')) {
+              return [
+                {
+                  id: '14d5f0bb-6299-4e6d-9216-7eb37fdb0dc1',
+                  name: 'Institute of Chemical Technology, Mumbai',
+                  name_normalized: 'institute of chemical technology mumbai',
+                  state: 'maharashtra',
+                  district: 'Mumbai',
+                  city: null,
+                  sim: 0.72,
+                },
+              ];
+            }
+            if (String(reps.normName || '').includes('electronics and information technology')) {
+              return [
+                {
+                  id: 'b76a1a24-ad07-4c70-8094-69722818ba8f',
+                  name: 'NATIONAL INSTITUTE OF ELECTRONICS AND INFORMATION TECHNOLOGY, AJMER',
+                  name_normalized: 'national institute of electronics and information technology ajmer',
+                  state: 'rajasthan',
+                  district: 'Kekri',
+                  city: null,
+                  sim: 0.91,
+                },
+              ];
+            }
+            return [];
+          }
+          return [];
+        },
+      };
+
+      for (const target of approvedTargets) {
+        clearResolutionCache();
+        const res = await resolveJosaaInstitute(target.raw, seqApproved);
+        assert.equal(res.isResolved, true, `Expected ${target.raw} to resolve`);
+        assert.equal(res.collegeId, target.id, `Expected ${target.raw} -> ${target.id}`);
+        assert.equal(res.matchMethod, 'crosswalk');
+      }
+
+      const mustStayUnresolved = [
+        'Birla Institute of Technology, Patna Off-Campus',
+        'Birla Institute of Technology, Deoghar Off-Campus',
+        'National Institute of Electronics and Information Technology, Patna (Bihar)',
+        'National Institute of Electronics and Information Technology, Calicut',
+        'National Institute of Electronics and Information Technology, Kohima',
+        'Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar',
+      ];
+      for (const gapRaw of mustStayUnresolved) {
+        clearResolutionCache();
+        const res = await resolveJosaaInstitute(gapRaw, seqApproved);
+        assert.equal(res.isResolved, false, `${gapRaw} MUST remain unresolved`);
+        assert.equal(res.collegeId, null, `${gapRaw} MUST NOT link to any collegeId`);
+      }
+    });
   });
 });

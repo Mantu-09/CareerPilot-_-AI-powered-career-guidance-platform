@@ -334,7 +334,7 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
       }
     });
 
-    it('refuses queries targeting any of the 7,096 insufficient_data series with status insufficient_data and zero percentages', async () => {
+    it('refuses queries targeting any of the 7,183 insufficient_data series with status insufficient_data and zero percentages', async () => {
       const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
       await assertAllowedDb('insufficientSeriesRefusal.test', sequelize);
 
@@ -422,15 +422,30 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
     });
 
     it('verifyPredictorModelConsistency and predictor controller refuse to serve odds on parameter/version mismatch', async () => {
-      const { verifyPredictorModelConsistency, predictCollegesV2 } = require('../../models/college-finder/predictor/probabilisticPredictor');
+      const { verifyPredictorModelConsistency, predictCollegesV2, clearPredictorConsistencyCache } = require('../../models/college-finder/predictor/probabilisticPredictor');
       const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
       const { CURRENT_MODEL_SPEC } = require('../../models/college-finder/predictor/statisticalModel');
       const { sequelize } = require('../../config/database');
       const { assertAllowedDb } = require('../../models/college-finder/db-helpers');
       await assertAllowedDb('modelMismatchRefusal.test', sequelize);
 
+      clearPredictorConsistencyCache();
       // Live DB must match compiled CURRENT_MODEL_SPEC cleanly
       await verifyPredictorModelConsistency(sequelize, CURRENT_MODEL_SPEC);
+
+      // 10-minute TTL cache: repeated call skips DB scan
+      const origCheckQuery = sequelize.query.bind(sequelize);
+      let scanQueries = 0;
+      (sequelize as any).query = async (sql: string, opts: any) => {
+        if (typeof sql === 'string' && sql.includes('FROM cf_cutoff_model_params')) scanQueries++;
+        return origCheckQuery(sql, opts);
+      };
+      try {
+        await verifyPredictorModelConsistency(sequelize, CURRENT_MODEL_SPEC);
+        assert.strictEqual(scanQueries, 0, 'Cached consistency check must issue 0 cf_cutoff_model_params queries');
+      } finally {
+        (sequelize as any).query = origCheckQuery;
+      }
 
       // Mismatch in VARIANCE_INFLATION_FACTOR -> throws ModelVersionMismatchError
       await assert.rejects(
@@ -457,6 +472,7 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
       );
 
       // HTTP controller refuses with 503 model_version_mismatch when DB signature differs
+      clearPredictorConsistencyCache();
       const origQuery = sequelize.query.bind(sequelize);
       let statusCode = 0;
       let respBody: any = null;

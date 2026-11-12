@@ -527,7 +527,7 @@ function generateBacktestReport(
 **Variance Inflation Factor ($k_\\sigma$):** \`${VARIANCE_INFLATION_FACTOR}\` (production parameters fitted strictly on 2024 + 2025; 2026 kept strictly untouched)  
 **Calibration Method:** 25-quantile Pool-Adjacent-Violators (PAV) monotonic piecewise-linear map fit exclusively on 2024 + 2025 out-of-sample holdouts  
 **Date:** ${new Date().toISOString().slice(0, 10)}  
-**Dataset:** Official JoSAA Counselling Data (2022–2026); all single-cycle or sample-only exams (including NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET, CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) and $< 2$-cycle series (7,096 rows) are strictly refused automated percentages.  
+**Dataset:** Official JoSAA Counselling Data (2022–2026); all single-cycle or sample-only exams (including NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET, CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) and $< 2$-cycle series (7,183 rows) are strictly refused automated percentages.  
 
 ---
 
@@ -594,7 +594,7 @@ Marginal \`[85%, 90%)\` achieves **88.0%** observed admission on 2024–2025 dev
 
 ## 4. Safety & Refusal Policy (Incomplete Exams & Insufficient Series)
 
-Every exam without multi-year full national coverage (including \`NEET-UG\`, \`KEA-NEET\`, \`MAHA-NEET\`, \`TNDME-NEET\`, \`CLAT\`, \`AILET\`, \`CUET\`, \`KCET\`, \`MHT-CET\`, \`TNEA\`, \`WBJEE\`, and \`UPTAC\`) and every $< 2$-cycle series (7,096 \`insufficient_data\` rows in \`cf_cutoff_model_params\`) returns \`status: "insufficient_data", refused: true\` with **zero probabilities, zero percentages, and zero Safe/Likely/Target/Reach buckets**. In addition, runtime service calls verify DB \`cf_cutoff_model_params\` metadata against compiled model constants (\`model_version\`, \`variance_inflation_factor\`, \`calibration_checksum\`) and refuse to serve odds (HTTP 503 \`model_version_mismatch\`) on any mismatch.
+Every exam without multi-year full national coverage (including \`NEET-UG\`, \`KEA-NEET\`, \`MAHA-NEET\`, \`TNDME-NEET\`, \`CLAT\`, \`AILET\`, \`CUET\`, \`KCET\`, \`MHT-CET\`, \`TNEA\`, \`WBJEE\`, and \`UPTAC\`) and every $< 2$-cycle series (7,183 \`insufficient_data\` rows in \`cf_cutoff_model_params\`) returns \`status: "insufficient_data", refused: true\` with **zero probabilities, zero percentages, and zero Safe/Likely/Target/Reach buckets**. In addition, runtime service calls verify DB \`cf_cutoff_model_params\` metadata against compiled model constants (\`model_version\`, \`variance_inflation_factor\`, \`calibration_checksum\`) and refuse to serve odds (HTTP 503 \`model_version_mismatch\`) on any mismatch.
 `;
 
   fs.writeFileSync(reportPath, md, 'utf-8');

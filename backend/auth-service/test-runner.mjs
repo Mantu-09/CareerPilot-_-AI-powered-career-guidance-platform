@@ -45,7 +45,7 @@ const failedFiles = [];
 for (const file of testFiles) {
   process.stdout.write(`▶ Running: ${path.basename(file)} ... `);
   const start = Date.now();
-  const res = spawnSync('npx', ['tsx', '--test', file], {
+  const res = spawnSync('npx', ['tsx', '--test', '--test-isolation=none', file], {
     cwd: repoRoot,
     stdio: 'pipe',
     shell: true,

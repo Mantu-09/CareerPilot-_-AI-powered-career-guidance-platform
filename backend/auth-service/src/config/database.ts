@@ -39,7 +39,7 @@ const postgresConfig: Options = {
   database: process.env.DB_NAME || 'carrierpilot',
   username: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD || '',
-  logging: isProduction || process.env.NODE_ENV === 'test' ? false : console.log,
+  logging: process.env.NODE_ENV === 'development' && process.env.CF_SQL_LOG === 'true' ? console.log : false,
   pool: {
     max: isProduction ? 5 : 10,
     min: 0,               // Don't maintain idle connections (they go stale on Render free tier)
@@ -100,9 +100,13 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
       await sequelize.authenticate();
       console.log(`✅ Auth Service: ${useSQLite ? 'SQLite' : 'PostgreSQL'} connected (Host: ${useSQLite ? 'local' : postgresConfig.host}:${postgresConfig.port}, DB: ${postgresConfig.database})`);
       
-      // SECURITY: never auto-alter schema - use explicit SQL migrations instead
-      await sequelize.sync({ force: false, alter: false });
-      console.log('📊 Auth Service: Database synchronized');
+      // SECURITY: never auto-alter schema - use explicit SQL migrations instead; skip in production
+      if (process.env.NODE_ENV !== 'production') {
+        await sequelize.sync({ force: false, alter: false });
+        console.log('📊 Auth Service: Database synchronized');
+      } else {
+        console.log('ℹ️ Auth Service: sequelize.sync() skipped in production');
+      }
       return;
     } catch (error) {
       retries++;

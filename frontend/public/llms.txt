@@ -17,7 +17,7 @@ CareerPilot College Finder is an independent decision platform providing statuto
 
 ## Key Statutory Data Sources
 - **AISHE**: Ministry of Education master institution codes (`C-12345`, `U-0123`).
-- **JoSAA**: Official opening and closing ranks for IITs, NITs, IIITs, GFTIs (2022–2026). Only JoSAA multi-year JEE data supports calibrated predictor odds (LOYO OOS +5.71%, 0.1668 vs 0.1769; clean 2026 OOS +12.29%; 2024/2025 after-calibration metrics are in-sample; beats baseline in 2 of 3 years and trails the baseline in 2024 under every protocol: -3.37% LOYO OOS, -5.72% uncalibrated, -2.58% in-sample); all incomplete/single-cycle exams (`NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC`) and `< 2`-cycle series refuse automated percentages (`insufficient_data`).
+- **JoSAA**: Official opening and closing ranks for IITs, NITs, IIITs, GFTIs (2022–2026). Only JoSAA multi-year JEE data supports calibrated predictor odds (LOYO OOS +5.88%, 0.1664 vs 0.1768; clean 2026 OOS +12.47%; 2024/2025 after-calibration metrics are in-sample; beats baseline in 2 of 3 years and trails the baseline in 2024 under every protocol: -3.19% LOYO OOS, -5.43% uncalibrated, -2.39% in-sample); all incomplete/single-cycle exams (`NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC`) and `< 2`-cycle series refuse automated percentages (`insufficient_data`).
 - **MCC**: NEET UG All India Quota, Central Universities, and Deemed University cutoffs.
 - **NIRF**: Official ranking parameters and DCS placement salary disclosures.
 - **AICTE**: Approved intakes, degree programs, and Extension of Approval (EoA) filings.
@@ -27,8 +27,8 @@ CareerPilot College Finder is an independent decision platform providing statuto
 
 ## Honest Platform Coverage
 - **Total Institutions**: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-- **Cutoffs**: 309,828 rows across 5 years (2022–2026); JoSAA/CSAB (125 institutions, 308,464 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
-- **AICTE & JoSAA Programs**: 1,121 approved degree programs with 997 multi-year intake records in `cf_program_intake_history`.
+- **Cutoffs**: 314,350 rows across 5 years (2022–2026); JoSAA/CSAB (132 institutions, 312,986 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+- **AICTE & JoSAA Programs**: 1,173 approved degree programs with 997 multi-year intake records in `cf_program_intake_history`.
 - **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
 - **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).
 - **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).

@@ -2,49 +2,49 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://careerpilot.software/colleges</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/predictor</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/predictor/methodology</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/counselling</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/data-and-methods</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/management/profile-fit</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/compare</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/verify</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -739,6 +739,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://careerpilot.software/colleges/guru-ghasidas-vishwavidyalaya-bilaspur</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careerpilot.software/colleges/tezpur-university-tezpur</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://careerpilot.software/colleges/ghani-khan-choudhury-institute-of-engineering-and-technology-kotwali-malda</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -985,7 +997,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://careerpilot.software/colleges/government-medical-college-c-73307</loc>
+    <loc>https://careerpilot.software/colleges/government-medical-college-c-62603</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careerpilot.software/colleges/government-medical-college-c-73154</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -997,13 +1015,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://careerpilot.software/colleges/government-medical-college-c-62603</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://careerpilot.software/colleges/government-medical-college-c-73154</loc>
+    <loc>https://careerpilot.software/colleges/government-medical-college-c-73307</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1309,7 +1321,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://careerpilot.software/colleges/government-medical-college-c-690</loc>
+    <loc>https://careerpilot.software/colleges/government-medical-college-c-61797</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careerpilot.software/colleges/government-medical-college-c-62133</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1321,13 +1339,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://careerpilot.software/colleges/government-medical-college-c-61797</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://careerpilot.software/colleges/government-medical-college-c-62133</loc>
+    <loc>https://careerpilot.software/colleges/government-medical-college-c-690</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1945,6 +1957,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://careerpilot.software/colleges/shri-g-s-institute-of-technology-and-science-23park-road-indore-452003</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://careerpilot.software/colleges/sri-devaraj-urs-medical-college</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -2059,6 +2077,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://careerpilot.software/colleges/central-university-of-jharkhand-ranchi</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://careerpilot.software/colleges/dhubri-medical-college-dhubri</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -2067,6 +2091,18 @@
   <url>
     <loc>https://careerpilot.software/colleges/diphu-medical-college-and-hospital</loc>
     <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careerpilot.software/colleges/dr-shyama-prasad-mukherjee-international-institute-of-information-technology-naya-raipur</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careerpilot.software/colleges/dr-harisingh-gaur-vishwavidyalaya-sagar</loc>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2354,6 +2390,12 @@
   </url>
   <url>
     <loc>https://careerpilot.software/colleges/uttar-pradesh-university-of-medical-sciences</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careerpilot.software/colleges/university-of-allahabad-allahabad</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

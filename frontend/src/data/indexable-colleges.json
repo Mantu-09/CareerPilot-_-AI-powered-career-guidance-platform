@@ -1626,6 +1626,34 @@
     "updated_at": "2026-11-06"
   },
   {
+    "id": "0f72a74d-6406-4de4-91f9-7a8f370fc1e1",
+    "slug": "guru-ghasidas-vishwavidyalaya-bilaspur",
+    "name": "Guru Ghasidas Vishwavidyalaya, Bilaspur",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 47,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 1303,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ed81966d-9cf0-48e8-a97c-2f12eb80f47a",
+    "slug": "tezpur-university-tezpur",
+    "name": "Tezpur University, Tezpur",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 79,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 1142,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "9355e3c3-a1ca-4a31-8378-ca5888499add",
     "slug": "ghani-khan-choudhury-institute-of-engineering-and-technology-kotwali-malda",
     "name": "GHANI KHAN CHOUDHURY INSTITUTE OF ENGINEERING & TECHNOLOGY, KOTWALI, MALDA",
@@ -2204,34 +2232,6 @@
     "updated_at": "2026-11-07"
   },
   {
-    "id": "237dafbc-1f1a-438d-9fe0-fbdf1447cafe",
-    "slug": "government-medical-college-c-73307",
-    "name": "GOVERNMENT MEDICAL COLLEGE",
-    "city": null,
-    "state": "madhya pradesh",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 5,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "83dc71d4-6693-43fe-9bf0-de7afd0755b0",
-    "slug": "government-medical-college-c-63275",
-    "name": "GOVERNMENT MEDICAL COLLEGE",
-    "city": null,
-    "state": "telangana",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 5,
-    "updated_at": "2026-11-07"
-  },
-  {
     "id": "37864eca-b57f-4f9f-af19-0f0b66f656a8",
     "slug": "government-medical-college-c-62603",
     "name": "GOVERNMENT MEDICAL COLLEGE",
@@ -2257,6 +2257,34 @@
       "medical"
     ],
     "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "83dc71d4-6693-43fe-9bf0-de7afd0755b0",
+    "slug": "government-medical-college-c-63275",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "237dafbc-1f1a-438d-9fe0-fbdf1447cafe",
+    "slug": "government-medical-college-c-73307",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
     "updated_at": "2026-11-07"
   },
   {
@@ -2960,34 +2988,6 @@
     "updated_at": "2026-11-07"
   },
   {
-    "id": "a5fa2911-9e77-4069-a9ed-1759249bfd35",
-    "slug": "government-medical-college-c-690",
-    "name": "Government Medical College",
-    "city": null,
-    "state": "gujarat",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 7,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "1ee8b31c-8f7d-4297-8a6f-2a3937268b36",
-    "slug": "government-medical-college-c-7198",
-    "name": "Government Medical College",
-    "city": null,
-    "state": "gujarat",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 6,
-    "updated_at": "2026-11-07"
-  },
-  {
     "id": "ff46d3b0-7209-4d3a-94ff-4cc1b0b40e54",
     "slug": "government-medical-college-c-61797",
     "name": "Government Medical College",
@@ -3013,6 +3013,34 @@
       "medical"
     ],
     "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1ee8b31c-8f7d-4297-8a6f-2a3937268b36",
+    "slug": "government-medical-college-c-7198",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a5fa2911-9e77-4069-a9ed-1759249bfd35",
+    "slug": "government-medical-college-c-690",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
     "updated_at": "2026-11-07"
   },
   {
@@ -4462,6 +4490,21 @@
     "updated_at": "2026-11-06"
   },
   {
+    "id": "76bba612-1eb8-4af4-bc52-915c12c781ff",
+    "slug": "shri-g-s-institute-of-technology-and-science-23park-road-indore-452003",
+    "name": "Shri G. S. Institute of Technology & Science, 23,Park Road, Indore - 452003",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering",
+      "arts_science"
+    ],
+    "cutoff_count": 99,
+    "updated_at": "2026-11-07"
+  },
+  {
     "id": "536f792a-eb97-4966-90e8-b0283a61e1eb",
     "slug": "sri-devaraj-urs-medical-college",
     "name": "Sri Devaraj Urs Medical College",
@@ -4735,6 +4778,20 @@
     "updated_at": "2026-11-07"
   },
   {
+    "id": "3f108f60-277c-467e-a0b6-ac4f08b746f1",
+    "slug": "central-university-of-jharkhand-ranchi",
+    "name": "Central University of Jharkhand, Ranchi",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 332,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "710be1a5-2d53-497d-ad47-8f2adb3d2cae",
     "slug": "dhubri-medical-college-dhubri",
     "name": "DHUBRI MEDICAL COLLEGE, DHUBRI",
@@ -4761,6 +4818,34 @@
     ],
     "cutoff_count": 5,
     "updated_at": "2026-11-07"
+  },
+  {
+    "id": "db46e8a3-a8fe-46b8-9c11-e2645097a8cc",
+    "slug": "dr-shyama-prasad-mukherjee-international-institute-of-information-technology-naya-raipur",
+    "name": "DR. SHYAMA PRASAD MUKHERJEE INTERNATIONAL INSTITUTE OF INFORMATION TECHNOLOGY - NAYA RAIPUR",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 611,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "53ed8fbc-f7c3-4b79-b748-d5053f837a96",
+    "slug": "dr-harisingh-gaur-vishwavidyalaya-sagar",
+    "name": "Dr. Harisingh Gaur Vishwavidyalaya, Sagar",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 666,
+    "updated_at": "2026-11-06"
   },
   {
     "id": "d7567dfb-98bd-4d71-a924-4d1f92b73289",
@@ -5440,6 +5525,20 @@
       "arts_science"
     ],
     "cutoff_count": 8,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "fd0b6913-b35b-45e4-9e9a-0c9520b77d56",
+    "slug": "university-of-allahabad-allahabad",
+    "name": "University of Allahabad, Allahabad",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 369,
     "updated_at": "2026-11-06"
   },
   {

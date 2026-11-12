@@ -18,7 +18,7 @@ dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 import { sequelize } from '../../src/config/database';
 import { assertAllowedDb, selectRows } from '../../src/models/college-finder/db-helpers';
-import { predictCollegesV2 } from '../../src/models/college-finder/predictor/probabilisticPredictor';
+import { predictCollegesV2, verifyPredictorModelConsistency } from '../../src/models/college-finder/predictor/probabilisticPredictor';
 import { runAgentV2Tool } from '../../src/services/college-finder/cfAgentV2Tools';
 import { getTransparencyData } from '../../src/services/college-finder/cfTransparencyService';
 
@@ -105,6 +105,8 @@ async function runBenchmarkWorker(
 
 async function main() {
   await assertAllowedDb();
+  // Mirror server startup warmup in index.ts so cold consistency cache scan does not skew steady-state VUs
+  await verifyPredictorModelConsistency(sequelize);
   console.log('══════════════════════════════════════════════════════════════════');
   console.log('  College Finder — Concurrency & Performance Load Test (Phase 13)');
   console.log('══════════════════════════════════════════════════════════════════');
@@ -162,9 +164,9 @@ async function main() {
   });
   results.push(detailResult);
 
-  // Suite 4: Log-Normal Predictor v2 Engine Calculation
-  console.log('▶ [4/5] Running Predictor v2 Admission Odds Calculation (50 ops)...');
-  const predictorResult = await runBenchmarkWorker('Predictor v2 Odds Engine', 50, 10, async (i) => {
+  // Suite 4: Log-Normal Predictor v2 Engine Calculation (25 concurrent VUs)
+  console.log('▶ [4/5] Running Predictor v2 Admission Odds Calculation (100 ops, 25 VUs)...');
+  const predictorResult = await runBenchmarkWorker('Predictor v2 Odds Engine (25 VUs)', 100, 25, async (i) => {
     const rank = 1000 + (i * 250);
     await predictCollegesV2({
       exam: 'jee_advanced',

@@ -220,17 +220,17 @@ SELECT
   (SELECT count(*) FROM cf_colleges WHERE is_fixture = FALSE) AS row_count,
   71024 AS expected_count
 UNION ALL
-SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 309828
+SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 314350
 UNION ALL
-SELECT 'cf_cutoff_model_params', (SELECT count(*) FROM cf_cutoff_model_params), 32029
+SELECT 'cf_cutoff_model_params', (SELECT count(*) FROM cf_cutoff_model_params), 32567
 UNION ALL
 SELECT 'cf_sources', (SELECT count(*) FROM cf_sources), 45
 UNION ALL
-SELECT 'cf_import_runs', (SELECT count(*) FROM cf_import_runs), 230
+SELECT 'cf_import_runs', (SELECT count(*) FROM cf_import_runs), 258
 UNION ALL
-SELECT 'cf_import_raw_files', (SELECT count(*) FROM cf_import_raw_files), 154
+SELECT 'cf_import_raw_files', (SELECT count(*) FROM cf_import_raw_files), 182
 UNION ALL
-SELECT 'cf_programs', (SELECT count(*) FROM cf_programs), 1121
+SELECT 'cf_programs', (SELECT count(*) FROM cf_programs), 1173
 UNION ALL
 SELECT 'cf_program_intake_history', (SELECT count(*) FROM cf_program_intake_history), 997
 UNION ALL

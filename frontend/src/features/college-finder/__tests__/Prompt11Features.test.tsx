@@ -321,20 +321,32 @@ describe('Prompt 11 Features & Trust Systems', () => {
   // 5. PREDICTOR EMPTY STATE & REGULATORY DISCLAIMER
   // ─────────────────────────────────────────────────────────────────────────
   describe('5. College Predictor Empty State & Disclaimer', () => {
-    it('displays not_available state and prominent regulatory disclaimer when exam has no data', async () => {
+    it('displays insufficient_data refusal banner and regulatory disclaimer when exam lacks multi-year data', async () => {
       vi.spyOn(collegeApi, 'getPredictorExams').mockResolvedValue({
-        exams: ['JEE Main', 'JEE Advanced', 'NEET', 'WBJEE'],
-        years: [2024, 2023],
+        exams: ['JEE-Main', 'JEE-Advanced', 'NEET-UG', 'WBJEE'],
+        years: [2024, 2025, 2026],
         counsellingBodies: ['JoSAA'],
       });
       vi.spyOn(collegeApi, 'predictAdmission').mockResolvedValue({
-        exam: 'WBJEE',
-        not_available: true,
-        available_exams: ['JEE Main', 'JEE Advanced', 'NEET'],
-        disclaimer: 'Cutoffs change every year and round; this is an estimate, not a guarantee.',
-        summary: { total_viable: 0, safe_count: 0, target_count: 0, reach_count: 0 },
-        results: { safe: [], target: [], reach: [] },
-      });
+        status: 'insufficient_data',
+        refused: true,
+        message: 'Not enough full multi-year historical data for WBJEE: admission probabilities are refused rather than guessed.',
+        disclaimer: 'Estimated admission probability calculated from official historical counselling data. Does not guarantee admission.',
+        items: [],
+        summary: {
+          total_eligible: 0,
+          total_colleges: 0,
+          safe_count: 0,
+          very_likely_count: 0,
+          likely_count: 0,
+          borderline_count: 0,
+          unlikely_count: 0,
+          long_shot_count: 0,
+          insufficient_data_count: 0,
+          execution_time_ms: 1,
+        },
+        pagination: { page: 1, limit: 20, total_pages: 1, total_items: 0 },
+      } as any);
 
       render(
         <HelmetProvider>
@@ -348,27 +360,24 @@ describe('Prompt 11 Features & Trust Systems', () => {
 
       // Form fill
       const examSelect = screen.getByLabelText(/entrance exam/i);
-      const rankInput = screen.getByLabelText(/your overall rank/i);
+      const rankInput = screen.getByLabelText(/common rank list/i);
 
       fireEvent.change(examSelect, { target: { value: 'WBJEE' } });
       fireEvent.change(rankInput, { target: { value: '12000' } });
 
-      const submitBtn = screen.getByRole('button', { name: /predict my colleges/i });
+      const submitBtn = screen.getByRole('button', { name: /predict my admission probabilities/i });
       fireEvent.click(submitBtn);
 
       await waitFor(() => {
-        // Regulatory disclaimer is visible
-        const disclaimer = screen.getByTestId('predictor-disclaimer-banner');
+        // AI / Regulatory disclaimer banner is always present
+        const disclaimer = screen.getByLabelText(/AI Verification Disclaimer/i);
         expect(disclaimer).toBeDefined();
-        expect(disclaimer.textContent).toContain('Cutoffs change every year and round; this is an estimate, not a guarantee');
 
-        // Not available empty state
-        const notAvailableBox = screen.getByTestId('predictor-not-available');
-        expect(notAvailableBox).toBeDefined();
-        expect(notAvailableBox.textContent).toContain('No Cutoff Records for WBJEE');
-        expect(notAvailableBox.textContent).toContain('JEE Main');
-        expect(notAvailableBox.textContent).toContain('JEE Advanced');
-        expect(notAvailableBox.textContent).toContain('NEET');
+        // Refusal banner (zero percentages emitted)
+        const refusalBox = screen.getByTestId('predictor-refusal-banner');
+        expect(refusalBox).toBeDefined();
+        expect(refusalBox.textContent).toContain('Not Enough Data — Automated Odds Refused');
+        expect(refusalBox.textContent).toContain('WBJEE');
       });
     });
   });
