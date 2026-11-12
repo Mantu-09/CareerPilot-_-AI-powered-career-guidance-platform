@@ -255,7 +255,7 @@ export async function getTransparencyData(): Promise<TransparencyReport> {
         {
           title: 'Audited Primary Sources with Provenance',
           commitment:
-            'Every cutoff, seat matrix, fee, and salary fact links to its verified primary source, academic year, and SHA-256 document checksum.',
+            'Every cutoff, seat matrix, fee, and salary fact links to its primary statutory source, academic year, and SHA-256 document checksum.',
           enforcement:
             'Cryptographic trust receipts are accessible per college at /colleges/:id/receipt.',
         },

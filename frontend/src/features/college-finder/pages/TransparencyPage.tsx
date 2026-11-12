@@ -323,7 +323,7 @@ export const TransparencyPage: React.FC = () => {
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8 overflow-hidden">
               <h2 className="text-xl font-bold text-slate-900 mb-2">Known Coverage Gaps &amp; Excluded JoSAA Institutions (3,075 Rows)</h2>
               <p className="text-sm text-slate-600 mb-4">
-                To prevent off-campus or cross-state data contamination, 6 unresolved raw JoSAA names (3,075 rows out of 316,061 parsed across 28 snapshots) are intentionally excluded from production cutoffs until exact statutory AISHE identities are verified or approved:
+                To prevent off-campus or cross-state data contamination, 6 unresolved raw JoSAA names (3,075 rows out of 316,061 parsed across 28 snapshots) are intentionally excluded from production cutoffs until exact statutory AISHE identities are matched or approved:
               </p>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200 text-left text-sm">

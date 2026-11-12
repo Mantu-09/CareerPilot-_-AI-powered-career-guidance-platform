@@ -428,10 +428,10 @@ export const CollegeVerifyPage: React.FC = () => {
               <div className="space-y-1">
                 <p className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  Verified Database Provenance
+                  Statutory Database Provenance
                 </p>
                 <p>
-                  Verified on {new Date(result.trustReceipt.verifiedAt).toLocaleDateString()} across {result.trustReceipt.checkedDatabases.length} statutory registries.
+                  Checked on {new Date(result.trustReceipt.verifiedAt).toLocaleDateString()} across {result.trustReceipt.checkedDatabases.length} statutory registries.
                 </p>
               </div>
 

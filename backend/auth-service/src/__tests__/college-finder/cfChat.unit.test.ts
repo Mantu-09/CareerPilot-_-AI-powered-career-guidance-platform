@@ -212,7 +212,7 @@ describe('College Advisor Chat — Offline Unit Tests (Prompt 9)', () => {
       };
 
       const res = buildSafeDegradedResponse([searchResults]);
-      assert.ok(res.text.includes('verified offline mode'));
+      assert.ok(res.text.includes('offline data mode'));
       assert.ok(res.text.includes('Delhi Technological University'));
       assert.ok(res.text.includes('#29'));
       assert.strictEqual(res.followUps.length, 2);

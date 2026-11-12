@@ -118,7 +118,7 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
 
     for (const s of summaries) {
       assert.strictEqual(s.latestCycleYear, 2026, 'Latest verified cycle year must be 2026');
-      assert.match(s.staleNotice, /2026 data is currently the latest verified government release/);
+      assert.match(s.staleNotice, /2026 data is currently the latest official government release/);
     }
   });
 

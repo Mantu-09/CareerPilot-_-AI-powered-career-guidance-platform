@@ -1610,7 +1610,7 @@ async function prerenderAll() {
           <h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">${c.name}</h1>
           <p><strong>${c.name}</strong> is a recognized higher educational institution located in ${locationStr}. ${rankText}. ${cutoffsText}</p>
           <h2>Admissions & Cutoffs Overview</h2>
-          <p>Explore official closing ranks across rounds, category reservations (General, OBC-NCL, SC, ST, EWS), and domicile seat quotas. Verified against statutory gazette archives.</p>`;
+          <p>Explore official closing ranks across rounds, category reservations (General, OBC-NCL, SC, ST, EWS), and domicile seat quotas. Sourced from statutory gazette and counselling portal archives.</p>`;
 
         const cRoute = {
           path: cPath,

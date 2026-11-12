@@ -72,6 +72,10 @@ describe('Suite 45: Public Claims vs Live Database Metrics Reconciliation', () =
         label: '100% grounding offline claim',
         mutated: `${cleanLlms}\n- Grounding Pass Rate: 100% grounding (p50 = 50ms)\n`,
       },
+      {
+        label: 'user-facing verified wording claim',
+        mutated: `${cleanLlms}\n- Notice: Backed by verified government records.\n`,
+      },
     ];
 
     for (const variant of badVariants) {

@@ -86,6 +86,76 @@ function parseIntNum(s: string): number {
   return parseInt(s.replace(/,/g, ''), 10);
 }
 
+const USER_FACING_VERIFIED_CHECK_FILES = new Set([
+  'frontend/public/llms.txt',
+  'frontend/public/llms-full.txt',
+  'frontend/postbuild.js',
+  'frontend/src/pages/CollegesPage.tsx',
+  'frontend/src/features/college-finder/pages/TransparencyPage.tsx',
+  'frontend/src/features/college-finder/pages/PredictorMethodologyPage.tsx',
+  'frontend/src/features/college-finder/pages/AdvisorChatPage.tsx',
+  'frontend/src/features/college-finder/pages/CollegeComparePage.tsx',
+  'frontend/src/features/college-finder/pages/CollegeDetailPage.tsx',
+  'frontend/src/features/college-finder/pages/CollegeVerifyPage.tsx',
+  'frontend/src/features/college-finder/pages/CounsellingHubPage.tsx',
+  'frontend/src/features/college-finder/pages/CollegeProgrammaticListingPage.tsx',
+  'frontend/src/features/college-finder/pages/ManagementProfileFitPage.tsx',
+  'frontend/src/features/college-finder/utils/seoHelpers.ts',
+  'frontend/src/features/college-finder/utils/seoMeta.ts',
+  'backend/auth-service/src/services/college-finder/cfAgentV2.service.ts',
+  'backend/auth-service/src/services/college-finder/cfChat.service.ts',
+  'backend/auth-service/src/services/college-finder/cfClaimGroundingValidator.ts',
+  'backend/auth-service/src/services/college-finder/cfFreshnessMonitorService.ts',
+]);
+
+function extractUserFacingProseForVerifiedCheck(file: string, content: string): string {
+  if (file.endsWith('.txt')) {
+    return content;
+  }
+
+  let scoped = content;
+  if (file === 'frontend/postbuild.js') {
+    const startIdx = content.indexOf('async function prerenderAll()');
+    const endIdx = content.indexOf('Gate sitemaps and robots.txt behind single launch flag');
+    if (startIdx !== -1 && endIdx > startIdx) {
+      scoped = content.slice(startIdx, endIdx);
+    }
+  }
+
+  // Strip comments (JS, TS, and JSX {/* ... */})
+  const withoutComments = scoped
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/\/\/[^\n]*/g, ' ');
+
+  const snippets: string[] = [];
+
+  // Extract string literals & template text segments (excluding ${...} JS expressions inside templates)
+  for (const m of withoutComments.matchAll(/(["'`])((?:\\.|(?!\1)[^\\])*)\1/g)) {
+    const raw = m[1] === '`' ? m[2].replace(/\$\{[\s\S]*?\}/g, ' ') : m[2];
+    const s = raw.trim();
+    if (
+      s.length > 0 &&
+      !/^[a-z0-9_.:/\-]+$/i.test(s) && // ignore single identifier/URL/CSS tokens or exact 'verified' enum
+      !/\bSELECT\b|\bFROM\b|\bWHERE\b|\bORDER BY\b|\bINSERT\b/i.test(s) && // ignore SQL queries
+      !/^\s*\[[^\]]+\]/.test(s) && // ignore logger prefix tags like "[Agent v2] ..."
+      !/^(?:[a-z0-9:/[\].-]+-)+\S*(?:\s+(?:[a-z0-9:/[\].-]+-)+\S*)*$/i.test(s) // ignore Tailwind class strings
+    ) {
+      snippets.push(s);
+    }
+  }
+
+  // Extract JSX text content between tags (ignoring simple expressions)
+  if (file.endsWith('.tsx')) {
+    for (const m of withoutComments.matchAll(/>([^<>{}]+)</g)) {
+      const t = m[1].trim();
+      if (t.length > 0) snippets.push(t);
+    }
+  }
+
+  return snippets.join('\n');
+}
+
 async function scalarInt(sequelize: Sequelize, sql: string): Promise<number> {
   const rows = await sequelize.query<{ v: string | number }>(sql, { type: QueryTypes.SELECT });
   return Number(rows[0]?.v ?? 0);
@@ -467,6 +537,10 @@ export function validatePublicContentAgainstDb(
     assertForbidden(file, 'No stale pre-C8-approval 0.1668 / +5.71% / +12.29% / 309,828 / 32,029 claim', content, /0\.1668|\+?5\.71%|\+?12\.29%|309,?828|308,?464|32,?029/);
     assertForbidden(file, 'No "100% grounding" claim from offline guardrail harness', content, /100(?:\.0)?%\s*(?:grounding|grounded)|grounding\s*pass\s*rate[:*\s]*100/i);
     assertForbidden(file, 'No offline guardrail latency passed off as LLM eval latency', content, /p50\s*=\s*50\s*ms|p95\s*=\s*81\s*ms|p50\s+latency\s+42\s*ms/i);
+    if (USER_FACING_VERIFIED_CHECK_FILES.has(file)) {
+      const prose = extractUserFacingProseForVerifiedCheck(file, content);
+      assertForbidden(file, 'No "verified" word in user-facing strings', prose, /\bverified\b/i);
+    }
 
     if (file === 'frontend/public/llms.txt' || file === 'frontend/public/llms-full.txt') {
       checkCoverageNumbers(file, content, true);
@@ -682,10 +756,16 @@ export async function runVerifyPublicClaims(
     'frontend/src/features/college-finder/pages/AdvisorChatPage.tsx',
     'frontend/src/features/college-finder/pages/CollegeComparePage.tsx',
     'frontend/src/features/college-finder/pages/CollegeDetailPage.tsx',
+    'frontend/src/features/college-finder/pages/CollegeVerifyPage.tsx',
+    'frontend/src/features/college-finder/pages/CounsellingHubPage.tsx',
     'frontend/src/features/college-finder/pages/CollegeProgrammaticListingPage.tsx',
     'frontend/src/features/college-finder/pages/ManagementProfileFitPage.tsx',
     'frontend/src/features/college-finder/utils/seoHelpers.ts',
     'frontend/src/features/college-finder/utils/seoMeta.ts',
+    'backend/auth-service/src/services/college-finder/cfAgentV2.service.ts',
+    'backend/auth-service/src/services/college-finder/cfChat.service.ts',
+    'backend/auth-service/src/services/college-finder/cfClaimGroundingValidator.ts',
+    'backend/auth-service/src/services/college-finder/cfFreshnessMonitorService.ts',
   ];
 
   const filesContent: Record<string, string> = {};

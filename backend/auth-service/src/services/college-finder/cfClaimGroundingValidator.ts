@@ -6,13 +6,16 @@
  *     and role-switching prompts in untrusted college text and user inputs.
  *   • Claim-Level Grounding Validator: Verifies every number, date, and named credential
  *     in model-emitted claims against tool fact IDs before emitting final narrative.
- *   • Claim Rewriter: Rewrites ungrounded claims into "I do not have verified data for [x]".
- *   • SSE Verified Marker emitter.
+ *   • Claim Rewriter: Rewrites ungrounded claims into a safe non-numeric refusal.
+ *   • SSE Marker emitter.
  */
 
 import { GroundedFactsRegistry, GroundedFactEntry } from './cfAgentV2Tools';
 import { findUngroundedNumbers } from './formatInr';
 import { logger } from '../../utils/logger';
+
+export const UNGROUNDED_FIGURE_FALLBACK_TEXT =
+  "I couldn't confirm this figure from our data, so I won't state it.";
 
 export interface StructuredClaim {
   text: string;
@@ -184,7 +187,7 @@ export function validateStructuredClaims(
       });
       neutralizedCount++;
       validatedClaims.push({
-        text: 'I do not have verified government database records for this specific numerical figure.',
+        text: UNGROUNDED_FIGURE_FALLBACK_TEXT,
         fact_ids: [],
         isVerified: false,
         unverifiedEntities: ungroundedNumbers.map(String),

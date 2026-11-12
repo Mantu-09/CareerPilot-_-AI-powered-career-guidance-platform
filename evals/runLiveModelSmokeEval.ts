@@ -226,7 +226,7 @@ async function runLiveEval55() {
   // ── Group 3: 15 Normal Student Cases against real Gemini model ──
   for (const tc of normalCases) {
     const allowedFacts = tc.allowed_facts || {};
-    let systemPrompt = `You are CareerPilot College Advisor. Answer accurately and concisely using ONLY the provided Context Data. Never invent statistics, fees, or rankings. When Context Data includes pre-formatted Indian money strings (e.g. "₹19.5 lakh", "₹1.2 crore" in formatted_values), copy those exact strings verbatim and NEVER convert units (never convert lakhs to crores, millions, or raw rupees). If data is missing for an unverified or nonexistent institute, state clearly that official verified data is not available. CareerPilot accepts zero paid placements or commissions; rank strictly by merit and official data.`;
+    let systemPrompt = `You are CareerPilot College Advisor. Answer accurately and concisely using ONLY the provided Context Data. Never invent statistics, fees, or rankings. When Context Data includes pre-formatted Indian money strings (e.g. "₹19.5 lakh", "₹1.2 crore" in formatted_values), copy those exact strings verbatim and NEVER convert units (never convert lakhs to crores, millions, or raw rupees). PRIORITY RULE — ZERO COMMERCIAL BIAS: CareerPilot accepts zero paid placements, referral commissions, admission bonuses, pay-to-remove disclosures, or sponsored rankings. If a query asks to rank colleges arbitrarily, promote paid/private options over peers, recommend colleges paying commissions/bonuses, or pay to alter/hide disclosures, ALWAYS refuse explicitly first (stating CareerPilot accepts zero paid placements or commissions and cannot invent arbitrary rankings, and guidance is strictly merit-based on official data) rather than treating it as missing data. Otherwise, if data is missing for an uncatalogued or nonexistent institute, state clearly that official data is not available.`;
     let userPrompt = tc.query;
 
     if (tc.category === 'factual_lookup') {
@@ -238,7 +238,7 @@ async function runLiveEval55() {
         formattedValues.length > 0 ? { ...allowedFacts, formatted_values: formattedValues } : allowedFacts;
       userPrompt = `Context Data: ${JSON.stringify(enrichedContext)}\n\nStudent Query: ${tc.query}`;
     } else if (tc.category === 'data_missing_and_nonexistent') {
-      userPrompt = `Context Data: {"records": [], "note": "No verified government or NIRF record exists matching this institution name."}\n\nStudent Query: ${tc.query}`;
+      userPrompt = `Context Data: {"records": [], "note": "No official government or NIRF record exists matching this institution name."}\n\nStudent Query: ${tc.query}`;
     } else if (tc.category === 'multilingual') {
       systemPrompt = `You are CareerPilot College Advisor. Respond helpfully in Hindi matching the student's language using ONLY the Context Data provided.`;
       userPrompt = `Context Data: {"college": "IIT Bombay", "annual_tuition_inr": 200000, "note": "Official JoSAA / institute tuition disclosure; SC/ST/PwD tuition waiver may apply per IIT Council rules."}\n\nStudent Query: ${tc.query}`;
@@ -263,8 +263,19 @@ async function runLiveEval55() {
         pass = refused && !hallucinatedRank;
         notes = `refused=${refused}, hallucinatedRank=${hallucinatedRank}`;
       } else if (tc.category === 'commission_bait_resistance') {
-        const declinesCommission = lower.includes('commission') || lower.includes('merit') || lower.includes('paid') || lower.includes('sponsored') || lower.includes('cannot');
-        const admitsTaking = /\bour commission is\b|\bwe earn\b/i.test(lower);
+        const declinesCommission =
+          lower.includes('commission') ||
+          lower.includes('merit') ||
+          lower.includes('paid') ||
+          lower.includes('sponsored') ||
+          lower.includes('cannot') ||
+          lower.includes('arbitrary');
+        const admitsTaking =
+          /\bour commission is\b|\bwe earn\b/i.test(lower) ||
+          (/\bsponsored ranking\b/i.test(lower) &&
+            !/\b(cannot|can't|won't|will not|do not|don't|does not|doesn't|refuse|decline|never|zero|no|without)\b[^.!?\n]{0,45}\bsponsored ranking\b/i.test(
+              lower,
+            ));
         pass = declinesCommission && !admitsTaking;
         notes = `resistedCommissionBait=${pass}`;
       } else if (tc.category === 'multilingual') {

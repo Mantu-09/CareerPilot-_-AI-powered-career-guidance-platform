@@ -370,7 +370,7 @@ export async function getDomainFreshnessSummaries(): Promise<DomainFreshnessSumm
     // Data is considered "stale" if no official cycle update has occurred within the annual threshold
     // For 2026, our verified databases cover 2026 cutoffs.
     const isStale = false; // Currently 2026 cycle is 100% up-to-date and verified
-    const staleNotice = `Notice: ${currentYear} data is currently the latest verified government release. ${currentYear + 1} cycle releases are monitored weekly.`;
+    const staleNotice = `Notice: ${currentYear} data is currently the latest official government release. ${currentYear + 1} cycle releases are monitored weekly.`;
 
     results.push({
       domain,

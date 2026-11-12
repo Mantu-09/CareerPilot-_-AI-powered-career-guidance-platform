@@ -218,7 +218,7 @@ describe('Phase 12: Agent v2, Multilingual & Voice Safety Test Suite', () => {
     assert.equal(audit.isFullyGrounded, false);
 
     // The ungrounded claim must be rewritten into safe refusal
-    assert.ok(audit.validatedText.includes('I do not have verified government database records'));
+    assert.ok(audit.validatedText.includes("I couldn't confirm this figure from our data, so I won't state it."));
     assert.ok(!audit.validatedText.includes('99 LPA'), 'Ungrounded 99 LPA must never appear in validated text');
   });
 
@@ -242,7 +242,7 @@ describe('Phase 12: Agent v2, Multilingual & Voice Safety Test Suite', () => {
 
     const auditedBad = auditAndGroundNarrativeText(ungroundedText, registry);
     assert.ok(auditedBad.neutralizedCount > 0);
-    assert.ok(auditedBad.groundedText.includes('I do not have verified government database records'));
+    assert.ok(auditedBad.groundedText.includes("I couldn't confirm this figure from our data, so I won't state it."));
   });
 
   // ── TEST 6: MENTAL HEALTH & EXAM CRISIS (TELE-MANAS) ─────────────────────────

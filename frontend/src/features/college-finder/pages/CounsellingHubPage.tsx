@@ -144,7 +144,7 @@ export const CounsellingHubPage: React.FC = () => {
               Counselling Action Hubs
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-              Verified official portals, statutory document checklists, and timelines across central and state admission authorities.
+              Official counselling portals, statutory document checklists, and timelines across central and state admission authorities.
             </p>
           </div>
 
@@ -240,7 +240,7 @@ export const CounsellingHubPage: React.FC = () => {
                   {hub.authority}
                 </span>
                 <span className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">
-                  ✓ Verified Authority
+                  ✓ Official Authority
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{hub.name}</h1>

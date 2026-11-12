@@ -10,10 +10,14 @@ import {
 } from '../../services/college-finder/cfChat.service';
 import {
   invokeAgentV2ModelTurn,
+  resolveAgentV2GroundedText,
   ADVISOR_RATE_LIMIT_MESSAGE,
   AGENT_V2_SYSTEM_PROMPT,
 } from '../../services/college-finder/cfAgentV2.service';
-import { auditAndGroundNarrativeText } from '../../services/college-finder/cfClaimGroundingValidator';
+import {
+  auditAndGroundNarrativeText,
+  UNGROUNDED_FIGURE_FALLBACK_TEXT,
+} from '../../services/college-finder/cfClaimGroundingValidator';
 
 describe('Indian Currency Formatting, eval-fact-08 Grounding & Gemini 429 Handling', () => {
   it('formats sub-lakh, lakh, and crore INR figures cleanly', () => {
@@ -65,8 +69,50 @@ describe('Indian Currency Formatting, eval-fact-08 Grounding & Gemini 429 Handli
     assert.strictEqual(v2Audit.neutralizedCount, 1);
     assert.strictEqual(
       v2Audit.groundedText,
-      'I do not have verified government database records for this specific numerical figure.',
+      UNGROUNDED_FIGURE_FALLBACK_TEXT,
     );
+    assert.strictEqual(
+      UNGROUNDED_FIGURE_FALLBACK_TEXT,
+      "I couldn't confirm this figure from our data, so I won't state it.",
+    );
+    assert.ok(!UNGROUNDED_FIGURE_FALLBACK_TEXT.toLowerCase().includes('verified'));
+
+    const v2PreferredDegraded = resolveAgentV2GroundedText(
+      evalFact08Text,
+      {
+        factIds: ['fact:iit-kharagpur:median_salary'],
+        numbers: [1950000, 19.5],
+        dates: [],
+        names: ['IIT Kharagpur'],
+        credentials: [],
+        factsList: [],
+      },
+      [
+        {
+          toolName: 'get_college',
+          data: {
+            found: true,
+            college: {
+              name: 'Indian Institute of Technology Kharagpur',
+              median_salary: 1950000,
+              median_salary_display: '₹19.5 lakh',
+            },
+          },
+          groundedFacts: {
+            factIds: ['fact:iit-kharagpur:median_salary'],
+            numbers: [1950000],
+            dates: [],
+            names: ['Indian Institute of Technology Kharagpur'],
+            credentials: [],
+            factsList: [],
+          },
+          sources: [],
+        },
+      ],
+    );
+    assert.ok(v2PreferredDegraded.finalText.includes('₹19.5 lakh'));
+    assert.ok(!v2PreferredDegraded.finalText.includes('19,500,000'));
+    assert.ok(!v2PreferredDegraded.finalText.toLowerCase().includes('verified'));
 
     const v1Safe = buildSafeDegradedResponse([
       {

@@ -340,7 +340,7 @@ export const CollegeDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition-colors"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  Scam Shield Verified
+                  Scam Shield Check
                 </Link>
 
                 {(college.latestNirfRank || college.latestNirfBand) && (
@@ -447,7 +447,7 @@ export const CollegeDetailPage: React.FC = () => {
                 { id: 'overview', label: 'Overview' },
                 { id: 'programs', label: `Programs (${college.programs?.length ?? 0})` },
                 { id: 'campus', label: 'Campus & Facilities 🏛️' },
-                { id: 'voices', label: 'Verified Voices & Mentors 🎓' },
+                { id: 'voices', label: 'Student Voices & Mentors 🎓' },
                 { id: 'rankings', label: `Rankings (${college.rankings?.length ?? 0})` },
                 { id: 'fees', label: `Fees (${college.fees?.length ?? 0})` },
                 { id: 'placements', label: `Placements (${college.placements?.length ?? 0})` },
@@ -561,10 +561,10 @@ export const CollegeDetailPage: React.FC = () => {
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>🌐</span>
-                    <span>Verified Official Links &amp; Institutional Helplines</span>
+                    <span>Official Links &amp; Institutional Helplines</span>
                   </h2>
                   <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800">
-                    ✓ Verified Portals
+                    ✓ Official Portals
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -584,7 +584,7 @@ export const CollegeDetailPage: React.FC = () => {
                               : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                           }`}
                         >
-                          {link.status === 'verified' ? '✓ Verified' : '⚠️ Outdated'}
+                          {link.status === 'verified' ? '✓ Official' : '⚠️ Outdated'}
                         </span>
                       </div>
                       {link.url && (

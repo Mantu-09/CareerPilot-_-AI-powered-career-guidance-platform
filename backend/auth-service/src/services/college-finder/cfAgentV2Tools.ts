@@ -990,7 +990,7 @@ export async function runAgentV2Tool(
           },
           ugcRecognised: college.ugc_recognised,
           aicteApproved: college.aicte_approved,
-          auditNotice: 'This receipt reflects verified government data points. CareerPilot accepts zero paid placements or sponsored rankings.',
+          auditNotice: 'This receipt reflects archived government data points. CareerPilot accepts zero paid placements or sponsored rankings.',
         },
         sources: [{ title: 'CareerPilot Data Integrity & Audit Ledger', type: 'trust_audit' }],
         groundedFacts: factBuilder.build(),
