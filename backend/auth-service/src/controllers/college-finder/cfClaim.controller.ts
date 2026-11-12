@@ -22,7 +22,11 @@ export async function submitClaim(req: Request, res: Response): Promise<void> {
       eoaDocumentUrl,
       eoaDocHash,
       academicYear,
-      eoaFilePath,
+      // eoaFilePath intentionally NOT destructured from req.body here:
+      // Public claim submission must never accept a local filesystem path —
+      // that would allow path traversal into the server's filesystem via child_process.spawn.
+      // PDF extraction (eoaFilePath → eoaExtractor.spawn) is admin-only and handled
+      // in the admin approve endpoint which is behind authenticate + authorize(admin).
       extractedData,
     } = req.body;
 
@@ -44,7 +48,7 @@ export async function submitClaim(req: Request, res: Response): Promise<void> {
         eoaDocumentUrl: eoaDocumentUrl || 'https://submitted.documents/eoa.pdf',
         eoaDocHash: eoaDocHash || 'manual_submission_hash',
         academicYear: academicYear || '2025-26',
-        eoaFilePath,
+        // eoaFilePath: explicitly not passed — PDF processing is admin-only
         extractedData,
       },
       sequelize,
