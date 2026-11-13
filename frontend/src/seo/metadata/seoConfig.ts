@@ -895,7 +895,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
-    robots: 'noindex,follow'
+    robots: 'index, follow'
   },
   '/privacy': {
     title: 'Privacy Policy | CareerPilot',
@@ -904,10 +904,10 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
-    robots: 'noindex,follow'
+    robots: 'noindex, follow'
   },
 
-  // TERMS OF SERVICE — noindex: legal page, no ranking value
+  // TERMS OF SERVICE — indexable legal trust page
   '/terms': {
     title: 'Terms of Service | CareerPilot',
     description: 'Read the terms of service for using CareerPilot\'s career guidance, college finder, and educational tools.',
@@ -915,7 +915,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/terms`,
-    robots: 'noindex,follow'
+    robots: 'index, follow'
   },
 
   // FEEDBACK PAGE

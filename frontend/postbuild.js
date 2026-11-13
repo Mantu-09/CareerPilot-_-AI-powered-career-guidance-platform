@@ -2362,4 +2362,49 @@ function generateBuildInfo(outDir) {
   console.log(`  ✅ Generated: build/build-info.json (SHA: ${commitSha}, Ref: ${commitRef})`);
 }
 
-prerenderAll().then(() => generateBuildInfo(buildDir)).catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });
+function verifySitemapNoindex(outDir) {
+  console.log('\n🔍 Post-build SEO Guard: Verifying sitemap URLs have no noindex tags...');
+  const sitemapPath = path.join(outDir, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) {
+    console.warn('  ⚠️ sitemap.xml not found in build directory, skipping guard.');
+    return;
+  }
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const violations = [];
+
+  for (const fullUrl of locMatches) {
+    try {
+      const urlObj = new URL(fullUrl);
+      let routePath = urlObj.pathname;
+      if (routePath.endsWith('/') && routePath.length > 1) {
+        routePath = routePath.slice(0, -1);
+      }
+      const htmlFilePath = (routePath === '/' || routePath === '')
+        ? path.join(outDir, 'index.html')
+        : path.join(outDir, routePath.replace(/^\//, ''), 'index.html');
+
+      if (fs.existsSync(htmlFilePath)) {
+        const fileContent = fs.readFileSync(htmlFilePath, 'utf8');
+        const hasNoindexMeta = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex[^"']*["']/i.test(fileContent);
+        if (hasNoindexMeta) {
+          violations.push({ url: fullUrl, file: htmlFilePath });
+        }
+      }
+    } catch (e) {
+      // Ignore URL parsing errors for non-URL strings
+    }
+  }
+
+  if (violations.length > 0) {
+    console.error('❌ POSTBUILD GUARD FAILURE: The following sitemap URLs contain "noindex" in their prerendered HTML:');
+    violations.forEach(v => console.error(`   - ${v.url} (${v.file})`));
+    throw new Error(`Build failed: ${violations.length} sitemap URLs have noindex in prerendered HTML.`);
+  }
+  console.log(`  ✅ Post-build SEO Guard PASSED: ${locMatches.length} sitemap URLs checked, 0 contain noindex.\n`);
+}
+
+prerenderAll()
+  .then(() => verifySitemapNoindex(buildDir))
+  .then(() => generateBuildInfo(buildDir))
+  .catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });
