@@ -55,7 +55,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: BASE_URL,
+    canonicalUrl: `${BASE_URL}/`,
     onPage: {
       h1: 'AI-Powered Career Guidance for Indian Students',
       h2: [

@@ -2401,14 +2401,54 @@ function generateBuildInfo(outDir) {
   console.log(`  ✅ Generated: build/build-info.json (SHA: ${commitSha}, Ref: ${commitRef})`);
 }
 
-function verifySitemapNoindex(outDir) {
-  console.log('\n🔍 Post-build SEO Guard: Verifying sitemap URLs have no noindex tags...');
-  const sitemapPath = path.join(outDir, 'sitemap.xml');
+function verifySitemapHygiene(outDir) {
+  console.log('\n🔍 Post-build SEO Guard: Verifying sitemap hygiene (noindex, robots, canonical)...');
+  const sitemapPath = fs.existsSync(path.join(outDir, 'sitemap.xml'))
+    ? path.join(outDir, 'sitemap.xml')
+    : path.join(__dirname, 'public', 'sitemap.xml');
+  const robotsPath = fs.existsSync(path.join(outDir, 'robots.txt'))
+    ? path.join(outDir, 'robots.txt')
+    : path.join(__dirname, 'public', 'robots.txt');
+
   if (!fs.existsSync(sitemapPath)) {
-    console.warn('  ⚠️ sitemap.xml not found in build directory, skipping guard.');
+    console.warn('  ⚠️ sitemap.xml not found, skipping hygiene guard.');
     return;
   }
+
   const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const robotsTxt = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, 'utf8') : '';
+
+  // Parse robots.txt for Googlebot and *
+  const rules = [];
+  let currentAgent = null;
+  for (const line of robotsTxt.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (/^user-agent:/i.test(trimmed)) {
+      currentAgent = trimmed.split(':')[1].trim();
+    } else if (currentAgent === '*' || currentAgent === 'Googlebot') {
+      if (/^disallow:/i.test(trimmed)) {
+        const val = trimmed.split(':')[1].trim();
+        if (val) rules.push({ type: 'disallow', path: val });
+      } else if (/^allow:/i.test(trimmed)) {
+        const val = trimmed.split(':')[1].trim();
+        if (val) rules.push({ type: 'allow', path: val });
+      }
+    }
+  }
+
+  function isPathBlocked(routePath) {
+    const matching = [];
+    for (const r of rules) {
+      if (routePath.startsWith(r.path)) {
+        matching.push(r);
+      }
+    }
+    if (matching.length === 0) return false;
+    matching.sort((a, b) => b.path.length - a.path.length);
+    return matching[0].type === 'disallow';
+  }
+
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const violations = [];
 
@@ -2419,31 +2459,48 @@ function verifySitemapNoindex(outDir) {
       if (routePath.endsWith('/') && routePath.length > 1) {
         routePath = routePath.slice(0, -1);
       }
+
+      // Check robots.txt Disallow
+      if (isPathBlocked(routePath)) {
+        violations.push({ url: fullUrl, issue: 'Blocked by robots.txt Disallow rule' });
+      }
+
       const htmlFilePath = (routePath === '/' || routePath === '')
         ? path.join(outDir, 'index.html')
         : path.join(outDir, routePath.replace(/^\//, ''), 'index.html');
 
       if (fs.existsSync(htmlFilePath)) {
         const fileContent = fs.readFileSync(htmlFilePath, 'utf8');
+
+        // Check noindex
         const hasNoindexMeta = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex[^"']*["']/i.test(fileContent);
         if (hasNoindexMeta) {
-          violations.push({ url: fullUrl, file: htmlFilePath });
+          violations.push({ url: fullUrl, issue: `Contains 'noindex' in prerendered HTML (${htmlFilePath})` });
+        }
+
+        // Check canonical
+        const canonicalMatch = fileContent.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
+        if (canonicalMatch) {
+          const canonicalHref = canonicalMatch[1];
+          if (canonicalHref !== fullUrl) {
+            violations.push({ url: fullUrl, issue: `Canonical mismatch: HTML has '${canonicalHref}', sitemap has '${fullUrl}'` });
+          }
         }
       }
     } catch (e) {
-      // Ignore URL parsing errors for non-URL strings
+      violations.push({ url: fullUrl, issue: `URL parsing error: ${e.message}` });
     }
   }
 
   if (violations.length > 0) {
-    console.error('❌ POSTBUILD GUARD FAILURE: The following sitemap URLs contain "noindex" in their prerendered HTML:');
-    violations.forEach(v => console.error(`   - ${v.url} (${v.file})`));
-    throw new Error(`Build failed: ${violations.length} sitemap URLs have noindex in prerendered HTML.`);
+    console.error('❌ POSTBUILD GUARD FAILURE: Sitemap hygiene violations found:');
+    violations.forEach(v => console.error(`   - ${v.url}: ${v.issue}`));
+    throw new Error(`Build failed: ${violations.length} sitemap hygiene violations.`);
   }
-  console.log(`  ✅ Post-build SEO Guard PASSED: ${locMatches.length} sitemap URLs checked, 0 contain noindex.\n`);
+  console.log(`  ✅ Post-build SEO Guard PASSED: ${locMatches.length} sitemap URLs checked, 0 hygiene violations.\n`);
 }
 
 prerenderAll()
-  .then(() => verifySitemapNoindex(buildDir))
+  .then(() => verifySitemapHygiene(buildDir))
   .then(() => generateBuildInfo(buildDir))
   .catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });
