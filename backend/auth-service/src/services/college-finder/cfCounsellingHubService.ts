@@ -468,6 +468,58 @@ export const COUNSELLING_HUBS: Record<string, Omit<CounsellingHubData, 'events'>
       description: 'Predict DU North Campus, South Campus, and off-campus colleges by CUET score.',
     },
   },
+  'dasa-ciwg': {
+    slug: 'dasa-ciwg',
+    name: 'Direct Admission of Students Abroad (DASA & CIWG Scheme)',
+    shortName: 'DASA / CIWG',
+    governingAuthority: 'Ministry of Education & DASA Coordination Board',
+    examCodes: ['JEE-Main'],
+    stream: 'Engineering & Architecture',
+    officialPortalUrl: 'https://dasanit.org',
+    helpdeskEmail: 'dasa@dasanit.org',
+    helpdeskPhone: '+91-471-259-8122',
+    description: 'Centralised admission scheme for Foreign Nationals, Persons of Indian Origin (PIO), Overseas Citizens of India (OCI), and Non-Resident Indians (NRI) into undergraduate engineering and architecture programs at premier Indian institutions (NITs, IIITs, SPAs, and Centrally Funded Technical Institutions). Under CIWG, 5% of supernumerary seats are reserved for children of Indian workers in Gulf countries at subsidized Indian tuition fees.',
+    documentChecklist: [
+      {
+        documentName: 'Valid Passport & Visa Copy',
+        category: 'Mandatory for All',
+        requirementRule: 'Original valid passport of the candidate and parents proving citizenship/residence abroad.',
+        issuingAuthority: 'Competent Passport Authority of respective nation / MEA',
+      },
+      {
+        documentName: 'JEE (Main) Rank Card',
+        category: 'Mandatory for All',
+        requirementRule: 'Official NTA scorecard. Admissions under DASA/CIWG are strictly based on JEE Main CRL / Rank.',
+        issuingAuthority: 'National Testing Agency (NTA)',
+      },
+      {
+        documentName: 'Proof of 2 Years of Schooling Abroad (11th & 12th)',
+        category: 'Mandatory for All',
+        requirementRule: 'Marksheets / school bona fide certificate proving the candidate has completed Class 11 and 12 (or equivalent) abroad.',
+        issuingAuthority: 'Accredited International School / Association of Indian Universities (AIU)',
+        validityClause: 'Must be equivalent to 10+2 system with Mathematics, Physics, and one optional subject.',
+      },
+      {
+        documentName: 'Embassy Certificate / Work Permit (For CIWG Category Only)',
+        category: 'Quota / Domicile',
+        requirementRule: 'Parent working in a Gulf Country must submit an employment certificate verified by the Indian Embassy/Consulate in that country.',
+        issuingAuthority: 'Indian Embassy / Consulate in Gulf nation (UAE, Saudi Arabia, Oman, Qatar, Bahrain, Kuwait)',
+        validityClause: 'Certificate must confirm minimum 2 years continuous parent employment in the Gulf country.',
+      },
+      {
+        documentName: 'Proof of Parent NRI / OCI / PIO Status',
+        category: 'Quota / Domicile',
+        requirementRule: 'Valid OCI/PIO card or parent NRI status certificate issued by the Indian Mission abroad.',
+        issuingAuthority: 'Ministry of External Affairs / Indian Diplomatic Mission',
+      },
+    ],
+    predictorConfig: {
+      examCode: 'JEE-Main',
+      stream: 'Engineering',
+      defaultQuota: 'DASA/CIWG',
+      description: 'Predict NIT Trichy, NIT Surathkal, NIT Warangal, and IIIT seats under DASA & CIWG quotas by JEE Main rank.',
+    },
+  },
 };
 
 export class CfCounsellingHubService {

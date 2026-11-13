@@ -252,6 +252,108 @@ bodyContent: `
     }
   },
   {
+    path: '/colleges/counselling/dasa-ciwg',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    title: 'DASA & CIWG Scheme 2026 | NIT & IIIT Admission for NRIs & Foreign Students',
+    description: 'Comprehensive guide for DASA and CIWG admission scheme. Eligibility, documents, fee structure in USD/INR, and JEE Main cutoffs for NRIs, PIOs, OCIs and foreign nationals.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'DASA & CIWG Admission Guide: Supernumerary Seats for NRI & International Students',
+    bodyContent: `
+      <p>Direct Admission of Students Abroad (DASA) and Children of Indian Workers in Gulf (CIWG) centralized admission portal for NITs, IIITs, SPAs, and CFTIs. 15% supernumerary quota details, JEE Main CRL cutoffs, Indian Embassy certification requirements, and tuition fee breakdown.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "DASA and CIWG Scheme 2026: NIT & IIIT Admission Guide for NRIs",
+      "url": `${BASE_URL}/colleges/counselling/dasa-ciwg`
+    }
+  },
+  {
+    path: '/colleges/counselling/josaa',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    title: 'JoSAA Counselling 2026 | IIT, NIT, IIIT Seat Matrix, Rules & Cutoffs',
+    description: 'Joint Seat Allocation Authority (JoSAA) 2026 official guidance: business rules, opening and closing ranks across all rounds, document checklists, and seat acceptance guidelines.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'JoSAA Counselling Authority Guide & Business Rules',
+    bodyContent: `
+      <p>Centralised seat allocation for 125 premier Indian institutions (23 IITs, 32 NITs/IIEST, 26 IIITs, 44 GFTIs). Multi-year closing ranks, category reservation rules, and freeze/float/slide choice management.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "JoSAA 2026 Counselling Guide: IITs, NITs, IIITs Seat Matrix and Cutoffs",
+      "url": `${BASE_URL}/colleges/counselling/josaa`
+    }
+  },
+  {
+    path: '/colleges/counselling/neet',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    title: 'MCC NEET UG Counselling 2026 | AIQ & State Quota Medical Admissions',
+    description: 'Medical Counselling Committee (MCC) NEET UG 2026 complete admission overview: 15% All India Quota, 85% state quota rules, AIIMS/JIPMER seat matrix, and fee structures.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'MCC NEET UG Counselling: MBBS & BDS Admission Architecture',
+    bodyContent: `
+      <p>Centralised allocation for 15% AIQ MBBS/BDS seats, 100% Deemed/Central Universities, AIIMS, and JIPMER. Statutory document requirements and closing cutoff trends.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "NEET UG Counselling Guide: MBBS and BDS Seat Matrix",
+      "url": `${BASE_URL}/colleges/counselling/neet`
+    }
+  },
+  {
+    path: '/colleges/state/maharashtra',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    title: 'Top Colleges in Maharashtra 2026 | Rankings, Fees & Cutoffs',
+    description: 'Explore verified colleges and universities in Maharashtra. Compare official NIRF rankings, MHT-CET/JEE cutoffs, placement packages, and fee structures.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Colleges and Universities in Maharashtra',
+    bodyContent: `
+      <p>Explore engineering, medical, management, and arts institutions across Maharashtra including Mumbai, Pune, Nagpur, and Aurangabad. AISHE-verified directory with NIRF rankings and placement records.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Colleges in Maharashtra",
+      "url": `${BASE_URL}/colleges/state/maharashtra`
+    }
+  },
+  {
+    path: '/colleges/state/karnataka',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    title: 'Top Colleges in Karnataka 2026 | Rankings, Fees & Cutoffs',
+    description: 'Explore top colleges and universities in Karnataka. Compare official NIRF rankings, KCET/COMEDK cutoffs, median salaries, and fee structures in Bangalore and beyond.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Colleges and Universities in Karnataka',
+    bodyContent: `
+      <p>Explore premier engineering, medical, and management institutions in Bangalore, Mangalore, Mysore, and Belgaum with verified fee data and historical closing cutoffs.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Colleges in Karnataka",
+      "url": `${BASE_URL}/colleges/state/karnataka`
+    }
+  },
+  {
+    path: '/colleges/state/delhi',
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    title: 'Top Colleges in Delhi NCR 2026 | Rankings, Fees & Cutoffs',
+    description: 'Explore leading colleges and central universities in Delhi NCR. Compare NIRF rankings, CUET/JEE cutoffs, fees, and median CTC packages.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Colleges and Universities in Delhi NCR',
+    bodyContent: `
+      <p>Explore IIT Delhi, DTU, NSUT, DU North & South Campus colleges, IIIT Delhi, and premier institutions across the National Capital Region with verified statutory data.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Colleges in Delhi NCR",
+      "url": `${BASE_URL}/colleges/state/delhi`
+    }
+  },
+  {
     path: '/colleges/data-and-methods',
     noindex: !CF_INDEX_COLLEGES,
     robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
