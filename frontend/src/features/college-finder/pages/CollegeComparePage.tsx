@@ -31,12 +31,20 @@ export const CollegeComparePage: React.FC = () => {
   const { compareList } = useCompare();
 
   const slugsParam = searchParams.get('slugs') || searchParams.get('ids') || '';
+  const c1 = searchParams.get('c1');
+  const c2 = searchParams.get('c2');
+  const c3 = searchParams.get('c3');
+  const c4 = searchParams.get('c4');
+
   const [data, setData] = useState<CompareMatrixData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const fetchComparison = useCallback(async () => {
-    let slugsToFetch = slugsParam ? slugsParam.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    const queryParamSlugs = [c1, c2, c3, c4].filter(Boolean) as string[];
+    const commaSlugs = slugsParam ? slugsParam.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    let slugsToFetch = queryParamSlugs.length >= 2 ? queryParamSlugs : commaSlugs;
+
     if (slugsToFetch.length === 0 && compareList.length >= 2) {
       slugsToFetch = compareList.map((c) => c.slug);
     }
@@ -61,7 +69,7 @@ export const CollegeComparePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [slugsParam, compareList]);
+  }, [slugsParam, c1, c2, c3, c4, compareList]);
 
   useEffect(() => {
     fetchComparison();
@@ -73,15 +81,49 @@ export const CollegeComparePage: React.FC = () => {
     return '₹' + Number(val).toLocaleString('en-IN');
   };
 
+  const collegeNames = data?.colleges?.map((c) => c.name) || [];
+  const dynamicTitle = collegeNames.length >= 2
+    ? `${collegeNames.join(' vs ')} Comparison (NIRF, Fees, Placements & Cutoffs) | CareerPilot`
+    : 'Side-by-Side College Comparison & Verified Metrics | CareerPilot';
+
+  const dynamicDesc = collegeNames.length >= 2
+    ? `Compare ${collegeNames.join(' and ')} side-by-side with statutory-verified data: official NIRF ranking, B.Tech/MBBS fees, placement CTC packages, and cutoff closing ranks.`
+    : 'Compare 2 to 4 Indian universities and engineering/medical colleges side-by-side across official NIRF rankings, annual fees, and median salary packages.';
+
+  const canonicalUrl = collegeNames.length >= 2 && data?.colleges
+    ? `https://careerpilot.software/colleges/compare?c1=${data.colleges[0].slug}&c2=${data.colleges[1].slug}`
+    : 'https://careerpilot.software/colleges/compare';
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
       <Helmet>
-        <title>Side-by-Side College Comparison &amp; AI Verdict | CareerPilot</title>
-        <meta
-          name="description"
-          content="Compare 2 to 4 Indian universities and engineering/medical colleges side-by-side across official NIRF rankings, annual fees, and median salary packages."
-        />
-        <link rel="canonical" href="https://careerpilot.software/colleges/compare" />
+        <title>{dynamicTitle}</title>
+        <meta name="description" content={dynamicDesc} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content={dynamicTitle} />
+        <meta property="og:description" content={dynamicDesc} />
+        <meta property="og:url" content={canonicalUrl} />
+        {collegeNames.length >= 2 && (
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'ItemPage',
+              name: dynamicTitle,
+              description: dynamicDesc,
+              url: canonicalUrl,
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: data?.colleges.map((c, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  name: c.name,
+                  url: `https://careerpilot.software/colleges/${c.slug}`,
+                })),
+              },
+            })}
+          </script>
+        )}
       </Helmet>
 
       {/* Header */}

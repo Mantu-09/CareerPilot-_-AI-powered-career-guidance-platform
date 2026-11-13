@@ -735,6 +735,33 @@ export const CollegeDetailPage: React.FC = () => {
               <FileCheck2 className="w-5 h-5 text-purple-600" />
               Admission Cutoffs &amp; Closing Ranks
             </h2>
+
+            {/* Quick Predictor & Counselling Action Banner for Internal Link Equity & Conversions */}
+            <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 dark:from-slate-800 dark:via-indigo-950/40 dark:to-slate-800 border border-indigo-100 dark:border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-indigo-600" />
+                  Predict Your Admission Probability at {college.name}
+                </p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  Enter your entrance exam rank to calculate calibrated admission odds across Safe, Target &amp; Reach bands.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <Link
+                  to={`/colleges/predictor?collegeId=${college.id}&exam=${college.cutoffs?.[0]?.exam || 'JEE-Main'}`}
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors"
+                >
+                  Predict My Chance →
+                </Link>
+                <Link
+                  to="/colleges/counselling"
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 hover:bg-slate-50 transition-colors"
+                >
+                  Counselling Hubs
+                </Link>
+              </div>
+            </div>
             {college.cutoffs && college.cutoffs.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
