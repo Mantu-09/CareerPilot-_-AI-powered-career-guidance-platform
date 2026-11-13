@@ -426,6 +426,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-ai-chat.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/ai-chat`,
+    robots: 'index, follow',
     onPage: {
       h1: 'Ask the AI Career Guide Anything',
       h2: [
@@ -961,7 +962,6 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/home-tutors/my-profile',
     '/dashboard',
     '/study-planner',
-    '/ai-chat',
     '/assessment/take',
     '/assessment/results',
     '/rentmate/',

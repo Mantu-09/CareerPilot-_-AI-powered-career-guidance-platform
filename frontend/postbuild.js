@@ -652,6 +652,47 @@ bodyContent: `
         <li><strong>Central University Admissions:</strong> CUET-UG for central and participating universities.</li>
       </ul>`,
   },
+  {
+    path: '/ai-chat',
+    title: 'AI Career Guide for Indian Students | CareerPilot',
+    description: 'Ask CareerPilot AI career advisor your questions on stream selection, entrance exams, college cutoffs, syllabus planning, and career roadmaps.',
+    ogImage: `${BASE_URL}/og-image-ai-chat.png`,
+    h1: 'AI Career Guide for Indian Students',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>AI-Powered Educational &amp; Career Advisor</h2>
+        <p>CareerPilot's AI Career Guide provides instant, structured answers to academic, entrance exam, and higher education questions for Indian students. Navigating decisions after Class 10, choosing between engineering branches, evaluating medical college cutoffs, or planning campus placement preparation requires reliable, unbiased facts.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>What Students Can Explore</h2>
+        <ul>
+          <li><strong>Stream &amp; Course Selection:</strong> Objective comparisons between PCM, PCB, Commerce, and Humanities based on aptitude and emerging career opportunities.</li>
+          <li><strong>Entrance Exam Strategies:</strong> Key preparation timelines, official syllabus breakdowns, and revision methodologies for JEE Main, NEET-UG, CUET, GATE, CAT, and UPSC.</li>
+          <li><strong>College Cutoffs &amp; Seat Allocation:</strong> Insights into historical closing ranks across JoSAA, CSAB, MCC, and state counselling rounds.</li>
+          <li><strong>Career Roadmaps &amp; Placements:</strong> Skill roadmaps for technology, healthcare, finance, design, and public services with resume and internship guidance.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Unbiased Guidance Grounded in Official Regulatory Data</h2>
+        <p>Our advisor is trained on official statutory documentation from regulatory authorities including the National Testing Agency (NTA), NIRF rankings, AICTE seat matrices, and University Grants Commission (UGC) disclosures. All guidance is structured to empower students and parents with clarity.</p>
+      </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CareerPilot AI Career Guide",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": `${BASE_URL}/ai-chat`,
+      "description": "AI-powered educational and career advisor for Indian students.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+  },
 
 
 
@@ -1336,7 +1377,6 @@ const NOINDEX_ROUTES = [
   { path: '/profile/complete',           title: 'Complete Profile - CareerPilot' },
   { path: '/settings',                   title: 'Settings - CareerPilot' },
   { path: '/study-planner',              title: 'Study Planner - CareerPilot' },
-  { path: '/ai-chat',                    title: 'AI Career Guide - CareerPilot' },
   { path: '/assessment',                 title: 'Assessment - CareerPilot' },
   { path: '/assessment/take',            title: 'Take Assessment - CareerPilot' },
   { path: '/assessment/results',         title: 'Assessment Results - CareerPilot' },
