@@ -244,8 +244,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ],
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
-    robots: 'noindex, follow',
+    canonicalUrl: `${BASE_URL}/colleges/transparency`,
+    robots: 'index, follow',
     onPage: {
       h1: 'Institutional Neutrality Charter & Governance',
       h2: [
@@ -338,7 +338,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/advisor`,
-    robots: 'noindex, follow',
+    robots: 'index, follow',
     onPage: {
       h1: 'AI College Fit & Preference Matcher',
       h2: [
@@ -369,6 +369,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/verify`,
+    robots: 'index, follow',
     onPage: {
       h1: 'Institutional Verification & Correction Request Portal',
       h2: [
@@ -856,7 +857,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // HANDWRITTEN NOTES PAGE
   '/notes': {
-    robots: 'noindex, follow',
+    robots: 'index, follow',
     title: 'Free Handwritten Notes | JEE, NEET, CBSE, UPSC Study Material',
     description: 'Download free handwritten notes for JEE, NEET, CBSE, CUET, GATE, CAT, and UPSC. High-quality student notes shared by toppers.',
     keywords: [
@@ -926,7 +927,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     keywords: ['careerpilot feedback', 'review careerpilot', 'student reviews'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/feedback`
+    canonicalUrl: `${BASE_URL}/feedback`,
+    robots: 'index, follow'
   }
 };
 
