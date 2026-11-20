@@ -118,8 +118,8 @@ const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'CareerPilot | AI Career Guidance for Students',
-    description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
+    title: 'CareerPilot: AI Career Guidance for Indian Students',
+    description: 'AI career guidance for Indian students. Access college finder, JEE, NEET, UPSC, CAT & GATE papers, study roadmaps, and AI mock interviews on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
 bodyContent: `
@@ -143,18 +143,59 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>How CareerPilot Supports Your Academic Journey</h2>
-        <p>Career choices define a student's future. By uniting objective evaluation tools, official regulatory data, and actionable preparation checklists, CareerPilot equips students and parents with clarity to make confident educational decisions.</p>
+        <p>CareerChoices define a student's future. By uniting objective evaluation tools, official regulatory data, and actionable preparation checklists, CareerPilot equips students and parents with clarity to make confident educational decisions.</p>
       </section>`,
 
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "CareerPilot",
-      "url": BASE_URL,
-      "description": "AI-powered career guidance platform for Indian students",
-      "areaServed": "IN",
-      "sameAs": ["https://www.linkedin.com/in/mantu-kumar2004/", "https://www.instagram.com/careerpilot_in"]
-    }
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${BASE_URL}/#website`,
+        "name": "CareerPilot",
+        "alternateName": ["Career Pilot", "CareerPilot AI"],
+        "url": BASE_URL,
+        "description": "AI-powered career guidance and admissions platform for Indian students"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": `${BASE_URL}/#organization`,
+        "name": "CareerPilot",
+        "alternateName": ["Career Pilot", "CareerPilot AI"],
+        "url": BASE_URL,
+        "logo": `${BASE_URL}/logo512.png`,
+        "description": "AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.",
+        "founder": {
+          "@type": "Person",
+          "name": "Mantu Kumar",
+          "url": "https://www.linkedin.com/in/mantu-kumar2004/"
+        },
+        "areaServed": "IN",
+        "sameAs": [
+          "https://www.linkedin.com/in/mantu-kumar2004/",
+          "https://www.instagram.com/careerpilot_in"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Customer Service",
+          "email": SITE_CONFIG.emails.primary,
+          "areaServed": "IN",
+          "availableLanguage": "en"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "CareerPilot",
+        "url": BASE_URL,
+        "description": "AI-powered career guidance platform for Indian students",
+        "areaServed": "IN",
+        "sameAs": [
+          "https://www.linkedin.com/in/mantu-kumar2004/",
+          "https://www.instagram.com/careerpilot_in"
+        ]
+      }
+    ]
   },
   {
     path: '/colleges',
@@ -1623,6 +1664,7 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   }
 
   // Inject page-specific JSON-LD schema into <head> (public pages only)
+  out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
   if (!effectiveNoindex && route.schema) {
     const schemas = Array.isArray(route.schema) ? route.schema : [route.schema];
     const schemaTags = schemas

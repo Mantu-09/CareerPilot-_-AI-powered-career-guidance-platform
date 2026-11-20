@@ -14,11 +14,17 @@ export function getOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     'name': SITE_CONFIG.brandName,
+    'alternateName': ['Career Pilot', 'CareerPilot AI'],
     'legalName': SITE_CONFIG.entityName,
     'url': SITE_CONFIG.baseUrl,
-    'logo': `${SITE_CONFIG.baseUrl}/logo-square.png`,
+    'logo': `${SITE_CONFIG.baseUrl}/logo512.png`,
     'description': 'AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.',
     'foundingDate': '2023',
+    'founder': {
+      '@type': 'Person',
+      'name': 'Mantu Kumar',
+      'url': 'https://www.linkedin.com/in/mantu-kumar2004/'
+    },
     'areaServed': 'IN',
     'address': {
       '@type': 'PostalAddress',
@@ -51,6 +57,7 @@ export function getWebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     'name': 'CareerPilot',
+    'alternateName': ['Career Pilot', 'CareerPilot AI'],
     'url': 'https://careerpilot.software',
     'description': 'AI-powered career guidance platform for Indian students'
   };

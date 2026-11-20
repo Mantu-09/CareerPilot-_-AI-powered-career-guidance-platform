@@ -40,8 +40,8 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // HOME PAGE
   '/': {
-    title: 'CareerPilot | AI Career Guidance for Students',
-    description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
+    title: 'CareerPilot: AI Career Guidance for Indian Students',
+    description: 'AI career guidance for Indian students. Access college finder, JEE, NEET, UPSC, CAT & GATE papers, study roadmaps, and AI mock interviews on CareerPilot.',
     keywords: [
       'career guidance for students',
       'career counseling india',
