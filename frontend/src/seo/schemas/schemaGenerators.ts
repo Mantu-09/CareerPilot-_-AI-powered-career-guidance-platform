@@ -18,7 +18,7 @@ export function getOrganizationSchema() {
     'legalName': SITE_CONFIG.entityName,
     'url': SITE_CONFIG.baseUrl,
     'logo': `${SITE_CONFIG.baseUrl}/logo512.png`,
-    'description': 'AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.',
+    'description': 'AI-powered career guidance platform for Indian students. Explore colleges, prepare for exams with solved papers, access AI guidance, and plan your career.',
     'foundingDate': '2023',
     'founder': {
       '@type': 'Person',

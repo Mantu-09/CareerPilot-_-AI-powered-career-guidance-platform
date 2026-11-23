@@ -119,10 +119,10 @@ const PUBLIC_ROUTES = [
   {
     path: '/',
     title: 'CareerPilot: AI Career Guidance for Indian Students',
-    description: 'AI career guidance for Indian students. Access college finder, JEE, NEET, UPSC, CAT & GATE papers, study roadmaps, and AI mock interviews on CareerPilot.',
+    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET solved papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
-bodyContent: `
+    bodyContent: `
       <section style="margin-bottom:28px">
         <h2>AI-Powered Career Guidance for Indian Students</h2>
         <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement. Explore tailored guidance, practice resources, and structured educational tools.</p>
@@ -134,7 +134,7 @@ bodyContent: `
           <li><strong>Psychometric Career Assessment:</strong> Discover your natural aptitudes, interests, and matching career streams with self-paced diagnostic evaluations.</li>
           <li><strong>AI Career Guide:</strong> On-demand intelligent career companion answering questions regarding academic streams, higher education options, and entrance examinations.</li>
           <li><strong>Structured Career Guides:</strong> In-depth, practical articles covering stream selection, college evaluation, resume writing, and placement preparation.</li>
-          <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, CUET, GATE, CAT, and UPSC exams.</li>
+          <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, and board exams.</li>
           <li><strong>Smart Study Planner:</strong> Generate customized study timetables, track syllabus milestones, and optimize daily revision habits.</li>
           <li><strong>Student Accommodation (FindPG):</strong> Search student hostels and paying guest accommodations near major universities with direct inquiries.</li>
           <li><strong>Internship &amp; Job Board:</strong> Curated entry-level jobs, summer internships, and fresher opportunities across engineering, commerce, and creative industries.</li>
@@ -164,7 +164,7 @@ bodyContent: `
         "alternateName": ["Career Pilot", "CareerPilot AI"],
         "url": BASE_URL,
         "logo": `${BASE_URL}/logo512.png`,
-        "description": "AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.",
+        "description": "AI-powered career guidance platform for Indian students. Explore colleges, prepare for exams with solved papers, access AI guidance, and plan your career.",
         "founder": {
           "@type": "Person",
           "name": "Mantu Kumar",
@@ -182,18 +182,6 @@ bodyContent: `
           "areaServed": "IN",
           "availableLanguage": "en"
         }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "CareerPilot",
-        "url": BASE_URL,
-        "description": "AI-powered career guidance platform for Indian students",
-        "areaServed": "IN",
-        "sameAs": [
-          "https://www.linkedin.com/in/mantu-kumar2004/",
-          "https://www.instagram.com/careerpilot_in"
-        ]
       }
     ]
   },
@@ -1665,12 +1653,68 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
   // Inject page-specific JSON-LD schema into <head> (public pages only)
   out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
-  if (!effectiveNoindex && route.schema) {
-    const schemas = Array.isArray(route.schema) ? route.schema : [route.schema];
-    const schemaTags = schemas
-      .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
-      .join('\n');
-    out = out.replace('</head>', `${schemaTags}\n</head>`);
+  if (!effectiveNoindex) {
+    let schemas = [];
+    if (route.schema) {
+      schemas = Array.isArray(route.schema) ? [...route.schema] : [route.schema];
+    }
+    // Condition: Non-home public pages must have BreadcrumbList schema
+    if (route.path !== '/' && route.path !== '') {
+      const hasBreadcrumb = schemas.some(s => s && s['@type'] === 'BreadcrumbList');
+      if (!hasBreadcrumb) {
+        const segments = route.path.split('/').filter(Boolean);
+        const itemListElement = [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": `${BASE_URL}/`
+          }
+        ];
+        let currentPath = '';
+        for (let i = 0; i < segments.length; i++) {
+          currentPath += '/' + segments[i];
+          const isLast = (i === segments.length - 1);
+          let segName = segments[i].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          if (isLast && route.title) {
+            const cleanTitle = route.title.split('|')[0].split('-')[0].trim();
+            if (cleanTitle) segName = cleanTitle;
+          }
+          itemListElement.push({
+            "@type": "ListItem",
+            "position": i + 2,
+            "name": segName,
+            "item": `${BASE_URL}${currentPath}`
+          });
+        }
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": itemListElement
+        });
+      }
+    }
+    // Truthful Structured Data policy:
+    // Omit CollegeOrUniversity or EducationalOrganization markup when data is unpromoted/missing
+    if (!CF_INDEX_COLLEGES) {
+      schemas = schemas.filter(s => {
+        if (!s) return false;
+        const type = s['@type'];
+        if (Array.isArray(type)) {
+          return !type.includes('CollegeOrUniversity') && !type.includes('EducationalOrganization');
+        }
+        return type !== 'CollegeOrUniversity' && type !== 'EducationalOrganization';
+      });
+    }
+    // Strictly omit Event and JobPosting markup across the site
+    schemas = schemas.filter(s => s && s['@type'] !== 'Event' && s['@type'] !== 'JobPosting');
+
+    if (schemas.length > 0) {
+      const schemaTags = schemas
+        .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
+        .join('\n');
+      out = out.replace('</head>', `${schemaTags}\n</head>`);
+    }
   }
 
 
@@ -1850,7 +1894,7 @@ async function prerenderAll() {
           description: cDesc,
           noindex: !CF_INDEX_COLLEGES,
           robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
-          schema: cSchema,
+          schema: CF_INDEX_COLLEGES ? cSchema : undefined,
           h1: c.name,
           bodyContent: cBody
         };
@@ -1874,6 +1918,16 @@ async function prerenderAll() {
   const buildRobotsTxtPath = path.join(buildDir, 'robots.txt');
   const collegesSitemapDirective = `Sitemap: ${BASE_URL}/sitemap-colleges.xml`;
 
+  // Always copy fresh public/robots.txt and public/sitemap.xml into build directory
+  const publicRobotsTxtPath = path.join(__dirname, 'public', 'robots.txt');
+  if (fs.existsSync(publicRobotsTxtPath)) {
+    fs.copyFileSync(publicRobotsTxtPath, buildRobotsTxtPath);
+  }
+  const publicSitemapXmlPath = path.join(__dirname, 'public', 'sitemap.xml');
+  if (fs.existsSync(publicSitemapXmlPath)) {
+    fs.copyFileSync(publicSitemapXmlPath, buildSitemapXmlPath);
+  }
+
   if (!CF_INDEX_COLLEGES) {
     if (fs.existsSync(buildSitemapCollegesPath)) {
       fs.unlinkSync(buildSitemapCollegesPath);
@@ -1888,7 +1942,7 @@ async function prerenderAll() {
     if (fs.existsSync(buildSitemapXmlPath)) {
       let mainSitemap = fs.readFileSync(buildSitemapXmlPath, 'utf8');
       mainSitemap = mainSitemap.replace(/\s*<!-- College Finder Core Public Routes -->\s*/g, '\n');
-      mainSitemap = mainSitemap.replace(/\s*<url>\s*<loc>https:\/\/careerpilot\.software\/colleges(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, '');
+      mainSitemap = mainSitemap.replace(/\s*<url>\s*<loc>https:\/\/careerpilot\.software\/colleges(?!\/(?:transparency|advisor|verify)\b)(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, '');
       fs.writeFileSync(buildSitemapXmlPath, mainSitemap, 'utf8');
     }
     if (fs.existsSync(buildRobotsTxtPath)) {
