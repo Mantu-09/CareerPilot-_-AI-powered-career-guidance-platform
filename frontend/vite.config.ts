@@ -14,6 +14,7 @@ export default defineConfig(({ mode, isSsrBuild }): UserConfig => {
   Object.entries(env).forEach(([key, value]) => {
     processEnvDefines[`process.env.${key}`] = JSON.stringify(value);
   });
+  processEnvDefines['process.env.CF_INDEX_COLLEGES'] = JSON.stringify(process.env.CF_INDEX_COLLEGES || 'false');
   // Also expose PUBLIC_URL for serviceWorkerRegistration.ts
   processEnvDefines['process.env.PUBLIC_URL'] = JSON.stringify('');
   processEnvDefines['process.env.NODE_ENV'] = JSON.stringify(mode === 'production' ? 'production' : 'development');

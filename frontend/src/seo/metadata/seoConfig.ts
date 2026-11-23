@@ -17,6 +17,7 @@ import {
   getSoftwareApplicationSchema,
   getWebsiteSchema
 } from '../schemas/schemaGenerators';
+import { publishedCollege } from '../collegePublication.mjs';
 import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
 
@@ -1632,6 +1633,15 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     };
   }
 
+  if (!SEO_CONFIG[pathForLookup] && /^\/colleges\/[^/]+$/.test(pathForLookup)) {
+    const reviewed = publishedCollege(pathForLookup.split('/')[2], process.env.CF_INDEX_COLLEGES === 'true');
+    return {
+      title: reviewed?.name || 'College directory record | CareerPilot',
+      description: 'Find institutional facts, admissions resources and verification details in the CareerPilot college directory.',
+      keywords: ['college directory'], ogImage: DEFAULT_OG_IMAGE, ogType: 'website',
+      canonicalUrl: BASE_URL + pathForLookup, robots: reviewed ? 'index, follow' : 'noindex, follow'
+    };
+  }
   return SEO_CONFIG[pathForLookup] || {
     title: 'CareerPilot - AI Career Guidance Platform for Students',
     description: 'Get AI-powered career guidance, find colleges, prepare for exams, and plan your future with CareerPilot.',

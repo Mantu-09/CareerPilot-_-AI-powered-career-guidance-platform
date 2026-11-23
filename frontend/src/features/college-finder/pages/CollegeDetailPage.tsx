@@ -39,13 +39,13 @@ import { VerifiedVoicesSection } from '../components/VerifiedVoicesSection';
 import { ApplicationDeadlinesCard } from '../components/ApplicationDeadlinesCard';
 import { getCollegeOfficialLinks } from '../services/collegeFinderApi';
 import {
-  isCollegeIndexable,
   generateCollegeJsonLd,
   generateBreadcrumbJsonLd,
   generateTuitionCostJsonLd,
   slugifyState,
 } from '../utils/seoHelpers';
 import toast from 'react-hot-toast';
+import { publishedCollege } from '../../../seo/collegePublication.mjs';
 
 export const CollegeDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -196,11 +196,13 @@ export const CollegeDetailPage: React.FC = () => {
     );
   }
 
-  const completeness = college.dataCompletenessScore ?? (college as any).data_quality?.completeness_score ?? 0;
-  const isIndexable = isCollegeIndexable(completeness);
+  const reviewed = publishedCollege(college.slug, process.env.CF_INDEX_COLLEGES === 'true');
+  const isIndexable = Boolean(reviewed && reviewed.directoryId === college.aisheCode && reviewed.name === college.name);
   const canonicalUrl = `https://careerpilot.software/colleges/${college.slug}`;
-  const seoTitle = `${college.name} - Fees, Cutoffs, Placements & Ranking | CareerPilot`;
-  const seoDesc = `Explore historical admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${college.city ? `${college.city}, ` : ''}${college.state}. AISHE-listed institution.`;
+  const reference = college.aisheCode || college.slug;
+  const seoTitle = `${college.name} · ${reference} | CareerPilot`;
+  const location = [college.district || college.city, college.state].filter(Boolean).join(', ');
+  const seoDesc = `${college.name} in ${location}. Directory reference ${reference}. View institutional facts and data sources.`;
 
   const collegeJsonLd = generateCollegeJsonLd(college);
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
@@ -216,6 +218,7 @@ export const CollegeDetailPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
+      {isIndexable && reviewed && <p>{reviewed.admissionFact} <a href={reviewed.sourceUrl}>Official admissions source</a> · Verified {reviewed.verifiedOn}</p>}
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDesc} />

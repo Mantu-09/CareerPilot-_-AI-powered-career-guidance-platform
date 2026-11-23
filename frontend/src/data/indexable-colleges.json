@@ -11,7 +11,14 @@
       "arts_science"
     ],
     "cutoff_count": 196,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0220",
+      "district": "Bengaluru Urban",
+      "state": "karnataka",
+      "year_established": 1909,
+      "institution_category": "university"
+    }
   },
   {
     "id": "9ea56b43-9d4b-462c-8f52-4c841844bc5b",
@@ -25,7 +32,16 @@
       "engineering"
     ],
     "cutoff_count": 4873,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0456",
+      "district": "Chennai",
+      "state": "tamil nadu",
+      "year_established": 1959,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 1
+    }
   },
   {
     "id": "dacc08b2-fd92-4e39-aca8-7eb827604d38",
@@ -54,7 +70,16 @@
       "management"
     ],
     "cutoff_count": 5138,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0306",
+      "district": "Mumbai",
+      "state": "maharashtra",
+      "year_established": 1958,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "235d8e32-5786-4e4d-a3c6-fc3e63a759a3",
@@ -68,7 +93,16 @@
       "engineering"
     ],
     "cutoff_count": 6076,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0100",
+      "district": "South",
+      "state": "delhi",
+      "year_established": 1961,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "f642ef61-dfc2-46a6-b9f2-352af841075e",
@@ -82,7 +116,16 @@
       "engineering"
     ],
     "cutoff_count": 5588,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0560",
+      "district": "Haridwar",
+      "state": "uttarakhand",
+      "year_established": 1847,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 1
+    }
   },
   {
     "id": "e93fac56-c6e9-4ac7-a416-07194ab09489",
@@ -96,7 +139,16 @@
       "engineering"
     ],
     "cutoff_count": 7238,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0263",
+      "district": "Kozhikode",
+      "state": "kerala",
+      "year_established": 1961,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "ae191861-1a1a-481f-8f45-bfd380cec117",
@@ -110,7 +162,14 @@
       "law"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0238",
+      "district": "Bengaluru Urban",
+      "state": "karnataka",
+      "year_established": 1986,
+      "institution_category": "university"
+    }
   },
   {
     "id": "4691058c-a74f-431a-825b-01be5d2d12e9",
@@ -124,7 +183,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6377",
+      "district": "North",
+      "state": "delhi",
+      "year_established": 1899,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 1
+    }
   },
   {
     "id": "ff2a83f3-c661-4e6c-899d-ea29201ef877",
@@ -152,7 +220,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0104",
+      "district": "South",
+      "state": "delhi",
+      "year_established": 1985,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 1
+    }
   },
   {
     "id": "c8589984-892b-4b5e-9951-7dbc7dacac21",
@@ -166,7 +243,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0107",
+      "district": "South",
+      "state": "delhi",
+      "year_established": 1906,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 1
+    }
   },
   {
     "id": "2f4bd6fb-04ed-407d-80fe-028f3bcca00e",
@@ -180,7 +266,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0979",
+      "district": "Pune",
+      "state": "maharashtra",
+      "year_established": 2017,
+      "institution_category": "university"
+    }
   },
   {
     "id": "70527be7-59e9-487c-b377-f8618195e733",
@@ -195,7 +288,16 @@
       "arts_science"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0391",
+      "district": "Jhunjhunu",
+      "state": "rajasthan",
+      "year_established": 1964,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "d7e6e90d-52b5-4ae3-8f72-ea17d287454a",
@@ -209,7 +311,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0171",
+      "district": "Karnal",
+      "state": "haryana",
+      "year_established": 1955,
+      "institution_category": "university"
+    }
   },
   {
     "id": "4597233a-b430-4a47-a0f5-21bd501f10ad",
@@ -223,7 +332,16 @@
       "engineering"
     ],
     "cutoff_count": 8643,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0573",
+      "district": "Paschim Medinipur",
+      "state": "west bengal",
+      "year_established": 1951,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 3
+    }
   },
   {
     "id": "1b2e398d-d276-45fa-8fb7-25a8b82083cb",
@@ -238,7 +356,16 @@
       "arts_science"
     ],
     "cutoff_count": 13,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-28507",
+      "district": "Central",
+      "state": "delhi",
+      "year_established": 1983,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 3
+    }
   },
   {
     "id": "f209e4e0-13a6-4b76-a68a-7c28bb6743e1",
@@ -253,7 +380,16 @@
       "arts_science"
     ],
     "cutoff_count": 5994,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0584",
+      "district": "Howrah",
+      "state": "west bengal",
+      "year_established": 1856,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "3f5375f4-a6e9-4b5f-ba57-f4397900b362",
@@ -267,7 +403,16 @@
       "engineering"
     ],
     "cutoff_count": 4524,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0517",
+      "district": "Kanpur Nagar",
+      "state": "uttar pradesh",
+      "year_established": 1959,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "9bdc66b3-e1bf-43d0-9ae0-c20315243bb1",
@@ -281,7 +426,16 @@
       "engineering"
     ],
     "cutoff_count": 4321,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0013",
+      "district": "Medak",
+      "state": "telangana",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 6
+    }
   },
   {
     "id": "106b20a1-7c01-4aeb-a8d0-6459921c93f3",
@@ -296,7 +450,16 @@
       "arts_science"
     ],
     "cutoff_count": 10,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0096",
+      "district": "South",
+      "state": "delhi",
+      "year_established": 1956,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 1
+    }
   },
   {
     "id": "ce1df190-30b6-4ad8-bd23-cca7393416c2",
@@ -310,7 +473,14 @@
       "law"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0111",
+      "district": "South West",
+      "state": "delhi",
+      "year_established": 2008,
+      "institution_category": "university"
+    }
   },
   {
     "id": "21af3e65-9b1b-460d-bbf0-799ded10f0e4",
@@ -324,7 +494,16 @@
       "medical"
     ],
     "cutoff_count": 14,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0368",
+      "district": "Puducherry",
+      "state": "puducherry",
+      "year_established": 1823,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "0fdae838-b387-4c80-97d4-2fd6efca376b",
@@ -338,7 +517,14 @@
       "law"
     ],
     "cutoff_count": 3,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0134",
+      "district": "Gandhinagar",
+      "state": "gujarat",
+      "year_established": 2003,
+      "institution_category": "university"
+    }
   },
   {
     "id": "629a50c6-ce57-4ac9-a7a9-746378d79148",
@@ -352,7 +538,16 @@
       "other"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0120",
+      "district": "North",
+      "state": "delhi",
+      "year_established": 1922,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 5
+    }
   },
   {
     "id": "8a827850-d95e-45e1-b944-66a98d0d38d4",
@@ -366,7 +561,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6355",
+      "district": "North",
+      "state": "delhi",
+      "year_established": 1948,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "fa96f353-57c5-42b7-b4b5-f8df5197268b",
@@ -380,7 +584,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6425",
+      "district": "North",
+      "state": "delhi",
+      "year_established": 1948,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 3
+    }
   },
   {
     "id": "fa447a5a-3811-4ca5-bbab-e8886b9e9d4e",
@@ -394,7 +607,16 @@
       "medical"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-35006",
+      "district": "The Nilgiris",
+      "state": "tamil nadu",
+      "year_established": 1980,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "3f2f4631-da30-48ef-b406-970997e4a3c1",
@@ -408,7 +630,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6385",
+      "district": "North",
+      "state": "delhi",
+      "year_established": 1954,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "f4bd85ce-522b-48cb-8b19-8987a28deda2",
@@ -422,7 +653,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-22470",
+      "district": "North",
+      "state": "delhi",
+      "year_established": 1881,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 5
+    }
   },
   {
     "id": "2880036c-c429-4c13-ab99-aedb786d9ab6",
@@ -436,7 +676,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-43402",
+      "district": "North 24 Parganas",
+      "state": "west bengal",
+      "year_established": 1963,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 6
+    }
   },
   {
     "id": "056e56ef-56df-4908-8d3d-913a414f22ff",
@@ -450,7 +699,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0439",
+      "district": "Chennai",
+      "state": "tamil nadu",
+      "year_established": 1978,
+      "institution_category": "university"
+    }
   },
   {
     "id": "583e1f6c-d0fc-4766-be3f-c384d239165f",
@@ -464,7 +720,16 @@
       "management"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1014",
+      "district": "Bengaluru Urban",
+      "state": "karnataka",
+      "year_established": 1973,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "8b247977-0560-4aff-9cd3-9c1cdd15a63a",
@@ -478,7 +743,16 @@
       "arts_science"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0921",
+      "district": "Indore",
+      "state": "madhya pradesh",
+      "year_established": 2016,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 2
+    }
   },
   {
     "id": "a7fb61f3-d7f5-43bd-b651-baf50ac4afe5",
@@ -492,7 +766,16 @@
       "management"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1013",
+      "district": "Kozhikode",
+      "state": "kerala",
+      "year_established": 1996,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 3
+    }
   },
   {
     "id": "d6610af1-dfeb-44f5-9c39-730954e6d4cb",
@@ -506,7 +789,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0234",
+      "district": "Udupi",
+      "state": "karnataka",
+      "year_established": 1953,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 3
+    }
   },
   {
     "id": "8ee16fd1-ef0f-43bd-ab6a-2ad687503923",
@@ -520,7 +812,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0078",
+      "district": "Chandigarh",
+      "state": "chandigarh",
+      "year_established": 1882,
+      "institution_category": "university"
+    }
   },
   {
     "id": "7176c6d1-05f8-4dd6-8852-5ce3f80363c7",
@@ -534,7 +833,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0381",
+      "district": "Ludhiana",
+      "state": "punjab",
+      "year_established": 1962,
+      "institution_category": "university"
+    }
   },
   {
     "id": "0bcbed91-40a1-4258-9c4a-a621a575195e",
@@ -548,7 +854,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1048",
+      "district": "Palwal",
+      "state": "haryana",
+      "year_established": 2016,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 3
+    }
   },
   {
     "id": "87e3ce37-2d95-408a-a10d-a28875eb2c8f",
@@ -562,7 +877,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0006",
+      "district": "Visakhapatnam",
+      "state": "andhra pradesh",
+      "year_established": 1926,
+      "institution_category": "university"
+    }
   },
   {
     "id": "8219dfce-e250-4179-9758-51c701c4179f",
@@ -576,7 +898,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0500",
+      "district": "Varanasi",
+      "state": "uttar pradesh",
+      "year_established": 1916,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "c94804d3-4134-41b7-9d2a-5acf2c20ede8",
@@ -590,7 +921,16 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0301",
+      "district": "Pune",
+      "state": "maharashtra",
+      "year_established": 2003,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 4
+    }
   },
   {
     "id": "0a02f928-84e9-4095-8119-8dca07c563f0",
@@ -604,7 +944,16 @@
       "management"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1008",
+      "district": "Lucknow",
+      "state": "uttar pradesh",
+      "year_established": 1984,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 5
+    }
   },
   {
     "id": "2adfd3c9-d7f0-4bb9-9230-8a74acc442aa",
@@ -618,7 +967,14 @@
       "other"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0518",
+      "district": "Bareilly",
+      "state": "uttar pradesh",
+      "year_established": 1889,
+      "institution_category": "university"
+    }
   },
   {
     "id": "ff982441-3219-4e20-a4b7-e369f3fb32f6",
@@ -632,7 +988,16 @@
       "medical"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1118",
+      "district": "Hyderabad",
+      "state": "telangana",
+      "year_established": 2007,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 5
+    }
   },
   {
     "id": "3585f967-a8f3-4fa9-ac41-d79a5439690c",
@@ -647,7 +1012,16 @@
       "arts_science"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0538",
+      "district": "Lucknow",
+      "state": "uttar pradesh",
+      "year_established": 1983,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 5
+    }
   },
   {
     "id": "f790b877-d42f-4de2-b33f-572ff750ae6e",
@@ -662,7 +1036,16 @@
       "arts_science"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0253",
+      "district": "Ernakulam",
+      "state": "kerala",
+      "year_established": 1971,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 6
+    }
   },
   {
     "id": "82e2412f-809d-48a9-ae82-6a453b07d9da",
@@ -676,7 +1059,16 @@
       "management"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1283",
+      "district": "Mumbai",
+      "state": "maharashtra",
+      "year_established": 1963,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 6
+    }
   },
   {
     "id": "14d5f0bb-6299-4e6d-9216-7eb37fdb0dc1",
@@ -691,7 +1083,16 @@
       "management"
     ],
     "cutoff_count": 0,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0308",
+      "district": "Mumbai",
+      "state": "maharashtra",
+      "year_established": 1933,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 6
+    }
   },
   {
     "id": "90d21216-1dbb-479f-8f58-5a05fe548a30",
@@ -705,7 +1106,16 @@
       "engineering"
     ],
     "cutoff_count": 11234,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0357",
+      "district": "Sundaragada",
+      "state": "odisha",
+      "year_established": 1961,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 7
+    }
   },
   {
     "id": "bdcbc911-22e5-4637-a5b4-e099c10ba310",
@@ -719,7 +1129,16 @@
       "engineering"
     ],
     "cutoff_count": 3737,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0053",
+      "district": "Kamrup",
+      "state": "assam",
+      "year_established": 1994,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 8
+    }
   },
   {
     "id": "16fb7ab8-fb9e-4fa9-b024-ffc7b1339dae",
@@ -733,7 +1152,16 @@
       "other"
     ],
     "cutoff_count": 354,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0116",
+      "district": "Central",
+      "state": "delhi",
+      "year_established": 1955,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 8
+    }
   },
   {
     "id": "714ee5c0-7b66-44b1-a149-8e7f5b2c003c",
@@ -747,7 +1175,16 @@
       "engineering"
     ],
     "cutoff_count": 6700,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0467",
+      "district": "Tiruchirappalli",
+      "state": "tamil nadu",
+      "year_established": 1964,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 9
+    }
   },
   {
     "id": "5050098a-eee9-44eb-84a4-cf18e83e3db2",
@@ -761,7 +1198,16 @@
       "engineering"
     ],
     "cutoff_count": 6000,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0701",
+      "district": "Varanasi",
+      "state": "uttar pradesh",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 10
+    }
   },
   {
     "id": "dd81aa2a-a1fb-4c3b-8fce-cd566a25d411",
@@ -775,7 +1221,16 @@
       "engineering"
     ],
     "cutoff_count": 3196,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0184",
+      "district": "Mandi",
+      "state": "himachal pradesh",
+      "year_established": 2009,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 10
+    }
   },
   {
     "id": "cf215dbf-4e96-4f3c-9c6d-c17bcd5c8c78",
@@ -789,7 +1244,16 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-7242",
+      "district": "Udupi",
+      "state": "karnataka",
+      "year_established": 1953,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 10
+    }
   },
   {
     "id": "089c8cb3-3bcd-43c9-b154-8cdb3be8b41d",
@@ -803,7 +1267,16 @@
       "engineering"
     ],
     "cutoff_count": 6249,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0334",
+      "district": "Nagpur",
+      "state": "maharashtra",
+      "year_established": 1960,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 10
+    }
   },
   {
     "id": "5c2ae5eb-7c2d-4998-9b98-15b8d9705463",
@@ -817,7 +1290,16 @@
       "other"
     ],
     "cutoff_count": 312,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0626",
+      "district": "Bhopal",
+      "state": "madhya pradesh",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 11
+    }
   },
   {
     "id": "7899b029-ef45-4567-9954-42902b2f4296",
@@ -831,7 +1313,16 @@
       "engineering"
     ],
     "cutoff_count": 2539,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0273",
+      "district": "Indore",
+      "state": "madhya pradesh",
+      "year_established": 2009,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 12
+    }
   },
   {
     "id": "ebf81404-67d2-4354-85fb-6561acee90fd",
@@ -845,7 +1336,16 @@
       "engineering"
     ],
     "cutoff_count": 5857,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0410",
+      "district": "Jaipur",
+      "state": "rajasthan",
+      "year_established": 1963,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 12
+    }
   },
   {
     "id": "5a38345b-eed6-4d6c-b804-96bb6bf25447",
@@ -860,7 +1360,16 @@
       "management"
     ],
     "cutoff_count": 184,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1317",
+      "district": "Thanjavur",
+      "state": "tamil nadu",
+      "year_established": 2009,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 13
+    }
   },
   {
     "id": "4b2b032a-7425-42bd-8a22-4e0977c11e22",
@@ -874,7 +1383,16 @@
       "engineering"
     ],
     "cutoff_count": 7927,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0072",
+      "district": "Patna",
+      "state": "bihar",
+      "year_established": 2004,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 13
+    }
   },
   {
     "id": "7e14fac2-d3e6-491a-aa5e-907a9230cc77",
@@ -888,7 +1406,16 @@
       "engineering"
     ],
     "cutoff_count": 4636,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0205",
+      "district": "Dhanbad",
+      "state": "jharkhand",
+      "year_established": 1926,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 15
+    }
   },
   {
     "id": "ed830d7a-bcc8-4dea-8be6-61ad57f3c76b",
@@ -902,7 +1429,16 @@
       "engineering"
     ],
     "cutoff_count": 6692,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0284",
+      "district": "Bhopal",
+      "state": "madhya pradesh",
+      "year_established": 1960,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 17
+    }
   },
   {
     "id": "a4fd8ff4-2a8d-4134-803c-f00a38722d40",
@@ -916,7 +1452,16 @@
       "engineering"
     ],
     "cutoff_count": 6952,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0237",
+      "district": "Dakshina Kannada",
+      "state": "karnataka",
+      "year_established": 1960,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 17
+    }
   },
   {
     "id": "6eebff49-bbe7-43e1-ac4a-c15b9e545708",
@@ -930,7 +1475,16 @@
       "other"
     ],
     "cutoff_count": 324,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0042",
+      "district": "Ranga Reddy",
+      "state": "telangana",
+      "year_established": 1974,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 18
+    }
   },
   {
     "id": "502d5510-b8ad-4a94-8996-3eb136f3c960",
@@ -944,7 +1498,16 @@
       "engineering"
     ],
     "cutoff_count": 5431,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0064",
+      "district": "Patna",
+      "state": "bihar",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 19
+    }
   },
   {
     "id": "6fe54c2c-c3a6-40ff-abec-64d35e9c162f",
@@ -958,7 +1521,16 @@
       "other"
     ],
     "cutoff_count": 320,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0627",
+      "district": "Krishna",
+      "state": "andhra pradesh",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 19
+    }
   },
   {
     "id": "89c5d575-cd52-4d66-ab54-4e1400545434",
@@ -972,7 +1544,16 @@
       "engineering"
     ],
     "cutoff_count": 3878,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0202",
+      "district": "Ranchi",
+      "state": "jharkhand",
+      "year_established": 1955,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 22
+    }
   },
   {
     "id": "4f781f44-88ae-410b-b314-81e80e2deb1f",
@@ -987,7 +1568,16 @@
       "management"
     ],
     "cutoff_count": 167,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0989",
+      "district": "Sonipat",
+      "state": "haryana",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 22
+    }
   },
   {
     "id": "b8dbc7b6-f9cb-44ab-9e8d-07743a3f1118",
@@ -1001,7 +1591,16 @@
       "medical"
     ],
     "cutoff_count": 15,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-32922",
+      "district": "New Delhi",
+      "state": "delhi",
+      "year_established": 2002,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 22
+    }
   },
   {
     "id": "87a8ac7d-ff9a-4e61-8534-991a26f2e6f0",
@@ -1015,7 +1614,16 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16428",
+      "district": "Kolkata",
+      "state": "west bengal",
+      "year_established": 1957,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 23
+    }
   },
   {
     "id": "894e6711-d0b0-4ccd-8ef9-ab346406fd9e",
@@ -1029,7 +1637,14 @@
       "other"
     ],
     "cutoff_count": 1013,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0201",
+      "district": "Reasi",
+      "state": "jammu and kashmir",
+      "year_established": 1999,
+      "institution_category": "university"
+    }
   },
   {
     "id": "cf00048c-8107-4538-8931-20f72fd80c2f",
@@ -1043,7 +1658,16 @@
       "engineering"
     ],
     "cutoff_count": 2487,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0139",
+      "district": "Ahmedabad",
+      "state": "gujarat",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 25
+    }
   },
   {
     "id": "fccbd0a6-39dd-44b9-a9e2-b46d45e48005",
@@ -1057,7 +1681,16 @@
       "medical"
     ],
     "cutoff_count": 17,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6414",
+      "district": "Central",
+      "state": "delhi",
+      "year_established": 1958,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 26
+    }
   },
   {
     "id": "2f091428-e5e3-4dd7-a3ab-abea0f0e932a",
@@ -1071,7 +1704,16 @@
       "engineering"
     ],
     "cutoff_count": 2928,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0395",
+      "district": "Jodhpur",
+      "state": "rajasthan",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 27
+    }
   },
   {
     "id": "215c78c0-d909-41c3-98b4-c6ea5ba66e3b",
@@ -1085,7 +1727,16 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-75568",
+      "district": "Chengalpattu",
+      "state": "tamil nadu",
+      "year_established": 1989,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 27
+    }
   },
   {
     "id": "f22df86e-5f83-4b53-9a68-c785243c3ccd",
@@ -1099,7 +1750,16 @@
       "engineering"
     ],
     "cutoff_count": 7970,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0025",
+      "district": "Warangal",
+      "state": "telangana",
+      "year_established": 1959,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 28
+    }
   },
   {
     "id": "6ebc6345-4bf8-4e01-8d58-c706198d40ae",
@@ -1113,7 +1773,16 @@
       "engineering"
     ],
     "cutoff_count": 6710,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0189",
+      "district": "Hamirpur",
+      "state": "himachal pradesh",
+      "year_established": 1986,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 30
+    }
   },
   {
     "id": "8b8ad49a-6145-4a0d-a2c9-a6a015e87397",
@@ -1127,7 +1796,16 @@
       "engineering"
     ],
     "cutoff_count": 2716,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0378",
+      "district": "Rupnagar",
+      "state": "punjab",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 32
+    }
   },
   {
     "id": "2639d14c-4a99-4ce9-8b97-549995fd611e",
@@ -1141,7 +1819,16 @@
       "medical"
     ],
     "cutoff_count": 21,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-22461",
+      "district": "New Delhi",
+      "state": "delhi",
+      "year_established": 1916,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 32
+    }
   },
   {
     "id": "549b9dd0-28cd-413a-858f-430be2213415",
@@ -1155,7 +1842,16 @@
       "engineering"
     ],
     "cutoff_count": 7114,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0092",
+      "district": "Raipur",
+      "state": "chhattisgarh",
+      "year_established": 1956,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 35
+    }
   },
   {
     "id": "7a04562e-3472-4787-8fb8-152ce0be91c2",
@@ -1169,7 +1865,16 @@
       "engineering"
     ],
     "cutoff_count": 2870,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0355",
+      "district": "Khordha",
+      "state": "odisha",
+      "year_established": 2008,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 39
+    }
   },
   {
     "id": "fa91c2c4-8e48-4642-9176-433f248a2e1e",
@@ -1183,7 +1888,16 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16424",
+      "district": "Kolkata",
+      "state": "west bengal",
+      "year_established": 1835,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 41
+    }
   },
   {
     "id": "066d17be-c591-4966-aab7-c818c224563c",
@@ -1197,7 +1911,16 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47762",
+      "district": "Pondicherry",
+      "state": "puducherry",
+      "year_established": 2001,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 42
+    }
   },
   {
     "id": "29d220c3-17bd-4fcc-8dcb-c1e63d6b295f",
@@ -1211,7 +1934,16 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6051",
+      "district": "Ahmedabad",
+      "state": "gujarat",
+      "year_established": 1946,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 45
+    }
   },
   {
     "id": "be59d237-9d4c-4961-8f8c-38842f0b9aa9",
@@ -1225,7 +1957,16 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-24503",
+      "district": "Belagavi",
+      "state": "karnataka",
+      "year_established": 1963,
+      "institution_category": "college",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 46
+    }
   },
   {
     "id": "28fe45ca-7a5c-4010-8b28-897630ab8f3e",
@@ -1239,7 +1980,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30588",
+      "district": "Hyderabad",
+      "state": "telangana",
+      "year_established": 1846,
+      "institution_category": "college"
+    }
   },
   {
     "id": "9fecc492-7a2c-434c-a0e8-77af4f9140e1",
@@ -1253,7 +2001,16 @@
       "engineering"
     ],
     "cutoff_count": 6245,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0577",
+      "district": "Purba Bardhaman",
+      "state": "west bengal",
+      "year_established": 1960,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 49
+    }
   },
   {
     "id": "dc0482fa-977b-4133-a2ab-19c8e21b4c96",
@@ -1267,7 +2024,16 @@
       "engineering"
     ],
     "cutoff_count": 3963,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0055",
+      "district": "Cachar",
+      "state": "assam",
+      "year_established": 1967,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 50
+    }
   },
   {
     "id": "6eef66ef-bb8b-44e2-adcb-add0b1f8663c",
@@ -1281,7 +2047,16 @@
       "engineering"
     ],
     "cutoff_count": 7506,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0374",
+      "district": "Jalandhar",
+      "state": "punjab",
+      "year_established": 1987,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 55
+    }
   },
   {
     "id": "86554411-1e49-4dce-8548-2cfedfb8dadd",
@@ -1295,7 +2070,16 @@
       "engineering"
     ],
     "cutoff_count": 1973,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0906",
+      "district": "Jammu",
+      "state": "jammu and kashmir",
+      "year_established": 2016,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 56
+    }
   },
   {
     "id": "91273d58-3d46-4f24-8d5f-d6accc3b571f",
@@ -1309,7 +2093,16 @@
       "engineering"
     ],
     "cutoff_count": 1529,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0844",
+      "district": "Chittoor",
+      "state": "andhra pradesh",
+      "year_established": 2015,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 57
+    }
   },
   {
     "id": "e8c5df3b-2fef-41ab-803b-7a57e670bb4c",
@@ -1323,7 +2116,16 @@
       "engineering"
     ],
     "cutoff_count": 6052,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0530",
+      "district": "Prayagraj",
+      "state": "uttar pradesh",
+      "year_established": 1961,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 62
+    }
   },
   {
     "id": "9a88424e-3813-4dbe-a87d-1ea2fe78a7e6",
@@ -1337,7 +2139,16 @@
       "engineering"
     ],
     "cutoff_count": 1516,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0878",
+      "district": "Palakkad",
+      "state": "kerala",
+      "year_established": 2015,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 64
+    }
   },
   {
     "id": "01f31ea6-8773-4f8d-b75a-365b4a743f93",
@@ -1351,7 +2162,16 @@
       "engineering"
     ],
     "cutoff_count": 3547,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0622",
+      "district": "North West",
+      "state": "delhi",
+      "year_established": 2010,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 65
+    }
   },
   {
     "id": "c1ee30c3-96ea-4897-8334-35b9a608560b",
@@ -1365,7 +2185,16 @@
       "engineering"
     ],
     "cutoff_count": 6849,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0149",
+      "district": "Surat",
+      "state": "gujarat",
+      "year_established": 1961,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 66
+    }
   },
   {
     "id": "8c0ab8b6-1a71-4316-8b67-6aaac4e13dfe",
@@ -1379,7 +2208,16 @@
       "engineering"
     ],
     "cutoff_count": 1731,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0946",
+      "district": "Durg",
+      "state": "chhattisgarh",
+      "year_established": 2016,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 72
+    }
   },
   {
     "id": "153f04f7-9f95-4e0d-9ae4-781082fd41a9",
@@ -1393,7 +2231,16 @@
       "engineering"
     ],
     "cutoff_count": 4922,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0197",
+      "district": "Srinagar",
+      "state": "jammu and kashmir",
+      "year_established": 1960,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 73
+    }
   },
   {
     "id": "16c8e9d6-ec58-4854-91c9-05a42125daa0",
@@ -1407,7 +2254,16 @@
       "other"
     ],
     "cutoff_count": 1362,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0050",
+      "district": "Cachar",
+      "state": "assam",
+      "year_established": 1994,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 76
+    }
   },
   {
     "id": "9ec4f0fa-690b-493e-bf14-76950d621c13",
@@ -1421,7 +2277,16 @@
       "engineering"
     ],
     "cutoff_count": 2341,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0899",
+      "district": "Dharwad",
+      "state": "karnataka",
+      "year_established": 2016,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 77
+    }
   },
   {
     "id": "2b937725-3da8-451c-a999-956f237670df",
@@ -1435,7 +2300,14 @@
       "other"
     ],
     "cutoff_count": 704,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0345",
+      "district": "Aizawl",
+      "state": "mizoram",
+      "year_established": 2001,
+      "institution_category": "university"
+    }
   },
   {
     "id": "5e5a4c98-03db-4de7-bd37-ec71eba4bd53",
@@ -1449,7 +2321,16 @@
       "engineering"
     ],
     "cutoff_count": 4917,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0207",
+      "district": "Saraikela Kharsawan",
+      "state": "jharkhand",
+      "year_established": 1960,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 82
+    }
   },
   {
     "id": "0174da11-8bea-4dfc-9811-b706151132fe",
@@ -1463,7 +2344,16 @@
       "engineering"
     ],
     "cutoff_count": 1799,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0619",
+      "district": "East Khasi Hills",
+      "state": "meghalaya",
+      "year_established": 2010,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 83
+    }
   },
   {
     "id": "848df902-f11f-4bea-a1ad-bd66de2978b7",
@@ -1477,7 +2367,16 @@
       "engineering"
     ],
     "cutoff_count": 7856,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0172",
+      "district": "Kurukshetra",
+      "state": "haryana",
+      "year_established": 1963,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 85
+    }
   },
   {
     "id": "29c5fae8-0c1e-4d36-bec4-7ef097e527ab",
@@ -1492,7 +2391,16 @@
       "management"
     ],
     "cutoff_count": 1586,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0267",
+      "district": "Gwalior",
+      "state": "madhya pradesh",
+      "year_established": 1997,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 93
+    }
   },
   {
     "id": "4015d1e0-4926-437e-996a-2020950df2a1",
@@ -1506,7 +2414,16 @@
       "engineering"
     ],
     "cutoff_count": 2407,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0621",
+      "district": "Karaikal",
+      "state": "puducherry",
+      "year_established": 2010,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 99
+    }
   },
   {
     "id": "d7beca24-e31d-40e8-a759-444a37f846bd",
@@ -1520,7 +2437,16 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0523",
+      "district": "Lucknow",
+      "state": "uttar pradesh",
+      "year_established": 1905,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 7
+    }
   },
   {
     "id": "13a2a6e0-b2eb-43fc-b52a-b9c1c9436483",
@@ -1535,7 +2461,16 @@
       "arts_science"
     ],
     "cutoff_count": 10,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0691",
+      "district": "Dehradun",
+      "state": "uttarakhand",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 13
+    }
   },
   {
     "id": "28338613-5944-4294-8c9e-1289b6e0c431",
@@ -1550,7 +2485,16 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0688",
+      "district": "Khordha",
+      "state": "odisha",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 14
+    }
   },
   {
     "id": "74ae42d0-b14e-4d0a-b3be-ea6b524a61c5",
@@ -1564,7 +2508,16 @@
       "law"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0063",
+      "district": "Patna",
+      "state": "bihar",
+      "year_established": 2006,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 17
+    }
   },
   {
     "id": "c760c52f-844c-43ce-ac42-7c67795916bc",
@@ -1579,7 +2532,16 @@
       "arts_science"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0689",
+      "district": "Jodhpur",
+      "state": "rajasthan",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 19
+    }
   },
   {
     "id": "a43e9ced-cb48-4f80-af23-0ef86cf810a6",
@@ -1593,7 +2555,16 @@
       "law"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0511",
+      "district": "Lucknow",
+      "state": "uttar pradesh",
+      "year_established": 2005,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 21
+    }
   },
   {
     "id": "e872bbdb-ef78-4b7c-9755-53b6bf0e69a4",
@@ -1608,7 +2579,16 @@
       "arts_science"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0686",
+      "district": "Patna",
+      "state": "bihar",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 27
+    }
   },
   {
     "id": "efac24b3-a676-4764-be60-4fc354de57e3",
@@ -1623,7 +2603,16 @@
       "arts_science"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0690",
+      "district": "Raipur",
+      "state": "chhattisgarh",
+      "year_established": 2012,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 31
+    }
   },
   {
     "id": "0f72a74d-6406-4de4-91f9-7a8f370fc1e1",
@@ -1637,7 +2626,14 @@
       "other"
     ],
     "cutoff_count": 1303,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0085",
+      "district": "Bilaspur",
+      "state": "chhattisgarh",
+      "year_established": 1983,
+      "institution_category": "university"
+    }
   },
   {
     "id": "ed81966d-9cf0-48e8-a97c-2f12eb80f47a",
@@ -1651,7 +2647,16 @@
       "other"
     ],
     "cutoff_count": 1142,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0056",
+      "district": "Sonitpur",
+      "state": "assam",
+      "year_established": 1994,
+      "institution_category": "university",
+      "latest_nirf_year": 2025,
+      "latest_nirf_rank": 79
+    }
   },
   {
     "id": "9355e3c3-a1ca-4a31-8378-ca5888499add",
@@ -1665,7 +2670,14 @@
       "engineering"
     ],
     "cutoff_count": 1394,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-14559",
+      "district": "Malda",
+      "state": "west bengal",
+      "year_established": 2010,
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "45a5844c-38aa-4fa6-8bb9-9eeb41ce290f",
@@ -1679,7 +2691,14 @@
       "engineering"
     ],
     "cutoff_count": 176,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-46732",
+      "district": "Bhadohi",
+      "state": "uttar pradesh",
+      "year_established": 2001,
+      "institution_category": "college"
+    }
   },
   {
     "id": "4ea01f28-1eab-4b03-b39c-34f769ff39ad",
@@ -1693,7 +2712,14 @@
       "engineering"
     ],
     "cutoff_count": 135,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-56312",
+      "district": "Salem",
+      "state": "tamil nadu",
+      "year_established": 1960,
+      "institution_category": "college"
+    }
   },
   {
     "id": "9a566b6c-c4f1-4db1-8366-ccb7616755d6",
@@ -1707,7 +2733,14 @@
       "engineering"
     ],
     "cutoff_count": 153,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-14554",
+      "district": "Varanasi",
+      "state": "uttar pradesh",
+      "year_established": 1956,
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "676ccb3b-84cf-49b1-b689-0fdd6c46e79b",
@@ -1721,7 +2754,14 @@
       "engineering"
     ],
     "cutoff_count": 655,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63929",
+      "district": "Diu",
+      "state": "dadra and nagar haveli and daman and diu",
+      "year_established": 2020,
+      "institution_category": "college"
+    }
   },
   {
     "id": "60fc24d7-595d-4fde-9234-cda355a1eec6",
@@ -1735,7 +2775,14 @@
       "engineering"
     ],
     "cutoff_count": 142,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-49299",
+      "district": "Gorakhpur",
+      "state": "uttar pradesh",
+      "year_established": 1989,
+      "institution_category": "college"
+    }
   },
   {
     "id": "a3109304-d1a2-4c92-9f09-aae65c819567",
@@ -1749,7 +2796,14 @@
       "engineering"
     ],
     "cutoff_count": 34,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47426",
+      "district": "West Tripura",
+      "state": "tripura",
+      "year_established": 2009,
+      "institution_category": "college"
+    }
   },
   {
     "id": "dfeeb440-4273-46af-b0e2-fa5e0f807a46",
@@ -1763,7 +2817,14 @@
       "other"
     ],
     "cutoff_count": 252,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-34391",
+      "district": "Chhatrapati Sambhajinagar",
+      "state": "maharashtra",
+      "year_established": 1986,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8ec300db-1f40-456d-aa7b-f7a4efcebdda",
@@ -1777,7 +2838,14 @@
       "engineering"
     ],
     "cutoff_count": 27,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-9377",
+      "district": "Imphal East",
+      "state": "manipur",
+      "year_established": 1988,
+      "institution_category": "college"
+    }
   },
   {
     "id": "3dda524b-e851-4a0e-b2a0-6ebfdb722ce9",
@@ -1805,7 +2873,14 @@
       "engineering"
     ],
     "cutoff_count": 37,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-21430",
+      "district": "Srinagar",
+      "state": "jammu and kashmir",
+      "year_established": 1982,
+      "institution_category": "college"
+    }
   },
   {
     "id": "d744697e-35cb-41a5-853a-c38616e8fd81",
@@ -1820,7 +2895,14 @@
       "management"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-3131",
+      "district": "Aligarh",
+      "state": "uttar pradesh",
+      "year_established": 2010,
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "775bbc1e-ce8f-4bcf-9d12-e0d4d807430f",
@@ -1834,7 +2916,14 @@
       "arts_science"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-26318",
+      "district": "Bengaluru Urban",
+      "state": "karnataka",
+      "year_established": 2019,
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "3e98b3d8-0e36-472e-9dda-430570a12749",
@@ -1848,7 +2937,14 @@
       "engineering"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-8969",
+      "district": "Kolkata",
+      "state": "west bengal",
+      "year_established": 2002,
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "9cfcb332-efe4-4a3b-abbe-01fbc3371837",
@@ -1862,7 +2958,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-12888",
+      "district": "Kancheepuram",
+      "state": "tamil nadu",
+      "year_established": 1993,
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "07bf777f-0576-461a-98b5-c0a61253c585",
@@ -1876,7 +2979,14 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-10217",
+      "district": "Pondicherry",
+      "state": "puducherry",
+      "year_established": 1999,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1c3fd7d3-a2fe-4b9d-81b8-0f0ff019aaf2",
@@ -1890,7 +3000,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-9587",
+      "district": "West Tripura",
+      "state": "tripura",
+      "year_established": 2005,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8081c3ed-acb7-4068-b0f7-a3941b626872",
@@ -1904,7 +3021,14 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-75571",
+      "district": "Chengalpattu",
+      "state": "tamil nadu",
+      "year_established": 2020,
+      "institution_category": "college"
+    }
   },
   {
     "id": "7dde61ce-663e-4dcd-b498-8b36a7cd065c",
@@ -1918,7 +3042,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16386",
+      "district": "Bankura",
+      "state": "west bengal",
+      "year_established": 1956,
+      "institution_category": "college"
+    }
   },
   {
     "id": "28f41fa4-5d89-4af2-a4d2-a9b956b9d09d",
@@ -1932,7 +3063,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16374",
+      "district": "Purba Bardhaman",
+      "state": "west bengal",
+      "year_established": 1969,
+      "institution_category": "college"
+    }
   },
   {
     "id": "00d767c8-8687-497b-8ba6-12164ca450db",
@@ -1946,7 +3084,14 @@
       "engineering"
     ],
     "cutoff_count": 506,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1067",
+      "district": "Kokrajhar",
+      "state": "assam",
+      "year_established": 2006,
+      "institution_category": "university"
+    }
   },
   {
     "id": "7c139147-6e9c-4595-a4ce-ef8c2872e8be",
@@ -1961,7 +3106,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-58011",
+      "district": "Chamarajanagara",
+      "state": "karnataka",
+      "year_established": 2016,
+      "institution_category": "college"
+    }
   },
   {
     "id": "dc550a2b-b5e4-4b5f-bcbc-dc6bfb9e4211",
@@ -1976,7 +3128,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-33014",
+      "district": "Bilaspur",
+      "state": "chhattisgarh",
+      "year_established": 2001,
+      "institution_category": "college"
+    }
   },
   {
     "id": "9c5d28bc-6e09-49f0-83d8-e5bbab391079",
@@ -1990,7 +3149,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16391",
+      "district": "Kolkata",
+      "state": "west bengal",
+      "year_established": 1948,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8ee02d51-79d5-460b-a0b9-565ac065487b",
@@ -2004,7 +3170,14 @@
       "other"
     ],
     "cutoff_count": 469,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0158",
+      "district": "Mahendragarh",
+      "state": "haryana",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "2c8c2cdb-7106-4f02-a918-4bd25bb8e80f",
@@ -2018,7 +3191,14 @@
       "other"
     ],
     "cutoff_count": 675,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0631",
+      "district": "Samba",
+      "state": "jammu and kashmir",
+      "year_established": 2011,
+      "institution_category": "university"
+    }
   },
   {
     "id": "28149414-129e-42dd-8c0c-4b80f8c3a6c0",
@@ -2032,7 +3212,14 @@
       "other"
     ],
     "cutoff_count": 118,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0216",
+      "district": "Kalaburagi",
+      "state": "karnataka",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "9e34ef31-44db-412a-8463-e09dfefdbf69",
@@ -2046,7 +3233,14 @@
       "other"
     ],
     "cutoff_count": 55,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0372",
+      "district": "Bathinda",
+      "state": "punjab",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "df58c43a-1fdf-40c8-8bdd-2ad982c63a4f",
@@ -2060,7 +3254,14 @@
       "other"
     ],
     "cutoff_count": 458,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0392",
+      "district": "Ajmer",
+      "state": "rajasthan",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "640f7ec0-4ab3-4f84-ad9c-afdc80d7e1e0",
@@ -2074,7 +3275,14 @@
       "engineering"
     ],
     "cutoff_count": 449,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0083",
+      "district": "Durg",
+      "state": "chhattisgarh",
+      "year_established": 2005,
+      "institution_category": "university"
+    }
   },
   {
     "id": "d0622be3-9097-4def-81ef-ed509243f5f6",
@@ -2088,7 +3296,14 @@
       "medical"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-32925",
+      "district": "New Delhi",
+      "state": "delhi",
+      "year_established": 2008,
+      "institution_category": "college"
+    }
   },
   {
     "id": "a06cefd9-d040-44ab-84ef-9eb55a155500",
@@ -2103,7 +3318,14 @@
       "arts_science"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67558",
+      "district": "S.A.S Nagar",
+      "state": "punjab",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "718d5897-7717-4302-aab7-b38ecad34e49",
@@ -2117,7 +3339,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-55888",
+      "district": "North West",
+      "state": "delhi",
+      "year_established": 2016,
+      "institution_category": "college"
+    }
   },
   {
     "id": "71d61a3c-a4e1-4022-8448-8a34fa681122",
@@ -2131,7 +3360,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-61428",
+      "district": "South 24 Parganas",
+      "state": "west bengal",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "61c126c4-bc12-4e08-a645-df1861cb7685",
@@ -2145,7 +3381,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-60474",
+      "district": "Hamirpur",
+      "state": "himachal pradesh",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "7212fe86-adc4-426b-b197-d89fdbaadddf",
@@ -2159,7 +3402,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-13985",
+      "district": "Nanded",
+      "state": "maharashtra",
+      "year_established": 1988,
+      "institution_category": "college"
+    }
   },
   {
     "id": "739062b8-1c39-4d9f-894f-f839635d45df",
@@ -2173,7 +3423,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-14018",
+      "district": "Solapur",
+      "state": "maharashtra",
+      "year_established": 1963,
+      "institution_category": "college"
+    }
   },
   {
     "id": "f84df286-55f8-4218-8609-28bd94ef7803",
@@ -2187,7 +3444,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-61818",
+      "district": "Barpeta",
+      "state": "assam",
+      "year_established": 2011,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1cbf6c72-18fc-424a-91e6-268615ce01ab",
@@ -2201,7 +3465,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74953",
+      "district": "Nalanda",
+      "state": "bihar",
+      "year_established": 2022,
+      "institution_category": "college"
+    }
   },
   {
     "id": "fffd2f81-ac46-44f0-87ee-09988fd596df",
@@ -2215,7 +3486,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47085",
+      "district": "Jaipur",
+      "state": "rajasthan",
+      "year_established": 1983,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c2b4d80b-25c1-49cb-bb5f-7dc778742d04",
@@ -2229,7 +3507,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-45577",
+      "district": "Dharmapuri",
+      "state": "tamil nadu",
+      "year_established": 2008,
+      "institution_category": "college"
+    }
   },
   {
     "id": "37864eca-b57f-4f9f-af19-0f0b66f656a8",
@@ -2243,7 +3528,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62603",
+      "district": "Nalgonda",
+      "state": "telangana",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "442ab0a7-f795-4226-802d-c81f7788c507",
@@ -2257,7 +3549,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73154",
+      "district": "Bhadradri Kothagudem",
+      "state": "telangana",
+      "year_established": 2022,
+      "institution_category": "college"
+    }
   },
   {
     "id": "83dc71d4-6693-43fe-9bf0-de7afd0755b0",
@@ -2271,7 +3570,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63275",
+      "district": "Suryapet",
+      "state": "telangana",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "237dafbc-1f1a-438d-9fe0-fbdf1447cafe",
@@ -2285,7 +3591,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73307",
+      "district": "Seoni",
+      "state": "madhya pradesh",
+      "year_established": 2023,
+      "institution_category": "college"
+    }
   },
   {
     "id": "b6442157-d6a6-4274-8657-47d0e8792954",
@@ -2299,7 +3612,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73659",
+      "district": "Amravati",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "b02dc762-687a-49a3-8236-d945e3b706b7",
@@ -2313,7 +3633,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66821",
+      "district": "Ariyalur",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "05daab07-fb7e-40c4-a7e4-f33f619a5321",
@@ -2327,7 +3654,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62953",
+      "district": "Baramulla",
+      "state": "jammu and kashmir",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "0c308e44-238a-46c1-a4b3-a775dddad4c5",
@@ -2341,7 +3675,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74107",
+      "district": "Baran",
+      "state": "rajasthan",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "7a1f1856-08fe-42d4-ad97-3b00e1054172",
@@ -2355,7 +3696,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73837",
+      "district": "Buldhana",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e51827ab-f2ec-4344-9d8b-ac5127446c3a",
@@ -2369,7 +3717,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66809",
+      "district": "Dindigul",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "6f283c5d-d4e7-41fb-9574-fc78ae88d6e5",
@@ -2383,7 +3738,14 @@
       "medical"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71959",
+      "district": "Eluru",
+      "state": "andhra pradesh",
+      "year_established": 2023,
+      "institution_category": "college"
+    }
   },
   {
     "id": "a5a40dbf-1cf8-4d9c-b387-d59001641064",
@@ -2397,7 +3759,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74093",
+      "district": "Gadchiroli",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "664fbdbc-412f-4864-ba9c-76b59cf2949f",
@@ -2411,7 +3780,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74908",
+      "district": "Haridwar",
+      "state": "uttarakhand",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "6d05b7c3-3c8f-46bc-96ca-bce4565aaa3c",
@@ -2425,7 +3801,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66803",
+      "district": "Kallakurichi",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "4f3710d7-9b44-40b0-a86f-509cecf8077a",
@@ -2439,7 +3822,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73125",
+      "district": "Karimnagar",
+      "state": "telangana",
+      "year_established": 2023,
+      "institution_category": "college"
+    }
   },
   {
     "id": "5b4280d9-43c7-48bb-9036-d5de14b230d4",
@@ -2453,7 +3843,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63351",
+      "district": "Karur",
+      "state": "tamil nadu",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "f67aaf61-d8d1-4352-aa59-a5eb37b77a44",
@@ -2467,7 +3864,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66807",
+      "district": "Krishnagiri",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "23d70d1d-db24-40ad-b18a-7f8b3e8b1344",
@@ -2481,7 +3885,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71944",
+      "district": "Mahabubabad",
+      "state": "telangana",
+      "year_established": 2022,
+      "institution_category": "college"
+    }
   },
   {
     "id": "18ff0ca8-1e86-40b2-98d1-0989633b2c97",
@@ -2495,7 +3906,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-72476",
+      "district": "Nagarkurnool",
+      "state": "telangana",
+      "year_established": 2022,
+      "institution_category": "college"
+    }
   },
   {
     "id": "73741605-f927-43ae-8ff5-91774d47f33f",
@@ -2509,7 +3927,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74298",
+      "district": "Nagaur",
+      "state": "rajasthan",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "0dff40a7-c507-4c8a-99d9-f16473a17267",
@@ -2523,7 +3948,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66827",
+      "district": "Namakkal",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "861ef99d-3656-49ef-9f0d-640640a37c42",
@@ -2537,7 +3969,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66894",
+      "district": "Nandurbar",
+      "state": "maharashtra",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "b28b5a0a-fcbd-48ea-8c75-ba4187842afb",
@@ -2551,7 +3990,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73667",
+      "district": "Nashik",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8abd1ade-041d-4069-94cc-8145fac09755",
@@ -2565,7 +4011,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66817",
+      "district": "Ramanathapuram",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "6f28c516-e5da-417d-81c5-40eb9b029d94",
@@ -2579,7 +4032,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73980",
+      "district": "Sawai Madhopur",
+      "state": "rajasthan",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "23aebec6-2e67-4f82-afb5-cbc36c40ade7",
@@ -2593,7 +4053,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62608",
+      "district": "Shahdol",
+      "state": "madhya pradesh",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "04979120-88b6-48ae-8951-bcb1448037e1",
@@ -2607,7 +4074,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74101",
+      "district": "Sindhudurg",
+      "state": "maharashtra",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8bec4859-a8a0-4fa0-b29f-1e2c59496118",
@@ -2621,7 +4095,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67208",
+      "district": "Thiruvallur",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "992b42e2-953c-44bd-a641-7c426cc8f16f",
@@ -2635,7 +4116,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66806",
+      "district": "Tiruppur",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "47ce187e-c616-45d7-9e3d-2f01a1499416",
@@ -2649,7 +4137,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67715",
+      "district": "Virudhunagar",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1b6e271a-6363-4112-a494-362b6299e65f",
@@ -2663,7 +4158,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74545",
+      "district": "Vizianagaram",
+      "state": "andhra pradesh",
+      "year_established": 2023,
+      "institution_category": "college"
+    }
   },
   {
     "id": "afd46b38-ab77-4f6f-86ba-310b1cdba4fb",
@@ -2677,7 +4179,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74054",
+      "district": "Banswara",
+      "state": "rajasthan",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e45f51b0-9aaf-4b2a-9178-53639190eb04",
@@ -2691,7 +4200,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-52455",
+      "district": "Chandrapur",
+      "state": "maharashtra",
+      "year_established": 2015,
+      "institution_category": "college"
+    }
   },
   {
     "id": "226488bd-5bc0-4a9f-9c87-671aa51c1e82",
@@ -2705,7 +4221,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-49794",
+      "district": "Ernakulam",
+      "state": "kerala",
+      "year_established": 2000,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1f6b7cbb-ec23-4903-a39f-c8149db9c140",
@@ -2719,7 +4242,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62661",
+      "district": "Jalgaon",
+      "state": "maharashtra",
+      "year_established": 2017,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1d8e5311-f222-43f3-ad7f-f5fae6ede98c",
@@ -2733,7 +4263,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73941",
+      "district": "Jalna",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "0491aac8-4337-4ba8-8e6f-972e100a075b",
@@ -2747,7 +4284,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74513",
+      "district": "Jhunjhunu",
+      "state": "rajasthan",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "318c7fab-2728-454a-a78f-2d66c958713c",
@@ -2761,7 +4305,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68041",
+      "district": "Nagapattinam",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "82e3866d-6901-4471-8d3c-9b30515e5294",
@@ -2775,7 +4326,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-72521",
+      "district": "Nandyal",
+      "state": "andhra pradesh",
+      "year_established": 2023,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8c0efd0e-c3da-4ca0-a314-2efff1d11e0c",
@@ -2789,7 +4347,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-60243",
+      "district": "Siddipet",
+      "state": "telangana",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "ffee1e23-5c03-4af9-9842-0b532c3fbf94",
@@ -2803,7 +4368,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69038",
+      "district": "The Nilgiris",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "ea762a95-34f7-45ac-abec-608e4b3c0efa",
@@ -2817,7 +4389,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-43299",
+      "district": "Thrissur",
+      "state": "kerala",
+      "year_established": 2000,
+      "institution_category": "college"
+    }
   },
   {
     "id": "36387a2e-71f4-4b65-9722-c1fd088eabff",
@@ -2831,7 +4410,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73812",
+      "district": "Washim",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "0e79eac2-bc1d-4ac6-842e-8149804b340a",
@@ -2845,7 +4431,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73838",
+      "district": "Hingoli",
+      "state": "maharashtra",
+      "year_established": 2024,
+      "institution_category": "college"
+    }
   },
   {
     "id": "899da8f2-c04e-49a3-bdc2-eb12089c795c",
@@ -2859,7 +4452,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74551",
+      "district": "Krishna",
+      "state": "andhra pradesh",
+      "year_established": 2022,
+      "institution_category": "college"
+    }
   },
   {
     "id": "3cad882e-d4f4-4a8c-ab21-b6c29ee26c77",
@@ -2873,7 +4473,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-64875",
+      "district": "Doda",
+      "state": "jammu and kashmir",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "4aa99162-7626-4cd3-871b-a2b504827756",
@@ -2887,7 +4494,14 @@
       "medical"
     ],
     "cutoff_count": 4,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-51777",
+      "district": "Alappuzha",
+      "state": "kerala",
+      "year_established": 2014,
+      "institution_category": "college"
+    }
   },
   {
     "id": "d3cf8e78-3833-45da-99a0-557381963658",
@@ -2901,7 +4515,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-54352",
+      "district": "Kota",
+      "state": "rajasthan",
+      "year_established": 1992,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e7158fe4-1724-434a-b70b-ddd14d18abe7",
@@ -2915,7 +4536,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-53973",
+      "district": "Nizamabad",
+      "state": "telangana",
+      "year_established": 2013,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c74316d9-2a78-4f60-a879-76494bba6e44",
@@ -2929,7 +4557,14 @@
       "other"
     ],
     "cutoff_count": 849,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0968",
+      "district": "Vadodara",
+      "state": "gujarat",
+      "year_established": 2018,
+      "institution_category": "university"
+    }
   },
   {
     "id": "1730ceeb-3370-4ed9-9581-f9cb86926438",
@@ -2943,7 +4578,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-17298",
+      "district": "Kamrup Metro",
+      "state": "assam",
+      "year_established": 1960,
+      "institution_category": "college"
+    }
   },
   {
     "id": "5b285d48-7608-43c8-88db-c224136528e1",
@@ -2957,7 +4599,14 @@
       "medical"
     ],
     "cutoff_count": 4,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30817",
+      "district": "North Goa",
+      "state": "goa",
+      "year_established": 1980,
+      "institution_category": "college"
+    }
   },
   {
     "id": "fb1bbec1-5954-470e-8de7-ac91d300914e",
@@ -2971,7 +4620,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62688",
+      "district": "Shivpuri",
+      "state": "madhya pradesh",
+      "year_established": 2017,
+      "institution_category": "college"
+    }
   },
   {
     "id": "dfb6c60d-83ba-42d8-b46c-b2133efb7de7",
@@ -2985,7 +4641,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30448",
+      "district": "Hyderabad",
+      "state": "telangana",
+      "year_established": 1959,
+      "institution_category": "college"
+    }
   },
   {
     "id": "ff46d3b0-7209-4d3a-94ff-4cc1b0b40e54",
@@ -2999,7 +4662,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-61797",
+      "district": "Bharatpur",
+      "state": "rajasthan",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e7264cbc-23e7-46b1-8732-51796ec41f67",
@@ -3013,7 +4683,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62133",
+      "district": "Pali",
+      "state": "rajasthan",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1ee8b31c-8f7d-4297-8a6f-2a3937268b36",
@@ -3027,7 +4704,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-7198",
+      "district": "Bhavnagar",
+      "state": "gujarat",
+      "year_established": 1995,
+      "institution_category": "college"
+    }
   },
   {
     "id": "a5fa2911-9e77-4069-a9ed-1759249bfd35",
@@ -3041,7 +4725,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-690",
+      "district": "Surat",
+      "state": "gujarat",
+      "year_established": 1964,
+      "institution_category": "college"
+    }
   },
   {
     "id": "575ccd08-a125-46f3-80f8-a254dabe7928",
@@ -3055,7 +4746,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62973",
+      "district": "Anantnag",
+      "state": "jammu and kashmir",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e8d277a3-07b9-411f-9b5f-01a8fe94ff0c",
@@ -3069,7 +4767,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-61650",
+      "district": "Barmer",
+      "state": "rajasthan",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e2539c9a-2991-4c86-b63e-d220a66812b4",
@@ -3083,7 +4788,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-55343",
+      "district": "Idukki",
+      "state": "kerala",
+      "year_established": 2014,
+      "institution_category": "college"
+    }
   },
   {
     "id": "fa049947-a328-48d1-a5b1-fd85ed3200a3",
@@ -3097,7 +4809,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63247",
+      "district": "Kathua",
+      "state": "jammu and kashmir",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "999bdc82-e302-42b0-b5f4-dc53e7796333",
@@ -3111,7 +4830,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-60231",
+      "district": "Mahabubnagar",
+      "state": "telangana",
+      "year_established": 2016,
+      "institution_category": "college"
+    }
   },
   {
     "id": "339fc089-b1d3-4814-bea6-966516eec1dd",
@@ -3125,7 +4851,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62125",
+      "district": "Pudukkottai",
+      "state": "tamil nadu",
+      "year_established": 2016,
+      "institution_category": "college"
+    }
   },
   {
     "id": "578efdb1-dca1-4c29-88d5-3f52e8b702ad",
@@ -3139,7 +4872,14 @@
       "medical"
     ],
     "cutoff_count": 11,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-58414",
+      "district": "Coimbatore",
+      "state": "tamil nadu",
+      "year_established": 2016,
+      "institution_category": "college"
+    }
   },
   {
     "id": "84d1d18d-d41f-4db7-b5a9-c6c1e9a12cb0",
@@ -3153,7 +4893,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62614",
+      "district": "Datia",
+      "state": "madhya pradesh",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "fde6ae70-ce3f-40c8-8a51-227d843afd63",
@@ -3167,7 +4914,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62121",
+      "district": "Rajouri",
+      "state": "jammu and kashmir",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "ac38095d-3ba0-4ef5-911a-a05b997680b4",
@@ -3181,7 +4935,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30699",
+      "district": "Y.S.R.",
+      "state": "andhra pradesh",
+      "year_established": 2008,
+      "institution_category": "college"
+    }
   },
   {
     "id": "e4539c3c-44e0-402a-8ab2-232417179637",
@@ -3195,7 +4956,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-22895",
+      "district": "Jammu",
+      "state": "jammu and kashmir",
+      "year_established": 1971,
+      "institution_category": "college"
+    }
   },
   {
     "id": "f59c0243-ec9f-4ab5-bb1a-1ace93123c53",
@@ -3209,7 +4977,14 @@
       "medical"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-21456",
+      "district": "Srinagar",
+      "state": "jammu and kashmir",
+      "year_established": 1964,
+      "institution_category": "college"
+    }
   },
   {
     "id": "9e87e828-3ce1-4cd4-916b-0d6efd255516",
@@ -3223,7 +4998,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30480",
+      "district": "Guntur",
+      "state": "andhra pradesh",
+      "year_established": 1946,
+      "institution_category": "college"
+    }
   },
   {
     "id": "52fde206-5187-4c8f-a858-a57064e3667b",
@@ -3237,7 +5019,14 @@
       "other"
     ],
     "cutoff_count": 665,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0556",
+      "district": "Haridwar",
+      "state": "uttarakhand",
+      "year_established": 1902,
+      "institution_category": "university"
+    }
   },
   {
     "id": "1b05e033-1dca-4ae2-8457-cf50323e6ccc",
@@ -3252,7 +5041,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-40164",
+      "district": "Hassan",
+      "state": "karnataka",
+      "year_established": 2006,
+      "institution_category": "college"
+    }
   },
   {
     "id": "271aef2f-65e3-47f5-942b-a186ac4a6eee",
@@ -3267,7 +5063,14 @@
       "arts_science"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47764",
+      "district": "Pondicherry",
+      "state": "puducherry",
+      "year_established": 2006,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c74250c5-40fc-4073-b0dd-06f9fb2c178b",
@@ -3282,7 +5085,14 @@
       "management"
     ],
     "cutoff_count": 627,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0765",
+      "district": "Ahmedabad",
+      "state": "gujarat",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "b884946f-1b0b-46c7-9a6e-963b4e2021a5",
@@ -3296,7 +5106,14 @@
       "engineering"
     ],
     "cutoff_count": 840,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1032",
+      "district": "Khordha",
+      "state": "odisha",
+      "year_established": 2007,
+      "institution_category": "university"
+    }
   },
   {
     "id": "a6f07d04-166d-4a8a-a66b-919b2f5ed13c",
@@ -3310,7 +5127,14 @@
       "engineering"
     ],
     "cutoff_count": 1215,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1193",
+      "district": "Bhopal",
+      "state": "madhya pradesh",
+      "year_established": 2017,
+      "institution_category": "university"
+    }
   },
   {
     "id": "e307d662-752c-428e-8985-bc0f1fba81f2",
@@ -3324,7 +5148,14 @@
       "engineering"
     ],
     "cutoff_count": 305,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1158",
+      "district": "West Tripura",
+      "state": "tripura",
+      "year_established": 2018,
+      "institution_category": "university"
+    }
   },
   {
     "id": "8aa51b39-f422-4e88-8c26-77c78e1da2cb",
@@ -3338,7 +5169,14 @@
       "engineering"
     ],
     "cutoff_count": 1100,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0953",
+      "district": "Bhagalpur",
+      "state": "bihar",
+      "year_established": 2017,
+      "institution_category": "university"
+    }
   },
   {
     "id": "3459a8c7-fe21-4037-b6a2-bcd48ed351a0",
@@ -3352,7 +5190,14 @@
       "engineering"
     ],
     "cutoff_count": 1719,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0863",
+      "district": "Kurnool",
+      "state": "andhra pradesh",
+      "year_established": 2015,
+      "institution_category": "university"
+    }
   },
   {
     "id": "5f7da1b4-bb35-423c-b1f1-d502eabd7cda",
@@ -3366,7 +5211,14 @@
       "engineering"
     ],
     "cutoff_count": 825,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1089",
+      "district": "Raichur",
+      "state": "karnataka",
+      "year_established": 2019,
+      "institution_category": "university"
+    }
   },
   {
     "id": "ed4e627c-2c9d-4b56-90d2-39b430d4ee11",
@@ -3380,7 +5232,14 @@
       "engineering"
     ],
     "cutoff_count": 967,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0954",
+      "district": "Surat",
+      "state": "gujarat",
+      "year_established": 2017,
+      "institution_category": "university"
+    }
   },
   {
     "id": "f14559d9-9b1e-44ca-9dff-fb1481511748",
@@ -3394,7 +5253,14 @@
       "engineering"
     ],
     "cutoff_count": 1442,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0516",
+      "district": "Prayagraj",
+      "state": "uttar pradesh",
+      "year_established": 1999,
+      "institution_category": "university"
+    }
   },
   {
     "id": "bb321579-06dd-44c3-927e-394de78e06e4",
@@ -3408,7 +5274,14 @@
       "engineering"
     ],
     "cutoff_count": 2729,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0455",
+      "district": "Chengalpattu",
+      "state": "tamil nadu",
+      "year_established": 2007,
+      "institution_category": "university"
+    }
   },
   {
     "id": "0bd68e6f-5a04-4bed-afdc-d7c5b0381da9",
@@ -3422,7 +5295,13 @@
       "engineering"
     ],
     "cutoff_count": 945,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "C-56451",
+      "district": "Dharwad",
+      "state": "karnataka",
+      "institution_category": "college"
+    }
   },
   {
     "id": "57be08a9-445b-4174-9688-8f6f24869b4c",
@@ -3436,7 +5315,14 @@
       "engineering"
     ],
     "cutoff_count": 762,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0795",
+      "district": "Kamrup Metro",
+      "state": "assam",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "efc16064-e485-4732-803a-69a8cc3fd25d",
@@ -3450,7 +5336,14 @@
       "engineering"
     ],
     "cutoff_count": 688,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0796",
+      "district": "Nadia",
+      "state": "west bengal",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "6d601e4d-8737-40b4-a7d3-c5791da05116",
@@ -3464,7 +5357,14 @@
       "engineering"
     ],
     "cutoff_count": 867,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0799",
+      "district": "Kota",
+      "state": "rajasthan",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "553969be-d56a-44c3-858b-9bcacfa59279",
@@ -3478,7 +5378,14 @@
       "engineering"
     ],
     "cutoff_count": 1434,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0802",
+      "district": "Kottayam",
+      "state": "kerala",
+      "year_established": 2015,
+      "institution_category": "university"
+    }
   },
   {
     "id": "accdffde-6718-44df-ba67-de87cdae9b92",
@@ -3492,7 +5399,14 @@
       "engineering"
     ],
     "cutoff_count": 1380,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0801",
+      "district": "Lucknow",
+      "state": "uttar pradesh",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "29bafc40-1540-4fab-a356-384ab0efc9ec",
@@ -3506,7 +5420,14 @@
       "engineering"
     ],
     "cutoff_count": 1258,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0841",
+      "district": "Nagpur",
+      "state": "maharashtra",
+      "year_established": 2016,
+      "institution_category": "university"
+    }
   },
   {
     "id": "50d372db-3107-462b-bc3e-35acafc8b932",
@@ -3520,7 +5441,14 @@
       "engineering"
     ],
     "cutoff_count": 978,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0804",
+      "district": "Pune",
+      "state": "maharashtra",
+      "year_established": 2016,
+      "institution_category": "university"
+    }
   },
   {
     "id": "42f36773-90c0-47d6-a16a-723b7a99fa3c",
@@ -3534,7 +5462,14 @@
       "engineering"
     ],
     "cutoff_count": 820,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0840",
+      "district": "Ranchi",
+      "state": "jharkhand",
+      "year_established": 2016,
+      "institution_category": "university"
+    }
   },
   {
     "id": "021df080-4e3e-4e6a-9a78-b5c0cabda6c9",
@@ -3548,7 +5483,14 @@
       "engineering"
     ],
     "cutoff_count": 1020,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0770",
+      "district": "Senapati",
+      "state": "manipur",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "c43fca3b-e4e5-4d72-b072-9eb3568ad475",
@@ -3562,7 +5504,14 @@
       "engineering"
     ],
     "cutoff_count": 542,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0800",
+      "district": "Sonipat",
+      "state": "haryana",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "79f32ff6-2f93-414d-b813-cbb958ddf5a8",
@@ -3576,7 +5525,14 @@
       "engineering"
     ],
     "cutoff_count": 854,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0760",
+      "district": "Chittoor",
+      "state": "andhra pradesh",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "9172d80e-f5f4-4bbb-8db5-e77cbf0e626d",
@@ -3590,7 +5546,14 @@
       "engineering"
     ],
     "cutoff_count": 920,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0754",
+      "district": "Tiruchirappalli",
+      "state": "tamil nadu",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "4b9b24f0-624f-4df4-939d-00f4caaaf2ec",
@@ -3604,7 +5567,14 @@
       "engineering"
     ],
     "cutoff_count": 810,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0797",
+      "district": "Una",
+      "state": "himachal pradesh",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "c5442d96-4a9a-44e2-ad67-c2e9a4f1e1d4",
@@ -3618,7 +5588,14 @@
       "engineering"
     ],
     "cutoff_count": 1166,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0798",
+      "district": "Vadodara",
+      "state": "gujarat",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "12f14426-199a-4c9a-9a04-312d3083440e",
@@ -3632,7 +5609,14 @@
       "engineering"
     ],
     "cutoff_count": 1087,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0907",
+      "district": "South Goa",
+      "state": "goa",
+      "year_established": 2016,
+      "institution_category": "university"
+    }
   },
   {
     "id": "b5aaecf1-264b-4375-a803-47c42e399fb7",
@@ -3646,7 +5630,14 @@
       "medical"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-6561",
+      "district": "Pondicherry",
+      "state": "puducherry",
+      "year_established": 2010,
+      "institution_category": "college"
+    }
   },
   {
     "id": "0fc93b0f-e189-461c-b87f-2d5a7ed0731e",
@@ -3660,7 +5651,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-11340",
+      "district": "Shimla",
+      "state": "himachal pradesh",
+      "year_established": 1966,
+      "institution_category": "college"
+    }
   },
   {
     "id": "2107d778-049a-45d6-bf50-3f5de7a4910a",
@@ -3675,7 +5673,14 @@
       "arts_science"
     ],
     "cutoff_count": 110,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0194",
+      "district": "Pulwama",
+      "state": "jammu and kashmir",
+      "year_established": 2005,
+      "institution_category": "university"
+    }
   },
   {
     "id": "323c87b7-9229-46c6-af8b-dac26d725f99",
@@ -3690,7 +5695,14 @@
       "arts_science"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-9403",
+      "district": "Imphal East",
+      "state": "manipur",
+      "year_established": 2007,
+      "institution_category": "college"
+    }
   },
   {
     "id": "70aa9d66-c6f2-4ce9-a1dd-79fe7c813a2e",
@@ -3704,7 +5716,14 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-19319",
+      "district": "Dakshina Kannada",
+      "state": "karnataka",
+      "year_established": 1999,
+      "institution_category": "college"
+    }
   },
   {
     "id": "026bae31-6a91-41bd-8d5c-1812c51bd962",
@@ -3718,7 +5737,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30626",
+      "district": "Warangal",
+      "state": "telangana",
+      "year_established": 1959,
+      "institution_category": "college"
+    }
   },
   {
     "id": "3603123f-34a1-4b59-9bd2-82ee0e5b0982",
@@ -3733,7 +5759,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-56696",
+      "district": "Kodagu",
+      "state": "karnataka",
+      "year_established": 2014,
+      "institution_category": "college"
+    }
   },
   {
     "id": "df488687-0d05-44ef-be74-5553392fca5b",
@@ -3748,7 +5781,14 @@
       "arts_science"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-51561",
+      "district": "Koppal",
+      "state": "karnataka",
+      "year_established": 2013,
+      "institution_category": "college"
+    }
   },
   {
     "id": "2718b839-13b9-4c55-b01c-4095ea688d32",
@@ -3763,7 +5803,14 @@
       "arts_science"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-23033",
+      "district": "Satara",
+      "state": "maharashtra",
+      "year_established": 1984,
+      "institution_category": "college"
+    }
   },
   {
     "id": "a998989c-2fe4-4774-9cf8-83924e4c45f1",
@@ -3777,7 +5824,14 @@
       "medical"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30373",
+      "district": "Kurnool",
+      "state": "andhra pradesh",
+      "year_established": 1957,
+      "institution_category": "college"
+    }
   },
   {
     "id": "f44314b7-62e5-404c-874b-730dcbcf2e5e",
@@ -3791,7 +5845,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67550",
+      "district": "Uttar Bastar Kanker",
+      "state": "chhattisgarh",
+      "year_established": 2020,
+      "institution_category": "college"
+    }
   },
   {
     "id": "80060929-2cc6-4f6b-ad2a-e670facfedc3",
@@ -3805,7 +5866,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67183",
+      "district": "Indore",
+      "state": "madhya pradesh",
+      "year_established": 1948,
+      "institution_category": "college"
+    }
   },
   {
     "id": "1c33a4c6-bb40-464e-a8ac-bb168baafcac",
@@ -3819,7 +5887,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-766",
+      "district": "Jamnagar",
+      "state": "gujarat",
+      "year_established": 1955,
+      "institution_category": "college"
+    }
   },
   {
     "id": "cea01a87-ab3c-4a9d-94ac-c103ee693b0f",
@@ -3833,7 +5908,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-53151",
+      "district": "Ambedkar Nagar",
+      "state": "uttar pradesh",
+      "year_established": 2010,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c3e8127b-32b6-4a2c-8b85-498f718e67ff",
@@ -3847,7 +5929,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47719",
+      "district": "Murshidabad",
+      "state": "west bengal",
+      "year_established": 2010,
+      "institution_category": "college"
+    }
   },
   {
     "id": "94eb9efd-e88c-4317-a00d-61a618163e5e",
@@ -3862,7 +5951,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-40177",
+      "district": "Mandya",
+      "state": "karnataka",
+      "year_established": 2006,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c631f282-0199-453c-8a20-d44ec6db5adb",
@@ -3876,7 +5972,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16404",
+      "district": "Paschim Medinipur",
+      "state": "west bengal",
+      "year_established": 2004,
+      "institution_category": "college"
+    }
   },
   {
     "id": "248a9eb8-1441-4ba4-b3e5-9af803a8f7e0",
@@ -3891,7 +5994,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73048",
+      "district": "Kohima",
+      "state": "nagaland",
+      "year_established": 2023,
+      "institution_category": "college"
+    }
   },
   {
     "id": "b76a1a24-ad07-4c70-8094-69722818ba8f",
@@ -3905,7 +6015,13 @@
       "engineering"
     ],
     "cutoff_count": 68,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71846",
+      "district": "Kekri",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "372be314-c15f-4cfb-9a0a-0dea8fcd80a6",
@@ -3919,7 +6035,13 @@
       "engineering"
     ],
     "cutoff_count": 107,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-70709",
+      "district": "Rupnagar",
+      "state": "punjab",
+      "institution_category": "college"
+    }
   },
   {
     "id": "a61ecbb6-f8a4-4b55-926b-75e067194a3d",
@@ -3933,7 +6055,14 @@
       "engineering"
     ],
     "cutoff_count": 1179,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1339",
+      "district": "Ranchi",
+      "state": "jharkhand",
+      "year_established": 1966,
+      "institution_category": "university"
+    }
   },
   {
     "id": "2f44d8bd-60df-4b9b-8e78-483499009ea6",
@@ -3947,7 +6076,14 @@
       "engineering"
     ],
     "cutoff_count": 1944,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0615",
+      "district": "Papum Pare",
+      "state": "arunachal pradesh",
+      "year_established": 2010,
+      "institution_category": "university"
+    }
   },
   {
     "id": "9409c78c-0b69-427a-89c0-b4d6283810a6",
@@ -3961,7 +6097,14 @@
       "engineering"
     ],
     "cutoff_count": 2738,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0620",
+      "district": "South Goa",
+      "state": "goa",
+      "year_established": 2010,
+      "institution_category": "university"
+    }
   },
   {
     "id": "993ae29d-050b-4d8d-84aa-e196e40a25cf",
@@ -3975,7 +6118,14 @@
       "engineering"
     ],
     "cutoff_count": 2208,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0613",
+      "district": "Imphal West",
+      "state": "manipur",
+      "year_established": 2010,
+      "institution_category": "university"
+    }
   },
   {
     "id": "2461160e-efa9-4cb0-b82a-b6549835ee40",
@@ -3989,7 +6139,14 @@
       "engineering"
     ],
     "cutoff_count": 1863,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0617",
+      "district": "Aizawl",
+      "state": "mizoram",
+      "year_established": 2010,
+      "institution_category": "university"
+    }
   },
   {
     "id": "b9dcb848-3afb-4e25-903d-c08072cb4546",
@@ -4003,7 +6160,14 @@
       "engineering"
     ],
     "cutoff_count": 1522,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0618",
+      "district": "Dimapur",
+      "state": "nagaland",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "45288baf-8ad0-4e20-8cf2-3e0be7c8e6b8",
@@ -4017,7 +6181,14 @@
       "engineering"
     ],
     "cutoff_count": 1898,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0614",
+      "district": "Namchi",
+      "state": "sikkim",
+      "year_established": 2010,
+      "institution_category": "university"
+    }
   },
   {
     "id": "a95606a5-6bd3-4ff9-9629-46a86a366c05",
@@ -4031,7 +6202,14 @@
       "engineering"
     ],
     "cutoff_count": 2370,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0616",
+      "district": "Pauri Garhwal",
+      "state": "uttarakhand",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "4034b2c5-eee0-4103-afef-1f26b612aa20",
@@ -4045,7 +6223,14 @@
       "engineering"
     ],
     "cutoff_count": 5983,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0493",
+      "district": "West Tripura",
+      "state": "tripura",
+      "year_established": 1965,
+      "institution_category": "university"
+    }
   },
   {
     "id": "4a45020e-a8cc-44d5-8762-da410097d866",
@@ -4059,7 +6244,14 @@
       "engineering"
     ],
     "cutoff_count": 4649,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0855",
+      "district": "West Godavari",
+      "state": "andhra pradesh",
+      "year_established": 2015,
+      "institution_category": "university"
+    }
   },
   {
     "id": "c171a2e6-f011-4821-9578-1f00901ce77a",
@@ -4073,7 +6265,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-57489",
+      "district": "Jabalpur",
+      "state": "madhya pradesh",
+      "year_established": 2003,
+      "institution_category": "college"
+    }
   },
   {
     "id": "0538614c-cb00-405f-9980-a16081376f8d",
@@ -4087,7 +6286,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16414",
+      "district": "Darjeeling",
+      "state": "west bengal",
+      "year_established": 1968,
+      "institution_category": "college"
+    }
   },
   {
     "id": "6a93cd01-a3ef-438b-8a28-ac478ae31f59",
@@ -4101,7 +6307,14 @@
       "other"
     ],
     "cutoff_count": 580,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0341",
+      "district": "East Khasi Hills",
+      "state": "meghalaya",
+      "year_established": 1973,
+      "institution_category": "university"
+    }
   },
   {
     "id": "3ee144ec-d74c-45eb-80fa-622ea827fa64",
@@ -4116,7 +6329,14 @@
       "arts_science"
     ],
     "cutoff_count": 353,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0046",
+      "district": "Papum Pare",
+      "state": "arunachal pradesh",
+      "year_established": 1983,
+      "institution_category": "university"
+    }
   },
   {
     "id": "457a0fb9-3a0d-425d-9e79-9b5132b3b525",
@@ -4130,7 +6350,14 @@
       "medical"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-32980",
+      "district": "Raipur",
+      "state": "chhattisgarh",
+      "year_established": 1963,
+      "institution_category": "college"
+    }
   },
   {
     "id": "7695c14b-a0ae-4b3a-b21e-0ea386f49c60",
@@ -4144,7 +6371,14 @@
       "engineering"
     ],
     "cutoff_count": 1473,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0286",
+      "district": "Jabalpur",
+      "state": "madhya pradesh",
+      "year_established": 2005,
+      "institution_category": "university"
+    }
   },
   {
     "id": "2fbf3ede-58ca-42b3-b83f-d12134837c76",
@@ -4158,7 +6392,14 @@
       "engineering"
     ],
     "cutoff_count": 1787,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1245",
+      "district": "Puducherry",
+      "state": "puducherry",
+      "year_established": 1985,
+      "institution_category": "university"
+    }
   },
   {
     "id": "1fd2e974-6503-48cc-9463-ef660114cdf7",
@@ -4172,7 +6413,14 @@
       "engineering"
     ],
     "cutoff_count": 2565,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0080",
+      "district": "Chandigarh",
+      "state": "chandigarh",
+      "year_established": 1921,
+      "institution_category": "university"
+    }
   },
   {
     "id": "72d9c83c-e1dc-4494-b6db-7d317adeb0c9",
@@ -4186,7 +6434,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16416",
+      "district": "Kolkata",
+      "state": "west bengal",
+      "year_established": 1916,
+      "institution_category": "college"
+    }
   },
   {
     "id": "3c2491c3-2cf9-40ee-865e-12bd80936d09",
@@ -4200,7 +6455,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-61429",
+      "district": "Uttar Dinajpur",
+      "state": "west bengal",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "7afba94b-f4a2-4ec3-8f69-ea967f53a7fa",
@@ -4214,7 +6476,14 @@
       "medical"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47214",
+      "district": "Udaipur",
+      "state": "rajasthan",
+      "year_established": 1961,
+      "institution_category": "college"
+    }
   },
   {
     "id": "4468d0d3-488a-42f4-8546-79f91e6c89c8",
@@ -4229,7 +6498,14 @@
       "arts_science"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-51045",
+      "district": "Jaipur",
+      "state": "rajasthan",
+      "year_established": 2014,
+      "institution_category": "college"
+    }
   },
   {
     "id": "85320125-89a7-4538-a876-a9cbb8a654cd",
@@ -4244,7 +6520,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-40162",
+      "district": "Raichur",
+      "state": "karnataka",
+      "year_established": 2007,
+      "institution_category": "college"
+    }
   },
   {
     "id": "72f2ff84-4620-471a-b14d-6b922a9f35a6",
@@ -4258,7 +6541,14 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-40063",
+      "district": "Bengaluru Urban",
+      "state": "karnataka",
+      "year_established": 2005,
+      "institution_category": "college"
+    }
   },
   {
     "id": "d48d4211-ccba-4bc8-a96f-570c9bab6daf",
@@ -4273,7 +6563,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-43265",
+      "district": "Ranchi",
+      "state": "jharkhand",
+      "year_established": 1960,
+      "institution_category": "college"
+    }
   },
   {
     "id": "3cf7f916-b311-4c11-a9f0-24ac5d4fbfc3",
@@ -4287,7 +6584,14 @@
       "other"
     ],
     "cutoff_count": 173,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1117",
+      "district": "Amethi",
+      "state": "uttar pradesh",
+      "year_established": 2013,
+      "institution_category": "university"
+    }
   },
   {
     "id": "cdb0be83-bf4e-4622-837e-83813e1ee731",
@@ -4302,7 +6606,14 @@
       "arts_science"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30515",
+      "district": "Adilabad",
+      "state": "telangana",
+      "year_established": 2008,
+      "institution_category": "college"
+    }
   },
   {
     "id": "7c27d95e-7e61-4eaa-9f75-6d0c0f716c5e",
@@ -4316,7 +6627,14 @@
       "medical"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47118",
+      "district": "Jaipur",
+      "state": "rajasthan",
+      "year_established": 1947,
+      "institution_category": "college"
+    }
   },
   {
     "id": "f21ef94b-20b4-4547-8b75-ff84fdb34b01",
@@ -4330,7 +6648,14 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-39664",
+      "district": "Cuttack",
+      "state": "odisha",
+      "year_established": 1944,
+      "institution_category": "college"
+    }
   },
   {
     "id": "8ce27fda-ac90-4fae-bcb6-5b088db8bdbc",
@@ -4344,7 +6669,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67361",
+      "district": "Puri",
+      "state": "odisha",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "9a13b12f-b9c1-41e0-8a3f-92c14eeb5555",
@@ -4358,7 +6690,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-64689",
+      "district": "Sikar",
+      "state": "rajasthan",
+      "year_established": 2020,
+      "institution_category": "college"
+    }
   },
   {
     "id": "cee289bc-ba3b-412d-a1dd-b06e9327c7e4",
@@ -4372,7 +6711,14 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47765",
+      "district": "Chengalpattu",
+      "state": "tamil nadu",
+      "year_established": 2008,
+      "institution_category": "college"
+    }
   },
   {
     "id": "eeb366ca-2486-4bfe-bde8-0c13d184c829",
@@ -4386,7 +6732,14 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-47559",
+      "district": "Sivaganga",
+      "state": "tamil nadu",
+      "year_established": 2012,
+      "institution_category": "college"
+    }
   },
   {
     "id": "bc318279-c1d2-42bf-8ee1-a0cc9438630b",
@@ -4401,7 +6754,14 @@
       "arts_science"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68091",
+      "district": "Almora",
+      "state": "uttarakhand",
+      "year_established": 2021,
+      "institution_category": "college"
+    }
   },
   {
     "id": "814cb87f-5b7a-4ac2-82c6-51127872736b",
@@ -4415,7 +6775,14 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-74975",
+      "district": "Chengalpattu",
+      "state": "tamil nadu",
+      "year_established": 2003,
+      "institution_category": "college"
+    }
   },
   {
     "id": "9fb3cc62-f2af-422d-929c-096a984080b1",
@@ -4430,7 +6797,14 @@
       "arts_science"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-73749",
+      "district": "Pondicherry",
+      "state": "puducherry",
+      "year_established": 2006,
+      "institution_category": "college"
+    }
   },
   {
     "id": "6cdcaf58-efbf-4ac4-917a-4f0af77f0559",
@@ -4445,7 +6819,14 @@
       "arts_science"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62731",
+      "district": "Bengaluru Rural",
+      "state": "karnataka",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "ef3ef16f-c582-41ae-b452-be42c4e9b0d4",
@@ -4459,7 +6840,14 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-64576",
+      "district": "Pune",
+      "state": "maharashtra",
+      "year_established": 2019,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c376d52e-3adb-4bf5-9e53-e9abf3f860b9",
@@ -4473,7 +6861,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-61858",
+      "district": "Koraput",
+      "state": "odisha",
+      "year_established": 2017,
+      "institution_category": "college"
+    }
   },
   {
     "id": "bf47c5f0-dc91-489a-9427-868271eec99a",
@@ -4487,7 +6882,14 @@
       "other"
     ],
     "cutoff_count": 1638,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0384",
+      "district": "Sangrur",
+      "state": "punjab",
+      "year_established": 1989,
+      "institution_category": "university"
+    }
   },
   {
     "id": "76bba612-1eb8-4af4-bc52-915c12c781ff",
@@ -4502,7 +6904,14 @@
       "arts_science"
     ],
     "cutoff_count": 99,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-36143",
+      "district": "Indore",
+      "state": "madhya pradesh",
+      "year_established": 1952,
+      "institution_category": "college"
+    }
   },
   {
     "id": "536f792a-eb97-4966-90e8-b0283a61e1eb",
@@ -4516,7 +6925,14 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-15585",
+      "district": "Kolar",
+      "state": "karnataka",
+      "year_established": 1986,
+      "institution_category": "college"
+    }
   },
   {
     "id": "37a40158-2fa1-4120-af35-02337debf8d7",
@@ -4530,7 +6946,14 @@
       "engineering"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-16499",
+      "district": "Kancheepuram",
+      "state": "tamil nadu",
+      "year_established": 2009,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c6706c6e-b312-4834-b4fc-932789112d64",
@@ -4544,7 +6967,14 @@
       "engineering"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-18449",
+      "district": "Nagpur",
+      "state": "maharashtra",
+      "year_established": 2010,
+      "institution_category": "college"
+    }
   },
   {
     "id": "89777b8f-460c-49ff-a0f1-81dcec4e31e3",
@@ -4558,7 +6988,14 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-10219",
+      "district": "Salem",
+      "state": "tamil nadu",
+      "year_established": 1995,
+      "institution_category": "college"
+    }
   },
   {
     "id": "6ef10a8e-5c01-449c-b7f8-2468cfbfc740",
@@ -4572,7 +7009,14 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-10215",
+      "district": "Karaikal",
+      "state": "puducherry",
+      "year_established": 1996,
+      "institution_category": "college"
+    }
   },
   {
     "id": "5c28bf40-6380-4a33-8855-a34e8a8e6148",
@@ -4586,7 +7030,14 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-60907",
+      "district": "Aizawl",
+      "state": "mizoram",
+      "year_established": 2018,
+      "institution_category": "college"
+    }
   },
   {
     "id": "c38e4f08-3635-4f9d-a352-f0c56aee0252",
@@ -4600,7 +7051,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "S-25642",
+      "district": "Fatehpur",
+      "state": "uttar pradesh",
+      "institution_category": "standalone"
+    }
   },
   {
     "id": "7df8cec0-105f-41fe-a91e-2493ea2051b6",
@@ -4615,7 +7072,14 @@
       "arts_science"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1180",
+      "district": "Gorakhpur",
+      "state": "uttar pradesh",
+      "year_established": 2019,
+      "institution_category": "university"
+    }
   },
   {
     "id": "78c5416a-2a30-43b1-b84b-73885dccd36f",
@@ -4630,7 +7094,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1052",
+      "district": "Nadia",
+      "state": "west bengal",
+      "year_established": 2019,
+      "institution_category": "university"
+    }
   },
   {
     "id": "6a054589-df9d-4bdf-a95b-3e98831d2945",
@@ -4645,7 +7116,14 @@
       "arts_science"
     ],
     "cutoff_count": 10,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1152",
+      "district": "Samba",
+      "state": "jammu and kashmir",
+      "year_established": 2019,
+      "institution_category": "university"
+    }
   },
   {
     "id": "8213b6e5-43f2-46dd-895d-ff06a0e87736",
@@ -4660,7 +7138,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1304",
+      "district": "Madurai",
+      "state": "tamil nadu",
+      "year_established": 2021,
+      "institution_category": "university"
+    }
   },
   {
     "id": "34da5d13-3ef3-4c35-88a1-84abdefe2503",
@@ -4675,7 +7160,14 @@
       "arts_science"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1051",
+      "district": "Nagpur",
+      "state": "maharashtra",
+      "year_established": 2017,
+      "institution_category": "university"
+    }
   },
   {
     "id": "95d515dd-be4c-41fc-a4c7-b408fd97acce",
@@ -4690,7 +7182,14 @@
       "arts_science"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0961",
+      "district": "Guntur",
+      "state": "andhra pradesh",
+      "year_established": 2018,
+      "institution_category": "university"
+    }
   },
   {
     "id": "e9b27c92-92a3-44b7-90e9-400fddc750aa",
@@ -4704,7 +7203,13 @@
       "other"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-7017",
+      "district": "Ernakulam",
+      "state": "kerala",
+      "institution_category": "college"
+    }
   },
   {
     "id": "1cdbefa4-3952-4cc6-8beb-8c983e1177a1",
@@ -4718,7 +7223,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30673",
+      "district": "Visakhapatnam",
+      "state": "andhra pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "0915d689-8295-4474-97e2-75c17df8bef1",
@@ -4732,7 +7243,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68907",
+      "district": "North 24 Parganas",
+      "state": "west bengal",
+      "institution_category": "college"
+    }
   },
   {
     "id": "567ccde5-9a78-4c50-972b-851867bba032",
@@ -4746,7 +7263,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63132",
+      "district": "Sagar",
+      "state": "madhya pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "0827efa0-83d2-4f4c-9ff5-d1f52c48d1fd",
@@ -4761,7 +7284,13 @@
       "arts_science"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68811",
+      "district": "Chikkamagaluru",
+      "state": "karnataka",
+      "institution_category": "college"
+    }
   },
   {
     "id": "b71495c6-1956-466d-b6a3-07892e83f48b",
@@ -4775,7 +7304,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-60639",
+      "district": "Kanpur Nagar",
+      "state": "uttar pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "3f108f60-277c-467e-a0b6-ac4f08b746f1",
@@ -4789,7 +7324,14 @@
       "other"
     ],
     "cutoff_count": 332,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0204",
+      "district": "Ranchi",
+      "state": "jharkhand",
+      "year_established": 2009,
+      "institution_category": "university"
+    }
   },
   {
     "id": "710be1a5-2d53-497d-ad47-8f2adb3d2cae",
@@ -4803,7 +7345,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-70987",
+      "district": "Dhubri",
+      "state": "assam",
+      "institution_category": "college"
+    }
   },
   {
     "id": "022ad9fa-d8f0-4a07-8cb7-4ef26df4b3f2",
@@ -4817,7 +7365,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63918",
+      "district": "Karbi Anglong",
+      "state": "assam",
+      "institution_category": "college"
+    }
   },
   {
     "id": "db46e8a3-a8fe-46b8-9c11-e2645097a8cc",
@@ -4831,7 +7385,14 @@
       "engineering"
     ],
     "cutoff_count": 611,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0970",
+      "district": "Raipur",
+      "state": "chhattisgarh",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "53ed8fbc-f7c3-4b79-b748-d5053f837a96",
@@ -4845,7 +7406,14 @@
       "other"
     ],
     "cutoff_count": 666,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0271",
+      "district": "Sagar",
+      "state": "madhya pradesh",
+      "year_established": 1946,
+      "institution_category": "university"
+    }
   },
   {
     "id": "d7567dfb-98bd-4d71-a924-4d1f92b73289",
@@ -4859,7 +7427,13 @@
       "medical"
     ],
     "cutoff_count": 12,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69114",
+      "district": "Patna",
+      "state": "bihar",
+      "institution_category": "college"
+    }
   },
   {
     "id": "da0baeee-9cb3-41c6-8519-1ea6ea11b8b7",
@@ -4873,7 +7447,13 @@
       "medical"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-66884",
+      "district": "Alwar",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "ec97326f-192d-4c99-a28d-c5630cef2841",
@@ -4887,7 +7467,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-12290",
+      "district": "Kanpur Nagar",
+      "state": "uttar pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "de9004cb-392a-42d7-a008-3042c118b622",
@@ -4901,7 +7487,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68927",
+      "district": "Bhopal",
+      "state": "madhya pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "b88e83c0-2e2d-413b-979a-4a6c3d606bf4",
@@ -4916,7 +7508,13 @@
       "arts_science"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69453",
+      "district": "Visakhapatnam",
+      "state": "andhra pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "b8ee2236-8643-4d5a-9edf-7c806967a670",
@@ -4930,7 +7528,13 @@
       "medical"
     ],
     "cutoff_count": 4,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69153",
+      "district": "Navsari",
+      "state": "gujarat",
+      "institution_category": "college"
+    }
   },
   {
     "id": "665238cd-bd95-463b-867b-4008c7939d67",
@@ -4944,7 +7548,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-70934",
+      "district": "Nirmal",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "019ff8e8-8436-47e0-96e9-5d17be047222",
@@ -4958,7 +7568,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71134",
+      "district": "Alwar",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "7ce69641-ed1f-4f62-b9f6-dbd820d4f056",
@@ -4972,7 +7588,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69483",
+      "district": "Chittorgarh",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "8b0b7cf4-b0e1-41a6-9f00-837cc405d4c4",
@@ -4986,7 +7608,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71130",
+      "district": "Dausa",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "7466d5e3-98ff-416f-905e-b6aa8ea90d5e",
@@ -5000,7 +7628,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71132",
+      "district": "Hanumangarh",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "dfedf6fe-70d6-4b73-be4f-3cd6e64c8236",
@@ -5014,7 +7648,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68596",
+      "district": "Mahasamund",
+      "state": "chhattisgarh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "3b3cf8e9-b70a-487e-b0d9-1fb4ed3becb4",
@@ -5028,7 +7668,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-70906",
+      "district": "RAJANNA SIRCILLA",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "b4690549-1a93-4284-ab3b-4c8f01f63488",
@@ -5042,7 +7688,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69813",
+      "district": "Sangareddy",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "1c8f01bb-a911-46a4-afd4-ae77903a1b64",
@@ -5056,7 +7708,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71213",
+      "district": "Satna",
+      "state": "madhya pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "febba083-9d78-493a-97e7-85d91b71caf0",
@@ -5070,7 +7728,13 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71161",
+      "district": "Wanaparthy",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "7d8a5917-3d20-44bc-bf58-133d4898f4d9",
@@ -5084,7 +7748,13 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-60920",
+      "district": "Dungarpur",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "7950e18b-e41d-4284-a2e3-2a124d6e6a6a",
@@ -5098,7 +7768,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-70899",
+      "district": "Kamareddy",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "a8e08b66-6c93-4e08-9348-c1f9ced846d2",
@@ -5112,7 +7788,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71131",
+      "district": "Karauli",
+      "state": "rajasthan",
+      "institution_category": "college"
+    }
   },
   {
     "id": "d9dd44b4-8a65-4e0b-9fe2-fa60c7dd269f",
@@ -5126,7 +7808,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69867",
+      "district": "Pathanamthitta",
+      "state": "kerala",
+      "institution_category": "college"
+    }
   },
   {
     "id": "3490cfad-ee64-4b66-b420-d2593ab62de9",
@@ -5140,7 +7828,13 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69450",
+      "district": "Korba",
+      "state": "chhattisgarh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "4409b660-2483-4192-b15c-4cc0b19bf6b4",
@@ -5154,7 +7848,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-69814",
+      "district": "Mancherial",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "6b079744-cd17-4ca1-8780-0c1697881367",
@@ -5168,7 +7868,13 @@
       "other"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68788",
+      "district": "Indore",
+      "state": "madhya pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "c064accc-6326-4ce2-aa90-363af49e878b",
@@ -5182,7 +7888,13 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-58618",
+      "district": "Gondia",
+      "state": "maharashtra",
+      "institution_category": "college"
+    }
   },
   {
     "id": "be407699-5634-417c-96da-951d2ec5849b",
@@ -5196,7 +7908,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-63312",
+      "district": "Dibrugarh",
+      "state": "assam",
+      "institution_category": "college"
+    }
   },
   {
     "id": "fd5983d9-49ae-42ce-956b-47cf265b9139",
@@ -5210,7 +7928,13 @@
       "medical"
     ],
     "cutoff_count": 12,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-18464",
+      "district": "Nagpur",
+      "state": "maharashtra",
+      "institution_category": "college"
+    }
   },
   {
     "id": "2cd274e3-4bfe-4e2d-bd2d-d401d001b43e",
@@ -5225,7 +7949,13 @@
       "arts_science"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68766",
+      "district": "Haveri",
+      "state": "karnataka",
+      "institution_category": "college"
+    }
   },
   {
     "id": "61951716-4ace-4be7-a1e6-5262557fa507",
@@ -5240,7 +7970,14 @@
       "arts_science"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0065",
+      "district": "Patna",
+      "state": "bihar",
+      "year_established": 1984,
+      "institution_category": "university"
+    }
   },
   {
     "id": "9c303c0b-792f-425a-94a9-f3dc003b4244",
@@ -5254,7 +7991,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68910",
+      "district": "Jhargram",
+      "state": "west bengal",
+      "institution_category": "college"
+    }
   },
   {
     "id": "8c2af89c-f67f-4538-b22e-020835272537",
@@ -5268,7 +8011,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-70719",
+      "district": "Deoria",
+      "state": "uttar pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "0bb7587a-8f32-45db-b432-e3664a6f464e",
@@ -5283,7 +8032,14 @@
       "law"
     ],
     "cutoff_count": 3,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0886",
+      "district": "Mumbai Suburban",
+      "state": "maharashtra",
+      "year_established": 2014,
+      "institution_category": "university"
+    }
   },
   {
     "id": "a461e613-1b91-417d-bcde-7780192d50f1",
@@ -5297,7 +8053,13 @@
       "medical"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-58516",
+      "district": "MEDCHAL MALKAJGIRI",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "44df7572-5e76-4cf0-bed2-f7174f33eb13",
@@ -5312,7 +8074,13 @@
       "arts_science"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-62601",
+      "district": "MEDCHAL MALKAJGIRI",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "d5a80bd7-e3a0-4fa5-ab72-e4ef51f6cfbd",
@@ -5327,7 +8095,13 @@
       "arts_science"
     ],
     "cutoff_count": 1,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-58539",
+      "district": "MEDCHAL MALKAJGIRI",
+      "state": "telangana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "6b0ea157-2f80-49d4-a0d5-d3f46ff2b286",
@@ -5341,7 +8115,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71175",
+      "district": "Nalbari",
+      "state": "assam",
+      "institution_category": "college"
+    }
   },
   {
     "id": "b82a8c44-7817-4313-862e-34e21c0ed605",
@@ -5355,7 +8135,13 @@
       "engineering"
     ],
     "cutoff_count": 343,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1333",
+      "district": "Bhopal",
+      "state": "madhya pradesh",
+      "institution_category": "university"
+    }
   },
   {
     "id": "67e4d924-142f-4bbf-93a9-68760c02c714",
@@ -5369,7 +8155,14 @@
       "law"
     ],
     "cutoff_count": 3,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0414",
+      "district": "Jodhpur",
+      "state": "rajasthan",
+      "year_established": 1999,
+      "institution_category": "university"
+    }
   },
   {
     "id": "f8bc41df-39be-40df-b23e-9bed7e5b5974",
@@ -5383,7 +8176,13 @@
       "medical"
     ],
     "cutoff_count": 4,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-51342",
+      "district": "North",
+      "state": "delhi",
+      "institution_category": "college"
+    }
   },
   {
     "id": "c45d22c0-8708-47f6-bdd4-307d1d426d9a",
@@ -5397,7 +8196,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-43236",
+      "district": "Patna",
+      "state": "bihar",
+      "institution_category": "college"
+    }
   },
   {
     "id": "b7572e12-fab4-4a90-ac13-9f69540c2708",
@@ -5412,7 +8217,13 @@
       "arts_science"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-30693",
+      "district": "Y.S.R.",
+      "state": "andhra pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "5f899007-c68f-4fe4-b331-93a5af3818f1",
@@ -5426,7 +8237,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-15097",
+      "district": "Agra",
+      "state": "uttar pradesh",
+      "institution_category": "college"
+    }
   },
   {
     "id": "e008d970-96fa-4677-829d-42d55dce65bc",
@@ -5440,7 +8257,13 @@
       "medical"
     ],
     "cutoff_count": 6,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-67873",
+      "district": "Howrah",
+      "state": "west bengal",
+      "institution_category": "college"
+    }
   },
   {
     "id": "1297ad4e-24cf-4572-942b-47fcd3036525",
@@ -5454,7 +8277,13 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-48776",
+      "district": "Nuh",
+      "state": "haryana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "3f02e69f-6f9b-4ca9-b5a4-620b0f5eade2",
@@ -5468,7 +8297,13 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-68110",
+      "district": "Faridabad",
+      "state": "haryana",
+      "institution_category": "college"
+    }
   },
   {
     "id": "79dac278-62d2-4dc8-b59c-73ecb8bf133b",
@@ -5482,7 +8317,13 @@
       "medical"
     ],
     "cutoff_count": 2,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-35707",
+      "district": "Thiruvallur",
+      "state": "tamil nadu",
+      "institution_category": "college"
+    }
   },
   {
     "id": "5e770bea-f8b1-4ada-b3cf-b39f0b9301a7",
@@ -5496,7 +8337,13 @@
       "medical"
     ],
     "cutoff_count": 5,
-    "updated_at": "2026-11-07"
+    "updated_at": "2026-11-07",
+    "directory": {
+      "aishe_code": "C-71178",
+      "district": "Sonitpur",
+      "state": "assam",
+      "institution_category": "college"
+    }
   },
   {
     "id": "1161534e-ec7a-4667-a75f-41c51afd466b",
@@ -5510,7 +8357,14 @@
       "arts_science"
     ],
     "cutoff_count": 4,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0585",
+      "district": "Kolkata",
+      "state": "west bengal",
+      "year_established": 1999,
+      "institution_category": "university"
+    }
   },
   {
     "id": "da5e1be0-a7d3-4dd5-884f-92b1e2cf79eb",
@@ -5525,7 +8379,14 @@
       "arts_science"
     ],
     "cutoff_count": 8,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0882",
+      "district": "Etawah",
+      "state": "uttar pradesh",
+      "year_established": 2005,
+      "institution_category": "university"
+    }
   },
   {
     "id": "fd0b6913-b35b-45e4-9e9a-0c9520b77d56",
@@ -5539,7 +8400,14 @@
       "other"
     ],
     "cutoff_count": 369,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-0548",
+      "district": "Prayagraj",
+      "state": "uttar pradesh",
+      "year_established": 1887,
+      "institution_category": "university"
+    }
   },
   {
     "id": "f7aae8e8-972f-4eb3-876d-14f128312a7a",
@@ -5554,6 +8422,12 @@
       "arts_science"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
+    "updated_at": "2026-11-06",
+    "directory": {
+      "aishe_code": "U-1488",
+      "district": "Rewari",
+      "state": "haryana",
+      "institution_category": "university"
+    }
   }
 ]
