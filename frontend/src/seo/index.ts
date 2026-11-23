@@ -14,6 +14,7 @@ export {
   getJobPageMetadata,
   getCounselorPageMetadata,
   getNotesStreamMetadata,
+  getCareerHubMetadata,
   type SEOMetadata
 } from './metadata/seoConfig';
 

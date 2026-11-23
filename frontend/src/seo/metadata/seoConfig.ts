@@ -18,6 +18,7 @@ import {
   getWebsiteSchema
 } from '../schemas/schemaGenerators';
 import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
+import { getCareerHubBySlug } from '../../content/careers/careerHubData';
 
 export interface SEOMetadata {
   title: string;
@@ -1556,6 +1557,12 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     }
   }
 
+  // Career Roadmap Hub pages (e.g. /careers/software-engineer) — Phase 5 Tranche 5
+  if (pathForLookup.startsWith('/careers/') && pathForLookup.split('/').length >= 3) {
+    const careerSlug = pathForLookup.split('/')[2];
+    return getCareerHubMetadata(careerSlug);
+  }
+
   // Papers category pages (e.g. /papers/jee-main) — NOT group or exam sub-routes
   if (pathForLookup.startsWith('/papers/') && !pathForLookup.includes('/exam/') && !pathForLookup.includes('/group/')) {
     const category = pathForLookup.split('/')[2];
@@ -1856,5 +1863,57 @@ export function getNotesStreamMetadata(
       { name: 'Free Notes', url: `${BASE_URL}/notes` },
       { name: displayName, url: canonicalUrl }
     ])
+  };
+}
+
+
+/**
+ * Generate dynamic metadata for Career Roadmap Hub pages (e.g. /careers/software-engineer)
+ * Phase 5 Tranche 5 — Career Roadmap Hubs
+ */
+export function getCareerHubMetadata(slug: string): SEOMetadata {
+  const career = getCareerHubBySlug(slug);
+  if (!career) {
+    return {
+      title: 'Career Roadmaps for Indian Students | CareerPilot',
+      description: 'Explore in-depth career roadmaps for software engineering, data science, medicine, civil services, law, and chartered accountancy on CareerPilot.',
+      keywords: ['career roadmap india', 'career path after 12th', 'career guidance india'],
+      ogImage: `${BASE_URL}/og-image-default.png`,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}/careers`,
+    };
+  }
+  const canonicalUrl = `${BASE_URL}/careers/${career.slug}`;
+  return {
+    title: `${career.name} Career Roadmap India: Education, Exams, Salary | CareerPilot`,
+    description: career.metaDescription,
+    keywords: [
+      career.primaryTargetKeyword,
+      `${career.shortName.toLowerCase()} career india`,
+      `how to become ${career.shortName.toLowerCase()} india`,
+      `${career.shortName.toLowerCase()} salary india`,
+      `${career.shortName.toLowerCase()} education pathway`,
+      'career guidance india',
+      'career roadmap after 12th india'
+    ],
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    canonicalUrl,
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Career Roadmaps', url: `${BASE_URL}/careers` },
+        { name: career.name, url: canonicalUrl }
+      ]),
+      getArticleSchema({
+        headline: `${career.name}: Complete Career Roadmap for Indian Students`,
+        description: career.metaDescription,
+        url: canonicalUrl,
+        datePublished: career.datePublished,
+        dateModified: career.lastUpdated,
+        authorName: 'CareerPilot Editorial Team',
+      }),
+      getFAQSchema(career.faqs.map(f => ({ question: f.question, answer: f.answer })))
+    ]
   };
 }

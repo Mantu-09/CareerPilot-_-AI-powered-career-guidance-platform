@@ -317,6 +317,18 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
+      {
+        title: 'Software Engineer Career Roadmap',
+        description: 'From JEE to FAANG: complete B.Tech CSE to software engineering career pathway.',
+        href: '/careers/software-engineer',
+        ctaText: 'Read Software Engineer Roadmap'
+      },
+      {
+        title: 'Data Scientist Career Roadmap',
+        description: 'B.Tech CSE/AI-ML to data science — complete Indian career pathway.',
+        href: '/careers/data-scientist',
+        ctaText: 'Read Data Scientist Roadmap'
+      },
           {
                 "title": "College Admission Predictor",
                 "description": "Input your estimated or actual JEE Main percentile and category to see realistic admission odds for NITs, IIITs, and state universities based on official JoSAA closing ranks.",
@@ -576,6 +588,18 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
+      {
+        title: 'Software Engineer Career Roadmap',
+        description: 'IIT B.Tech CSE to tech lead — complete software engineering career pathway.',
+        href: '/careers/software-engineer',
+        ctaText: 'Read Software Engineer Roadmap'
+      },
+      {
+        title: 'Data Scientist Career Roadmap',
+        description: 'IIT B.Tech CSE/AI-ML to AI engineer — complete data scientist pathway.',
+        href: '/careers/data-scientist',
+        ctaText: 'Read Data Scientist Roadmap'
+      },
           {
                 "title": "NEET College Predictor",
                 "description": "Analyze MCC All India Quota (15%) and State Quota (85%) historical cutoffs across government medical colleges using your expected NEET score.",
@@ -824,6 +848,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
+      {
+        title: 'Doctor (MBBS) Career Roadmap',
+        description: 'From NEET to clinical practice — complete MBBS, MD/MS, and super-specialization pathway.',
+        href: '/careers/doctor',
+        ctaText: 'Read Doctor Career Roadmap'
+      },
           {
                 "title": "M.Tech & PSU Cutoff Predictor",
                 "description": "Assess admission chances for IIT COAP and NIT CCMT counseling based on previous year GATE score cutoffs.",
@@ -1068,6 +1098,18 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
+      {
+        title: 'Software Engineer Career Roadmap',
+        description: 'GATE for M.Tech and PSU route — complete software engineering career pathway.',
+        href: '/careers/software-engineer',
+        ctaText: 'Read Software Engineer Roadmap'
+      },
+      {
+        title: 'Data Scientist Career Roadmap',
+        description: 'GATE DA for M.Tech Data Science/AI — complete data scientist career pathway.',
+        href: '/careers/data-scientist',
+        ctaText: 'Read Data Scientist Roadmap'
+      },
           {
                 "title": "IIM Shortlist Predictor",
                 "description": "Estimate your chances across top IIMs and tier-1 B-schools based on sectional percentiles, academic records, and work experience.",
@@ -1311,6 +1353,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
+      {
+        title: 'Chartered Accountant (CA) Career Roadmap',
+        description: 'CA + MBA dual qualification: ICAI CA Final and IIM management track.',
+        href: '/careers/chartered-accountant',
+        ctaText: 'Read CA Career Roadmap'
+      },
           {
                 "title": "Civil Services Roadmap",
                 "description": "Explore CareerPilot guidance frameworks and academic stream evaluation tools to anchor long-term civil services prep.",
@@ -1557,6 +1605,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
+      {
+        title: 'Civil Services (IAS/IPS) Career Roadmap',
+        description: 'UPSC CSE to All India Services — complete IAS/IPS/IFS career pathway.',
+        href: '/careers/civil-services',
+        ctaText: 'Read Civil Services Roadmap'
+      },
           {
                 "title": "IIT Admission Predictor",
                 "description": "Input your expected or actual JEE Advanced rank to see opening and closing ranks across all 23 IITs based on official JoSAA closing ranks.",
@@ -2080,6 +2134,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   ],
 
   relatedPlatformTools: [
+      {
+        title: 'Commercial Lawyer Career Roadmap',
+        description: 'CLAT to NLU to Big Law — complete commercial lawyer career pathway in India.',
+        href: '/careers/commercial-lawyer',
+        ctaText: 'Read Commercial Lawyer Roadmap'
+      },
           {
                 "title": "NLU Admission Predictor",
                 "description": "Input your expected CLAT score or rank to evaluate admission chances across all 24 National Law Universities based on Consortium closing ranks.",

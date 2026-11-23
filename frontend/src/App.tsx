@@ -32,6 +32,7 @@ import { createPreloadable } from './utils/preloadable';
 // Code-split prerendered data routes (preloaded on matching routes before hydration)
 const ExamCalendarPage = createPreloadable('exam-calendar', () => import('./pages/ExamCalendarPage'));
 const ExamHubPage = createPreloadable('exam-hub', () => import('./pages/ExamHubPage'));
+const CareerHubPage = createPreloadable('career-hub', () => import('./pages/CareerHubPage'));
 const JobsPage = createPreloadable('jobs', () => import('./pages/JobsPage'));
 const NotesPage = createPreloadable('notes', () => import('./pages/NotesPage'));
 const NotesStreamPage = createPreloadable('notes-stream', () => import('./pages/NotesStreamPage'));
@@ -278,6 +279,8 @@ function App() {
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/internships" element={<JobsPage />} />
+            {/* Career Roadmap Hubs (slug-specific — must come BEFORE the /careers alias) */}
+            <Route path="/careers/:slug" element={<CareerHubPage />} />
             <Route path="/careers" element={<JobsPage />} />
             
             {/* Coaching Institutes */}
