@@ -4,7 +4,64 @@
 **Author:** Senior Technical SEO & Systems Engineering Lead  
 **Working Branch:** `seo/recovery-2026-11`  
 **Base Commit:** `b402fa9`  
-**Target Environment:** Vercel (Frontend SSR/Prerendered SPA), Supabase PostgreSQL, Render Free Tier (Backend API)
+**Target Environments:**
+- **Frontend:** Vercel (Edge CDN, SSR via React renderToStaticMarkup, Prerendered Static HTML, Single-Hop Edge Redirects)
+- **Backend:** Render Free Tier (Node/Express API, 750 shared instance-hour pool)
+- **Database:** Supabase PostgreSQL (pgvector, read-only live checks, additive migrations only)
+
+---
+
+## 0. Mandatory First Step: Secret Rotation & History Purge (`git filter-repo`)
+
+> [!CAUTION]
+> **DO NOT PUSH OR MERGE TO REMOTE BEFORE COMPLETING THIS STEP.**
+> The public/remote repository's secret-history purge must be executed on a dedicated fresh clone before any branch is pushed or merged.
+
+### A. Secret Rotation Protocol
+Before or immediately upon executing `git filter-repo`, rotate all credentials that ever existed in repo history:
+1. **Supabase PostgreSQL:** Rotate the database user password in Supabase Dashboard (`Database` → `Settings` → `Database Password`). Update `DATABASE_URL` in Vercel and Render environment variables.
+2. **Backend JWT Secret:** Generate a new cryptographically secure `JWT_SECRET` (`openssl rand -hex 32`) and update in Render and local `.env`.
+3. **Google OAuth & Firebase:** Rotate client secrets in Google Cloud Console / Firebase Console if keys were ever committed.
+4. **Gemini / AI API Keys:** Invalidate and generate fresh Gemini API keys in Google AI Studio.
+
+### B. History Purge via `git filter-repo` on a Fresh Clone
+Perform this in an isolated clean directory on a fresh clone (never inside this working copy directly):
+
+```bash
+# 1. Clone a fresh mirror/copy into a clean folder
+git clone https://github.com/Mantu-09/CarrierPilot.git carrierpilot-clean
+cd carrierpilot-clean
+
+# 2. Identify sensitive files to purge (e.g. historical .env, server.err, or secret files)
+# Example syntax:
+git filter-repo --invert-paths --path .env --path backend/.env --path backend/auth-service/.env --path server.err
+
+# 3. Add remote back (git filter-repo removes remotes by default for safety)
+git remote add origin https://github.com/Mantu-09/CarrierPilot.git
+
+# 4. Force-push the purged main branch to remote (with team confirmation)
+git push origin --force --all
+git push origin --force --tags
+```
+
+### C. Rebase Sprint Branch onto Cleaned Main
+Once the remote `main` history is cleaned and purged:
+
+```bash
+# In your local working repository:
+# 1. Fetch updated origin
+git fetch origin
+
+# 2. Rebase the SEO sprint branch onto the purged main
+git checkout seo/recovery-2026-11
+git rebase origin/main
+
+# 3. CRITICAL: Regenerate Rollback Hashes
+# Because git filter-repo and git rebase generate new commit SHAs, all historical commit hashes change.
+# Immediately record the new SHAs for each sprint commit using:
+git log --oneline -n 12
+# Update Section 8 (Atomic Rollback Reference Plan) with the newly generated SHAs.
+```
 
 ---
 
@@ -16,19 +73,20 @@ Run these local checks before pushing to ensure zero regressions:
 # 1. Verify working directory is clean on seo/recovery-2026-11
 git status
 
-# 2. Run automated test suite (all 46 tests must pass)
+# 2. Run automated test suite (frontend: 46/46 tests must pass)
 npm --prefix frontend test -- --run
 
-# 3. Run full production build and post-build SEO hygiene guard
-npm --prefix frontend run build
+# 3. Run backend unit tests (dashboard recommendations & query tests)
+npx tsx --test backend/auth-service/src/__tests__/dashboardRecommendations.test.ts
 
-# 4. Verify postbuild sitemap hygiene passes with 0 violations
-# (Expected output: "✅ Post-build SEO Guard PASSED: 28 sitemap URLs checked, 0 hygiene violations.")
+# 4. Run full production build and post-build SEO hygiene guard
+npm --prefix frontend run build
+# Expected output: "✅ Post-build SEO Guard PASSED: 28 sitemap URLs checked, 0 hygiene violations."
 
 # 5. Check API endpoints baseline parity (must report 403 / 403, 0 missing)
 python scratch/diff_api_exact.py
 
-# 6. Check DB row counts (read-only check, zero modified)
+# 6. Check DB row counts (read-only check, zero rows modified)
 node scratch/check_db_tables.js
 ```
 
@@ -37,13 +95,10 @@ node scratch/check_db_tables.js
 ## 2. Remote Push Procedure
 
 > [!IMPORTANT]
-> Do NOT push to `main` directly. All work is contained on branch `seo/recovery-2026-11`.
+> Do NOT push to `main` directly. Work must be pushed to a branch to trigger a Vercel Preview deployment first.
 
 ```bash
-# 1. Ensure remote is configured
-git remote -v
-
-# 2. Push branch to GitHub (creates a Vercel Preview Deployment)
+# Push branch to GitHub (creates a Vercel Preview Deployment)
 git push origin seo/recovery-2026-11
 ```
 
@@ -51,7 +106,7 @@ Once pushed, Vercel will automatically trigger a **Preview Build** for the branc
 
 ---
 
-## 3. Vercel Preview Verification
+## 3. Frontend Deployment & Verification (Vercel)
 
 When Vercel completes the preview deployment, obtain the preview URL (e.g., `https://careerpilot-git-seo-recovery-2026-11-....vercel.app`). Perform these verification steps on the preview URL:
 
@@ -92,23 +147,41 @@ curl -s -I "https://<preview-domain>/privacy" | grep -iE "(HTTP/|location)"
 # Expected: 308/301 -> /privacy-policy (single hop)
 ```
 
----
-
-## 4. Production Merge Procedure
-
-Once preview verification passes and Mantu approves:
-
+### E. Frontend Production Merge & Release
+Once preview verification passes and Mantu confirms:
 ```bash
-# 1. Checkout main and ensure it is up to date
 git checkout main
 git pull origin main
-
-# 2. Fast-forward merge or standard merge seo/recovery-2026-11
 git merge seo/recovery-2026-11 --no-ff -m "chore(release): merge SEO recovery & brand authority sprint (Phase 1-4)"
-
-# 3. Push to main to trigger production deploy on Vercel
 git push origin main
 ```
+
+---
+
+## 4. Backend Deployment Procedure (Render)
+
+Render hosts the Node/Express backend (`careerpilot-apii.onrender.com`) on the free tier (750 shared instance-hour pool).
+
+> [!WARNING]
+> Do NOT trigger repeated or unnecessary builds on Render. Free instance hours sleep after 15 minutes of inactivity; monitor instance-hour consumption in Render Dashboard.
+
+### A. Environment Configuration
+Ensure Render Dashboard environment variables have updated secrets from Step 0:
+- `DATABASE_URL`: Connection string with updated Supabase password.
+- `JWT_SECRET`: Rotated cryptographically secure key.
+- `NODE_ENV`: `production`.
+
+### B. Backend Deployment Steps
+1. Render is configured to auto-deploy from `main` or manual trigger:
+   - If auto-deploy is disabled: Navigate to **Render Dashboard** → Select backend service → Click **Manual Deploy** → **Deploy latest commit**.
+2. **Health Check Verification:**
+   ```bash
+   curl -s -I "https://careerpilot-apii.onrender.com/api/health"
+   # Expected: HTTP/1.1 200 OK (allow up to 60s if service is spinning up from cold sleep)
+   ```
+3. **Additive DB Migrations:**
+   - Any database migrations must use `IF NOT EXISTS` / `ADD COLUMN IF NOT EXISTS`.
+   - College promotion (Phase 14B) is strictly out of scope.
 
 ---
 
@@ -172,24 +245,31 @@ In GSC **Page indexing** report:
 
 Every change in this sprint was committed in small, discrete, individually revertible commits. If any single change needs to be undone, use `git revert <SHA>` without breaking any other phase:
 
-| Commit SHA | Phase / Feature | Summary of Changes | Revert Command |
+> [!IMPORTANT]
+> The SHAs below represent the local branch state prior to rebasing onto the cleaned/purged `main`. **After running Step 0 (git filter-repo and rebase), regenerate and update these hashes with `git log --oneline -n 12`.**
+
+| Pre-Rebase SHA | Phase / Feature | Summary of Changes | Revert Command |
 |---|---|---|---|
-| `736e6c0` | F-01 | Removed accidental noindex from `/privacy-policy` & `/terms` | `git revert 736e6c0` |
-| `91c7168` | F-04 | Stripped duplicate `<h1>` tags on college detail pages in postbuild | `git revert 91c7168` |
-| `c512613` | F-06 | Built indexable public landing page & SSR content for `/ai-chat` | `git revert c512613` |
-| `f47ef7e` | F-09, F-07 | Standardized single-hop redirects without trailing slashes & www apex redirect | `git revert f47ef7e` |
-| `3a7d064` | F-08 | Restored academic hub footer links (Colleges, Exam Calendar, Papers, Guides) | `git revert 3a7d064` |
-| `aedfc34` | Phase 2 | Postbuild sitemap hygiene guard, unified apex canonical, purged sitemaps | `git revert aedfc34` |
-| `b4269a6` | Phase 2 Addendum | Unblocked `/notes`, `/feedback`, `/colleges/{transparency,advisor,verify}` | `git revert b4269a6` |
-| `8ab035c` | Phase 3 | Brand entity JSON-LD (WebSite, Organization), `favicon-48.png`, `lang="en-IN"` | `git revert 8ab035c` |
-| `5c29502` | Phase 4 | BreadcrumbList schemas, `logo512.png` 512x512 downsampling, unpromoted schema pruning | `git revert 5c29502` |
-| `HEAD` | Phase 4 Polish | Trimmed homepage meta <=155 chars, `/papers` title fix, moved original logo asset | `git revert HEAD` |
+| `736e6c0` | F-01 | Removed accidental noindex from `/privacy-policy` & `/terms` | `git revert <SHA>` |
+| `91c7168` | F-04 | Stripped duplicate `<h1>` tags on college detail pages in postbuild | `git revert <SHA>` |
+| `c512613` | F-06 | Built indexable public landing page & SSR content for `/ai-chat` | `git revert <SHA>` |
+| `f47ef7e` | F-09, F-07 | Standardized single-hop redirects without trailing slashes & www apex redirect | `git revert <SHA>` |
+| `3a7d064` | F-08 | Restored academic hub footer links (Colleges, Exam Calendar, Papers, Guides) | `git revert <SHA>` |
+| `aedfc34` | Phase 2 | Postbuild sitemap hygiene guard, unified apex canonical, purged sitemaps | `git revert <SHA>` |
+| `b4269a6` | Phase 2 Addendum | Unblocked `/notes`, `/feedback`, `/colleges/{transparency,advisor,verify}` | `git revert <SHA>` |
+| `8ab035c` | Phase 3 | Brand entity JSON-LD (WebSite, Organization), `favicon-48.png`, `lang="en-IN"` | `git revert <SHA>` |
+| `5c29502` | Phase 4 | BreadcrumbList schemas, `logo512.png` 512x512 downsampling, unpromoted schema pruning | `git revert <SHA>` |
+| `bf519d8` | Phase 4 Polish | Trimmed homepage meta <=155 chars, `/papers` title fix, moved original logo asset | `git revert <SHA>` |
+| `d2743da` | Phase 4 Addendum | Removed unsupported /papers claims, clarified www DNS failure in runbook | `git revert <SHA>` |
+| `36d67d9` | Backend Fix | Filtered on "isActive" in dashboard recommendations raw SQL + unit test | `git revert <SHA>` |
+| `fe2ee71` | AI Service Fix | Corrected "isActive" & join keys in embeddingSync fetchPapers | `git revert <SHA>` |
+| `7d1f635` | UI Solution Fix | Suppressed solution buttons/badges for placeholder PDFs + DATA-REQUESTS.md | `git revert <SHA>` |
 
 ### Emergency Full Rollback
 If catastrophic failure occurs on production, revert to the baseline commit:
 ```bash
-# Revert working tree back to baseline commit b402fa9
-git checkout -b rollback/pre-seo-sprint b402fa9
+# Revert working tree back to baseline commit b402fa9 (or post-rebase baseline)
+git checkout -b rollback/pre-seo-sprint <baseline-sha>
 git push origin rollback/pre-seo-sprint:main --force
 ```
 *(Only execute with explicit written confirmation from Mantu).*
