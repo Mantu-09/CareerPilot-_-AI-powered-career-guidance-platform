@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
+import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Filter, X, Download, BookOpen, Bookmark, BookmarkCheck,
@@ -99,6 +99,62 @@ const CATEGORY_CONFIG: Record<string, {
     gradient: 'from-rose-600 via-red-600 to-amber-600',
     accent: 'red', color: '#e11d48',
     description: 'Previous year question papers with answer keys for Common Law Admission Test',
+  },
+};
+
+// ─── Exam Guide Interlinking Promos ──────────────────────────────────────────
+const EXAM_GUIDE_PROMOS: Record<string, {
+  title: string;
+  description: string;
+  links: Array<{ label: string; href: string }>;
+}> = {
+  jee: {
+    title: 'Official JEE Main & Advanced Exam Blueprints',
+    description: 'Review official exam patterns, negative marking rules, chapter weightage, and cutoff trends.',
+    links: [
+      { label: 'JEE Main Guide', href: '/exams/jee-main' },
+      { label: 'JEE Advanced Guide', href: '/exams/jee-advanced' },
+    ],
+  },
+  neet: {
+    title: 'NEET UG 720-Mark Pattern & High-Yield Biology Chapters',
+    description: 'Review official NTA marking scheme, NCERT chapter distributions, and MCC cutoff percentiles.',
+    links: [{ label: 'NEET UG Guide', href: '/exams/neet-ug' }],
+  },
+  gate: {
+    title: 'GATE Engineering Pattern & PSU Recruitment Cutoffs',
+    description: 'Master NAT/MSQ marking schemes, core branch weightage, and IISc/IIT admissions.',
+    links: [{ label: 'GATE Guide', href: '/exams/gate' }],
+  },
+  cat: {
+    title: 'CAT MBA 3-Section Blueprint & IIM Composite Score Strategy',
+    description: 'Analyze VARC, DILR, and QA sectional percentiles and IIM shortlisting criteria.',
+    links: [{ label: 'CAT Guide', href: '/exams/cat' }],
+  },
+  upsc: {
+    title: 'UPSC CSE 3-Stage Blueprint (Prelims, Mains, Interview)',
+    description: 'Detailed breakdown of GS Papers, CSAT qualifying marks, optional subjects, and syllabus structure.',
+    links: [{ label: 'UPSC CSE Guide', href: '/exams/upsc-cse' }],
+  },
+  cuet: {
+    title: 'CUET UG Domain Subject Combinations & Central University Cutoffs',
+    description: 'Explore section-wise testing formats and Delhi University CSAS admission roadmaps.',
+    links: [{ label: 'CUET UG Guide', href: '/exams/cuet-ug' }],
+  },
+  clat: {
+    title: 'CLAT Law Blueprint & 24 National Law University Cutoffs',
+    description: 'Reading comprehension, legal reasoning methodology, and Consortium of NLUs rank allocations.',
+    links: [{ label: 'CLAT Guide', href: '/exams/clat' }],
+  },
+  competitive: {
+    title: 'National & State Entrance Exam Preparation Guides',
+    description: 'Authoritative breakdowns of official patterns, syllabus weightage, and cutoffs across India.',
+    links: [
+      { label: 'JEE Main', href: '/exams/jee-main' },
+      { label: 'NEET UG', href: '/exams/neet-ug' },
+      { label: 'GATE', href: '/exams/gate' },
+      { label: 'CAT', href: '/exams/cat' },
+    ],
   },
 };
 
@@ -1039,6 +1095,37 @@ const PapersCategoryPage: React.FC = () => {
 
           {/* Main content */}
           <div className="flex-1 min-w-0">
+            {/* Exam Guide Interlinking Banner */}
+            {EXAM_GUIDE_PROMOS[category] && (
+              <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-primary-50 via-indigo-50/60 to-purple-50/40 dark:from-primary-950/40 dark:via-indigo-950/30 dark:to-purple-950/20 border border-primary-100 dark:border-primary-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/60 text-primary-600 dark:text-primary-400 flex items-center justify-center font-bold flex-shrink-0">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-900 dark:text-white">
+                      {EXAM_GUIDE_PROMOS[category].title}
+                    </h3>
+                    <p className="text-xs text-gray-600 dark:text-gray-300">
+                      {EXAM_GUIDE_PROMOS[category].description}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 flex-wrap flex-shrink-0">
+                  {EXAM_GUIDE_PROMOS[category].links.map((link, idx) => (
+                    <Link
+                      key={idx}
+                      to={link.href}
+                      className="px-3.5 py-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold inline-flex items-center gap-1 shadow-sm transition-colors whitespace-nowrap"
+                    >
+                      <span>{link.label}</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Sort + filter toggle */}
             <div className="flex items-center justify-between mb-6 gap-4">
               <div data-dynamic-region="true" className="text-sm text-gray-600 dark:text-gray-400">

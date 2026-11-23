@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   Brain,
@@ -22,6 +22,7 @@ import {
   HelpCircle,
   CheckCircle2,
   Activity,
+  BookOpen,
 } from 'lucide-react';
 import {
   getPredictorExams,
@@ -44,7 +45,20 @@ const INDIAN_STATES = [
   'Andhra Pradesh', 'Assam', 'Uttarakhand', 'Jharkhand', 'Himachal Pradesh'
 ];
 
+export const EXAM_GUIDE_MAP: Record<string, { slug: string; name: string }> = {
+  'JEE-Main': { slug: 'jee-main', name: 'JEE Main Preparation Guide' },
+  'JEE-Advanced': { slug: 'jee-advanced', name: 'JEE Advanced Preparation Guide' },
+  'NEET-UG': { slug: 'neet-ug', name: 'NEET UG Preparation Guide' },
+  'GATE': { slug: 'gate', name: 'GATE Scoring & Pattern Guide' },
+  'CAT': { slug: 'cat', name: 'CAT MBA Blueprint & IIM Criteria' },
+  'CLAT': { slug: 'clat', name: 'CLAT Law Entrance Guide' },
+  'CUET': { slug: 'cuet-ug', name: 'CUET UG Blueprint & Cutoffs' },
+  'WBJEE': { slug: 'wbjee', name: 'WBJEE Engineering Guide' },
+  'BITSAT': { slug: 'bitsat', name: 'BITSAT Admission Guide' },
+};
+
 export const CollegePredictorPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
   const [exams, setExams] = useState<string[]>([
     'JEE-Main',
     'JEE-Advanced',
@@ -62,7 +76,15 @@ export const CollegePredictorPage: React.FC = () => {
   const [josaaMeta, setJosaaMeta] = useState<{ years: number[]; retrievalDate: string } | null>(null);
 
   // Form State
-  const [exam, setExam] = useState('JEE-Main');
+  const [exam, setExam] = useState(() => {
+    const p = searchParams.get('exam');
+    if (p) {
+      const match = ['JEE-Main', 'JEE-Advanced', 'NEET-UG', 'MHT-CET', 'KCET', 'TNEA', 'WBJEE', 'UPTAC', 'CLAT', 'AILET', 'CUET']
+        .find(e => e.toLowerCase() === p.toLowerCase());
+      if (match) return match;
+    }
+    return 'JEE-Main';
+  });
   const [rank, setRank] = useState<number | ''>(25000);
   const [score, setScore] = useState<number | ''>(192.5);
   const [categoryRank, setCategoryRank] = useState<number | ''>('');
@@ -89,6 +111,14 @@ export const CollegePredictorPage: React.FC = () => {
         if (data.exams && data.exams.length > 0) {
           const examNames = data.exams.map((e: any) => (typeof e === 'string' ? e : e.exam));
           setExams(examNames);
+          const p = searchParams.get('exam');
+          if (p) {
+            const match = examNames.find(e => e.toLowerCase() === p.toLowerCase());
+            if (match) {
+              setExam(match);
+              return;
+            }
+          }
           if (!examNames.includes(exam)) {
             setExam(examNames[0]);
           }
@@ -102,7 +132,18 @@ export const CollegePredictorPage: React.FC = () => {
       })
       .catch(() => {})
       .finally(() => setLoadingExams(false));
-  }, []);
+  }, [searchParams]);
+
+  // Sync exam param if URL changes
+  useEffect(() => {
+    const p = searchParams.get('exam');
+    if (p && exams.length > 0) {
+      const match = exams.find(e => e.toLowerCase() === p.toLowerCase());
+      if (match) {
+        setExam(match);
+      }
+    }
+  }, [searchParams, exams]);
 
   const handlePredict = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -418,6 +459,22 @@ export const CollegePredictorPage: React.FC = () => {
                     </option>
                   ))}
                 </select>
+
+                {EXAM_GUIDE_MAP[exam] && (
+                  <div className="mt-2.5 p-2.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 flex items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-1.5 text-indigo-950 dark:text-indigo-200 truncate">
+                      <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 flex-shrink-0" />
+                      <span className="truncate">Need {exam} syllabus &amp; pattern?</span>
+                    </div>
+                    <Link
+                      to={`/exams/${EXAM_GUIDE_MAP[exam].slug}`}
+                      className="inline-flex items-center gap-0.5 font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors whitespace-nowrap flex-shrink-0"
+                    >
+                      <span>View Guide</span>
+                      <ChevronRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               {/* Rank or Score */}

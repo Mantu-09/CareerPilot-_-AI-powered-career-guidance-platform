@@ -656,6 +656,92 @@ const ExamHubPage: React.FC = () => {
             })}
           </div>
         </section>
+
+        {/* Section 9: Related Entrance Exams & Alternative Benchmarks */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Related Entrance Exam Blueprints &amp; Alternatives
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Explore adjacent national and state entrance tests sharing similar syllabus foundations
+              </p>
+            </div>
+          </div>
+
+          {/* Related Exam Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            {(exam.relatedExamSlugs || []).map((relSlug) => {
+              const relExam = getExamHubBySlug(relSlug);
+              if (!relExam) return null;
+              return (
+                <div
+                  key={relSlug}
+                  className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-750/50 border border-gray-100 dark:border-gray-700 flex flex-col justify-between hover:border-primary-300 dark:hover:border-primary-600 transition-colors group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 capitalize">
+                        {relExam.category}
+                      </span>
+                      <span className="text-xs font-mono text-gray-500 dark:text-gray-400">
+                        {relExam.pattern.totalMarks} Marks
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-1">
+                      {relExam.name}
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed mb-4">
+                      {relExam.conductingAuthority} &bull; {relExam.pattern.duration}
+                    </p>
+                  </div>
+                  <Link
+                    to={`/exams/${relExam.slug}`}
+                    className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm"
+                  >
+                    <span>Explore {relExam.shortName} Guide</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Directory Strip: All 10 Exam Guides */}
+          <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
+              Explore All 10 National &amp; State Entrance Exam Guides
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {getAllExamHubs().map((hub) => {
+                const isCurrent = hub.slug === exam.slug;
+                return (
+                  <Link
+                    key={hub.slug}
+                    to={`/exams/${hub.slug}`}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                      isCurrent
+                        ? 'bg-primary-600 text-white shadow-sm pointer-events-none'
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    }`}
+                  >
+                    {hub.name} Guide
+                  </Link>
+                );
+              })}
+              <Link
+                to="/exam-calendar"
+                className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
+              >
+                Full Exam Calendar &rarr;
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );

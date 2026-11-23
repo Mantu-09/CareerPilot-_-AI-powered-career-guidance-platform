@@ -90,6 +90,8 @@ export interface ExamHubDetail {
     href: string;
     ctaText: string;
   }>;
+
+  relatedExamSlugs: string[];
 }
 
 export const EXAM_HUBS: Record<string, ExamHubDetail> = {
@@ -315,31 +317,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
-      {
-        title: 'College Admission Predictor',
-        description: 'Input your estimated or actual JEE Main percentile and category to see realistic admission odds for NITs, IIITs, and state universities based on official JoSAA closing ranks.',
-        href: '/colleges/predictor',
-        ctaText: 'Launch Predictor'
-      },
-      {
-        title: 'Official Exam Calendar',
-        description: 'Track official NTA notification cycles, registration deadlines, admit card releases, and answer key objection windows in one centralized dashboard.',
-        href: '/exam-calendar',
-        ctaText: 'View Exam Calendar'
-      },
-      {
-        title: 'Previous Year Papers & Patterns',
-        description: 'Inspect past JEE Main shift question patterns, section distributions, and subject weightages to orient your practice tests.',
-        href: '/papers',
-        ctaText: 'Explore Papers'
-      },
-      {
-        title: 'Student Guides & Strategy',
-        description: 'Read expert breakdowns on stream selection, college comparison, NIRF ranking methodologies, and campus placement realities.',
-        href: '/guides',
-        ctaText: 'Browse Guides'
-      }
-    ]
+          {
+                "title": "College Admission Predictor",
+                "description": "Input your estimated or actual JEE Main percentile and category to see realistic admission odds for NITs, IIITs, and state universities based on official JoSAA closing ranks.",
+                "href": "/colleges/predictor?exam=JEE-Main",
+                "ctaText": "Launch Predictor"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track official NTA notification cycles, registration deadlines, admit card releases, and answer key objection windows in one centralized dashboard.",
+                "href": "/exam-calendar?category=engineering",
+                "ctaText": "View Exam Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Patterns",
+                "description": "Inspect past JEE Main shift question patterns, section distributions, and subject weightages to orient your practice tests.",
+                "href": "/papers/jee",
+                "ctaText": "Explore Papers"
+          },
+          {
+                "title": "Student Guides & Strategy",
+                "description": "Read expert breakdowns on stream selection, college comparison, NIRF ranking methodologies, and campus placement realities.",
+                "href": "/guides/campus-placement-preparation-plan",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['jee-advanced', 'bitsat', 'wbjee', 'gate']
   },
 
   'neet-ug': {
@@ -572,31 +576,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
-      {
-        title: 'Medical College Predictor',
-        description: 'Input your estimated NEET score or category rank to forecast your admission chances in government, state, and deemed medical colleges across India.',
-        href: '/colleges/predictor',
-        ctaText: 'Launch Predictor'
-      },
-      {
-        title: 'Official Exam Calendar',
-        description: 'Stay updated on official NTA NEET UG application deadlines, correction windows, city intimation slips, and admit card release dates.',
-        href: '/exam-calendar',
-        ctaText: 'View Exam Calendar'
-      },
-      {
-        title: 'Previous Year Papers & Formats',
-        description: 'Review previous year NEET question paper formats, subject weightages, and section allocations to plan your study sessions.',
-        href: '/papers',
-        ctaText: 'Explore Papers'
-      },
-      {
-        title: 'Career Guidance Articles',
-        description: 'Explore curated career articles on medical vs non-medical pathways, PCB career options, college fee structures, and clinical residency realities.',
-        href: '/guides',
-        ctaText: 'Browse Guides'
-      }
-    ]
+          {
+                "title": "NEET College Predictor",
+                "description": "Analyze MCC All India Quota (15%) and State Quota (85%) historical cutoffs across government medical colleges using your expected NEET score.",
+                "href": "/colleges/predictor?exam=NEET-UG",
+                "ctaText": "Predict Medical Colleges"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Stay updated on official NTA notification bulletins, correction windows, city intimation slips, and MCC counseling phases.",
+                "href": "/exam-calendar?category=medical",
+                "ctaText": "View Exam Schedule"
+          },
+          {
+                "title": "Previous Year Papers & Answer Keys",
+                "description": "Review previous year NEET UG question paper structures, 200-question distributions, and sectional difficulty benchmarks.",
+                "href": "/papers/neet",
+                "ctaText": "Access Papers"
+          },
+          {
+                "title": "Medical Career Guides",
+                "description": "Explore comprehensive guides comparing MBBS, BDS, BAMS, BHMS, and allied medical fields in India.",
+                "href": "/guides/pcm-vs-pcb-vs-pcmb",
+                "ctaText": "Read Career Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['jee-main', 'cuet-ug']
   },
 
   'gate': {
@@ -818,31 +824,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
-      {
-        title: 'College Admission Predictor',
-        description: 'Input your estimated GATE score and branch to see cutoff percentiles and admission odds for IITs, NITs, and IIITs based on COAP and CCMT data.',
-        href: '/colleges/predictor',
-        ctaText: 'Launch Predictor'
-      },
-      {
-        title: 'Official Exam Calendar',
-        description: 'Track official GATE notification releases, registration windows, correction deadlines, and admit card download dates.',
-        href: '/exam-calendar',
-        ctaText: 'View Exam Calendar'
-      },
-      {
-        title: 'Previous Year Papers & Formats',
-        description: 'Explore authentic past GATE question paper patterns, question distributions, and engineering syllabus structures.',
-        href: '/papers',
-        ctaText: 'Explore Papers'
-      },
-      {
-        title: 'Student Guides & Career Articles',
-        description: 'Read expert breakdowns on M.Tech vs PSU pathways, campus placement trends, resume preparation, and research careers.',
-        href: '/guides',
-        ctaText: 'Browse Guides'
-      }
-    ]
+          {
+                "title": "M.Tech & PSU Cutoff Predictor",
+                "description": "Assess admission chances for IIT COAP and NIT CCMT counseling based on previous year GATE score cutoffs.",
+                "href": "/colleges/predictor?exam=GATE",
+                "ctaText": "Assess Cutoffs"
+          },
+          {
+                "title": "National Exam Calendar",
+                "description": "Monitor GATE organizing institute notifications, application deadlines, admit card dates, and result declarations.",
+                "href": "/exam-calendar?category=engineering",
+                "ctaText": "View Exam Schedule"
+          },
+          {
+                "title": "Previous Year Papers & Analysis",
+                "description": "Examine official GATE question paper structures, section distributions, NAT marking, and discipline-specific blueprints.",
+                "href": "/papers/gate",
+                "ctaText": "Review Papers"
+          },
+          {
+                "title": "Placement & Career Guides",
+                "description": "Explore comprehensive guides on campus placement strategies, resume building for freshers, and corporate technical roles.",
+                "href": "/guides/campus-placement-preparation-plan",
+                "ctaText": "Read Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['jee-main', 'cat']
   },
 
   'cat': {
@@ -1060,31 +1068,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
-      {
-        title: 'College Admission Predictor',
-        description: 'Input your expected CAT percentile and academic profile to evaluate shortlist odds for IIMs, FMS Delhi, SPJIMR, and top MBA institutes.',
-        href: '/colleges/predictor',
-        ctaText: 'Launch Predictor'
-      },
-      {
-        title: 'Official Exam Calendar',
-        description: 'Track CAT registration release dates, application closing deadlines, correction windows, and admit card download schedules.',
-        href: '/exam-calendar',
-        ctaText: 'View Exam Calendar'
-      },
-      {
-        title: 'Previous Year Papers & Formats',
-        description: 'Inspect past CAT question paper distributions, DILR caselet formats, and Quantitative Ability arithmetic weightages.',
-        href: '/papers',
-        ctaText: 'Explore Papers'
-      },
-      {
-        title: 'Career Guidance Articles',
-        description: 'Read expert advice on MBA stream selection, non-engineer preparation roadmaps, GD-PI tips, and placement trends.',
-        href: '/guides',
-        ctaText: 'Browse Guides'
-      }
-    ]
+          {
+                "title": "IIM Shortlist Predictor",
+                "description": "Estimate your chances across top IIMs and tier-1 B-schools based on sectional percentiles, academic records, and work experience.",
+                "href": "/colleges/predictor?exam=CAT",
+                "ctaText": "Check Admission Odds"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track CAT registration deadlines, admit card releases, test day slots, and subsequent IIM WAT-PI shortlist schedules.",
+                "href": "/exam-calendar?category=management",
+                "ctaText": "Track Deadlines"
+          },
+          {
+                "title": "Previous Year Papers & Patterns",
+                "description": "Review past CAT slot distributions across VARC, DILR, and QA to master non-MCQ TITA and negative marking dynamics.",
+                "href": "/papers/cat",
+                "ctaText": "Review Exam Patterns"
+          },
+          {
+                "title": "Management Career Roadmaps",
+                "description": "Read expert breakdowns on MBA specializations, corporate consulting vs finance paths, and resume preparation.",
+                "href": "/guides/commerce-careers-after-12th",
+                "ctaText": "Explore Roadmaps"
+          }
+    ],
+
+    relatedExamSlugs: ['gate', 'cuet-ug']
   },
 
   'upsc-cse': {
@@ -1301,31 +1311,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
-      {
-        title: 'College Admission Predictor',
-        description: 'Explore higher education pathways, public policy fellowships, and post-graduate university options matching your academic background.',
-        href: '/colleges/predictor',
-        ctaText: 'Launch Predictor'
-      },
-      {
-        title: 'Official Exam Calendar',
-        description: 'Track official UPSC annual examination programmes, notification dates, application deadlines, and interview schedules.',
-        href: '/exam-calendar',
-        ctaText: 'View Exam Calendar'
-      },
-      {
-        title: 'Previous Year Papers & Formats',
-        description: 'Examine previous year UPSC Prelims and Mains question structures, GS distributions, and essay themes.',
-        href: '/papers',
-        ctaText: 'Explore Papers'
-      },
-      {
-        title: 'Student Guides & Career Strategy',
-        description: 'Read expert advice on civil service preparation, stream selection after graduation, and public sector career paths.',
-        href: '/guides',
-        ctaText: 'Browse Guides'
-      }
-    ]
+          {
+                "title": "Civil Services Roadmap",
+                "description": "Explore CareerPilot guidance frameworks and academic stream evaluation tools to anchor long-term civil services prep.",
+                "href": "/colleges",
+                "ctaText": "Explore Institutions"
+          },
+          {
+                "title": "Official UPSC Calendar",
+                "description": "Track official UPSC annual calendar notifications, application deadlines, Prelims dates, and Mains timetables.",
+                "href": "/exam-calendar?category=civil",
+                "ctaText": "View UPSC Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Questions",
+                "description": "Review previous year UPSC Prelims GS Paper 1 and CSAT Paper 2 question papers, topic trends, and official answer keys.",
+                "href": "/papers/upsc",
+                "ctaText": "Access UPSC Papers"
+          },
+          {
+                "title": "Student Guides & Career Articles",
+                "description": "Read expert advice on stream selection after 10th and 12th, graduation subjects, and building foundational skills.",
+                "href": "/guides/commerce-careers-after-12th",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['gate', 'cat', 'clat']
   },
 
   'jee-advanced': {
@@ -1545,31 +1557,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     relatedPlatformTools: [
-      {
-        title: 'College Admission Predictor',
-        description: 'Input your estimated JEE Advanced rank to forecast branch-wise admission chances across all 23 IITs based on official JoSAA opening and closing ranks.',
-        href: '/colleges/predictor',
-        ctaText: 'Launch Predictor'
-      },
-      {
-        title: 'Official Exam Calendar',
-        description: 'Track official JEE Advanced notification dates, registration deadlines, admit card releases, and JoSAA counseling rounds.',
-        href: '/exam-calendar',
-        ctaText: 'View Exam Calendar'
-      },
-      {
-        title: 'Previous Year Papers & Formats',
-        description: 'Analyze previous year JEE Advanced Paper 1 and Paper 2 questions, marking schemes, and multi-concept problem distributions.',
-        href: '/papers',
-        ctaText: 'Explore Papers'
-      },
-      {
-        title: 'Student Guides & Strategy',
-        description: 'Read expert advice on IIT branch vs college trade-offs, engineering disciplines, and campus placement insights.',
-        href: '/guides',
-        ctaText: 'Browse Guides'
-      }
-    ]
+          {
+                "title": "IIT Admission Predictor",
+                "description": "Input your expected or actual JEE Advanced rank to see opening and closing ranks across all 23 IITs based on official JoSAA closing ranks.",
+                "href": "/colleges/predictor?exam=JEE-Advanced",
+                "ctaText": "Predict IIT Seats"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track official organizing IIT notification cycles, registration deadlines, admit card releases, and answer key objection windows.",
+                "href": "/exam-calendar?category=engineering",
+                "ctaText": "View Exam Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Patterns",
+                "description": "Inspect past JEE Advanced Paper 1 and Paper 2 question formats, partial marking schemes, and section-by-section difficulty benchmarks.",
+                "href": "/papers/jee",
+                "ctaText": "Explore Papers"
+          },
+          {
+                "title": "Student Guides & Strategy",
+                "description": "Read expert breakdowns on IIT branch selection, engineering career roadmaps, and campus placement realities.",
+                "href": "/guides/how-to-choose-college-india",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['jee-main', 'bitsat', 'wbjee']
   }
 
 ,
@@ -1804,31 +1818,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   ],
 
   relatedPlatformTools: [
-    {
-      title: 'College Admission Predictor',
-      description: 'Estimate your admission chances for Delhi University, BHU, and Central Universities based on your CUET scores and category.',
-      href: '/colleges/predictor',
-      ctaText: 'Launch Predictor'
-    },
-    {
-      title: 'Official Exam Calendar',
-      description: 'Track official NTA CUET-UG registration dates, test city intimation, admit card releases, and answer key windows.',
-      href: '/exam-calendar',
-      ctaText: 'View Exam Calendar'
-    },
-    {
-      title: 'Previous Year Papers & Formats',
-      description: 'Inspect past CUET-UG question paper patterns, domain subject structures, and General Test sections.',
-      href: '/papers',
-      ctaText: 'Explore Papers'
-    },
-    {
-      title: 'Student Guides & Career Articles',
-      description: 'Read expert advice on DU CSAS preference filling, stream selection, and undergraduate degree career roadmaps.',
-      href: '/guides',
-      ctaText: 'Browse Guides'
-    }
-  ]
+          {
+                "title": "Central University Predictor",
+                "description": "Estimate your admission chances for Delhi University (DU CSAS), BHU, JNU, and other central universities based on domain subject scores.",
+                "href": "/colleges/predictor?exam=CUET",
+                "ctaText": "Predict Central Colleges"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track official NTA notification cycles, subject combination submission deadlines, admit card windows, and university portal registrations.",
+                "href": "/exam-calendar?category=management",
+                "ctaText": "View Exam Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Formats",
+                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Test formats.",
+                "href": "/papers/cuet",
+                "ctaText": "Explore Papers"
+          },
+          {
+                "title": "Student Guides & Strategy",
+                "description": "Read expert breakdowns on stream selection after 10th, commerce options after 12th, and NIRF college rankings.",
+                "href": "/guides/choose-stream-after-class-10",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['clat', 'jee-main', 'neet-ug']
 },
 
   'clat': {
@@ -2064,31 +2080,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   ],
 
   relatedPlatformTools: [
-    {
-      title: 'College Admission Predictor',
-      description: 'Input your estimated CLAT rank to evaluate admission odds across all 24 National Law Universities based on official closing ranks.',
-      href: '/colleges/predictor',
-      ctaText: 'Launch Predictor'
-    },
-    {
-      title: 'Official Exam Calendar',
-      description: 'Track official Consortium of NLUs notification cycles, registration windows, admit card releases, and counseling rounds.',
-      href: '/exam-calendar',
-      ctaText: 'View Exam Calendar'
-    },
-    {
-      title: 'Previous Year Papers & Formats',
-      description: 'Analyze previous CLAT passage-based papers, legal reasoning structures, and sectional question breakdowns.',
-      href: '/papers',
-      ctaText: 'Explore Papers'
-    },
-    {
-      title: 'Student Guides & Career Articles',
-      description: 'Read expert advice on law school selection, corporate law vs litigation career paths, and legal internship strategies.',
-      href: '/guides',
-      ctaText: 'Browse Guides'
-    }
-  ]
+          {
+                "title": "NLU Admission Predictor",
+                "description": "Input your expected CLAT score or rank to evaluate admission chances across all 24 National Law Universities based on Consortium closing ranks.",
+                "href": "/colleges/predictor?exam=CLAT",
+                "ctaText": "Predict NLU Ranks"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track official Consortium of NLUs registration timelines, admit card release dates, examination schedule, and counseling allotment rounds.",
+                "href": "/exam-calendar?category=law",
+                "ctaText": "View Exam Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Patterns",
+                "description": "Inspect previous CLAT passage-based comprehension question structures, legal reasoning scenarios, and logical reasoning sets.",
+                "href": "/papers/clat",
+                "ctaText": "Explore Papers"
+          },
+          {
+                "title": "Student Guides & Strategy",
+                "description": "Read expert breakdowns on legal careers, choosing the right law school, and building professional internship profiles.",
+                "href": "/guides/how-to-choose-college-india",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['cuet-ug', 'upsc-cse']
 },
 
   'bitsat': {
@@ -2319,31 +2337,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   ],
 
   relatedPlatformTools: [
-    {
-      title: 'College Admission Predictor',
-      description: 'Predict your admission odds and campus branches across BITS Pilani, Goa, and Hyderabad based on your BITSAT scores.',
-      href: '/colleges/predictor',
-      ctaText: 'Launch Predictor'
-    },
-    {
-      title: 'Official Exam Calendar',
-      description: 'Track BITSAT Session 1 and Session 2 registration deadlines, test center slot booking, and iteration counseling dates.',
-      href: '/exam-calendar',
-      ctaText: 'View Exam Calendar'
-    },
-    {
-      title: 'Previous Year Papers & Formats',
-      description: 'Explore question formats, speed-based difficulty levels, and section distributions for BITSAT practice.',
-      href: '/papers',
-      ctaText: 'Explore Papers'
-    },
-    {
-      title: 'Student Guides & Career Articles',
-      description: 'Read expert comparisons of BITS Pilani vs Top IITs/NITs, dual-degree academic structures, and campus placements.',
-      href: '/guides',
-      ctaText: 'Browse Guides'
-    }
-  ]
+          {
+                "title": "BITS Admission Predictor",
+                "description": "Forecast admission probabilities for BITS Pilani, K.K. Birla Goa, and Hyderabad campuses based on previous iteration cutoffs across engineering branches.",
+                "href": "/colleges/predictor?exam=BITSAT",
+                "ctaText": "Predict BITS Cutoffs"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track official BITSAT Session 1 and Session 2 application deadlines, slot booking schedules, test dates, and iteration counseling rounds.",
+                "href": "/exam-calendar?category=engineering",
+                "ctaText": "View Exam Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Patterns",
+                "description": "Inspect BITSAT CBT 130-question structures, Logical Reasoning & English formats, and 12-bonus question speed dynamics.",
+                "href": "/papers/jee",
+                "ctaText": "Explore Papers"
+          },
+          {
+                "title": "Student Guides & Strategy",
+                "description": "Read expert breakdowns on choosing engineering colleges in India, NIRF ranking realities, and campus placements.",
+                "href": "/guides/how-to-choose-college-india",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['jee-main', 'jee-advanced', 'wbjee']
 },
 
   'wbjee': {
@@ -2560,31 +2580,33 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   ],
 
   relatedPlatformTools: [
-    {
-      title: 'College Admission Predictor',
-      description: 'Predict your admission odds for Jadavpur University, Calcutta University, and top WB engineering colleges based on your WBJEE rank.',
-      href: '/colleges/predictor',
-      ctaText: 'Launch Predictor'
-    },
-    {
-      title: 'Official Exam Calendar',
-      description: 'Track official WBJEEB registration dates, admit card downloads, exam dates, answer key objections, and e-counseling rounds.',
-      href: '/exam-calendar',
-      ctaText: 'View Exam Calendar'
-    },
-    {
-      title: 'Previous Year Papers & Formats',
-      description: 'Inspect previous WBJEE Paper 1 (Mathematics) and Paper 2 (Physics & Chemistry) papers across Category 1, 2, and 3 formats.',
-      href: '/papers',
-      ctaText: 'Explore Papers'
-    },
-    {
-      title: 'Student Guides & Career Articles',
-      description: 'Read expert advice on Jadavpur University campus placements, engineering branch selection, and domicile documentation.',
-      href: '/guides',
-      ctaText: 'Browse Guides'
-    }
-  ]
+          {
+                "title": "WBJEE College Predictor",
+                "description": "Input your General Merit Rank (GMR) to see admission odds for Jadavpur University FET, Calcutta University, and top state engineering institutes.",
+                "href": "/colleges/predictor?exam=WBJEE",
+                "ctaText": "Predict State Colleges"
+          },
+          {
+                "title": "Official Exam Calendar",
+                "description": "Track official WBJEEB registration dates, admit card downloads, exam dates, answer key objections, and e-counseling rounds.",
+                "href": "/exam-calendar?category=engineering",
+                "ctaText": "View Exam Calendar"
+          },
+          {
+                "title": "Previous Year Papers & Formats",
+                "description": "Inspect previous WBJEE Paper 1 (Mathematics) and Paper 2 (Physics & Chemistry) papers across Category 1, 2, and 3 formats.",
+                "href": "/papers/jee",
+                "ctaText": "Explore Papers"
+          },
+          {
+                "title": "Student Guides & Career Articles",
+                "description": "Read expert advice on Jadavpur University campus placements, engineering branch selection, and domicile documentation.",
+                "href": "/guides/how-to-choose-college-india",
+                "ctaText": "Browse Guides"
+          }
+    ],
+
+    relatedExamSlugs: ['jee-main', 'jee-advanced', 'bitsat']
 }
 
 };

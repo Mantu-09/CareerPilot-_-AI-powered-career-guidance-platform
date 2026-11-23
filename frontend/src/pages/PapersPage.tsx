@@ -520,6 +520,52 @@ const PapersPage: React.FC = () => {
           <AdBannerHorizontal adSlot="1918328690" />
         </div>
 
+        {/* ── Entrance Exam Preparation Blueprints ── */}
+        <div className="max-w-6xl mx-auto px-4 pt-10 pb-4">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white mb-2">
+              National &amp; State Entrance Exam Blueprints
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto text-sm">
+              In-depth analysis of official exam patterns, negative marking, high-yield chapters, and cutoff ranks
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {[
+              { name: 'JEE Main', slug: 'jee-main', tag: 'Engineering', marks: '300 M' },
+              { name: 'NEET UG', slug: 'neet-ug', tag: 'Medical', marks: '720 M' },
+              { name: 'GATE', slug: 'gate', tag: 'M.Tech / PSU', marks: '100 M' },
+              { name: 'CAT', slug: 'cat', tag: 'Management', marks: '198 M' },
+              { name: 'UPSC CSE', slug: 'upsc-cse', tag: 'Civil Services', marks: 'Prelims' },
+              { name: 'JEE Advanced', slug: 'jee-advanced', tag: 'IIT Entrance', marks: '360 M' },
+              { name: 'CUET UG', slug: 'cuet-ug', tag: 'Central Univ', marks: 'Domain' },
+              { name: 'CLAT', slug: 'clat', tag: 'Law NLUs', marks: '120 M' },
+              { name: 'BITSAT', slug: 'bitsat', tag: 'BITS Pilani', marks: '390 M' },
+              { name: 'WBJEE', slug: 'wbjee', tag: 'State Engg', marks: '200 M' },
+            ].map((e) => (
+              <Link
+                key={e.slug}
+                to={`/exams/${e.slug}`}
+                className="p-3.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:border-primary-400 dark:hover:border-primary-500 shadow-sm transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-[11px] text-gray-400 mb-1">
+                    <span>{e.tag}</span>
+                    <span className="font-mono font-medium">{e.marks}</span>
+                  </div>
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                    {e.name} Guide
+                  </h3>
+                </div>
+                <span className="mt-2 text-xs font-semibold text-primary-600 dark:text-primary-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  <span>View Guide</span>
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* ── Exam Calendar + Paper Request Board ── */}
         <div className="max-w-6xl mx-auto px-4 py-16">
           <div className="text-center mb-10">

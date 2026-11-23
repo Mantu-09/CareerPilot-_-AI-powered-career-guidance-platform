@@ -236,7 +236,7 @@ describe('ExamHubPage Component', () => {
 
     // Key Stats
     expect(screen.getByText(/200 Marks \(Math 100 \+ Physics 50 \+ Chem 50\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Jadavpur University FET/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Jadavpur University FET/i)[0]).toBeInTheDocument();
 
     // Official portal link
     const officialLink = screen.getByRole('link', { name: /Official WBJEE Portal/i });
