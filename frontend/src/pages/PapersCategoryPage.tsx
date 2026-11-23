@@ -24,6 +24,11 @@ const hasRealSolution = (paper: Paper): boolean => {
   return !isPlaceholderPdf(solUrl);
 };
 
+const hasRealFile = (paper: Paper): boolean => {
+  const fileUrl = (paper as any).languageEnUrl || paper.fileUrl;
+  return Boolean(fileUrl && !isPlaceholderPdf(fileUrl));
+};
+
 // ─── Category Config ──────────────────────────────────────────────────────────
 const CATEGORY_CONFIG: Record<string, {
   title: string; emoji: string; slug: string;
@@ -51,13 +56,13 @@ const CATEGORY_CONFIG: Record<string, {
     title: 'JEE Main & Advanced Papers', emoji: '📐', slug: 'jee',
     gradient: 'from-blue-600 via-indigo-600 to-violet-700',
     accent: 'blue', color: '#4f46e5',
-    description: 'Previous year question papers with answer keys for JEE Main and JEE Advanced',
+    description: 'Previous year question papers and syllabus archives for JEE Main and JEE Advanced',
   },
   neet: {
     title: 'NEET UG Question Papers', emoji: '🩺', slug: 'neet',
     gradient: 'from-teal-600 via-emerald-600 to-green-600',
     accent: 'green', color: '#059669',
-    description: 'Previous year question papers and official answer keys for NEET UG',
+    description: 'Previous year question papers and exam pattern archives for NEET UG',
   },
   upsc: {
     title: 'UPSC Civil Services Papers', emoji: '🏛️', slug: 'upsc',
@@ -69,7 +74,7 @@ const CATEGORY_CONFIG: Record<string, {
     title: 'GATE Question Papers', emoji: '⚙️', slug: 'gate',
     gradient: 'from-indigo-600 via-blue-600 to-cyan-600',
     accent: 'blue', color: '#4f46e5',
-    description: 'Previous year question papers with solutions for GATE Engineering disciplines',
+    description: 'Previous year question papers and pattern archives for GATE Engineering disciplines',
   },
   cat: {
     title: 'CAT Examination Papers', emoji: '📊', slug: 'cat',
@@ -87,7 +92,7 @@ const CATEGORY_CONFIG: Record<string, {
     title: 'SSC CGL & CHSL Papers', emoji: '📝', slug: 'ssc',
     gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
     accent: 'green', color: '#0f766e',
-    description: 'Previous year question papers with keys for SSC CGL, CHSL, and MTS exams',
+    description: 'Previous year question papers and syllabus archives for SSC CGL, CHSL, and MTS exams',
   },
   clat: {
     title: 'CLAT Law Entrance Papers', emoji: '⚖️', slug: 'clat',
@@ -132,10 +137,11 @@ const SkeletonCard = () => (
 const ViewPaperModal: React.FC<{ paper: Paper | null; onClose: () => void }> = ({ paper, onClose }) => {
   const [lang, setLang] = useState<'en' | 'hi'>('en');
   if (!paper) return null;
-  const hasHindi = !!(paper as any).languageHiUrl;
-  const pdfUrl = lang === 'hi'
+  const hasHindi = !!(paper as any).languageHiUrl && !isPlaceholderPdf((paper as any).languageHiUrl);
+  const rawUrl = lang === 'hi'
     ? ((paper as any).languageHiUrl || paper.fileUrl)
     : ((paper as any).languageEnUrl || paper.fileUrl);
+  const isReal = Boolean(rawUrl && !isPlaceholderPdf(rawUrl));
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -166,12 +172,13 @@ const ViewPaperModal: React.FC<{ paper: Paper | null; onClose: () => void }> = (
       </div>
       {/* PDF Viewer */}
       <div className="flex-1 overflow-hidden">
-        {pdfUrl ? (
-          <iframe src={pdfUrl + '#toolbar=1&navpanes=0'} className="w-full h-full border-0" title={paper.title} />
+        {isReal ? (
+          <iframe src={rawUrl + '#toolbar=1&navpanes=0'} className="w-full h-full border-0" title={paper.title} />
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-white gap-4">
+          <div className="flex flex-col items-center justify-center h-full text-white gap-3 p-6 text-center">
             <FileText size={48} className="opacity-40" />
-            <p className="text-gray-400">No PDF available for this paper</p>
+            <p className="text-lg font-semibold text-gray-200">Question Paper PDF Upload Pending</p>
+            <p className="text-sm text-gray-400 max-w-md">The authentic question paper PDF for this exam session is currently being digitized and verified. Direct document access will be available shortly.</p>
           </div>
         )}
       </div>
@@ -380,20 +387,36 @@ const PaperCard: React.FC<PaperCardProps> = ({
       {/* Card Actions — 3 buttons */}
       <div className="px-3 pb-3 flex gap-2 relative" onClick={(e) => e.stopPropagation()}>
         {/* VIEW */}
-        <button id={`view-${paper.id}`} onClick={() => onView(paper)}
-          className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border-2 text-xs font-semibold transition-all ${accentOutline[category] || 'border-indigo-500 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950'}`}
-          title="View PDF">
-          <Eye size={13} /> View
-        </button>
+        {hasRealFile(paper) ? (
+          <button id={`view-${paper.id}`} onClick={() => onView(paper)}
+            className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border-2 text-xs font-semibold transition-all ${accentOutline[category] || 'border-indigo-500 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950'}`}
+            title="View PDF">
+            <Eye size={13} /> View
+          </button>
+        ) : (
+          <button disabled id={`view-${paper.id}`}
+            className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-500 text-xs font-semibold cursor-not-allowed opacity-60"
+            title="Official question paper PDF upload in progress">
+            <Eye size={13} /> PDF Pending
+          </button>
+        )}
         {/* DOWNLOAD with dropdown */}
         <div className="flex-1 relative">
-          <button id={`download-${paper.id}`}
-            onClick={(e) => { e.stopPropagation(); setDownloadOpenId(downloadOpenId === paper.id ? null : paper.id); }}
-            className={`w-full flex items-center justify-center gap-1 py-2 rounded-xl text-white text-xs font-semibold transition-all ${accentBtn[category] || 'bg-indigo-600 hover:bg-indigo-700'}`}
-            title="Download PDF">
-            <Download size={13} /> DL {hasHindi && <ChevronDown size={11} className="ml-0.5" />}
-          </button>
-          {downloadOpenId === paper.id && (
+          {hasRealFile(paper) ? (
+            <button id={`download-${paper.id}`}
+              onClick={(e) => { e.stopPropagation(); setDownloadOpenId(downloadOpenId === paper.id ? null : paper.id); }}
+              className={`w-full flex items-center justify-center gap-1 py-2 rounded-xl text-white text-xs font-semibold transition-all ${accentBtn[category] || 'bg-indigo-600 hover:bg-indigo-700'}`}
+              title="Download PDF">
+              <Download size={13} /> DL {hasHindi && <ChevronDown size={11} className="ml-0.5" />}
+            </button>
+          ) : (
+            <button disabled id={`download-${paper.id}`}
+              className="w-full flex items-center justify-center gap-1 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 text-xs font-semibold cursor-not-allowed opacity-60"
+              title="Official question paper PDF upload in progress">
+              <Download size={13} /> Unavailable
+            </button>
+          )}
+          {hasRealFile(paper) && downloadOpenId === paper.id && (
             <div className="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden z-50">
               <button onClick={() => { onDownload(paper, 'en'); setDownloadOpenId(null); }}
                 className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 dark:hover:bg-blue-950/30 text-left transition-colors">
@@ -497,26 +520,32 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
             ))}
           </div>
 
-          {/* Download Section */}
+          {/* Paper Document Section */}
           <div>
             <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
-              <Download size={14} /> Download Paper
+              <FileText size={14} /> Paper Document
             </h3>
-            <div className="flex flex-wrap gap-2">
-              <button onClick={() => onDownload(paper, 'en')} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-medium transition-all ${accentBtn[category] || 'bg-indigo-600 hover:bg-indigo-700'}`}>
-                🇬🇧 Download English
-              </button>
-              {(paper as any).languageHiUrl && (
-                <button onClick={() => onDownload(paper, 'hi')} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium transition-all">
-                  🇮🇳 Download Hindi
+            {hasRealFile(paper) ? (
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => onDownload(paper, 'en')} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-medium transition-all ${accentBtn[category] || 'bg-indigo-600 hover:bg-indigo-700'}`}>
+                  🇬🇧 Download English
                 </button>
-              )}
-              {hasRealSolution(paper) && (
-                <button onClick={() => window.open((paper as any).solutionEnUrl || paper.solutionUrl || '#', '_blank')} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-all">
-                  <CheckCircle size={14} /> Solutions (EN)
-                </button>
-              )}
-            </div>
+                {(paper as any).languageHiUrl && !isPlaceholderPdf((paper as any).languageHiUrl) && (
+                  <button onClick={() => onDownload(paper, 'hi')} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium transition-all">
+                    🇮🇳 Download Hindi
+                  </button>
+                )}
+                {hasRealSolution(paper) && (
+                  <button onClick={() => window.open((paper as any).solutionEnUrl || paper.solutionUrl || '#', '_blank')} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-all">
+                    <CheckCircle size={14} /> Solutions (EN)
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-800 dark:text-amber-300">
+                Official question paper PDF is currently being digitized and verified. Direct document access will be available shortly.
+              </div>
+            )}
           </div>
 
           {/* Practice Section */}
@@ -773,7 +802,11 @@ const PapersCategoryPage: React.FC = () => {
     const isMobile = window.innerWidth < 768;
     if (isMobile) {
       const url = (paper as any).languageEnUrl || paper.fileUrl;
-      if (url) window.open(url, '_blank');
+      if (url && !isPlaceholderPdf(url)) {
+        window.open(url, '_blank');
+      } else {
+        setViewPaper(paper);
+      }
     } else {
       setViewPaper(paper);
     }

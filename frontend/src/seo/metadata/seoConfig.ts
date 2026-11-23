@@ -576,8 +576,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // PREVIOUS YEAR PAPERS
   '/papers': {
-    title: 'Previous Year Papers | JEE Main, NEET & CBSE Board Papers',
-    description: 'Download and practice previous year question papers for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
+    title: 'Previous Year Papers Archive | JEE Main, NEET & CBSE',
+    description: 'Explore previous year question paper archives and exam patterns for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
     keywords: [
       'previous year papers',
       'jee previous papers',
@@ -589,11 +589,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/papers`,
     onPage: {
-      h1: 'Previous Year Question Papers for Top Exams',
+      h1: 'Previous Year Question Paper Archives',
       h2: [
-        'Access Papers by Exam, Year, and Subject',
-        'Practice with Real Exam-Level Questions',
-        'Improve Accuracy and Speed with Smart Revision'
+        'Explore Exam Papers by Subject, Year, and Pattern',
+        'Understand Question Formats and Marking Schemes',
+        'Structured Revision and Syllabus Mapping'
       ],
       primaryKeyword: 'previous year papers',
       lsiKeywords: ['jee previous papers', 'neet question papers', 'cbse board papers']
@@ -1082,9 +1082,9 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     const category = pathForLookup.split('/')[2];
     const examName = category ? category.replace(/-/g, ' ').toUpperCase() : 'Exam';
     return {
-      title: `${examName} Previous Year Papers | Download Free PDF`,
-      description: `Download ${examName} previous year question papers with solutions. Practice with real exam questions and improve your score.`,
-      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} past papers pdf`],
+      title: `${examName} Previous Year Papers | Exam Pattern & Archives`,
+      description: `Explore ${examName} previous year question papers, syllabus pattern, and marking scheme archives on CareerPilot.`,
+      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} exam archives`],
       ogImage: `${BASE_URL}/og-image-papers.png`,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`

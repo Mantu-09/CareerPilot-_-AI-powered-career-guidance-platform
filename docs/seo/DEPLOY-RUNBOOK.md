@@ -183,6 +183,37 @@ Ensure Render Dashboard environment variables have updated secrets from Step 0:
    - Any database migrations must use `IF NOT EXISTS` / `ADD COLUMN IF NOT EXISTS`.
    - College promotion (Phase 14B) is strictly out of scope.
 
+### C. Backend Post-Deploy Verification: Embedding Sync & Database Integrity
+Following deployment of the backend / AI service to Render, execute these post-deploy verification steps:
+
+1. **Render AI Service Logs Inspection:**
+   - In **Render Dashboard** → Select `careerpilot-ai-service` (or corresponding AI service name) → Navigate to **Logs** tab.
+   - When the scheduled or manual paper embedding sync runs (`EmbeddingSyncService`):
+     - **Logs to read:**
+       - `[EmbeddingSyncService] Starting sync for papers...`
+       - `[EmbeddingSyncService] Fetched 10 papers for embedding sync` (verifies that `WHERE p."isActive" = true` is active and the inactive `QA Test Chemistry 2024` paper is strictly excluded).
+       - `[EmbeddingSyncService] Successfully generated embeddings and synced to database`.
+     - **Error Check:** Verify that NO error mentioning `column p.status does not exist` or SQL column error appears anywhere in the log stream.
+2. **Database Verification (PostgreSQL / Supabase):**
+   - Query the `content_embeddings` table to verify vector row counts:
+     ```sql
+     SELECT content_type, COUNT(*) 
+     FROM content_embeddings 
+     WHERE content_type = 'paper' 
+     GROUP BY content_type;
+     ```
+   - **Expected Row Count:** Exactly **10** (matching the 10 active records in `papers` where `"isActive" = true`).
+3. **How to Revert the Embedding Sync Fix (`fe2ee71`) if Needed:**
+   - Because `fe2ee71` was committed as an isolated, standalone commit, it can be reverted independently without affecting any other sprint changes:
+     ```bash
+     # 1. Revert the commit locally using its post-rebase SHA
+     git revert <post-rebase-sha-of-fe2ee71> --no-edit
+
+     # 2. Push to main to trigger Render redeployment
+     git push origin main
+     ```
+   - **Render Dashboard Fallback:** Alternatively, navigate to **Render Dashboard** → AI Service → **Deploys** → Click on the previous successful deploy → Click **Rollback to this deploy**.
+
 ---
 
 ## 5. DNS Configuration for `www` Apex Redirect
@@ -243,27 +274,35 @@ In GSC **Page indexing** report:
 
 ## 7. Atomic Rollback Reference Plan
 
-Every change in this sprint was committed in small, discrete, individually revertible commits. If any single change needs to be undone, use `git revert <SHA>` without breaking any other phase:
+Every change in this sprint was committed in small, discrete, individually revertible commits. If any single change needs to be undone, use `git revert <SHA>` without breaking any other phase.
 
 > [!IMPORTANT]
-> The SHAs below represent the local branch state prior to rebasing onto the cleaned/purged `main`. **After running Step 0 (git filter-repo and rebase), regenerate and update these hashes with `git log --oneline -n 12`.**
+> **Post-Rebase Rollback Template (Fill After Rebase):**
+> Rebasing onto the cleaned/purged `main` changes commit SHAs. Immediately after running Step 0 (`git filter-repo` and `git rebase seo/recovery-2026-11 onto cleaned main`), run `git log --oneline -n 16` and replace the placeholder tokens in the table below with the generated commit hashes before production deployment.
 
-| Pre-Rebase SHA | Phase / Feature | Summary of Changes | Revert Command |
+| Post-Rebase SHA | Phase / Feature | Summary of Changes | Revert Command |
 |---|---|---|---|
-| `736e6c0` | F-01 | Removed accidental noindex from `/privacy-policy` & `/terms` | `git revert <SHA>` |
-| `91c7168` | F-04 | Stripped duplicate `<h1>` tags on college detail pages in postbuild | `git revert <SHA>` |
-| `c512613` | F-06 | Built indexable public landing page & SSR content for `/ai-chat` | `git revert <SHA>` |
-| `f47ef7e` | F-09, F-07 | Standardized single-hop redirects without trailing slashes & www apex redirect | `git revert <SHA>` |
-| `3a7d064` | F-08 | Restored academic hub footer links (Colleges, Exam Calendar, Papers, Guides) | `git revert <SHA>` |
-| `aedfc34` | Phase 2 | Postbuild sitemap hygiene guard, unified apex canonical, purged sitemaps | `git revert <SHA>` |
-| `b4269a6` | Phase 2 Addendum | Unblocked `/notes`, `/feedback`, `/colleges/{transparency,advisor,verify}` | `git revert <SHA>` |
-| `8ab035c` | Phase 3 | Brand entity JSON-LD (WebSite, Organization), `favicon-48.png`, `lang="en-IN"` | `git revert <SHA>` |
-| `5c29502` | Phase 4 | BreadcrumbList schemas, `logo512.png` 512x512 downsampling, unpromoted schema pruning | `git revert <SHA>` |
-| `bf519d8` | Phase 4 Polish | Trimmed homepage meta <=155 chars, `/papers` title fix, moved original logo asset | `git revert <SHA>` |
-| `d2743da` | Phase 4 Addendum | Removed unsupported /papers claims, clarified www DNS failure in runbook | `git revert <SHA>` |
-| `36d67d9` | Backend Fix | Filtered on "isActive" in dashboard recommendations raw SQL + unit test | `git revert <SHA>` |
-| `fe2ee71` | AI Service Fix | Corrected "isActive" & join keys in embeddingSync fetchPapers | `git revert <SHA>` |
-| `7d1f635` | UI Solution Fix | Suppressed solution buttons/badges for placeholder PDFs + DATA-REQUESTS.md | `git revert <SHA>` |
+| `[FILL AFTER REBASE: F-01]` | F-01 | Removed accidental noindex from `/privacy-policy` & `/terms` | `git revert <SHA>` |
+| `[FILL AFTER REBASE: F-04]` | F-04 | Stripped duplicate `<h1>` tags on college detail pages in postbuild | `git revert <SHA>` |
+| `[FILL AFTER REBASE: F-06]` | F-06 | Built indexable public landing page & SSR content for `/ai-chat` | `git revert <SHA>` |
+| `[FILL AFTER REBASE: F-09]` | F-09, F-07 | Standardized single-hop redirects without trailing slashes & www apex redirect | `git revert <SHA>` |
+| `[FILL AFTER REBASE: F-08]` | F-08 | Restored academic hub footer links (Colleges, Exam Calendar, Papers, Guides) | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Phase 2]` | Phase 2 | Postbuild sitemap hygiene guard, unified apex canonical, purged sitemaps | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Phase 2 Addendum]` | Phase 2 Addendum | Unblocked `/notes`, `/feedback`, `/colleges/{transparency,advisor,verify}` | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Phase 3]` | Phase 3 | Brand entity JSON-LD (WebSite, Organization), `favicon-48.png`, `lang="en-IN"` | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Phase 4]` | Phase 4 | BreadcrumbList schemas, `logo512.png` 512x512 downsampling, unpromoted schema pruning | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Phase 4 Polish]` | Phase 4 Polish | Trimmed homepage meta <=155 chars, `/papers` title fix, moved original logo asset | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Phase 4 Addendum]` | Phase 4 Addendum | Removed unsupported /papers claims, clarified www DNS failure in runbook | `git revert <SHA>` |
+| `[FILL AFTER REBASE: Backend Fix]` | Backend Fix | Filtered on "isActive" in dashboard recommendations raw SQL + unit test | `git revert <SHA>` |
+| `[FILL AFTER REBASE: AI Service Fix]` | AI Service Fix | Corrected "isActive" & join keys in embeddingSync fetchPapers (`fe2ee71`) | `git revert <SHA>` |
+| `[FILL AFTER REBASE: UI Solution Fix]` | UI Solution Fix | Suppressed solution buttons/badges for placeholder PDFs + DATA-REQUESTS.md | `git revert <SHA>` |
+| `[FILL AFTER REBASE: UI FileURL Fix]` | UI FileURL Fix | Suppressed view/download buttons for placeholder fileUrls & reworded /papers claims | `git revert <SHA>` |
+
+### Quick Helper Command to Populate Table Hashes:
+```bash
+# Run this on the rebased seo/recovery-2026-11 branch:
+git log --oneline -n 16
+```
 
 ### Emergency Full Rollback
 If catastrophic failure occurs on production, revert to the baseline commit:

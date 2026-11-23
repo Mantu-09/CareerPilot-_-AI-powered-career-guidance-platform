@@ -550,14 +550,14 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/papers',
-    title: 'Previous Year Papers | JEE Main, NEET & CBSE Board Papers',
-    description: 'Download and practice previous year question papers for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
+    title: 'Previous Year Papers Archive | JEE Main, NEET & CBSE',
+    description: 'Explore previous year question paper archives and exam patterns for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
-    h1: 'Download Previous Year Question Papers',
+    h1: 'Previous Year Question Paper Archives',
 bodyContent: `
       <section style="margin-bottom:28px">
         <h2>Previous Year Examination Papers Archive</h2>
-        <p>Access authentic previous year question papers for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Download papers and practice offline to master exam patterns, question difficulty, and time management.</p>
+        <p>Access authentic previous year question paper archives for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Review past papers to understand exam patterns, question difficulty, and time management.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -1415,7 +1415,7 @@ const SHOW_EMPTY_NAV = process.env.VITE_SHOW_EMPTY_NAV === 'true';
 const STATIC_LINKS = {
   '/': [
     { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC entrance exam directory' },
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact us' },
@@ -1458,7 +1458,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/home-tutors': [
-    { href: '/papers',         text: 'Download previous year papers' },
+    { href: '/papers',         text: 'Explore previous year papers' },
     { href: '/exam-calendar',  text: 'Check JEE, NEET, board exam schedules' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/teachers',       text: 'Explore the full teacher directory' },
@@ -1475,7 +1475,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/jobs': [
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
     { href: '/about',          text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
@@ -1485,7 +1485,7 @@ const STATIC_LINKS = {
   ],
   '/coaching': [
     { href: '/exam-calendar',  text: 'Check exam dates for your target exam' },
-    { href: '/papers',         text: 'Download papers for exam practice' },
+    { href: '/papers',         text: 'Practice with previous year papers' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Get personalised career guidance' },
       { href: '/paper-requests', text: 'Request papers for your coaching exam' },
@@ -1494,7 +1494,7 @@ const STATIC_LINKS = {
   '/about': [
     { href: '/contact',        text: 'Contact CareerPilot' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Book a career counseling session' },
@@ -1504,7 +1504,7 @@ const STATIC_LINKS = {
   '/contact': [
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Book a career counseling session' },
@@ -1512,7 +1512,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/exam-calendar': [
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
@@ -1800,7 +1800,7 @@ async function prerenderAll() {
       fs.mkdirSync(routeDir, { recursive: true });
       const slugUpper = rPath.split('/').pop().toUpperCase();
       const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
-      const routeDesc = `Download previous year question papers and study resources for ${slugUpper} on CareerPilot.`;
+      const routeDesc = `Explore previous year question papers and study resources for ${slugUpper} on CareerPilot.`;
       const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc, robots: 'noindex,follow' }, true, bodyHtml);
       fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
       const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
