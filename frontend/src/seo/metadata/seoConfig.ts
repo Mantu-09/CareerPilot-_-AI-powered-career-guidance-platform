@@ -576,8 +576,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // PREVIOUS YEAR PAPERS
   '/papers': {
-    title: 'Previous Year Papers Archive | JEE Main, NEET & CBSE',
-    description: 'Explore previous year question paper archives and exam patterns for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
+    title: 'Previous Year Papers & Exam Patterns | CareerPilot',
+    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot. Paper PDFs are currently being added.',
     keywords: [
       'previous year papers',
       'jee previous papers',
@@ -589,9 +589,9 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/papers`,
     onPage: {
-      h1: 'Previous Year Question Paper Archives',
+      h1: 'Previous Year Question Paper Listings & Exam Patterns',
       h2: [
-        'Explore Exam Papers by Subject, Year, and Pattern',
+        'Explore Exam Paper Listings by Subject, Year, and Pattern',
         'Understand Question Formats and Marking Schemes',
         'Structured Revision and Syllabus Mapping'
       ],
@@ -1082,8 +1082,8 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     const category = pathForLookup.split('/')[2];
     const examName = category ? category.replace(/-/g, ' ').toUpperCase() : 'Exam';
     return {
-      title: `${examName} Previous Year Papers | Exam Pattern & Archives`,
-      description: `Explore ${examName} previous year question papers, syllabus pattern, and marking scheme archives on CareerPilot.`,
+      title: `${examName} Previous Year Papers & Patterns | CareerPilot`,
+      description: `View ${examName} paper listings, exam patterns, and syllabus structures on CareerPilot. Session PDFs are currently being added.`,
       keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} exam archives`],
       ogImage: `${BASE_URL}/og-image-papers.png`,
       ogType: 'website',

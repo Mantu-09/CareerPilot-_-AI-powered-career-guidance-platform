@@ -294,11 +294,11 @@ const PapersPage: React.FC = () => {
         <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-20 px-4">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              📚 Previous Year Question Papers Archive
+              📚 Previous Year Papers &amp; Exam Patterns
             </h1>
             <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
-              Choose your category to explore previous year paper archives and syllabus patterns. 
-              Review real exam question formats and accelerate your preparation.
+              Explore previous year paper listings and exam patterns across competitive, board, and university exams. 
+              Digitized session PDFs are currently being added to the directory.
             </p>
             <p className="text-xs text-indigo-200 mt-3 max-w-2xl mx-auto">
               Papers sourced from official exam boards and public repositories.
@@ -311,16 +311,16 @@ const PapersPage: React.FC = () => {
         {/* Informational Intro Block (150-250 words) */}
         <div className="max-w-6xl mx-auto px-4 mt-8">
           <div className="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Archives</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Directory</h2>
             <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
               <p>
-                CareerPilot provides an organized repository of previous year question papers spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Our goal is to assist students with genuine exam preparation resources in a distraction-free environment.
+                CareerPilot provides an organized directory of previous year paper listings and exam patterns spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Genuine paper PDFs are actively being digitized and added to the directory.
               </p>
               <p>
-                <strong>Free Access vs Account Features:</strong> Browsing, searching, and viewing examination papers online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
+                <strong>Free Access vs Account Features:</strong> Browsing and reviewing examination paper listings online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
               </p>
               <p>
-                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, and subject. You can explore question paper archives in-browser to analyze exam trends, subject weightage, and question formats under timed test conditions.
+                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, and subject. You can review exam paper listings in-browser to analyze exam trends, subject weightage, and question formats. Downloadable PDFs will become available as digitization completes.
               </p>
               <p>
                 <strong>Copyright &amp; Fair Use:</strong> Past examination question papers are published for non-commercial educational reference and fair use under the Indian Copyright Act, 1957. All exam trademarks and question formats remain the property of their respective examining bodies. If you represent an examining authority and have inquiries, please review our <a href="/copyright" className="text-indigo-600 dark:text-indigo-400 underline">Copyright Policy</a>.
@@ -480,7 +480,7 @@ const PapersPage: React.FC = () => {
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-orange-600 dark:text-orange-400">Free</div>
-              <div className="text-gray-600 dark:text-gray-400">Open Access Archive</div>
+              <div className="text-gray-600 dark:text-gray-400">Exam Pattern Directory</div>
             </div>
           </div>
         </div>
@@ -1559,7 +1559,7 @@ const ViewPaperModalPP: React.FC<{ paper: Paper | null; onClose: () => void }> =
         ) : (
           <div className="flex flex-col items-center justify-center h-full text-white gap-3 p-6 text-center">
             <p className="text-base font-semibold text-gray-200">Question Paper PDF Upload Pending</p>
-            <p className="text-xs text-gray-400 max-w-sm">The authentic question paper PDF for this exam session is currently being digitized and verified. Direct document access will be available shortly.</p>
+            <p className="text-xs text-gray-400 max-w-sm">The question paper PDF for this exam session is currently being digitized and verified. Direct PDF access will be enabled once uploaded.</p>
           </div>
         )}
       </div>

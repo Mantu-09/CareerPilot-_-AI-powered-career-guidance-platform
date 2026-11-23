@@ -550,32 +550,31 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/papers',
-    title: 'Previous Year Papers Archive | JEE Main, NEET & CBSE',
-    description: 'Explore previous year question paper archives and exam patterns for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
+    title: 'Previous Year Papers & Exam Patterns | CareerPilot',
+    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot. Paper PDFs are currently being added.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
-    h1: 'Previous Year Question Paper Archives',
+    h1: 'Previous Year Question Paper Listings & Exam Patterns',
 bodyContent: `
       <section style="margin-bottom:28px">
-        <h2>Previous Year Examination Papers Archive</h2>
-        <p>Access authentic previous year question paper archives for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Review past papers to understand exam patterns, question difficulty, and time management.</p>
+        <h2>Previous Year Examination Papers &amp; Patterns</h2>
+        <p>Explore question paper listings and exam patterns for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Review past paper structure, question distribution, and marking schemes while digitized PDFs are being added.</p>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>Featured Examination Papers</h2>
         <ul>
-          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Official previous year papers for engineering entrance preparation.</li>
-          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Official medical entrance question papers for comprehensive practice.</li>
-          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination papers for Mathematics, Science, Physics, Chemistry, and English.</li>
-          <li><strong>SSC CGL (Tier-1):</strong> Central government recruitment examination practice papers.</li>
-          <li><strong>AKTU B.Tech Semester Papers:</strong> University semester examination question papers for engineering disciplines.</li>
+          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Previous year paper listings for engineering entrance preparation.</li>
+          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Medical entrance paper listings for pattern review.</li>
+          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination listings for Mathematics, Science, Physics, Chemistry, and English.</li>
+          <li><strong>SSC CGL (Tier-1):</strong> Central government recruitment examination practice listings.</li>
+          <li><strong>AKTU B.Tech Semester Papers:</strong> University semester examination question paper listings for engineering disciplines.</li>
         </ul>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>Effective Preparation Strategies</h2>
-        <p>Practicing under timed conditions using authentic previous year papers is the most reliable predictor of competitive examination success. Analyze your mistake patterns, review high-weightage topics, and simulate real testing environments.</p>
+        <p>Practicing under timed conditions using past exam patterns is the most reliable predictor of competitive examination success. Analyze question distribution, review high-weightage topics, and simulate real testing environments.</p>
       </section>`,
-
   },
   {
     path: '/accommodation',
@@ -1800,7 +1799,7 @@ async function prerenderAll() {
       fs.mkdirSync(routeDir, { recursive: true });
       const slugUpper = rPath.split('/').pop().toUpperCase();
       const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
-      const routeDesc = `Explore previous year question papers and study resources for ${slugUpper} on CareerPilot.`;
+      const routeDesc = `Explore ${slugUpper} question paper listings and exam patterns on CareerPilot. Session PDFs are currently being added.`;
       const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc, robots: 'noindex,follow' }, true, bodyHtml);
       fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
       const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

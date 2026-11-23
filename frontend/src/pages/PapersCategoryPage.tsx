@@ -38,61 +38,61 @@ const CATEGORY_CONFIG: Record<string, {
     title: 'School Board Exams', emoji: '🎓', slug: 'school',
     gradient: 'from-blue-600 via-indigo-600 to-violet-700',
     accent: 'blue', color: '#4f46e5',
-    description: 'Previous year papers for Class 10, 11 & 12 from CBSE, ICSE & State Boards',
+    description: 'Previous year paper listings and exam patterns for Class 10, 11 & 12 from CBSE, ICSE & State Boards',
   },
   college: {
     title: 'College & University', emoji: '🏛️', slug: 'college',
     gradient: 'from-purple-600 via-fuchsia-500 to-pink-600',
     accent: 'purple', color: '#9333ea',
-    description: 'Semester papers for B.Tech, BCA, MBA, MCA and more from top universities',
+    description: 'Semester paper listings and exam patterns for B.Tech, BCA, MBA, MCA and more from top universities',
   },
   competitive: {
     title: 'Competitive Exams', emoji: '🏆', slug: 'competitive',
     gradient: 'from-orange-500 via-red-500 to-rose-600',
     accent: 'orange', color: '#f97316',
-    description: 'JEE, NEET, UPSC, SSC, Banking exams — ace every competitive exam',
+    description: 'JEE, NEET, UPSC, SSC, Banking exam listings — review patterns and syllabus structure',
   },
   jee: {
     title: 'JEE Main & Advanced Papers', emoji: '📐', slug: 'jee',
     gradient: 'from-blue-600 via-indigo-600 to-violet-700',
     accent: 'blue', color: '#4f46e5',
-    description: 'Previous year question papers and syllabus archives for JEE Main and JEE Advanced',
+    description: 'Previous year question paper listings and syllabus patterns for JEE Main and JEE Advanced',
   },
   neet: {
     title: 'NEET UG Question Papers', emoji: '🩺', slug: 'neet',
     gradient: 'from-teal-600 via-emerald-600 to-green-600',
     accent: 'green', color: '#059669',
-    description: 'Previous year question papers and exam pattern archives for NEET UG',
+    description: 'Previous year question paper listings and exam patterns for NEET UG',
   },
   upsc: {
     title: 'UPSC Civil Services Papers', emoji: '🏛️', slug: 'upsc',
     gradient: 'from-amber-600 via-orange-600 to-red-600',
     accent: 'orange', color: '#d97706',
-    description: 'Previous year question papers for UPSC Civil Services Prelims and Mains',
+    description: 'Previous year question paper listings and exam patterns for UPSC Civil Services Prelims and Mains',
   },
   gate: {
     title: 'GATE Question Papers', emoji: '⚙️', slug: 'gate',
     gradient: 'from-indigo-600 via-blue-600 to-cyan-600',
     accent: 'blue', color: '#4f46e5',
-    description: 'Previous year question papers and pattern archives for GATE Engineering disciplines',
+    description: 'Previous year question paper listings and patterns for GATE Engineering disciplines',
   },
   cat: {
     title: 'CAT Examination Papers', emoji: '📊', slug: 'cat',
     gradient: 'from-purple-600 via-pink-600 to-rose-600',
     accent: 'purple', color: '#9333ea',
-    description: 'Previous year question papers and mock tests for CAT MBA entrance',
+    description: 'Previous year question paper listings and exam patterns for CAT MBA entrance',
   },
   cuet: {
     title: 'CUET UG Question Papers', emoji: '📚', slug: 'cuet',
     gradient: 'from-violet-600 via-indigo-600 to-blue-600',
     accent: 'blue', color: '#6366f1',
-    description: 'Previous year question papers for Common University Entrance Test (CUET UG)',
+    description: 'Previous year question paper listings and patterns for Common University Entrance Test (CUET UG)',
   },
   ssc: {
     title: 'SSC CGL & CHSL Papers', emoji: '📝', slug: 'ssc',
     gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
     accent: 'green', color: '#0f766e',
-    description: 'Previous year question papers and syllabus archives for SSC CGL, CHSL, and MTS exams',
+    description: 'Previous year question paper listings and syllabus patterns for SSC CGL, CHSL, and MTS exams',
   },
   clat: {
     title: 'CLAT Law Entrance Papers', emoji: '⚖️', slug: 'clat',
@@ -178,7 +178,7 @@ const ViewPaperModal: React.FC<{ paper: Paper | null; onClose: () => void }> = (
           <div className="flex flex-col items-center justify-center h-full text-white gap-3 p-6 text-center">
             <FileText size={48} className="opacity-40" />
             <p className="text-lg font-semibold text-gray-200">Question Paper PDF Upload Pending</p>
-            <p className="text-sm text-gray-400 max-w-md">The authentic question paper PDF for this exam session is currently being digitized and verified. Direct document access will be available shortly.</p>
+            <p className="text-sm text-gray-400 max-w-md">The question paper PDF for this exam session is currently being digitized and verified. Direct PDF access will be enabled once uploaded.</p>
           </div>
         )}
       </div>
@@ -543,7 +543,7 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
               </div>
             ) : (
               <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-800 dark:text-amber-300">
-                Official question paper PDF is currently being digitized and verified. Direct document access will be available shortly.
+                Question paper PDF is currently being digitized and verified. PDF download will be enabled once uploaded.
               </div>
             )}
           </div>

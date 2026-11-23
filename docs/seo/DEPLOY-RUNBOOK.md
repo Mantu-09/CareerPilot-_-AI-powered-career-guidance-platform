@@ -160,20 +160,33 @@ git push origin main
 
 ## 4. Backend Deployment Procedure (Render)
 
-Render hosts the Node/Express backend (`careerpilot-apii.onrender.com`) on the free tier (750 shared instance-hour pool).
+Render hosts the CareerPilot backend infrastructure on the free tier (750 shared instance-hour pool). All core microservices were consolidated into a single unified Express backend to prevent stale microservice routing and reduce instance-hour drain.
 
 > [!WARNING]
 > Do NOT trigger repeated or unnecessary builds on Render. Free instance hours sleep after 15 minutes of inactivity; monitor instance-hour consumption in Render Dashboard.
 
-### A. Environment Configuration
-Ensure Render Dashboard environment variables have updated secrets from Step 0:
+### A. Current Render Service Inventory (Post-Consolidation)
+
+| Service Name | Render Type | Current Status | Action in This Sprint |
+|---|---|---|---|
+| **`careerpilot-apii`** (`careerpilot-apii.onrender.com`) | Web Service (Node/Express) | **Active / Primary Monolith** | **Deploy `main`**: Hosts Auth, Papers, Notes, Accommodation, AI, Assessments, and College Finder |
+| **`careerpilot-ai-service`** | Web Service / Worker | **VERIFY IN RENDER DASHBOARD** | If deployed as an independent service, deploy `main` and inspect logs; if merged into `careerpilot-apii`, leave suspended/idle |
+| **`careerpilot-study-groups` / Socket** | Web Service | **VERIFY IN RENDER DASHBOARD** | Check if active for real-time study groups (note: `careerpilot-apii` does not run Socket.IO) |
+| **`careerpilot-notes-service`** | Web Service | **CONSOLIDATED** | Embedded inside `careerpilot-apii`; do not deploy separately |
+| **`careerpilot-accommodation-service`** | Web Service | **CONSOLIDATED** | Embedded inside `careerpilot-apii`; do not deploy separately |
+| **`careerpilot-ai-powered-career-guidance`** | Web Service | **DECOMMISSIONED** | Stale legacy service; do not deploy |
+
+### B. Environment Configuration
+Ensure Render Dashboard environment variables on **`careerpilot-apii`** (and any active auxiliary services) have updated secrets from Step 0:
 - `DATABASE_URL`: Connection string with updated Supabase password.
 - `JWT_SECRET`: Rotated cryptographically secure key.
 - `NODE_ENV`: `production`.
+- `RENDER_EXTERNAL_URL`: `https://careerpilot-apii.onrender.com`.
 
-### B. Backend Deployment Steps
+### C. Backend Deployment Steps
 1. Render is configured to auto-deploy from `main` or manual trigger:
-   - If auto-deploy is disabled: Navigate to **Render Dashboard** → Select backend service → Click **Manual Deploy** → **Deploy latest commit**.
+   - Navigate to **Render Dashboard** → Select **`careerpilot-apii`** → Click **Manual Deploy** → **Deploy latest commit**.
+   - If **`careerpilot-ai-service`** is active [VERIFY IN RENDER DASHBOARD]: Click **Manual Deploy** → **Deploy latest commit**.
 2. **Health Check Verification:**
    ```bash
    curl -s -I "https://careerpilot-apii.onrender.com/api/health"
@@ -183,12 +196,12 @@ Ensure Render Dashboard environment variables have updated secrets from Step 0:
    - Any database migrations must use `IF NOT EXISTS` / `ADD COLUMN IF NOT EXISTS`.
    - College promotion (Phase 14B) is strictly out of scope.
 
-### C. Backend Post-Deploy Verification: Embedding Sync & Database Integrity
-Following deployment of the backend / AI service to Render, execute these post-deploy verification steps:
+### D. Backend Post-Deploy Verification: Embedding Sync & Database Integrity
+Following deployment of **`careerpilot-apii`** (and **`careerpilot-ai-service`** if running separately):
 
-1. **Render AI Service Logs Inspection:**
-   - In **Render Dashboard** → Select `careerpilot-ai-service` (or corresponding AI service name) → Navigate to **Logs** tab.
-   - When the scheduled or manual paper embedding sync runs (`EmbeddingSyncService`):
+1. **Render Dashboard Logs Inspection:**
+   - In **Render Dashboard** → Select the service running `EmbeddingSyncService` (**`careerpilot-apii`** or **`careerpilot-ai-service`** [VERIFY IN RENDER DASHBOARD]) → Navigate to **Logs** tab.
+   - When the scheduled or manual paper embedding sync runs:
      - **Logs to read:**
        - `[EmbeddingSyncService] Starting sync for papers...`
        - `[EmbeddingSyncService] Fetched 10 papers for embedding sync` (verifies that `WHERE p."isActive" = true` is active and the inactive `QA Test Chemistry 2024` paper is strictly excluded).
@@ -212,7 +225,7 @@ Following deployment of the backend / AI service to Render, execute these post-d
      # 2. Push to main to trigger Render redeployment
      git push origin main
      ```
-   - **Render Dashboard Fallback:** Alternatively, navigate to **Render Dashboard** → AI Service → **Deploys** → Click on the previous successful deploy → Click **Rollback to this deploy**.
+   - **Render Dashboard Fallback:** Alternatively, navigate to **Render Dashboard** → Select the service → **Deploys** → Click on the previous successful deploy → Click **Rollback to this deploy**.
 
 ---
 
