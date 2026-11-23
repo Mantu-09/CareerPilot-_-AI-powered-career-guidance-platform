@@ -4,6 +4,7 @@
  */
 
 import {
+  getArticleSchema,
   getBreadcrumbSchema,
   getCollegeSchema,
   getCourseSchema,
@@ -16,6 +17,7 @@ import {
   getSoftwareApplicationSchema,
   getWebsiteSchema
 } from '../schemas/schemaGenerators';
+import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 
 export interface SEOMetadata {
   title: string;
@@ -800,6 +802,96 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ]
   },
 
+  // JEE MAIN EXAM HUB
+  '/exams/jee-main': {
+    title: 'JEE Main Guide: Pattern, Eligibility, Syllabus & Preparation | CareerPilot',
+    description: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
+    keywords: [
+      'jee main exam pattern and syllabus',
+      'jee main pattern',
+      'jee main marking scheme',
+      'jee main eligibility 75 percent rule',
+      'jee main high weightage chapters',
+      'jee main roadmap'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/jee-main`,
+    onPage: {
+      h1: 'JEE Main: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
+      h2: [
+        'Examination Overview & Conducting Authority',
+        'Exam Pattern, Sections & Marking Scheme (+4 / -1)',
+        'Eligibility Criteria & The 75% Board Rule',
+        'Subject-Wise High-Yield Chapters',
+        'Structured 4-Phase Preparation Roadmap',
+        'Frequently Asked Questions'
+      ],
+      primaryKeyword: 'jee main exam pattern and syllabus',
+      lsiKeywords: ['jee main marking scheme', 'jee main eligibility criteria', 'jee main high yield topics']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'JEE Main', url: `${BASE_URL}/exams/jee-main` }
+      ]),
+      getArticleSchema({
+        headline: 'JEE Main: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
+        description: 'Complete breakdown of JEE Main pattern, 300-mark distribution, 75% eligibility rule, subject weightage, and roadmap.',
+        url: `${BASE_URL}/exams/jee-main`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['jee-main'].faqs)
+    ]
+  },
+
+  // NEET UG EXAM HUB
+  '/exams/neet-ug': {
+    title: 'NEET UG Guide: Pattern, 720 Marks, Eligibility & Preparation | CareerPilot',
+    description: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
+    keywords: [
+      'neet ug exam pattern and syllabus',
+      'neet exam pattern',
+      'neet marking scheme',
+      'neet eligibility criteria age limit',
+      'neet high yield biology topics',
+      'neet preparation roadmap'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/neet-ug`,
+    onPage: {
+      h1: 'NEET UG: Comprehensive Guide to Pattern, Eligibility, NCERT Syllabus & Medical Admission Plan',
+      h2: [
+        'Examination Mandate & Admission Scope',
+        'Exam Pattern, 720-Mark Distribution & Section Rules',
+        'Eligibility Norms, Age Criteria & Subject Requirements',
+        'High-Yield Syllabus Breakdown: Biology, Chemistry & Physics',
+        'Month-by-Month Medical Preparation Strategy',
+        'Frequently Asked Questions'
+      ],
+      primaryKeyword: 'neet ug exam pattern and syllabus',
+      lsiKeywords: ['neet exam pattern', 'neet marking scheme', 'neet eligibility criteria', 'neet biology ncert strategy']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'NEET UG', url: `${BASE_URL}/exams/neet-ug` }
+      ]),
+      getArticleSchema({
+        headline: 'NEET UG: Comprehensive Guide to Pattern, Eligibility, NCERT Syllabus & Medical Admission Plan',
+        description: 'Complete breakdown of NEET UG 720-mark pattern, negative marking, eligibility criteria, and NCERT-centric roadmap.',
+        url: `${BASE_URL}/exams/neet-ug`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['neet-ug'].faqs)
+    ]
+  },
+
   // PAPER REQUEST BOARD — route in App.tsx is /paper-requests (not /papers/requests)
   '/paper-requests': {
     title: 'Paper Request Board | Vote for Question Papers You Need',
@@ -1075,6 +1167,37 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`
     };
+  }
+
+  // Exam Hub landing pages (e.g. /exams/jee-main, /exams/neet-ug)
+  if (pathForLookup.startsWith('/exams/') && pathForLookup.split('/').length >= 3) {
+    const slug = pathForLookup.split('/')[2];
+    const hub = getExamHubBySlug(slug);
+    if (hub) {
+      return {
+        title: `${hub.name} Guide: Pattern, Eligibility, Syllabus & Preparation | CareerPilot`,
+        description: hub.metaDescription,
+        keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`],
+        ogImage: `${BASE_URL}/og-image-papers.png`,
+        ogType: 'article',
+        canonicalUrl: `${BASE_URL}/exams/${hub.slug}`,
+        schema: [
+          getBreadcrumbSchema([
+            { name: 'Home', url: `${BASE_URL}/` },
+            { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+            { name: hub.name, url: `${BASE_URL}/exams/${hub.slug}` }
+          ]),
+          getArticleSchema({
+            headline: `${hub.name}: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation`,
+            description: hub.metaDescription,
+            url: `${BASE_URL}/exams/${hub.slug}`,
+            datePublished: hub.datePublished,
+            dateModified: hub.lastUpdated
+          }),
+          getFAQSchema(hub.faqs)
+        ]
+      };
+    }
   }
 
   // Papers category pages (e.g. /papers/jee-main) — NOT group or exam sub-routes

@@ -667,6 +667,234 @@ bodyContent: `
       </ul>`,
   },
   {
+    path: '/exams/jee-main',
+    title: 'JEE Main Guide: Pattern, Eligibility, Syllabus & Preparation | CareerPilot',
+    description: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'JEE Main: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>Joint Entrance Examination (Main) — Comprehensive Overview</h2>
+        <p>The Joint Entrance Examination (Main), popularly known as JEE Main, is India's premier national computer-based entrance examination conducted by the National Testing Agency (NTA). It governs undergraduate engineering (B.Tech / B.E.) and architecture admissions across 31 National Institutes of Technology (NITs), 26 Indian Institutes of Information Technology (IIITs), and 38 Centrally Funded Technical Institutes (CFTIs). Furthermore, achieving an All India Rank (AIR) within the top 2,50,000 candidates qualifies aspirants to register for JEE Advanced for admission into the 23 prestigious Indian Institutes of Technology (IITs).</p>
+        <p>Administered in two independent cycles annually (Session 1 in January and Session 2 in April), JEE Main allows students to sit for either one or both exam sessions. For candidates appearing in both sessions, the NTA calculates a normalized NTA Score (percentile), and the highest score among both sessions is retained for the final All India Rank computation. This multi-session format minimizes the impact of adverse test-day circumstances and provides an equitable opportunity for score improvement.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Exam Pattern, Section Allocation &amp; Marking Scheme (+4 / -1)</h2>
+        <p>Paper 1 for B.E. / B.Tech aspirants comprises 90 questions across three subjects: Mathematics, Physics, and Chemistry. Candidates are required to answer exactly 75 questions (25 per subject) for a maximum score of 300 marks over a duration of 3 hours (180 minutes). PwD candidates receive an extra compensatory duration of 60 minutes.</p>
+        <ul>
+          <li><strong>Section A (Multiple Choice Questions):</strong> 20 mandatory MCQs per subject. Each question features four options with exactly one correct answer.</li>
+          <li><strong>Section B (Numerical Value Questions):</strong> 10 numerical questions per subject, out of which candidates must attempt any 5. If more than 5 are answered, only the first 5 in sequential order are evaluated.</li>
+          <li><strong>Marking Formula:</strong> +4 marks are awarded for each correct response, while -1 mark is deducted for each incorrect answer across both Section A and Section B. Unattempted questions carry zero penalty.</li>
+          <li><strong>Testing Mode &amp; Medium:</strong> Administered as a nationwide Computer Based Test (CBT) across 13 languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Eligibility Criteria &amp; The 75% Board Rule</h2>
+        <p>Candidates must fulfill statutory educational qualifications to appear for the examination and secure admission through Joint Seat Allocation Authority (JoSAA) counseling:</p>
+        <ul>
+          <li><strong>Age Benchmark:</strong> There is no age limit for candidates appearing in JEE Main.</li>
+          <li><strong>Qualifying Examination:</strong> Passed Class 12 or equivalent examination in the current year or the preceding two consecutive academic years (maximum 3 consecutive years).</li>
+          <li><strong>Mandatory Subjects:</strong> Physics and Mathematics as compulsory subjects, alongside Chemistry, Biotechnology, Biology, or a Technical Vocational subject.</li>
+          <li><strong>Admission Benchmark for NITs, IIITs &amp; GFTIs:</strong> Securing a seat in an NIT, IIIT, or CFTI requires at least 75% aggregate marks in the Class 12 board examination (65% for SC/ST candidates), or ranking within the top 20 percentile cutoff of the candidate's respective education board.</li>
+          <li><strong>Central Reservation Quotas:</strong> General-EWS (10%), OBC-NCL (27%), Scheduled Castes (15%), Scheduled Tribes (7.5%), and Persons with Disabilities (5% horizontal).</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>High-Yield Subject Syllabus &amp; Key Focus Areas</h2>
+        <ul>
+          <li><strong>Physics (High Weightage):</strong> Modern Physics (Photoelectric Effect, Dual Nature, Semiconductors), Current Electricity, Magnetic Effects of Current, Alternating Current, Work-Energy-Power, Rotational Dynamics, Thermodynamics, and Ray Optics.</li>
+          <li><strong>Chemistry (High Scoring):</strong> Coordination Compounds, Chemical Bonding, General Organic Chemistry (GOC) reaction mechanisms, Thermodynamics, Chemical Kinetics, Solutions, and Carbonyl Compounds. Strict NCERT textbook mastery is required for Inorganic and Organic sections.</li>
+          <li><strong>Mathematics (Analytical Depth):</strong> Vectors and 3D Geometry, Matrices and Determinants, Definite Integration, Differential Equations, Sequence and Series, Binomial Theorem, and Coordinate Geometry (Conic Sections).</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <ol>
+          <li><strong>Phase 1: Foundational Syllabus Mastery (Months 1–4):</strong> Complete Class 11 and 12 NCERT theory across all subjects. Solve in-text and exemplar questions and maintain a formula summary notebook.</li>
+          <li><strong>Phase 2: Chapter-Wise PYQ Solving (Months 5–7):</strong> Solve 5 to 10 years of authentic previous year question papers sorted by chapter. Analyze repeating question formats in Section B numerical problems.</li>
+          <li><strong>Phase 3: Timed Computer-Based Mocks (Months 8–9):</strong> Attempt two 3-hour full-length mock tests per week during official shift hours (9:00 AM–12:00 PM or 3:00 PM–6:00 PM). Maintain an error log and restrict negative marks to fewer than 15 total marks.</li>
+          <li><strong>Phase 4: Final Revision Sprint (Final 30 Days):</strong> Daily formula review, organic reaction charts revision, and re-solving weak spots documented in your error log. Avoid learning new topics in the final month.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Frequently Asked Questions</h2>
+        <div style="margin-bottom:16px">
+          <h3>Is the 75% board aggregate marks rule mandatory simply to appear in JEE Main?</h3>
+          <p>No. Any candidate who has passed Class 12 can appear in JEE Main to obtain an NTA percentile score. The 75% aggregate requirement (or top 20 percentile) is strictly an admission requirement enforced during JoSAA and CSAB counseling for NITs, IIITs, and CFTIs.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Does Section B have negative marking in JEE Main?</h3>
+          <p>Yes. As per current NTA guidelines, negative marking of -1 is applicable to both Section A (MCQs) and Section B (Numerical Value Questions). +4 marks are awarded for a correct answer, -1 for an incorrect answer, and 0 for unattempted questions.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>How many times can a candidate sit for JEE Main?</h3>
+          <p>Candidates can appear in JEE Main for a maximum of 3 consecutive academic years starting from the year they pass Class 12. In each year, they may appear in either Session 1, Session 2, or both.</p>
+        </div>
+      </section>`,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "JEE Main: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation",
+        "description": "Complete breakdown of JEE Main pattern, 300-mark distribution, 75% eligibility rule, subject weightage, and roadmap.",
+        "url": `${BASE_URL}/exams/jee-main`,
+        "datePublished": "2026-11-20",
+        "dateModified": "2026-11-20",
+        "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the 75% board aggregate marks rule mandatory simply to appear in JEE Main?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Any candidate who has passed Class 12 can appear in JEE Main to obtain an NTA percentile score. The 75% aggregate requirement (or top 20 percentile) is strictly an admission requirement enforced during JoSAA and CSAB counseling for NITs, IIITs, and CFTIs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Section B have negative marking in JEE Main?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. As per current NTA guidelines, negative marking of -1 is applicable to both Section A (MCQs) and Section B (Numerical Value Questions). +4 marks are awarded for a correct answer, -1 for an incorrect answer, and 0 for unattempted questions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many times can a candidate sit for JEE Main?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Candidates can appear in JEE Main for a maximum of 3 consecutive academic years starting from the year they pass Class 12. In each year, they may appear in either Session 1, Session 2, or both."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: '/exams/neet-ug',
+    title: 'NEET UG Guide: Pattern, 720 Marks, Eligibility & Preparation | CareerPilot',
+    description: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'NEET UG: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>National Eligibility cum Entrance Test (Undergraduate) — Executive Mandate</h2>
+        <p>The National Eligibility cum Entrance Test (Undergraduate), known nationwide as NEET UG, is India's sole and mandatory entrance examination for admission into undergraduate medical (MBBS), dental (BDS), Ayush (BAMS, BHMS, BUMS, BSMS), and veterinary/nursing programs across all recognized institutions in India. Administered by the National Testing Agency (NTA) under the statutory authority of the National Medical Commission (NMC), NEET UG standardizes medical admissions into over 1,08,000 MBBS seats across 700+ government, municipal, deemed, and private medical colleges, including all AIIMS institutions and JIPMER.</p>
+        <p>Conducted once annually as an offline pen-and-paper examination utilizing optical mark recognition (OMR) sheets, NEET UG serves as the universal score engine for both the 15% All India Quota (AIQ) counseling administered by the Medical Counselling Committee (MCC) and the 85% State Quota counseling administered by respective state health departments. Securing an unreserved seat in a premier government medical college typically requires a score exceeding 650 out of 720 marks, demanding near-perfect NCERT textbook mastery and meticulous negative marking control.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Exam Pattern, 720-Mark Distribution &amp; Section Rules</h2>
+        <p>The NEET UG examination presents 200 multiple-choice questions across four subjects: Physics, Chemistry, Botany, and Zoology. Candidates must attempt 180 questions for a total of 720 marks within a total duration of 3 hours and 20 minutes (200 minutes), typically from 2:00 PM to 5:20 PM IST.</p>
+        <ul>
+          <li><strong>Subject Score Allocation:</strong> Physics (180 marks, 45 questions), Chemistry (180 marks, 45 questions), Botany (180 marks, 45 questions), and Zoology (180 marks, 45 questions). Biology accounts for exactly 50% of the total score (360 marks).</li>
+          <li><strong>Section A Structure:</strong> 35 mandatory multiple-choice questions per subject.</li>
+          <li><strong>Section B Structure:</strong> 15 questions per subject, with candidates permitted to attempt any 10. If more than 10 questions are answered in Section B, only the first 10 attempted questions in sequential order are evaluated.</li>
+          <li><strong>Marking Formula:</strong> +4 marks are awarded for each correct response; -1 mark is deducted for each incorrect answer bubbled on the OMR sheet. Darkening multiple bubbles for a single question results in a -1 mark penalty. Unattempted questions carry zero penalty.</li>
+          <li><strong>Examination Mode &amp; Medium:</strong> Administered in pen-and-paper OMR format across 13 languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Eligibility Criteria &amp; Statutory Regulations</h2>
+        <ul>
+          <li><strong>Age Benchmark:</strong> Candidates must be at least 17 years old on or before December 31 of the year of admission. In accordance with National Medical Commission directives, there is NO upper age limit for appearing in NEET UG.</li>
+          <li><strong>Qualifying Academic Background:</strong> Passed Class 12 or equivalent qualifying examination with Physics, Chemistry, Biology/Biotechnology, and English. Candidates with Biology as an additional subject are also fully eligible.</li>
+          <li><strong>Minimum Marks Benchmark:</strong> A minimum aggregate of 50% marks in Physics, Chemistry, and Biology (PCB) in Class 12 for General category candidates (45% for General-PwD, and 40% for SC, ST, and OBC-NCL candidates).</li>
+          <li><strong>Attempt Boundaries:</strong> There is no cap on the number of attempts permitted. Aspirants may sit for the examination as many times as desired provided age eligibility is met.</li>
+          <li><strong>National Quotas &amp; Reservations:</strong> General-EWS (10%), OBC-NCL (27%), Scheduled Castes (15%), Scheduled Tribes (7.5%), and Persons with Benchmark Disabilities (5% horizontal reservation).</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>High-Yield Subject Breakdown &amp; NCERT Prioritization</h2>
+        <ul>
+          <li><strong>Biology (360 Marks — The Score Engine):</strong> Over 95% of questions are drawn directly from Class 11 and 12 NCERT textbooks. Key high-yield units include Human Physiology (Endocrine, Neural, Circulatory), Genetics and Evolution (Mendelian Genetics, Molecular Basis of Inheritance), Ecology and Environment, Cell Biology and Division, and Plant Physiology.</li>
+          <li><strong>Chemistry (180 Marks — Conceptual Balance):</strong> Coordination Compounds, Chemical Bonding, General Organic Chemistry (reaction mechanisms and name reactions), Carbonyl Compounds, Chemical Equilibrium, Solutions, and Thermodynamics.</li>
+          <li><strong>Physics (180 Marks — The Rank Decider):</strong> Modern Physics and Nuclear Physics, Current Electricity, Semiconductor Devices, Ray and Wave Optics, Thermodynamics, and Laws of Motion. Formulaic precision and unit consistency are critical.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Month-by-Month Medical Preparation Strategy</h2>
+        <ol>
+          <li><strong>Phase 1: Line-by-Line NCERT Assimilation (Months 1–4):</strong> Read NCERT Biology thoroughly at least twice. Master all diagram labels, footnote tables, and unit summaries. Build formula reference sheets for Physics and Chemistry.</li>
+          <li><strong>Phase 2: High-Volume Question Practice (Months 5–7):</strong> Solve 15 years of authentic NEET previous year questions. Target answering 90 Biology questions in 40 to 45 minutes with greater than 90% accuracy. Maintain a dedicated error log.</li>
+          <li><strong>Phase 3: Full-Length OMR Simulations (Months 8–9):</strong> Take two full-length 200-question mock tests per week strictly using physical printed OMR sheets between 2:00 PM and 5:20 PM to align your biological clock with test day.</li>
+          <li><strong>Phase 4: High-Yield Revision Sprint (Final 30 Days):</strong> Rapid sweeps of NCERT Biology, daily revision of Physics formula charts and organic chemical reactions, and reviewing documented errors from mock tests.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Frequently Asked Questions</h2>
+        <div style="margin-bottom:16px">
+          <h3>Is there an upper age limit to appear for NEET UG?</h3>
+          <p>No. Under current National Medical Commission directives and Supreme Court rulings, the upper age limit for NEET UG has been removed. Any candidate who is at least 17 years old by December 31 of the admission year is eligible to appear.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Are students with Biology as an additional subject eligible for NEET UG?</h3>
+          <p>Yes. As per the latest NMC guidelines and judicial rulings, students who passed Biology or Biotechnology as an additional (optional) subject in Class 12 are fully eligible to take NEET UG and qualify for medical admissions.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Can candidates attempt more than 10 questions in Section B of NEET UG?</h3>
+          <p>Candidates can see 15 questions in Section B, but are evaluated on only a maximum of 10. If more than 10 questions are answered, only the first 10 attempted questions in sequential order will be evaluated, while any subsequent answers are disregarded.</p>
+        </div>
+      </section>`,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "NEET UG: Comprehensive Guide to Pattern, Eligibility, NCERT Syllabus & Medical Admission Plan",
+        "description": "Complete breakdown of NEET UG 720-mark pattern, negative marking, eligibility criteria, and NCERT-centric roadmap.",
+        "url": `${BASE_URL}/exams/neet-ug`,
+        "datePublished": "2026-11-20",
+        "dateModified": "2026-11-20",
+        "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there an upper age limit to appear for NEET UG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Under current National Medical Commission directives and Supreme Court rulings, the upper age limit for NEET UG has been removed. Any candidate who is at least 17 years old by December 31 of the admission year is eligible to appear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are students with Biology as an additional subject eligible for NEET UG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. As per the latest NMC guidelines and judicial rulings, students who passed Biology or Biotechnology as an additional (optional) subject in Class 12 are fully eligible to take NEET UG and qualify for medical admissions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can candidates attempt more than 10 questions in Section B of NEET UG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Candidates can see 15 questions in Section B, but are evaluated on only a maximum of 10. If more than 10 questions are answered, only the first 10 attempted questions in sequential order will be evaluated, while any subsequent answers are disregarded."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     path: '/ai-chat',
     title: 'AI Career Guide for Indian Students | CareerPilot',
     description: 'Ask CareerPilot AI career advisor your questions on stream selection, entrance exams, college cutoffs, syllabus planning, and career roadmaps.',
@@ -1511,6 +1739,8 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/exam-calendar': [
+    { href: '/exams/jee-main', text: 'JEE Main exam pattern and syllabus guide' },
+    { href: '/exams/neet-ug',  text: 'NEET UG exam pattern and syllabus guide' },
     { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
@@ -1520,6 +1750,18 @@ const STATIC_LINKS = {
       { href: '/counselors',     text: 'Get career and exam guidance' },
       { href: '/colleges',       text: 'Compare colleges accepting your exam score' },
     ] : []),
+  ],
+  '/exams/jee-main': [
+    { href: '/colleges/predictor', text: 'Predict engineering admission cutoffs and odds' },
+    { href: '/exam-calendar',      text: 'Track official NTA JEE Main schedule' },
+    { href: '/papers',             text: 'Practice JEE question paper patterns' },
+    { href: '/guides',             text: 'Read stream and college guidance articles' },
+  ],
+  '/exams/neet-ug': [
+    { href: '/colleges/predictor', text: 'Predict medical college admission cutoffs' },
+    { href: '/exam-calendar',      text: 'Track official NTA NEET UG schedule' },
+    { href: '/papers',             text: 'Practice NEET question paper patterns' },
+    { href: '/guides',             text: 'Read medical career guidance articles' },
   ],
   '/paper-requests': [
     { href: '/papers',         text: 'Browse available question papers' },

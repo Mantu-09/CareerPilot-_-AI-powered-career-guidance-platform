@@ -33,6 +33,7 @@ import TeacherSearchPage from './pages/TeacherSearchPage';
 import CounselorSearchPage from './pages/CounselorSearchPage';
 import PapersCategoryPage from './pages/PapersCategoryPage';
 import NotesStreamPage from './pages/NotesStreamPage';
+import ExamHubPage from './pages/ExamHubPage';
 
 const mockThemeValue: any = {
   theme: 'light',
@@ -97,6 +98,7 @@ function renderPath(urlPath: string): Promise<string> {
                   React.createElement(Route, { path: '/contact', element: React.createElement(ContactPage) }),
                   React.createElement(Route, { path: '/feedback', element: React.createElement(FeedbackPage) }),
                   React.createElement(Route, { path: '/exam-calendar', element: React.createElement(ExamCalendarPage) }),
+                  React.createElement(Route, { path: '/exams/:slug', element: React.createElement(ExamHubPage) }),
                   React.createElement(Route, { path: '/notes', element: React.createElement(NotesPage) }),
                   React.createElement(Route, { path: '/papers', element: React.createElement(PapersPage) }),
                   React.createElement(Route, { path: '/jobs', element: React.createElement(JobsPage) }),
@@ -148,6 +150,8 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/contact', bodyHtml: await renderPath('/contact') },
     { path: '/feedback', bodyHtml: await renderPath('/feedback') },
     { path: '/exam-calendar', bodyHtml: await renderPath('/exam-calendar') },
+    { path: '/exams/jee-main', bodyHtml: await renderPath('/exams/jee-main') },
+    { path: '/exams/neet-ug', bodyHtml: await renderPath('/exams/neet-ug') },
     { path: '/notes', bodyHtml: await renderPath('/notes') },
     { path: '/papers', bodyHtml: await renderPath('/papers') },
     { path: '/jobs', bodyHtml: await renderPath('/jobs') },

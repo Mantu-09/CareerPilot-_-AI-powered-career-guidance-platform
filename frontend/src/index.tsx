@@ -19,6 +19,7 @@ const ROUTE_LOADERS: Array<{ match: (p: string) => boolean; key: string; load: (
   { match: p => p === '/notes', key: 'notes', load: () => import('./pages/NotesPage') },
   { match: p => p.startsWith('/notes/'), key: 'notes-stream', load: () => import('./pages/NotesStreamPage') },
   { match: p => p.startsWith('/papers/'), key: 'papers-category', load: () => import('./pages/PapersCategoryPage') },
+  { match: p => p.startsWith('/exams/'), key: 'exam-hub', load: () => import('./pages/ExamHubPage') },
 ];
 
 async function init() {

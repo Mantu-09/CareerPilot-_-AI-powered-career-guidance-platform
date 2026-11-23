@@ -1,0 +1,664 @@
+import React, { useState } from 'react';
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import {
+  BookOpen,
+  Calendar,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  GraduationCap,
+  Layers,
+  Sparkles,
+  Award,
+  AlertTriangle,
+  FileCheck,
+  Building2,
+  HelpCircle
+} from 'lucide-react';
+import { getExamHubBySlug, getAllExamHubs } from '../content/exams/examHubData';
+import { getSEOMetadata, useSEO } from '../seo';
+
+const ExamHubPage: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const exam = getExamHubBySlug(slug || '');
+
+  // SEO Hook
+  const seoPath = exam ? `/exams/${exam.slug}` : '/exam-calendar';
+  const seo = getSEOMetadata(seoPath);
+  useSEO(seo);
+
+  // Local state for active subject tab and FAQ accordion
+  const [activeSubjectIndex, setActiveSubjectIndex] = useState(0);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  if (!exam) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
+          <div className="w-16 h-16 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <AlertTriangle className="w-8 h-8" />
+          </div>
+          <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
+            Exam Hub Not Found
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-lg mx-auto">
+            The exam page you are looking for is currently being prepared or does not exist. Browse our active national entrance exam hubs below.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            {getAllExamHubs().map(h => (
+              <Link
+                key={h.slug}
+                to={`/exams/${h.slug}`}
+                className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl shadow-sm transition-colors"
+              >
+                {h.name} Guide
+              </Link>
+            ))}
+            <Link
+              to="/exam-calendar"
+              className="px-5 py-2.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 font-medium rounded-xl hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors"
+            >
+              View Full Exam Directory
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex(prev => (prev === index ? null : index));
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-20 pb-16 selection:bg-primary-500 selection:text-white">
+      <Helmet>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={seo.canonicalUrl} />
+        {seo.schema && Array.isArray(seo.schema) && seo.schema.map((s, idx) => (
+          <script key={idx} type="application/ld+json">
+            {JSON.stringify(s)}
+          </script>
+        ))}
+      </Helmet>
+
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+        <ol className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+          <li>
+            <Link to="/" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+              Home
+            </Link>
+          </li>
+          <li>
+            <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
+          </li>
+          <li>
+            <Link to="/exam-calendar" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+              Exams
+            </Link>
+          </li>
+          <li>
+            <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
+          </li>
+          <li className="font-medium text-gray-900 dark:text-gray-200 truncate" aria-current="page">
+            {exam.name}
+          </li>
+        </ol>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-gray-700/60 relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-primary-50 dark:bg-primary-950/20 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-primary-50 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
+              {exam.category} Flagship
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-medium rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              Conducted by {exam.conductingAuthority}
+            </span>
+            <span className="text-xs text-gray-400 dark:text-gray-500 ml-auto">
+              Updated {exam.lastUpdated}
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-4">
+            {exam.name}: Complete Exam Pattern, Eligibility, Syllabus &amp; Strategy
+          </h1>
+
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6 max-w-4xl">
+            {exam.overview.purpose}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-gray-100 dark:border-gray-700">
+            <a
+              href={exam.officialPortal}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm transition-all focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+            >
+              <span>Official NTA Portal</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+
+            <Link
+              to="/colleges/predictor"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-650 font-semibold text-sm transition-all"
+            >
+              <Sparkles className="w-4 h-4 text-primary-500" />
+              <span>Predict Cutoffs &amp; Odds</span>
+            </Link>
+
+            <Link
+              to="/exam-calendar"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 font-medium text-sm transition-all"
+            >
+              <Calendar className="w-4 h-4 text-gray-500" />
+              <span>Track Schedule</span>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Quick Facts Strip */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
+        <h2 className="sr-only">Key Examination Metrics</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {exam.overview.keyStats.map((stat, idx) => (
+            <div
+              key={idx}
+              className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-center shadow-xs"
+            >
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                {stat.label}
+              </span>
+              <span className="text-sm sm:text-base font-extrabold text-gray-900 dark:text-white leading-tight">
+                {stat.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Main Content Layout */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* Section 1: Overview & Admission Scope */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+              <Building2 className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Admission Scope &amp; National Regulatory Mandate
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Official institutions, counselling authorities, and seat allocations
+              </p>
+            </div>
+          </div>
+
+          <div className="prose prose-slate dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed mb-6 space-y-4">
+            {exam.overview.detailedDescription.map((p, idx) => (
+              <p key={idx} className="text-gray-600 dark:text-gray-300">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          <div className="bg-slate-50 dark:bg-gray-900/60 rounded-2xl p-5 border border-slate-100 dark:border-gray-700/60">
+            <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3">
+              Institutions &amp; Programs Governed
+            </h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700 dark:text-gray-300">
+              {exam.overview.admissionScope.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Section 2: Exam Pattern & Marking Scheme */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+              <FileCheck className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Exam Pattern, Section Allocation &amp; Marking Rules
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Comprehensive question paper structure, duration, and penalty evaluation
+              </p>
+            </div>
+          </div>
+
+          {/* Pattern Summary Pills */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
+              <span className="block text-xs font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider mb-1">
+                Duration &amp; Mode
+              </span>
+              <p className="text-sm font-bold text-gray-900 dark:text-white">
+                {exam.pattern.duration}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                {exam.pattern.mode}
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">
+              <span className="block text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider mb-1">
+                Total Score &amp; Questions
+              </span>
+              <p className="text-sm font-bold text-gray-900 dark:text-white">
+                {exam.pattern.totalMarks} Total Marks
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                {exam.pattern.totalQuestions}
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40">
+              <span className="block text-xs font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider mb-1">
+                Marking Formula
+              </span>
+              <p className="text-sm font-bold text-gray-900 dark:text-white">
+                {exam.pattern.markingScheme.correct}
+              </p>
+              <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
+                {exam.pattern.markingScheme.incorrect}
+              </p>
+            </div>
+          </div>
+
+          {/* Section Table */}
+          <div className="overflow-x-auto mb-8 border border-gray-100 dark:border-gray-700 rounded-2xl">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-750 text-gray-700 dark:text-gray-300 text-xs uppercase tracking-wider border-b border-gray-100 dark:border-gray-700">
+                <tr>
+                  <th scope="col" className="px-5 py-3.5">Subject Section</th>
+                  <th scope="col" className="px-5 py-3.5">Section A</th>
+                  <th scope="col" className="px-5 py-3.5">Section B (Choice)</th>
+                  <th scope="col" className="px-5 py-3.5 text-right">Max Marks</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+                {exam.pattern.sections.map((sec, idx) => (
+                  <tr key={idx} className="hover:bg-gray-50/50 dark:hover:bg-gray-750/30 transition-colors">
+                    <td className="px-5 py-4 font-semibold text-gray-900 dark:text-white">
+                      {sec.subject}
+                    </td>
+                    <td className="px-5 py-4 text-gray-600 dark:text-gray-300">
+                      {sec.sectionA}
+                    </td>
+                    <td className="px-5 py-4 text-gray-600 dark:text-gray-300">
+                      {sec.sectionB}
+                    </td>
+                    <td className="px-5 py-4 text-right font-bold text-gray-900 dark:text-white">
+                      {sec.totalMarks}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Highlights */}
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-gray-900/60 border border-slate-100 dark:border-gray-700/60">
+            <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3">
+              Essential Examination Rules to Note
+            </h3>
+            <ul className="space-y-2.5 text-sm text-gray-600 dark:text-gray-300">
+              {exam.pattern.patternHighlights.map((hl, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary-500 mt-2 flex-shrink-0" />
+                  <span>{hl}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Section 3: Eligibility & Reservation */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Eligibility Criteria &amp; Statutory Reservation Norms
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Academic qualifications, minimum percentage, attempt boundaries, and seat quotas
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700 space-y-4">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                  Qualifying Examination
+                </h3>
+                <p className="text-sm text-gray-800 dark:text-gray-200 font-medium">
+                  {exam.eligibility.qualifyingExam}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                  Compulsory Academic Subjects
+                </h3>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {exam.eligibility.compulsorySubjects.map((sub, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300"
+                    >
+                      {sub}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                  Minimum Marks Benchmark
+                </h3>
+                <p className="text-sm text-gray-800 dark:text-gray-200">
+                  {exam.eligibility.minimumMarks}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                  Age &amp; Attempt Boundaries
+                </h3>
+                <p className="text-sm text-gray-800 dark:text-gray-200">
+                  <strong>Age:</strong> {exam.eligibility.ageLimit}
+                </p>
+                <p className="text-sm text-gray-800 dark:text-gray-200 mt-1">
+                  <strong>Attempts:</strong> {exam.eligibility.attemptLimit}
+                </p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
+                Central Constitutional Seat Reservations
+              </h3>
+              <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                {exam.eligibility.reservationRules.map((rule, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="w-2 h-2 rounded-full bg-purple-500 mt-1.5 flex-shrink-0" />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400 bg-amber-50/50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200/50 dark:border-amber-900/30">
+            <h4 className="font-semibold text-amber-800 dark:text-amber-300 text-xs uppercase tracking-wider">
+              Special Institutional Notes
+            </h4>
+            {exam.eligibility.detailedNotes.map((note, idx) => (
+              <p key={idx}>&bull; {note}</p>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 4: High-Yield Syllabus Breakdown */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold">
+              <Layers className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                High-Yield Syllabus &amp; High-Frequency Chapters
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Subject-by-subject topic distributions and tactical examination focus areas
+              </p>
+            </div>
+          </div>
+
+          {/* Subject Tab Selector */}
+          <div className="flex gap-2 overflow-x-auto pb-3 mb-6 border-b border-gray-100 dark:border-gray-700">
+            {exam.highYieldTopics.map((top, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveSubjectIndex(idx)}
+                className={`px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+                  activeSubjectIndex === idx
+                    ? 'bg-primary-600 text-white shadow-sm'
+                    : 'bg-gray-100 dark:bg-gray-750 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
+              >
+                {top.subject}
+              </button>
+            ))}
+          </div>
+
+          {/* Active Subject Detail */}
+          {exam.highYieldTopics[activeSubjectIndex] && (
+            <div className="space-y-6">
+              <div className="p-4 rounded-2xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-100 dark:border-teal-900/30">
+                <span className="text-xs font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wider block mb-1">
+                  Weightage Profile
+                </span>
+                <p className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
+                  {exam.highYieldTopics[activeSubjectIndex].weightage}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  {exam.highYieldTopics[activeSubjectIndex].summary}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {exam.highYieldTopics[activeSubjectIndex].chapters.map((ch, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700"
+                  >
+                    <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1">
+                      {ch.name}
+                    </h3>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                      <strong className="text-gray-700 dark:text-gray-300">Core Focus:</strong> {ch.focusAreas}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Section 5: Preparation Roadmap */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Month-by-Month Structured Preparation Roadmap
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Tested four-phase milestone plan from baseline concepts to test-day peak performance
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {exam.preparationRoadmap.map((phase, idx) => (
+              <div
+                key={idx}
+                className="relative pl-6 sm:pl-8 pb-6 border-l-2 border-primary-200 dark:border-primary-900 last:border-l-0 last:pb-0"
+              >
+                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary-600 ring-4 ring-white dark:ring-gray-800" />
+                <div className="bg-gray-50 dark:bg-gray-900/50 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 className="text-base font-bold text-gray-900 dark:text-white">
+                      {phase.phase}
+                    </h3>
+                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-800">
+                      {phase.timeline}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-1.5 text-sm text-gray-700 dark:text-gray-300 mb-3">
+                    {phase.milestones.map((ms, mIdx) => (
+                      <li key={mIdx} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-1 flex-shrink-0" />
+                        <span>{ms}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="text-xs text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700">
+                    <strong className="text-gray-800 dark:text-gray-200">Tactical Strategy:</strong> {phase.recommendedStrategy}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 6: Exam Day Guidelines */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+              <AlertTriangle className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Exam Day Guidelines &amp; Center Security Protocol
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Official biometric verification, mandatory documents, and prohibited materials
+              </p>
+            </div>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40">
+            <ul className="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+              {exam.examDayGuidelines.map((guide, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-amber-200 dark:bg-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <span className="leading-relaxed">{guide}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Section 7: Interactive Platform Hub Cross-Links */}
+        <section className="bg-gradient-to-br from-primary-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-lg relative overflow-hidden">
+          <div className="relative z-10">
+            <div className="flex items-center gap-2 text-primary-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <Sparkles className="w-4 h-4" />
+              <span>CareerPilot Educational Engine</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black mb-3">
+              Explore Tools Tailored for {exam.name} Aspirants
+            </h2>
+            <p className="text-primary-100 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
+              Leverage CareerPilot’s objective data models to forecast closing ranks, track official exam notifications, and review verified question structures.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {exam.relatedPlatformTools.map((tool, idx) => (
+                <Link
+                  key={idx}
+                  to={tool.href}
+                  className="p-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <h3 className="text-base font-bold text-white group-hover:text-primary-200 transition-colors mb-2">
+                      {tool.title}
+                    </h3>
+                    <p className="text-xs text-primary-100/80 leading-relaxed mb-4">
+                      {tool.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300 group-hover:text-white transition-colors">
+                    <span>{tool.ctaText}</span>
+                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 8: Frequently Asked Questions */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center font-bold">
+              <HelpCircle className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Frequently Asked Questions ({exam.name})
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Authoritative answers to common questions asked by students and parents
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {exam.faqs.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden transition-colors"
+                >
+                  <button
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full text-left p-5 bg-gray-50/70 dark:bg-gray-750/40 hover:bg-gray-100/70 dark:hover:bg-gray-700/60 flex items-center justify-between gap-4 transition-colors focus:outline-none"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="font-bold text-sm sm:text-base text-gray-900 dark:text-white">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-gray-400 transition-transform duration-200 flex-shrink-0 ${
+                        isOpen ? 'rotate-180 text-primary-600' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="p-5 bg-white dark:bg-gray-800 text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-700">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+};
+
+export default ExamHubPage;

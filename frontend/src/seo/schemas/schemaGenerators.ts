@@ -595,3 +595,48 @@ export function getExamEventSchema(examData: {
   };
 }
 
+/**
+ * Article Schema
+ * For informational guides, exam hubs, and comprehensive educational articles
+ */
+export function getArticleSchema(articleData: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+  authorName?: string;
+  publisherName?: string;
+  image?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': articleData.headline,
+    'description': articleData.description,
+    'url': articleData.url,
+    'datePublished': articleData.datePublished,
+    'dateModified': articleData.dateModified,
+    'mainEntityOfPage': {
+      '@type': 'WebPage',
+      '@id': articleData.url
+    },
+    'author': {
+      '@type': 'Organization',
+      'name': articleData.authorName || 'CareerPilot Editorial Team',
+      'url': 'https://careerpilot.software'
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': articleData.publisherName || 'CareerPilot',
+      'url': 'https://careerpilot.software',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': 'https://careerpilot.software/logo512.png'
+      }
+    },
+    'image': articleData.image || 'https://careerpilot.software/og-image-default.png'
+  };
+}
+
+

@@ -32,5 +32,6 @@ export {
   getItemListSchema,
   getHowToSchema,
   getSoftwareApplicationSchema,
-  getExamEventSchema
+  getExamEventSchema,
+  getArticleSchema
 } from './schemas/schemaGenerators';

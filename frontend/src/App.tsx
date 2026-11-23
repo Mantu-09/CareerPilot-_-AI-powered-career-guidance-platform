@@ -31,6 +31,7 @@ import { createPreloadable } from './utils/preloadable';
 
 // Code-split prerendered data routes (preloaded on matching routes before hydration)
 const ExamCalendarPage = createPreloadable('exam-calendar', () => import('./pages/ExamCalendarPage'));
+const ExamHubPage = createPreloadable('exam-hub', () => import('./pages/ExamHubPage'));
 const JobsPage = createPreloadable('jobs', () => import('./pages/JobsPage'));
 const NotesPage = createPreloadable('notes', () => import('./pages/NotesPage'));
 const NotesStreamPage = createPreloadable('notes-stream', () => import('./pages/NotesStreamPage'));
@@ -229,6 +230,10 @@ function App() {
 
             {/* Exam Calendar — upcoming real exam dates */}
             <Route path="/exam-calendar" element={<ExamCalendarPage />} />
+
+            {/* Exam Hubs — High-intent non-branded authoritative landing pages */}
+            <Route path="/exams" element={<Navigate to="/exam-calendar" replace />} />
+            <Route path="/exams/:slug" element={<ExamHubPage />} />
 
             {/* Paper Request Board — students upvote papers */}
             <Route path="/paper-requests" element={<PaperRequestBoardPage />} />
