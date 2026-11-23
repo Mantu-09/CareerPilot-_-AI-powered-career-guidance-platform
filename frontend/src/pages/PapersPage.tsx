@@ -56,7 +56,7 @@ const PapersPage: React.FC = () => {
           ? {
               ...getSEOMetadata('/papers'),
               title: 'Competitive Exam Papers - CareerPilot',
-              description: 'Access previous year papers for JEE, NEET, UPSC, SSC, and other competitive exams.'
+              description: 'Access previous year papers for JEE Main, NEET UG, SSC, and other competitive exams.'
             }
           : getSEOMetadata('/papers')
   );

@@ -41,7 +41,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // HOME PAGE
   '/': {
     title: 'CareerPilot: AI Career Guidance for Indian Students',
-    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET solved papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
+    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
     keywords: [
       'career guidance for students',
       'career planning after 12th',
@@ -576,13 +576,14 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // PREVIOUS YEAR PAPERS
   '/papers': {
-    title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
-    description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
+    title: 'Previous Year Papers | JEE Main, NEET & CBSE Board Papers',
+    description: 'Download previous year question papers with answer keys for JEE Main, NEET, CBSE Class 10 & 12, and state exams on CareerPilot.',
     keywords: [
       'previous year papers',
       'jee previous papers',
       'neet question papers',
-      'cuet past papers'
+      'cbse board papers',
+      'ssc previous papers'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
@@ -595,7 +596,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         'Improve Accuracy and Speed with Smart Revision'
       ],
       primaryKeyword: 'previous year papers',
-      lsiKeywords: ['jee previous papers', 'neet question papers', 'cuet past papers']
+      lsiKeywords: ['jee previous papers', 'neet question papers', 'cbse board papers']
     },
     schema: getBreadcrumbSchema([
       { name: 'Home', url: `${BASE_URL}/` },
@@ -884,16 +885,13 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // HANDWRITTEN NOTES PAGE
   '/notes': {
     robots: 'index, follow',
-    title: 'Free Handwritten Notes | JEE, NEET, CBSE, UPSC Study Material',
-    description: 'Download free handwritten notes for JEE, NEET, CBSE, CUET, GATE, CAT, and UPSC. High-quality student notes shared by toppers.',
+    title: 'Free Handwritten Notes | Student Study Material - CareerPilot',
+    description: 'Access peer-shared handwritten study notes and academic revision material for engineering, sciences, and competitive exams on CareerPilot.',
     keywords: [
       'free handwritten notes',
-      'jee notes pdf',
-      'neet handwritten notes',
-      'cbse class 12 notes',
-      'upsc handwritten notes',
-      'free study material india',
-      'student notes download'
+      'student study material',
+      'engineering notes pdf',
+      'handwritten notes download'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
@@ -901,12 +899,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     onPage: {
       h1: 'Free Handwritten Notes for Indian Students',
       h2: [
-        'JEE and NEET Handwritten Notes by Toppers',
-        'CBSE Class 10 and 12 Study Notes',
-        'UPSC, GATE, CAT Notes — Free Download'
+        'Curated Academic Notes by Subject and Stream',
+        'Concise Revision Formulas and Summary Diagrams',
+        'Peer-Contributed Study Material'
       ],
       primaryKeyword: 'free handwritten notes',
-      lsiKeywords: ['jee notes pdf', 'neet handwritten notes', 'cbse class 12 notes', 'free study material india']
+      lsiKeywords: ['handwritten notes pdf', 'student study material', 'revision notes india']
     },
     schema: [
       getBreadcrumbSchema([
@@ -914,8 +912,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         { name: 'Handwritten Notes', url: `${BASE_URL}/notes` }
       ]),
       getFAQSchema([
-        { question: 'Are the handwritten notes on CareerPilot free?', answer: 'Yes, most notes on CareerPilot are free to access. Some premium notes may require a login. Download PDFs for JEE, NEET, CBSE, UPSC and more.' },
-        { question: 'Which exams have notes available on CareerPilot?', answer: 'CareerPilot has handwritten notes for JEE Main, JEE Advanced, NEET, CBSE Class 10 & 12, CUET, GATE, CAT, UPSC, and various state board exams.' },
+        { question: 'Are the handwritten notes on CareerPilot free?', answer: 'Yes, most notes on CareerPilot are free to access. Some premium notes may require a login. Download PDFs for study and exam revision.' },
+        { question: 'Which subjects have notes available on CareerPilot?', answer: 'CareerPilot hosts handwritten notes across computer science, engineering, sciences, and school curricula contributed by students and toppers.' },
         { question: 'Can I upload my own notes on CareerPilot?', answer: 'Yes! Students and educators can upload their handwritten notes to share with the CareerPilot community and help others prepare for exams.' }
       ])
     ]

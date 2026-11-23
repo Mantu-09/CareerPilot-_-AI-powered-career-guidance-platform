@@ -119,7 +119,7 @@ const PUBLIC_ROUTES = [
   {
     path: '/',
     title: 'CareerPilot: AI Career Guidance for Indian Students',
-    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET solved papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
+    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
     bodyContent: `
@@ -546,23 +546,12 @@ const PUBLIC_ROUTES = [
         <li>Affordable pricing  sessions starting from ?299</li>
         <li>Specialised counselors for every stream and entrance exam</li>
         <li>Post-session follow-up and action plan provided</li>
-      </ul>`,
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Career Counseling",
-      "description": "Expert career counselors for stream selection, college planning, JEE/NEET guidance, and long-term career strategy for Indian students.",
-      "provider": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL },
-      "areaServed": "IN",
-      "serviceType": "Career Counseling",
-      "url": `${BASE_URL}/counselors`,
-      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "299", "availability": "https://schema.org/InStock" }
-    }
+      </ul>`
   },
   {
     path: '/papers',
-    title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
-    description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
+    title: 'Previous Year Papers | JEE Main, NEET & CBSE Board Papers',
+    description: 'Download previous year question papers with answer keys for JEE Main, NEET, CBSE Class 10 & 12, and state exams on CareerPilot.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'Download Previous Year Question Papers',
 bodyContent: `
@@ -1277,8 +1266,8 @@ bodyContent: `
     path: '/notes',
     noindex: false,
     robots: 'index, follow',
-    title: 'Handwritten Notes for Students - CareerPilot',
-    description: 'Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.',
+    title: 'Free Handwritten Notes | Student Study Material - CareerPilot',
+    description: 'Access peer-shared handwritten study notes and academic revision material for engineering, sciences, and competitive exams on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Handwritten Study Notes for Indian Students',
     bodyContent: `
