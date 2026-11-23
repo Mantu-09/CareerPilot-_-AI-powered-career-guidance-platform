@@ -236,9 +236,11 @@ export const CollegeDetailPage: React.FC = () => {
         <meta name="twitter:description" content={seoDesc} />
         {/* Gap 1: twitter:image */}
         <meta name="twitter:image" content="/og-image-default.png" />
-        <script type="application/ld+json">
-          {JSON.stringify(collegeJsonLd)}
-        </script>
+        {isIndexable && (
+          <script type="application/ld+json">
+            {JSON.stringify(collegeJsonLd)}
+          </script>
+        )}
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbJsonLd)}
         </script>

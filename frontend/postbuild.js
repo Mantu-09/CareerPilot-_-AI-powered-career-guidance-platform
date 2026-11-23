@@ -118,11 +118,11 @@ const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'CareerPilot | AI Career Guidance for Students',
-    description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
+    title: 'CareerPilot: AI Career Guidance for Indian Students',
+    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
-bodyContent: `
+    bodyContent: `
       <section style="margin-bottom:28px">
         <h2>AI-Powered Career Guidance for Indian Students</h2>
         <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement. Explore tailored guidance, practice resources, and structured educational tools.</p>
@@ -134,7 +134,7 @@ bodyContent: `
           <li><strong>Psychometric Career Assessment:</strong> Discover your natural aptitudes, interests, and matching career streams with self-paced diagnostic evaluations.</li>
           <li><strong>AI Career Guide:</strong> On-demand intelligent career companion answering questions regarding academic streams, higher education options, and entrance examinations.</li>
           <li><strong>Structured Career Guides:</strong> In-depth, practical articles covering stream selection, college evaluation, resume writing, and placement preparation.</li>
-          <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, CUET, GATE, CAT, and UPSC exams.</li>
+          <li><strong>Previous Year Examination Papers:</strong> Practice previous year papers for JEE Main, NEET UG, CBSE board exams, and SSC CGL.</li>
           <li><strong>Smart Study Planner:</strong> Generate customized study timetables, track syllabus milestones, and optimize daily revision habits.</li>
           <li><strong>Student Accommodation (FindPG):</strong> Search student hostels and paying guest accommodations near major universities with direct inquiries.</li>
           <li><strong>Internship &amp; Job Board:</strong> Curated entry-level jobs, summer internships, and fresher opportunities across engineering, commerce, and creative industries.</li>
@@ -143,18 +143,47 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>How CareerPilot Supports Your Academic Journey</h2>
-        <p>Career choices define a student's future. By uniting objective evaluation tools, official regulatory data, and actionable preparation checklists, CareerPilot equips students and parents with clarity to make confident educational decisions.</p>
+        <p>CareerChoices define a student's future. By uniting objective evaluation tools, official regulatory data, and actionable preparation checklists, CareerPilot equips students and parents with clarity to make confident educational decisions.</p>
       </section>`,
 
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "CareerPilot",
-      "url": BASE_URL,
-      "description": "AI-powered career guidance platform for Indian students",
-      "areaServed": "IN",
-      "sameAs": ["https://www.linkedin.com/in/mantu-kumar2004/", "https://www.instagram.com/careerpilot_in"]
-    }
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${BASE_URL}/#website`,
+        "name": "CareerPilot",
+        "alternateName": ["Career Pilot", "CareerPilot AI"],
+        "url": BASE_URL,
+        "description": "AI-powered career guidance and admissions platform for Indian students"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": `${BASE_URL}/#organization`,
+        "name": "CareerPilot",
+        "alternateName": ["Career Pilot", "CareerPilot AI"],
+        "url": BASE_URL,
+        "logo": `${BASE_URL}/logo512.png`,
+        "description": "AI-powered career guidance platform for Indian students. Explore colleges, prepare for exams with solved papers, access AI guidance, and plan your career.",
+        "founder": {
+          "@type": "Person",
+          "name": "Mantu Kumar",
+          "url": "https://www.linkedin.com/in/mantu-kumar2004/"
+        },
+        "areaServed": "IN",
+        "sameAs": [
+          "https://www.linkedin.com/in/mantu-kumar2004/",
+          "https://www.instagram.com/careerpilot_in"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Customer Service",
+          "email": SITE_CONFIG.emails.primary,
+          "areaServed": "IN",
+          "availableLanguage": "en"
+        }
+      }
+    ]
   },
   {
     path: '/colleges',
@@ -372,8 +401,8 @@ bodyContent: `
   },
   {
     path: '/colleges/transparency',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: false,
+    robots: 'index, follow',
     title: 'Data Transparency & Neutrality Statement | CareerPilot',
     description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -423,8 +452,8 @@ bodyContent: `
   },
   {
     path: '/colleges/advisor',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: false,
+    robots: 'index, follow',
     title: 'AI College Fit Advisor | Personalized College Recommendations',
     description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -440,8 +469,8 @@ bodyContent: `
   },
   {
     path: '/colleges/verify',
-    noindex: !CF_INDEX_COLLEGES,
-    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    noindex: false,
+    robots: 'index, follow',
     title: 'College Data Verification & Institutional Claims | CareerPilot',
     description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -517,50 +546,35 @@ bodyContent: `
         <li>Affordable pricing  sessions starting from ?299</li>
         <li>Specialised counselors for every stream and entrance exam</li>
         <li>Post-session follow-up and action plan provided</li>
-      </ul>`,
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Career Counseling",
-      "description": "Expert career counselors for stream selection, college planning, JEE/NEET guidance, and long-term career strategy for Indian students.",
-      "provider": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL },
-      "areaServed": "IN",
-      "serviceType": "Career Counseling",
-      "url": `${BASE_URL}/counselors`,
-      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "299", "availability": "https://schema.org/InStock" }
-    }
+      </ul>`
   },
   {
     path: '/papers',
-    title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
-    description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
+    title: 'Previous Year Papers & Exam Patterns | CareerPilot',
+    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot. Paper PDFs are currently being added.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
-    h1: 'Download Previous Year Question Papers',
+    h1: 'Previous Year Question Paper Listings & Exam Patterns',
 bodyContent: `
       <section style="margin-bottom:28px">
-        <h2>Previous Year Examination Papers Archive</h2>
-        <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download authentic question papers and practice offline with answer keys to master exam patterns, question difficulty, and time management.</p>
+        <h2>Previous Year Examination Papers &amp; Patterns</h2>
+        <p>Explore question paper listings and exam patterns for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Review past paper structure, question distribution, and marking schemes while digitized PDFs are being added.</p>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>Featured Examination Papers</h2>
         <ul>
-          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Official papers covering multiple shifts from 2020 through 2024 with detailed numerical and multiple-choice solutions.</li>
-          <li><strong>JEE Advanced (Paper 1 &amp; Paper 2):</strong> Rigorous engineering entrance papers covering advanced problem-solving in physics, chemistry, and higher mathematics.</li>
-          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Complete medical entrance papers with 200 questions covering botany, zoology, organic chemistry, and mechanics.</li>
-          <li><strong>CUET UG (Common University Entrance Test):</strong> Section IA, Section II domain subjects, and Section III General Test papers for central university admissions.</li>
-          <li><strong>GATE (Graduate Aptitude Test in Engineering):</strong> Previous papers for Computer Science (CS), Mechanical Engineering (ME), Electronics (EC), and Civil Engineering (CE).</li>
-          <li><strong>CAT (Common Admission Test):</strong> Management entrance papers covering Quantitative Aptitude, Data Interpretation &amp; Logical Reasoning (DILR), and Verbal Ability.</li>
-          <li><strong>UPSC Civil Services Examination:</strong> General Studies Paper I and Civil Services Aptitude Test (CSAT Paper II) preliminary examination papers.</li>
-          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination papers for Science, Mathematics, Accountancy, Business Studies, and Economics.</li>
+          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Previous year paper listings for engineering entrance preparation.</li>
+          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Medical entrance paper listings for pattern review.</li>
+          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination listings for Mathematics, Science, Physics, Chemistry, and English.</li>
+          <li><strong>SSC CGL (Tier-1):</strong> Central government recruitment examination practice listings.</li>
+          <li><strong>AKTU B.Tech Semester Papers:</strong> University semester examination question paper listings for engineering disciplines.</li>
         </ul>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>Effective Preparation Strategies</h2>
-        <p>Practicing under timed conditions using authentic previous year papers is the most reliable predictor of competitive examination success. Analyze your mistake patterns, review high-weightage topics, and simulate real testing environments.</p>
+        <p>Practicing under timed conditions using past exam patterns is the most reliable predictor of competitive examination success. Analyze question distribution, review high-weightage topics, and simulate real testing environments.</p>
       </section>`,
-
   },
   {
     path: '/accommodation',
@@ -652,6 +666,47 @@ bodyContent: `
         <li><strong>Central University Admissions:</strong> CUET-UG for central and participating universities.</li>
       </ul>`,
   },
+  {
+    path: '/ai-chat',
+    title: 'AI Career Guide for Indian Students | CareerPilot',
+    description: 'Ask CareerPilot AI career advisor your questions on stream selection, entrance exams, college cutoffs, syllabus planning, and career roadmaps.',
+    ogImage: `${BASE_URL}/og-image-ai-chat.png`,
+    h1: 'AI Career Guide for Indian Students',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>AI-Powered Educational &amp; Career Advisor</h2>
+        <p>CareerPilot's AI Career Guide provides instant, structured answers to academic, entrance exam, and higher education questions for Indian students. Navigating decisions after Class 10, choosing between engineering branches, evaluating medical college cutoffs, or planning campus placement preparation requires reliable, unbiased facts.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>What Students Can Explore</h2>
+        <ul>
+          <li><strong>Stream &amp; Course Selection:</strong> Objective comparisons between PCM, PCB, Commerce, and Humanities based on aptitude and emerging career opportunities.</li>
+          <li><strong>Entrance Exam Strategies:</strong> Key preparation timelines, official syllabus breakdowns, and revision methodologies for JEE Main, NEET-UG, CUET, GATE, CAT, and UPSC.</li>
+          <li><strong>College Cutoffs &amp; Seat Allocation:</strong> Insights into historical closing ranks across JoSAA, CSAB, MCC, and state counselling rounds.</li>
+          <li><strong>Career Roadmaps &amp; Placements:</strong> Skill roadmaps for technology, healthcare, finance, design, and public services with resume and internship guidance.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Unbiased Guidance Grounded in Official Regulatory Data</h2>
+        <p>Our advisor is trained on official statutory documentation from regulatory authorities including the National Testing Agency (NTA), NIRF rankings, AICTE seat matrices, and University Grants Commission (UGC) disclosures. All guidance is structured to empower students and parents with clarity.</p>
+      </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CareerPilot AI Career Guide",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": `${BASE_URL}/ai-chat`,
+      "description": "AI-powered educational and career advisor for Indian students.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+  },
 
 
 
@@ -674,8 +729,8 @@ bodyContent: `
       </ul>
       <h2>Most Frequently Requested Papers</h2>
       <ul>
-        <li>JEE Main and JEE Advanced previous year papers with solutions</li>
-        <li>NEET UG papers with detailed answer keys</li>
+        <li>JEE Main and JEE Advanced previous year question papers</li>
+        <li>NEET UG previous year question papers</li>
         <li>GATE papers for all 29 engineering and science branches</li>
         <li>CAT, XAT, SNAP management entrance exam papers</li>
         <li>UPSC Civil Services IAS Prelims and Mains papers</li>
@@ -1205,10 +1260,10 @@ bodyContent: `
   },
   {
     path: '/notes',
-    noindex: true,
-    robots: 'noindex, follow',
-    title: 'Handwritten Notes for Students - CareerPilot',
-    description: 'Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.',
+    noindex: false,
+    robots: 'index, follow',
+    title: 'Free Handwritten Notes | Student Study Material - CareerPilot',
+    description: 'Access peer-shared handwritten study notes and academic revision material for engineering, sciences, and competitive exams on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Handwritten Study Notes for Indian Students',
     bodyContent: `
@@ -1247,8 +1302,8 @@ bodyContent: `
   },
   {
     path: '/feedback',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: false,
+    robots: 'index, follow',
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
@@ -1336,7 +1391,6 @@ const NOINDEX_ROUTES = [
   { path: '/profile/complete',           title: 'Complete Profile - CareerPilot' },
   { path: '/settings',                   title: 'Settings - CareerPilot' },
   { path: '/study-planner',              title: 'Study Planner - CareerPilot' },
-  { path: '/ai-chat',                    title: 'AI Career Guide - CareerPilot' },
   { path: '/assessment',                 title: 'Assessment - CareerPilot' },
   { path: '/assessment/take',            title: 'Take Assessment - CareerPilot' },
   { path: '/assessment/results',         title: 'Assessment Results - CareerPilot' },
@@ -1360,7 +1414,7 @@ const SHOW_EMPTY_NAV = process.env.VITE_SHOW_EMPTY_NAV === 'true';
 const STATIC_LINKS = {
   '/': [
     { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC entrance exam directory' },
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact us' },
@@ -1403,7 +1457,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/home-tutors': [
-    { href: '/papers',         text: 'Download previous year papers' },
+    { href: '/papers',         text: 'Explore previous year papers' },
     { href: '/exam-calendar',  text: 'Check JEE, NEET, board exam schedules' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/teachers',       text: 'Explore the full teacher directory' },
@@ -1420,7 +1474,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/jobs': [
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
     { href: '/about',          text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
@@ -1430,7 +1484,7 @@ const STATIC_LINKS = {
   ],
   '/coaching': [
     { href: '/exam-calendar',  text: 'Check exam dates for your target exam' },
-    { href: '/papers',         text: 'Download papers for exam practice' },
+    { href: '/papers',         text: 'Practice with previous year papers' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Get personalised career guidance' },
       { href: '/paper-requests', text: 'Request papers for your coaching exam' },
@@ -1439,7 +1493,7 @@ const STATIC_LINKS = {
   '/about': [
     { href: '/contact',        text: 'Contact CareerPilot' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Book a career counseling session' },
@@ -1449,7 +1503,7 @@ const STATIC_LINKS = {
   '/contact': [
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Book a career counseling session' },
@@ -1457,7 +1511,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/exam-calendar': [
-    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
@@ -1583,12 +1637,69 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   }
 
   // Inject page-specific JSON-LD schema into <head> (public pages only)
-  if (!effectiveNoindex && route.schema) {
-    const schemas = Array.isArray(route.schema) ? route.schema : [route.schema];
-    const schemaTags = schemas
-      .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
-      .join('\n');
-    out = out.replace('</head>', `${schemaTags}\n</head>`);
+  out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
+  if (!effectiveNoindex) {
+    let schemas = [];
+    if (route.schema) {
+      schemas = Array.isArray(route.schema) ? [...route.schema] : [route.schema];
+    }
+    // Condition: Non-home public pages must have BreadcrumbList schema
+    if (route.path !== '/' && route.path !== '') {
+      const hasBreadcrumb = schemas.some(s => s && s['@type'] === 'BreadcrumbList');
+      if (!hasBreadcrumb) {
+        const segments = route.path.split('/').filter(Boolean);
+        const itemListElement = [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": `${BASE_URL}/`
+          }
+        ];
+        let currentPath = '';
+        for (let i = 0; i < segments.length; i++) {
+          currentPath += '/' + segments[i];
+          const isLast = (i === segments.length - 1);
+          let segName = segments[i].replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          if (isLast && route.title) {
+            const cleanTitle = route.title.split('|')[0].split('-')[0].trim();
+            if (cleanTitle) segName = cleanTitle;
+          }
+          itemListElement.push({
+            "@type": "ListItem",
+            "position": i + 2,
+            "name": segName,
+            "item": `${BASE_URL}${currentPath}`
+          });
+        }
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": itemListElement
+        });
+      }
+    }
+    // Truthful Structured Data policy:
+    // Omit CollegeOrUniversity or EducationalOrganization markup when data is unpromoted/missing
+    if (!CF_INDEX_COLLEGES) {
+      schemas = schemas.filter(s => {
+        if (!s) return false;
+        const type = s['@type'];
+        if (Array.isArray(type)) {
+          return !type.includes('CollegeOrUniversity') && !type.includes('EducationalOrganization');
+        }
+        return type !== 'CollegeOrUniversity' && type !== 'EducationalOrganization';
+      });
+    }
+    // Strictly omit Event and JobPosting markup across the site
+    schemas = schemas.filter(s => s && s['@type'] !== 'Event' && s['@type'] !== 'JobPosting');
+
+    if (schemas.length > 0) {
+      const schemaTags = schemas
+        .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
+        .join('\n');
+      out = out.replace('</head>', `${schemaTags}\n</head>`);
+    }
   }
 
 
@@ -1688,7 +1799,7 @@ async function prerenderAll() {
       fs.mkdirSync(routeDir, { recursive: true });
       const slugUpper = rPath.split('/').pop().toUpperCase();
       const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
-      const routeDesc = `Download previous year question papers and study resources for ${slugUpper} on CareerPilot.`;
+      const routeDesc = `Explore ${slugUpper} question paper listings and exam patterns on CareerPilot. Session PDFs are currently being added.`;
       const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc, robots: 'noindex,follow' }, true, bodyHtml);
       fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
       const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -1758,7 +1869,6 @@ async function prerenderAll() {
         const rankText = c.latest_nirf_rank ? `NIRF Rank #${c.latest_nirf_rank}` : 'Statutory higher education institution';
         const cutoffsText = c.cutoff_count > 0 ? `Includes ${c.cutoff_count} archived historical cutoff closing ranks.` : 'Admission criteria and seat matrix details.';
         const cBody = `
-          <h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">${c.name}</h1>
           <p><strong>${c.name}</strong> is a recognized higher educational institution located in ${locationStr}. ${rankText}. ${cutoffsText}</p>
           <h2>Admissions & Cutoffs Overview</h2>
           <p>Explore official closing ranks across rounds, category reservations (General, OBC-NCL, SC, ST, EWS), and domicile seat quotas. Sourced from statutory gazette and counselling portal archives.</p>`;
@@ -1769,7 +1879,7 @@ async function prerenderAll() {
           description: cDesc,
           noindex: !CF_INDEX_COLLEGES,
           robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
-          schema: cSchema,
+          schema: CF_INDEX_COLLEGES ? cSchema : undefined,
           h1: c.name,
           bodyContent: cBody
         };
@@ -1793,6 +1903,16 @@ async function prerenderAll() {
   const buildRobotsTxtPath = path.join(buildDir, 'robots.txt');
   const collegesSitemapDirective = `Sitemap: ${BASE_URL}/sitemap-colleges.xml`;
 
+  // Always copy fresh public/robots.txt and public/sitemap.xml into build directory
+  const publicRobotsTxtPath = path.join(__dirname, 'public', 'robots.txt');
+  if (fs.existsSync(publicRobotsTxtPath)) {
+    fs.copyFileSync(publicRobotsTxtPath, buildRobotsTxtPath);
+  }
+  const publicSitemapXmlPath = path.join(__dirname, 'public', 'sitemap.xml');
+  if (fs.existsSync(publicSitemapXmlPath)) {
+    fs.copyFileSync(publicSitemapXmlPath, buildSitemapXmlPath);
+  }
+
   if (!CF_INDEX_COLLEGES) {
     if (fs.existsSync(buildSitemapCollegesPath)) {
       fs.unlinkSync(buildSitemapCollegesPath);
@@ -1807,7 +1927,7 @@ async function prerenderAll() {
     if (fs.existsSync(buildSitemapXmlPath)) {
       let mainSitemap = fs.readFileSync(buildSitemapXmlPath, 'utf8');
       mainSitemap = mainSitemap.replace(/\s*<!-- College Finder Core Public Routes -->\s*/g, '\n');
-      mainSitemap = mainSitemap.replace(/\s*<url>\s*<loc>https:\/\/careerpilot\.software\/colleges(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, '');
+      mainSitemap = mainSitemap.replace(/\s*<url>\s*<loc>https:\/\/careerpilot\.software\/colleges(?!\/(?:transparency|advisor|verify)\b)(?:\/[^<]*)?<\/loc>[\s\S]*?<\/url>/g, '');
       fs.writeFileSync(buildSitemapXmlPath, mainSitemap, 'utf8');
     }
     if (fs.existsSync(buildRobotsTxtPath)) {
@@ -2362,4 +2482,106 @@ function generateBuildInfo(outDir) {
   console.log(`  ✅ Generated: build/build-info.json (SHA: ${commitSha}, Ref: ${commitRef})`);
 }
 
-prerenderAll().then(() => generateBuildInfo(buildDir)).catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });
+function verifySitemapHygiene(outDir) {
+  console.log('\n🔍 Post-build SEO Guard: Verifying sitemap hygiene (noindex, robots, canonical)...');
+  const sitemapPath = fs.existsSync(path.join(outDir, 'sitemap.xml'))
+    ? path.join(outDir, 'sitemap.xml')
+    : path.join(__dirname, 'public', 'sitemap.xml');
+  const robotsPath = fs.existsSync(path.join(outDir, 'robots.txt'))
+    ? path.join(outDir, 'robots.txt')
+    : path.join(__dirname, 'public', 'robots.txt');
+
+  if (!fs.existsSync(sitemapPath)) {
+    console.warn('  ⚠️ sitemap.xml not found, skipping hygiene guard.');
+    return;
+  }
+
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const robotsTxt = fs.existsSync(robotsPath) ? fs.readFileSync(robotsPath, 'utf8') : '';
+
+  // Parse robots.txt for Googlebot and *
+  const rules = [];
+  let currentAgent = null;
+  for (const line of robotsTxt.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (/^user-agent:/i.test(trimmed)) {
+      currentAgent = trimmed.split(':')[1].trim();
+    } else if (currentAgent === '*' || currentAgent === 'Googlebot') {
+      if (/^disallow:/i.test(trimmed)) {
+        const val = trimmed.split(':')[1].trim();
+        if (val) rules.push({ type: 'disallow', path: val });
+      } else if (/^allow:/i.test(trimmed)) {
+        const val = trimmed.split(':')[1].trim();
+        if (val) rules.push({ type: 'allow', path: val });
+      }
+    }
+  }
+
+  function isPathBlocked(routePath) {
+    const matching = [];
+    for (const r of rules) {
+      if (routePath.startsWith(r.path)) {
+        matching.push(r);
+      }
+    }
+    if (matching.length === 0) return false;
+    matching.sort((a, b) => b.path.length - a.path.length);
+    return matching[0].type === 'disallow';
+  }
+
+  const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const violations = [];
+
+  for (const fullUrl of locMatches) {
+    try {
+      const urlObj = new URL(fullUrl);
+      let routePath = urlObj.pathname;
+      if (routePath.endsWith('/') && routePath.length > 1) {
+        routePath = routePath.slice(0, -1);
+      }
+
+      // Check robots.txt Disallow
+      if (isPathBlocked(routePath)) {
+        violations.push({ url: fullUrl, issue: 'Blocked by robots.txt Disallow rule' });
+      }
+
+      const htmlFilePath = (routePath === '/' || routePath === '')
+        ? path.join(outDir, 'index.html')
+        : path.join(outDir, routePath.replace(/^\//, ''), 'index.html');
+
+      if (fs.existsSync(htmlFilePath)) {
+        const fileContent = fs.readFileSync(htmlFilePath, 'utf8');
+
+        // Check noindex
+        const hasNoindexMeta = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex[^"']*["']/i.test(fileContent);
+        if (hasNoindexMeta) {
+          violations.push({ url: fullUrl, issue: `Contains 'noindex' in prerendered HTML (${htmlFilePath})` });
+        }
+
+        // Check canonical
+        const canonicalMatch = fileContent.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
+        if (canonicalMatch) {
+          const canonicalHref = canonicalMatch[1];
+          if (canonicalHref !== fullUrl) {
+            violations.push({ url: fullUrl, issue: `Canonical mismatch: HTML has '${canonicalHref}', sitemap has '${fullUrl}'` });
+          }
+        }
+      }
+    } catch (e) {
+      violations.push({ url: fullUrl, issue: `URL parsing error: ${e.message}` });
+    }
+  }
+
+  if (violations.length > 0) {
+    console.error('❌ POSTBUILD GUARD FAILURE: Sitemap hygiene violations found:');
+    violations.forEach(v => console.error(`   - ${v.url}: ${v.issue}`));
+    throw new Error(`Build failed: ${violations.length} sitemap hygiene violations.`);
+  }
+  console.log(`  ✅ Post-build SEO Guard PASSED: ${locMatches.length} sitemap URLs checked, 0 hygiene violations.\n`);
+}
+
+prerenderAll()
+  .then(() => verifySitemapHygiene(buildDir))
+  .then(() => generateBuildInfo(buildDir))
+  .catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });

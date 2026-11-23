@@ -40,22 +40,20 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // HOME PAGE
   '/': {
-    title: 'CareerPilot | AI Career Guidance for Students',
-    description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
+    title: 'CareerPilot: AI Career Guidance for Indian Students',
+    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
     keywords: [
       'career guidance for students',
-      'career counseling india',
       'career planning after 12th',
       'ai career advisor',
       'best career guidance platform india',
-      'free career counseling for students',
       'career options after 12th science commerce arts',
       'what to do after 12th',
       'career guidance for class 10 students'
     ],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: BASE_URL,
+    canonicalUrl: `${BASE_URL}/`,
     onPage: {
       h1: 'AI-Powered Career Guidance for Indian Students',
       h2: [
@@ -64,12 +62,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         'Build Your Personalized Career Roadmap Today'
       ],
       primaryKeyword: 'career guidance for students',
-      lsiKeywords: ['career counseling india', 'career planning after 12th', 'ai career advisor']
+      lsiKeywords: ['career guidance india', 'career planning after 12th', 'ai career advisor']
     },
     schema: [
       getWebsiteSchema(),
       getOrganizationSchema(),
-      getEducationalOrganizationSchema(),
       getSoftwareApplicationSchema(),
       getFAQSchema()
     ]
@@ -244,8 +241,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ],
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
-    robots: 'noindex, follow',
+    canonicalUrl: `${BASE_URL}/colleges/transparency`,
+    robots: 'index, follow',
     onPage: {
       h1: 'Institutional Neutrality Charter & Governance',
       h2: [
@@ -338,7 +335,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/advisor`,
-    robots: 'noindex, follow',
+    robots: 'index, follow',
     onPage: {
       h1: 'AI College Fit & Preference Matcher',
       h2: [
@@ -369,6 +366,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/verify`,
+    robots: 'index, follow',
     onPage: {
       h1: 'Institutional Verification & Correction Request Portal',
       h2: [
@@ -426,6 +424,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-ai-chat.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/ai-chat`,
+    robots: 'index, follow',
     onPage: {
       h1: 'Ask the AI Career Guide Anything',
       h2: [
@@ -436,11 +435,17 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       primaryKeyword: 'ai career guide',
       lsiKeywords: ['career chatbot india', 'ai career counseling', 'personalized career advice']
     },
-    schema: getFAQSchema([
-      { question: 'What is the CareerPilot AI Career Guide?', answer: 'It is an advanced AI assistant designed to help Indian students find the right courses, colleges, and career paths based on their interests.' },
-      { question: 'How accurate is the AI Career Guide?', answer: 'The AI uses real-time data from Indian education systems, exams like JEE/NEET, and industry trends to provide highly accurate and contextual advice.' },
-      { question: 'Can the AI help me choose between Science and Commerce?', answer: 'Yes! The AI can analyze your strengths and explain the scope, subjects, and future opportunities for both streams to help you decide.' }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'AI Career Guide', url: `${BASE_URL}/ai-chat` }
+      ]),
+      getFAQSchema([
+        { question: 'What is the CareerPilot AI Career Guide?', answer: 'It is an advanced AI assistant designed to help Indian students find the right courses, colleges, and career paths based on their interests.' },
+        { question: 'How accurate is the AI Career Guide?', answer: 'The AI uses real-time data from Indian education systems, exams like JEE/NEET, and industry trends to provide highly accurate and contextual advice.' },
+        { question: 'Can the AI help me choose between Science and Commerce?', answer: 'Yes! The AI can analyze your strengths and explain the scope, subjects, and future opportunities for both streams to help you decide.' }
+      ])
+    ]
   },
 
   // PSYCHOMETRIC ASSESSMENT
@@ -571,27 +576,32 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // PREVIOUS YEAR PAPERS
   '/papers': {
-    title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
-    description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
+    title: 'Previous Year Papers & Exam Patterns | CareerPilot',
+    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot. Paper PDFs are currently being added.',
     keywords: [
       'previous year papers',
       'jee previous papers',
       'neet question papers',
-      'cuet past papers'
+      'cbse board papers',
+      'ssc previous papers'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/papers`,
     onPage: {
-      h1: 'Previous Year Question Papers for Top Exams',
+      h1: 'Previous Year Question Paper Listings & Exam Patterns',
       h2: [
-        'Access Papers by Exam, Year, and Subject',
-        'Practice with Real Exam-Level Questions',
-        'Improve Accuracy and Speed with Smart Revision'
+        'Explore Exam Paper Listings by Subject, Year, and Pattern',
+        'Understand Question Formats and Marking Schemes',
+        'Structured Revision and Syllabus Mapping'
       ],
       primaryKeyword: 'previous year papers',
-      lsiKeywords: ['jee previous papers', 'neet question papers', 'cuet past papers']
-    }
+      lsiKeywords: ['jee previous papers', 'neet question papers', 'cbse board papers']
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Previous Year Papers', url: `${BASE_URL}/papers` }
+    ])
   },
 
   // FIND PG (ACCOMMODATION)
@@ -776,12 +786,18 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       primaryKeyword: 'entrance exam directory',
       lsiKeywords: ['jee main official portal', 'neet schedule guide', 'entrance exam directory india', 'upsc exam calendar']
     },
-    schema: getFAQSchema([
-      { question: 'Where can I find the official JEE Main exam schedule?', answer: 'The official examination schedule and registration notifications for JEE Main are published exclusively on the NTA JEE Main portal (jeemain.nta.nic.in). Always consult the official information bulletin for verified dates.' },
-      { question: 'Where are NEET-UG notifications published?', answer: 'NEET-UG examination dates, application deadlines, and admit card release notifications are issued directly by the National Testing Agency on neet.nta.nic.in.' },
-      { question: 'How do I check official CAT exam dates?', answer: 'The Indian Institutes of Management release the official CAT registration window and exam dates on iimcat.ac.in.' },
-      { question: 'Where does UPSC publish the annual examination calendar?', answer: 'The Union Public Service Commission publishes its annual examination programme and official notifications on upsc.gov.in.' }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exam Calendar', url: `${BASE_URL}/exam-calendar` }
+      ]),
+      getFAQSchema([
+        { question: 'Where can I find the official JEE Main exam schedule?', answer: 'The official examination schedule and registration notifications for JEE Main are published exclusively on the NTA JEE Main portal (jeemain.nta.nic.in). Always consult the official information bulletin for verified dates.' },
+        { question: 'Where are NEET-UG notifications published?', answer: 'NEET-UG examination dates, application deadlines, and admit card release notifications are issued directly by the National Testing Agency on neet.nta.nic.in.' },
+        { question: 'How do I check official CAT exam dates?', answer: 'The Indian Institutes of Management release the official CAT registration window and exam dates on iimcat.ac.in.' },
+        { question: 'Where does UPSC publish the annual examination calendar?', answer: 'The Union Public Service Commission publishes its annual examination programme and official notifications on upsc.gov.in.' }
+      ])
+    ]
   },
 
   // PAPER REQUEST BOARD — route in App.tsx is /paper-requests (not /papers/requests)
@@ -808,7 +824,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       ],
       primaryKeyword: 'request question papers',
       lsiKeywords: ['paper request board', 'upvote question paper', 'missing exam papers']
-    }
+    },
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Previous Year Papers', url: `${BASE_URL}/papers` },
+      { name: 'Paper Requests', url: `${BASE_URL}/paper-requests` }
+    ])
   },
 
   // ABOUT PAGE
@@ -818,7 +839,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     keywords: ['about careerpilot', 'our mission', 'company story', 'career guidance platform'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/about`
+    canonicalUrl: `${BASE_URL}/about`,
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'About Us', url: `${BASE_URL}/about` }
+    ])
   },
 
   // CONTACT PAGE
@@ -828,7 +853,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     keywords: ['contact careerpilot', 'support', 'feedback', 'reach us'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/contact`
+    canonicalUrl: `${BASE_URL}/contact`,
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Contact', url: `${BASE_URL}/contact` }
+    ])
   },
 
   // LOGIN PAGE
@@ -855,17 +884,14 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // HANDWRITTEN NOTES PAGE
   '/notes': {
-    robots: 'noindex, follow',
-    title: 'Free Handwritten Notes | JEE, NEET, CBSE, UPSC Study Material',
-    description: 'Download free handwritten notes for JEE, NEET, CBSE, CUET, GATE, CAT, and UPSC. High-quality student notes shared by toppers.',
+    robots: 'index, follow',
+    title: 'Free Handwritten Notes | Student Study Material - CareerPilot',
+    description: 'Access peer-shared handwritten study notes and academic revision material for engineering, sciences, and competitive exams on CareerPilot.',
     keywords: [
       'free handwritten notes',
-      'jee notes pdf',
-      'neet handwritten notes',
-      'cbse class 12 notes',
-      'upsc handwritten notes',
-      'free study material india',
-      'student notes download'
+      'student study material',
+      'engineering notes pdf',
+      'handwritten notes download'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
@@ -873,21 +899,27 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     onPage: {
       h1: 'Free Handwritten Notes for Indian Students',
       h2: [
-        'JEE and NEET Handwritten Notes by Toppers',
-        'CBSE Class 10 and 12 Study Notes',
-        'UPSC, GATE, CAT Notes — Free Download'
+        'Curated Academic Notes by Subject and Stream',
+        'Concise Revision Formulas and Summary Diagrams',
+        'Peer-Contributed Study Material'
       ],
       primaryKeyword: 'free handwritten notes',
-      lsiKeywords: ['jee notes pdf', 'neet handwritten notes', 'cbse class 12 notes', 'free study material india']
+      lsiKeywords: ['handwritten notes pdf', 'student study material', 'revision notes india']
     },
-    schema: getFAQSchema([
-      { question: 'Are the handwritten notes on CareerPilot free?', answer: 'Yes, most notes on CareerPilot are free to access. Some premium notes may require a login. Download PDFs for JEE, NEET, CBSE, UPSC and more.' },
-      { question: 'Which exams have notes available on CareerPilot?', answer: 'CareerPilot has handwritten notes for JEE Main, JEE Advanced, NEET, CBSE Class 10 & 12, CUET, GATE, CAT, UPSC, and various state board exams.' },
-      { question: 'Can I upload my own notes on CareerPilot?', answer: 'Yes! Students and educators can upload their handwritten notes to share with the CareerPilot community and help others prepare for exams.' }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Handwritten Notes', url: `${BASE_URL}/notes` }
+      ]),
+      getFAQSchema([
+        { question: 'Are the handwritten notes on CareerPilot free?', answer: 'Yes, most notes on CareerPilot are free to access. Some premium notes may require a login. Download PDFs for study and exam revision.' },
+        { question: 'Which subjects have notes available on CareerPilot?', answer: 'CareerPilot hosts handwritten notes across computer science, engineering, sciences, and school curricula contributed by students and toppers.' },
+        { question: 'Can I upload my own notes on CareerPilot?', answer: 'Yes! Students and educators can upload their handwritten notes to share with the CareerPilot community and help others prepare for exams.' }
+      ])
+    ]
   },
 
-  // PRIVACY POLICY — noindex: legal page, no ranking value
+  // PRIVACY POLICY — Canonical public legal page (index, follow per GSC compliance)
   '/privacy-policy': {
     title: 'Privacy Policy | CareerPilot',
     description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
@@ -895,7 +927,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
-    robots: 'noindex,follow'
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
+    ])
   },
   '/privacy': {
     title: 'Privacy Policy | CareerPilot',
@@ -904,10 +940,10 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
-    robots: 'noindex,follow'
+    robots: 'noindex, follow'
   },
 
-  // TERMS OF SERVICE — noindex: legal page, no ranking value
+  // TERMS OF SERVICE — indexable legal trust page
   '/terms': {
     title: 'Terms of Service | CareerPilot',
     description: 'Read the terms of service for using CareerPilot\'s career guidance, college finder, and educational tools.',
@@ -915,7 +951,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/terms`,
-    robots: 'noindex,follow'
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Terms of Service', url: `${BASE_URL}/terms` }
+    ])
   },
 
   // FEEDBACK PAGE
@@ -925,7 +965,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     keywords: ['careerpilot feedback', 'review careerpilot', 'student reviews'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/feedback`
+    canonicalUrl: `${BASE_URL}/feedback`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Student Feedback', url: `${BASE_URL}/feedback` }
+    ])
   }
 };
 
@@ -961,7 +1006,6 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/home-tutors/my-profile',
     '/dashboard',
     '/study-planner',
-    '/ai-chat',
     '/assessment/take',
     '/assessment/results',
     '/rentmate/',
@@ -1038,9 +1082,9 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     const category = pathForLookup.split('/')[2];
     const examName = category ? category.replace(/-/g, ' ').toUpperCase() : 'Exam';
     return {
-      title: `${examName} Previous Year Papers | Download Free PDF`,
-      description: `Download ${examName} previous year question papers with solutions. Practice with real exam questions and improve your score.`,
-      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} past papers pdf`],
+      title: `${examName} Previous Year Papers & Patterns | CareerPilot`,
+      description: `View ${examName} paper listings, exam patterns, and syllabus structures on CareerPilot. Session PDFs are currently being added.`,
+      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} exam archives`],
       ogImage: `${BASE_URL}/og-image-papers.png`,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`

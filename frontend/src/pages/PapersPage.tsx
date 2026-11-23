@@ -14,6 +14,24 @@ import PaperRequestBoard from '../components/PaperRequestBoard';
 import { AdBannerHorizontal } from '../components/ads/AdUnit';
 import notesApi from '../services/notesApi';
 
+// ─── Placeholder PDF Detector (Hides test/placeholder solutions until real files uploaded) ──
+const isPlaceholderPdf = (url?: string | null): boolean => {
+  if (!url) return true;
+  const u = url.toLowerCase();
+  return u.includes('orimi.com') || u.includes('pdf-test.pdf') || u.includes('w3.org') || u.includes('example.com') || u === '#';
+};
+
+const hasRealSolution = (paper: Paper): boolean => {
+  if (!paper.hasSolution) return false;
+  const solUrl = (paper as any).solutionEnUrl || paper.solutionUrl;
+  return !isPlaceholderPdf(solUrl);
+};
+
+const hasRealFile = (paper: Paper): boolean => {
+  const fileUrl = (paper as any).languageEnUrl || paper.fileUrl;
+  return Boolean(fileUrl && !isPlaceholderPdf(fileUrl));
+};
+
 // Category View Type
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
 
@@ -56,7 +74,7 @@ const PapersPage: React.FC = () => {
           ? {
               ...getSEOMetadata('/papers'),
               title: 'Competitive Exam Papers - CareerPilot',
-              description: 'Access previous year papers for JEE, NEET, UPSC, SSC, and other competitive exams.'
+              description: 'Access previous year papers for JEE Main, NEET UG, SSC, and other competitive exams.'
             }
           : getSEOMetadata('/papers')
   );
@@ -196,7 +214,11 @@ const PapersPage: React.FC = () => {
   const handleView = (paper: Paper) => {
     if (window.innerWidth < 768) {
       const url = (paper as any).languageEnUrl || paper.fileUrl;
-      if (url) window.open(url, '_blank');
+      if (url && !isPlaceholderPdf(url)) {
+        window.open(url, '_blank');
+      } else {
+        setViewPaper(paper);
+      }
     } else {
       setViewPaper(paper);
     }
@@ -272,11 +294,11 @@ const PapersPage: React.FC = () => {
         <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-20 px-4">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              📚 Previous Year Question Papers
+              📚 Previous Year Papers &amp; Exam Patterns
             </h1>
             <p className="text-xl text-indigo-100 max-w-3xl mx-auto">
-              Choose your category to find previous year papers quickly. 
-              Practice with real exam papers and ace your exams!
+              Explore previous year paper listings and exam patterns across competitive, board, and university exams. 
+              Digitized session PDFs are currently being added to the directory.
             </p>
             <p className="text-xs text-indigo-200 mt-3 max-w-2xl mx-auto">
               Papers sourced from official exam boards and public repositories.
@@ -289,16 +311,16 @@ const PapersPage: React.FC = () => {
         {/* Informational Intro Block (150-250 words) */}
         <div className="max-w-6xl mx-auto px-4 mt-8">
           <div className="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Archives</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Directory</h2>
             <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
               <p>
-                CareerPilot provides an organized repository of previous year question papers spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Our goal is to assist students with genuine exam preparation resources in a distraction-free environment.
+                CareerPilot provides an organized directory of previous year paper listings and exam patterns spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Genuine paper PDFs are actively being digitized and added to the directory.
               </p>
               <p>
-                <strong>Free Access vs Account Features:</strong> Browsing, searching, and viewing examination papers online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
+                <strong>Free Access vs Account Features:</strong> Browsing and reviewing examination paper listings online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
               </p>
               <p>
-                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, subject, and solution availability. You can preview question papers in-browser or download PDF copies where available to practice offline under timed test conditions.
+                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, and subject. You can review exam paper listings in-browser to analyze exam trends, subject weightage, and question formats. Downloadable PDFs will become available as digitization completes.
               </p>
               <p>
                 <strong>Copyright &amp; Fair Use:</strong> Past examination question papers are published for non-commercial educational reference and fair use under the Indian Copyright Act, 1957. All exam trademarks and question formats remain the property of their respective examining bodies. If you represent an examining authority and have inquiries, please review our <a href="/copyright" className="text-indigo-600 dark:text-indigo-400 underline">Copyright Policy</a>.
@@ -458,7 +480,7 @@ const PapersPage: React.FC = () => {
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-orange-600 dark:text-orange-400">Free</div>
-              <div className="text-gray-600 dark:text-gray-400">Direct Downloads</div>
+              <div className="text-gray-600 dark:text-gray-400">Exam Pattern Directory</div>
             </div>
           </div>
         </div>
@@ -486,8 +508,8 @@ const PapersPage: React.FC = () => {
                 <div className="w-16 h-16 bg-pink-100 dark:bg-pink-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">3️⃣</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-2 dark:text-white">Download & Practice</h3>
-                <p className="text-gray-600 dark:text-gray-400">Download papers with solutions and start practicing</p>
+                <h3 className="text-xl font-semibold mb-2 dark:text-white">Explore & Practice</h3>
+                <p className="text-gray-600 dark:text-gray-400">Review past exam formats and start practicing</p>
               </div>
             </div>
           </div>
@@ -1419,7 +1441,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
             </svg>
             {paper.downloadCount?.toLocaleString() || 0}
           </div>
-          {paper.hasSolution && (
+          {hasRealSolution(paper) && (
             <span className="flex items-center text-green-600 dark:text-green-400">
               <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -1432,21 +1454,39 @@ const PaperCard: React.FC<PaperCardProps> = ({
         {/* Actions — 3 buttons */}
         <div className="flex gap-2 relative" onClick={(e) => e.stopPropagation()}>
           {/* VIEW */}
-          <button id={`view-${paper.id}`}
-            onClick={() => onView(paper)}
-            className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg border-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950/30 transition-all">
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-            View
-          </button>
+          {hasRealFile(paper) ? (
+            <button id={`view-${paper.id}`}
+              onClick={() => onView(paper)}
+              className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg border-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950/30 transition-all">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+              View
+            </button>
+          ) : (
+            <button disabled id={`view-${paper.id}`}
+              className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-500 text-xs font-semibold cursor-not-allowed opacity-60"
+              title="Official question paper PDF upload in progress">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+              PDF Pending
+            </button>
+          )}
           {/* DOWNLOAD dropdown */}
           <div className="flex-1 relative">
-            <button id={`download-${paper.id}`}
-              onClick={(e) => { e.stopPropagation(); setDownloadOpenId(isDropOpen ? null : paper.id); }}
-              className="w-full flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-all">
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-              DL {hasHindi && <svg className="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>}
-            </button>
-            {isDropOpen && (
+            {hasRealFile(paper) ? (
+              <button id={`download-${paper.id}`}
+                onClick={(e) => { e.stopPropagation(); setDownloadOpenId(isDropOpen ? null : paper.id); }}
+                className="w-full flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-all">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                DL {hasHindi && <svg className="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>}
+              </button>
+            ) : (
+              <button disabled id={`download-${paper.id}`}
+                className="w-full flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 text-xs font-semibold cursor-not-allowed opacity-60"
+                title="Official question paper PDF upload in progress">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                Unavailable
+              </button>
+            )}
+            {hasRealFile(paper) && isDropOpen && (
               <div className="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden z-50">
                 <button onClick={() => { onDownload(paper, 'en'); setDownloadOpenId(null); }}
                   className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 dark:hover:bg-blue-950/30 text-left transition-colors">
@@ -1486,8 +1526,9 @@ const PaperCard: React.FC<PaperCardProps> = ({
 const ViewPaperModalPP: React.FC<{ paper: Paper | null; onClose: () => void }> = ({ paper, onClose }) => {
   const [lang, setLang] = useState<'en' | 'hi'>('en');
   if (!paper) return null;
-  const hasHindi = !!(paper as any).languageHiUrl;
-  const url = lang === 'hi' ? ((paper as any).languageHiUrl || paper.fileUrl) : ((paper as any).languageEnUrl || paper.fileUrl);
+  const hasHindi = !!(paper as any).languageHiUrl && !isPlaceholderPdf((paper as any).languageHiUrl);
+  const rawUrl = lang === 'hi' ? ((paper as any).languageHiUrl || paper.fileUrl) : ((paper as any).languageEnUrl || paper.fileUrl);
+  const isReal = Boolean(rawUrl && !isPlaceholderPdf(rawUrl));
   return (
     <div className="fixed inset-0 z-[100] flex flex-col bg-black/90">
       <div className="flex items-center justify-between px-4 py-3 bg-gray-900 flex-shrink-0">
@@ -1513,10 +1554,13 @@ const ViewPaperModalPP: React.FC<{ paper: Paper | null; onClose: () => void }> =
         </button>
       </div>
       <div className="flex-1 overflow-hidden">
-        {url ? (
-          <iframe src={url + '#toolbar=1&navpanes=0'} className="w-full h-full border-0" title={paper.title} />
+        {isReal ? (
+          <iframe src={rawUrl + '#toolbar=1&navpanes=0'} className="w-full h-full border-0" title={paper.title} />
         ) : (
-          <div className="flex items-center justify-center h-full text-gray-400">No PDF available</div>
+          <div className="flex flex-col items-center justify-center h-full text-white gap-3 p-6 text-center">
+            <p className="text-base font-semibold text-gray-200">Question Paper PDF Upload Pending</p>
+            <p className="text-xs text-gray-400 max-w-sm">The question paper PDF for this exam session is currently being digitized and verified. Direct PDF access will be enabled once uploaded.</p>
+          </div>
         )}
       </div>
     </div>

@@ -221,7 +221,7 @@ export class DashboardController {
           FROM papers p
           LEFT JOIN subjects s ON p."subjectId" = s.id
           LEFT JOIN paper_categories c ON p."categoryId" = c.id
-          WHERE p.is_active = true
+          WHERE p."isActive" = true
             AND (LOWER(s.name) = ANY(:subjects) OR LOWER(p.title) LIKE ANY(:likeSubjects))
           ORDER BY p.download_count DESC
           LIMIT 6
@@ -242,7 +242,7 @@ export class DashboardController {
           FROM papers p
           LEFT JOIN subjects s ON p."subjectId" = s.id
           LEFT JOIN paper_categories c ON p."categoryId" = c.id
-          WHERE p.is_active = true
+          WHERE p."isActive" = true
           ORDER BY p.download_count DESC
           LIMIT 6
         `, { type: QueryTypes.SELECT });

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import SEOHead from '../seo/components/SEOHead';
-import { getEducationalOrganizationSchema } from '../seo/schemas/schemaGenerators';
+import { getBreadcrumbSchema } from '../seo/schemas/schemaGenerators';
 
 interface College {
   id: string;
@@ -81,7 +81,11 @@ const CollegeCategoryPage: React.FC = () => {
         keywords={[`${displayCategory} colleges in ${displayState}`, `top ${category} colleges`, `best ${category} university ${state}`]}
         ogType="website"
         canonicalUrl={`https://careerpilot.software/colleges/${category}/${state}`}
-        jsonLd={getEducationalOrganizationSchema()}
+        jsonLd={getBreadcrumbSchema([
+          { name: 'Home', url: 'https://careerpilot.software/' },
+          { name: 'Colleges', url: 'https://careerpilot.software/colleges' },
+          { name: `${displayCategory} in ${displayState}`, url: `https://careerpilot.software/colleges/${category}/${state}` }
+        ])}
       />
       
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">

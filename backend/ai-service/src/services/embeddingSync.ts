@@ -352,10 +352,10 @@ export class EmbeddingSyncService {
         SELECT p.id, p.title, p.year, p.description,
                s.name as subject_name, b.name as board_name, e.name as exam_name
         FROM papers p
-        LEFT JOIN subjects s ON p.subject_id = s.id
-        LEFT JOIN boards b ON p.board_id = b.id
-        LEFT JOIN exam_types e ON p.exam_type_id = e.id
-        WHERE p.status = 'active' OR p.status IS NULL
+        LEFT JOIN subjects s ON COALESCE(p."subjectId", p.subject_id) = s.id
+        LEFT JOIN boards b ON COALESCE(p."boardId", p.board_id) = b.id
+        LEFT JOIN exam_types e ON COALESCE(p."examTypeId", p.exam_type_id) = e.id
+        WHERE p."isActive" = true
         LIMIT 5000
       `);
 

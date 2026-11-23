@@ -23,9 +23,11 @@ Disallow: /profile/complete
 Disallow: /settings
 Disallow: /dashboard
 
+# Public AI Career Guide (landing page is crawlable)
+Allow: /ai-chat
+
 # Login-gated feature pages
 Disallow: /study-planner
-Disallow: /ai-chat
 
 # Assessment sub-routes require login (but /assessment landing page is public — allow)
 Disallow: /assessment/take
@@ -57,6 +59,7 @@ Disallow: /api/
 # Googlebot — same rules
 User-agent: Googlebot
 Allow: /
+Allow: /ai-chat
 Allow: /notes
 Allow: /notes/
 Disallow: /login
@@ -72,7 +75,6 @@ Disallow: /profile/complete
 Disallow: /settings
 Disallow: /dashboard
 Disallow: /study-planner
-Disallow: /ai-chat
 Disallow: /assessment/take
 Disallow: /assessment/results
 Disallow: /rentmate/
@@ -92,6 +94,7 @@ Allow: /
 # Bingbot
 User-agent: Bingbot
 Allow: /
+Allow: /ai-chat
 Disallow: /admin/
 Disallow: /teacher/
 Disallow: /counselor/
@@ -105,7 +108,6 @@ Disallow: /profile/complete
 Disallow: /settings
 Disallow: /dashboard
 Disallow: /study-planner
-Disallow: /ai-chat
 Disallow: /rentmate/
 Disallow: /roommate/
 Disallow: /roommates
@@ -135,6 +137,3 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://careerpilot.software/sitemap.xml
-Sitemap: https://careerpilot.software/sitemap-teachers.xml
-Sitemap: https://careerpilot.software/sitemap-accommodation.xml
-Sitemap: https://careerpilot.software/sitemap-jobs.xml

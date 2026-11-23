@@ -9,7 +9,7 @@
  */
 
 import sharp from 'sharp';
-import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, writeFileSync, copyFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -18,7 +18,7 @@ const ROOT = join(__dirname, '..');
 const PUBLIC = join(ROOT, 'public');
 const OUTPUT_DIR = join(PUBLIC, 'icons');
 
-const SIZES = [72, 96, 128, 144, 152, 192, 384, 512];
+const SIZES = [48, 72, 96, 128, 144, 152, 192, 384, 512];
 const BRAND_COLOR = '#4F46E5'; // CareerPilot indigo
 
 // Ensure output directory exists
@@ -147,6 +147,14 @@ async function generateIcons() {
     console.log(`   ✅ apple-touch-icon.png (180x180)`);
   } catch (err) {
     console.error(`   ❌ apple-touch-icon.png — ${err.message}`);
+  }
+
+  // Also copy 48x48 icon to public/favicon-48.png for Googlebot 48px multiple requirement
+  const icon48Path = join(OUTPUT_DIR, 'icon-48.png');
+  const fav48Path = join(PUBLIC, 'favicon-48.png');
+  if (existsSync(icon48Path)) {
+    copyFileSync(icon48Path, fav48Path);
+    console.log(`   ✅ favicon-48.png (48x48 Googlebot search result icon)`);
   }
 
   console.log(`\n🎉 Done! Icons saved to public/icons/\n`);

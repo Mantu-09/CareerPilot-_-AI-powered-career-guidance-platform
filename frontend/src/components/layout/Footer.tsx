@@ -23,8 +23,7 @@ const Footer: React.FC = () => {
 
   const isDeadOrEmptyFooterPath = (path: string) => {
     if (SHOW_EMPTY_NAV) return false;
-    if (path.startsWith('/colleges')) return true;
-    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(path)) return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/feedback', '/accommodation', '/hostels'].includes(path)) return true;
     return false;
   };
 
@@ -38,28 +37,26 @@ const Footer: React.FC = () => {
     careerTools: [
       { name: 'Home', path: '/' },
       { name: 'AI Career Guide', path: '/ai-chat' },
-      { name: 'Psychometric Assessment', path: '/assessment' },
+      { name: 'Career Assessment', path: '/assessment' },
+      { name: 'Exam Calendar', path: '/exam-calendar' },
       { name: 'Study Planner', path: '/study-planner' },
-      { name: 'Counselor Connect', path: '/counselors' },
     ],
     discover: [
       { name: 'College Finder', path: '/colleges' },
-      { name: 'Teacher Directory', path: '/teachers' },
-      { name: 'Home Tuition Finder', path: '/home-tutors' },
       { name: 'Previous Year Papers', path: '/papers' },
+      { name: 'Career Guides', path: '/guides' },
       { name: 'Jobs & Internships', path: '/jobs' },
+      { name: 'Paper Requests', path: '/paper-requests' },
     ],
     studentLiving: [
-      { name: 'FindPG', path: '/accommodation' },
-      { name: 'RentMate', path: '/rentmate/discover' },
-      { name: 'PG in Delhi for Students', path: '/accommodation' },
-      { name: 'PG in Bangalore for Students', path: '/accommodation' },
-      { name: 'Hostels Near Colleges', path: '/hostels' },
+      { name: 'RentMate — Roommates', path: '/rentmate/discover' },
+      { name: 'AI Career Companion', path: '/ai-chat' },
+      { name: 'Entrance Exam Hub', path: '/exam-calendar' },
+      { name: 'Engineering & Medical Guides', path: '/guides' },
     ],
     companySupport: [
       { name: 'About CareerPilot', path: '/about' },
       { name: 'Contact Support', path: '/contact' },
-      { name: 'Student Reviews', path: '/feedback' },
       { name: 'Privacy Policy', path: '/privacy-policy' },
       { name: 'Terms of Service', path: '/terms' },
       { name: 'Disclaimer', path: '/disclaimer' },

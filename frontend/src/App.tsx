@@ -188,7 +188,7 @@ function App() {
             <Route path="/assessment" element={<LazyRoute><ProtectedRoute><AssessmentPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment/take" element={<LazyRoute><ProtectedRoute><TakeAssessmentPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment/results" element={<LazyRoute><ProtectedRoute><AssessmentResultPage /></ProtectedRoute></LazyRoute>} />
-            <Route path="/ai-chat" element={<LazyRoute><ProtectedRoute><AIChatPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/ai-chat" element={<LazyRoute><AIChatPage /></LazyRoute>} />
 
             {/* Public shared roadmap — no auth required */}
             <Route path="/plan/:shareId" element={<LazyRoute><SharedRoadmapPage /></LazyRoute>} />

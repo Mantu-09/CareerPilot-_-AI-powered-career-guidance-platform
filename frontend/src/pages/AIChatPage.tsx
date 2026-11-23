@@ -41,6 +41,7 @@ import WelcomeScreen from '../components/chat/WelcomeScreen';
 import OnboardingModal from '../components/chat/OnboardingModal';
 import InterviewSetupModal from '../components/chat/InterviewSetupModal';
 import NotificationBell from '../components/chat/NotificationBell';
+import AIChatPublicLanding from '../components/chat/AIChatPublicLanding';
 
 // ─── Component ────────────────────────────────────────────────────────────────
 const AIChatPage: React.FC = () => {
@@ -734,6 +735,10 @@ const AIChatPage: React.FC = () => {
   };
 
   // ─── Render ────────────────────────────────────────────────────────────────
+  if (!isAuthenticated) {
+    return <AIChatPublicLanding />;
+  }
+
   return (
     <div className="min-h-screen" style={{ background: '#0d0d0d' }}>
       <div className="flex h-[calc(100dvh-64px)] md:h-[calc(100vh-64px)] relative">

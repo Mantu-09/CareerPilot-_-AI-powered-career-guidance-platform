@@ -1,18 +1,40 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
+  "trailingSlash": false,
   "buildCommand": "cd frontend && CI=false npm run build:nocheck",
   "outputDirectory": "frontend/build",
   "installCommand": "cd frontend && npm ci --include=dev",
   "redirects": [
     {
-      "source": "/universities/:path*",
-      "destination": "/colleges/:path*",
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.careerpilot.software"
+        }
+      ],
+      "destination": "https://careerpilot.software/:path*",
       "statusCode": 301
     },
     {
-      "source": "/pg/:path*",
-      "destination": "/accommodation/:path*",
+      "source": "/universities",
+      "destination": "/colleges",
+      "statusCode": 301
+    },
+    {
+      "source": "/universities/:path+",
+      "destination": "/colleges/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/pg",
+      "destination": "/accommodation",
+      "statusCode": 301
+    },
+    {
+      "source": "/pg/:path+",
+      "destination": "/accommodation/:path+",
       "statusCode": 301
     },
     {
