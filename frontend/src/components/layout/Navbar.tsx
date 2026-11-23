@@ -6,7 +6,7 @@ import {
   ArrowRight, Star, FileText, Briefcase, Building2, MapPin, Award,
   TrendingUp, Globe, Users2, Calendar, FileQuestion, Lightbulb, Target,
   Compass, Brain, BookMarked, Layers, Sun, Moon, BarChart2, MessageSquarePlus,
-  Search,
+  Search, Scale, Stethoscope, Code, Database, CheckCircle,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -22,66 +22,35 @@ const isAdminRole = (role: string) =>
 // ─── Menu config ────────────────────────────────────────────────────────────
 
 const menuConfig = {
-  services: {
-    label: 'Services',
+  exams: {
+    label: 'Exams',
     sections: [
       {
-        title: 'THE CAREERPILOT PLATFORM',
-        description: 'Comprehensive career guidance platform helping students navigate their future with AI-powered tools and expert mentorship.',
-        link: '/about',
-        linkText: 'View the platform →',
-      },
-      {
-        title: 'FEATURED SERVICES',
+        title: 'ENGINEERING & MEDICAL',
         items: [
-          { to: '/teachers',       icon: Users,        label: 'Find Teachers',      description: 'Connect with tutors & coaching', badge: null },
-          { to: '/home-tutors',    icon: Home,         label: 'Home Tuition',       description: 'Find home tutors near you',               badge: 'NEW' },
-          { to: '/counselors',     icon: MessageSquare,label: 'Career Counselors',  description: 'Expert guidance for your career path',    badge: null },
-          { to: '/colleges',       icon: GraduationCap,label: 'College Search',     description: 'Discover your perfect institution',       badge: null },
-          { to: '/jobs',           icon: Briefcase,    label: 'Job Portal',         description: 'Find internships & job opportunities',    badge: 'NEW' },
-          { to: '/papers',         icon: FileText,     label: 'Previous Papers',    description: 'Access exam papers & study materials',    badge: null },
-          { to: '/accommodation',  icon: Building2,    label: 'PG & Hostels',       description: 'Find student accommodations',            badge: 'HOT' },
+          { to: '/exams/jee-main',       icon: GraduationCap, label: 'JEE Main',         description: 'National engineering entrance guide', badge: 'HOT' },
+          { to: '/exams/jee-advanced',   icon: Award,         label: 'JEE Advanced',     description: 'IIT admissions blueprint & cutoff', badge: null },
+          { to: '/exams/neet-ug',        icon: Stethoscope,   label: 'NEET UG',          description: 'MBBS & medical admissions', badge: 'HOT' },
+          { to: '/exams/gate',           icon: Brain,         label: 'GATE',             description: 'Postgraduate tech & PSU careers', badge: null },
+          { to: '/exams/bitsat',         icon: Layers,        label: 'BITSAT',           description: 'BITS Pilani engineering test', badge: null },
         ],
       },
       {
-        title: 'LEARNING TOOLS',
+        title: 'MANAGEMENT, LAW & CIVIL',
         items: [
-          { to: '/study-planner',      icon: Calendar,     label: 'Study Planner',        description: 'AI-powered study schedules',        badge: null },
-          { to: '/assessment',         icon: ClipboardCheck,label:'Career Assessment',    description: 'Discover your strengths',           badge: null },
-          { to: '/ai-chat',            icon: Bot,          label: 'AI Career Guide',      description: 'Get instant career advice',         badge: 'AI' },
-          { to: '/rentmate/discover',  icon: Users2,       label: 'RentMate — Discover',  description: 'Browse roommate profiles',          badge: 'NEW' },
-          { to: '/rentmate/requests',  icon: MessageSquare,label: 'RentMate — Connections',description:'Manage connection requests',        badge: null },
-          { to: '/rentmate/chat',      icon: Star,         label: 'RentMate — Chat',      description: 'Message your matches',             badge: null },
-        ],
-      },
-    ],
-  },
-  resources: {
-    label: 'Resources',
-    sections: [
-      {
-        title: 'CAREER GUIDANCE',
-        items: [
-          { to: '/careers',       icon: Compass,    label: 'Career Explorer',  description: 'Browse career options and paths', badge: null },
-          { to: '/assessment',    icon: Target,     label: 'Aptitude Tests',   description: 'Know your strengths',        badge: null },
-          { to: '/roadmaps',      icon: TrendingUp, label: 'Career Roadmaps',  description: 'Step-by-step career plans',  badge: null },
+          { to: '/exams/cat',            icon: TrendingUp,    label: 'CAT',              description: 'IIMs & premier MBA entrance', badge: null },
+          { to: '/exams/clat',           icon: Scale,         label: 'CLAT',             description: 'National Law Universities entrance', badge: null },
+          { to: '/exams/upsc-cse',       icon: Shield,        label: 'UPSC CSE',         description: 'Civil Services (IAS/IPS) roadmap', badge: 'HOT' },
+          { to: '/exams/cuet-ug',        icon: BookOpen,      label: 'CUET UG',          description: 'Central universities common test', badge: null },
+          { to: '/exams/wbjee',          icon: Compass,       label: 'WBJEE',            description: 'West Bengal engineering & tech', badge: null },
         ],
       },
       {
-        title: 'STUDY RESOURCES',
+        title: 'EXAM TOOLS & CALENDAR',
         items: [
-          { to: '/papers',        icon: FileQuestion, label: 'Question Papers', description: 'Previous year papers',       badge: null },
-          { to: '/study-planner', icon: BookMarked,   label: 'Study Materials', description: 'Curated study content',      badge: null },
-          { to: '/teachers',      icon: Lightbulb,    label: 'Study Tips',     description: 'Learning strategies',        badge: null },
-        ],
-      },
-      {
-        title: 'QUICK LINKS',
-        items: [
-          { to: '/about',    icon: Building2,        label: 'About Us', description: 'Our mission & team',    badge: null },
-          { to: '/contact',  icon: Globe,            label: 'Contact',  description: 'Get in touch',          badge: null },
-          { to: '/feedback', icon: MessageSquarePlus,label: 'Reviews',  description: 'Rate your experience',  badge: 'NEW' },
-          { to: '/faq',      icon: FileQuestion,     label: 'FAQs',     description: 'Common questions',      badge: null },
+          { to: '/exam-calendar',        icon: Calendar,      label: '2026 Exam Calendar', description: 'Real-time dates, schedules & alerts', badge: 'NEW' },
+          { to: '/colleges/predictor',   icon: Target,        label: 'Cutoff Predictor',   description: 'Estimate admission probability', badge: null },
+          { to: '/papers',               icon: FileQuestion,  label: 'Previous Papers',    description: '10-Year solved papers & solutions', badge: null },
         ],
       },
     ],
@@ -92,26 +61,117 @@ const menuConfig = {
       {
         title: 'EXPLORE COLLEGES',
         items: [
-          { to: '/colleges?stream=Engineering',         icon: Layers,     label: 'Engineering', description: 'IITs, NITs, Private colleges',    badge: null },
-          { to: '/colleges?stream=Medical',             icon: Award,      label: 'Medical',     description: 'AIIMS, Government & Private',     badge: null },
-          { to: '/colleges?stream=Management',          icon: TrendingUp, label: 'Management',  description: 'IIMs, Top B-Schools',             badge: null },
-          { to: '/colleges?stream=Arts%20%26%20Science', icon: BookOpen,   label: 'Arts & Science',description:'Central & State universities',  badge: null },
+          { to: '/colleges?stream=Engineering',          icon: Layers,        label: 'Engineering',        description: 'IITs, NITs, Private colleges', badge: null },
+          { to: '/colleges?stream=Medical',              icon: Award,         label: 'Medical',            description: 'AIIMS, Government & Private', badge: null },
+          { to: '/colleges?stream=Management',           icon: TrendingUp,    label: 'Management',         description: 'IIMs, Top B-Schools', badge: null },
+          { to: '/colleges?stream=Arts%20%26%20Science',  icon: BookOpen,      label: 'Arts & Science',     description: 'Central & State universities', badge: null },
         ],
       },
       {
         title: 'BY LOCATION',
         items: [
-          { to: '/colleges?state=Delhi',     icon: MapPin, label: 'Delhi NCR',  description: 'Colleges in Delhi NCR',    badge: null },
-          { to: '/colleges?city=Bangalore',  icon: MapPin, label: 'Bangalore',  description: 'Colleges in Bangalore',    badge: null },
-          { to: '/colleges?city=Mumbai',     icon: MapPin, label: 'Mumbai',     description: 'Colleges in Mumbai',       badge: null },
-          { to: '/colleges?city=Pune',       icon: MapPin, label: 'Pune',       description: 'Colleges in Pune',         badge: null },
+          { to: '/colleges?state=Delhi',      icon: MapPin, label: 'Delhi NCR',  description: 'Colleges in Delhi NCR', badge: null },
+          { to: '/colleges?city=Bangalore',   icon: MapPin, label: 'Bangalore',  description: 'Colleges in Bangalore', badge: null },
+          { to: '/colleges?city=Mumbai',      icon: MapPin, label: 'Mumbai',     description: 'Colleges in Mumbai', badge: null },
+          { to: '/colleges?city=Pune',        icon: MapPin, label: 'Pune',       description: 'Colleges in Pune', badge: null },
         ],
       },
       {
-        title: 'ADMISSION HELP',
+        title: 'ADMISSION TOOLS',
         items: [
-          { to: '/counselors',          icon: MessageSquare, label: 'Admission Counseling', description: 'Guidance', badge: null },
-          { to: '/colleges/predictor',  icon: Brain,         label: 'College Predictor',    description: 'Know your chances', badge: null },
+          { to: '/colleges/predictor',   icon: Brain,         label: 'College Predictor',      description: 'Calculate admission chances', badge: null },
+          { to: '/colleges/compare',     icon: ClipboardCheck,label: 'Compare Colleges',       description: 'Compare fees, packages & infra', badge: null },
+          { to: '/colleges/advisor',     icon: Bot,           label: 'AI College Advisor',     description: 'Chat with AI admissions advisor', badge: 'AI' },
+          { to: '/colleges/transparency',icon: CheckCircle,   label: 'Neutrality Charter',     description: 'Institutional neutrality & audits', badge: null },
+          { to: '/colleges/verify',      icon: Shield,        label: 'Verify College Profile', description: 'Institutional verification portal', badge: null },
+          { to: '/counselors',           icon: MessageSquare, label: 'Admission Counseling',   description: 'Certified counselor guidance', badge: null },
+        ],
+      },
+    ],
+  },
+  papers: {
+    label: 'Papers',
+    sections: [
+      {
+        title: 'QUESTION PAPERS ARCHIVE',
+        items: [
+          { to: '/papers',                          icon: FileText,     label: 'All Question Papers', description: 'Search 10-year question papers', badge: null },
+          { to: '/papers/category/engineering',     icon: Layers,       label: 'Engineering Papers',  description: 'JEE Main, Advanced, GATE & CETs', badge: null },
+          { to: '/papers/category/medical',         icon: Stethoscope,  label: 'Medical Papers',      description: 'NEET UG & AIIMS previous papers', badge: null },
+          { to: '/papers/category/upsc',            icon: Shield,       label: 'UPSC & Civil Papers', description: 'Prelims GS, CSAT & Mains papers', badge: null },
+        ],
+      },
+      {
+        title: 'STUDY MATERIALS & BOARDS',
+        items: [
+          { to: '/notes',                           icon: BookMarked,   label: 'Handwritten Notes',   description: 'Verified student & topper notes', badge: 'NEW' },
+          { to: '/papers/category/board-exams',     icon: BookOpen,     label: 'Board Exam Papers',   description: 'CBSE, ICSE & State Boards', badge: null },
+          { to: '/papers/category/commerce',        icon: TrendingUp,   label: 'Commerce & Law',      description: 'CA Foundation, CLAT & CAT papers', badge: null },
+        ],
+      },
+      {
+        title: 'CONTRIBUTE & REQUEST',
+        items: [
+          { to: '/paper-requests',                  icon: FileQuestion, label: 'Paper Request Board', description: 'Request missing exam papers', badge: 'HOT' },
+          { to: '/notes/upload',                    icon: Lightbulb,    label: 'Upload Study Material',description: 'Contribute notes & solutions', badge: null },
+        ],
+      },
+    ],
+  },
+  careers: {
+    label: 'Careers',
+    sections: [
+      {
+        title: 'TECH & DATA ROADMAPS',
+        items: [
+          { to: '/careers/software-engineer',   icon: Code,         label: 'Software Engineer',  description: 'Full roadmap, tech stacks & salary', badge: 'HOT' },
+          { to: '/careers/data-scientist',      icon: Database,     label: 'Data Scientist',     description: 'ML, AI, math & industry trajectory', badge: 'HOT' },
+          { to: '/careers',                     icon: Compass,      label: 'All Career Roadmaps',description: 'Browse 6 comprehensive career hubs', badge: null },
+        ],
+      },
+      {
+        title: 'HEALTHCARE & LEGAL',
+        items: [
+          { to: '/careers/doctor',              icon: Stethoscope,  label: 'Doctor (MBBS)',      description: 'Medical training, NEET PG & specialties', badge: null },
+          { to: '/careers/commercial-lawyer',   icon: Scale,        label: 'Commercial Lawyer',  description: 'Corporate law, NLU & tier-1 law firms', badge: null },
+        ],
+      },
+      {
+        title: 'GOVERNANCE & FINANCE',
+        items: [
+          { to: '/careers/civil-services',      icon: Shield,       label: 'Civil Services (IAS)',description: 'UPSC pattern, stages & cadre roles', badge: null },
+          { to: '/careers/chartered-accountant',icon: Award,        label: 'Chartered Accountant',description: 'ICAI levels, articleship & practice', badge: null },
+          { to: '/guides',                      icon: BookOpen,     label: 'Career Guides',       description: 'In-depth industry guides & analysis', badge: null },
+        ],
+      },
+    ],
+  },
+  tools: {
+    label: 'Tools',
+    sections: [
+      {
+        title: 'PLANNING & PREPARATION',
+        items: [
+          { to: '/study-planner',      icon: Calendar,       label: 'Study Planner',      description: 'AI-generated study schedules', badge: null },
+          { to: '/assessment',         icon: ClipboardCheck, label: 'Career Assessment',  description: 'Discover your strengths & aptitude', badge: null },
+          { to: '/exam-calendar',      icon: Target,         label: 'Exam Calendar',      description: 'Upcoming 2026 deadlines & dates', badge: null },
+        ],
+      },
+      {
+        title: 'COLLEGE & CUTOFF TOOLS',
+        items: [
+          { to: '/colleges/predictor', icon: Brain,          label: 'Cutoff Predictor',   description: 'Forecast college admission cutoffs', badge: null },
+          { to: '/colleges/compare',   icon: Layers,         label: 'College Compare',    description: 'Side-by-side infra & placement compare', badge: null },
+          { to: '/colleges/profile-fit',icon: Award,         label: 'Profile Fit Finder', description: 'Match academic profile to institutions', badge: null },
+        ],
+      },
+      {
+        title: 'STUDENT LIVING & JOBS',
+        items: [
+          { to: '/jobs',               icon: Briefcase,      label: 'Job Portal',         description: 'Find internships & job opportunities', badge: 'NEW' },
+          { to: '/accommodation',      icon: Building2,      label: 'PG & Hostels',       description: 'Find verified student accommodations', badge: null },
+          { to: '/rentmate/discover',  icon: Users2,         label: 'RentMate Roommates', description: 'Browse compatible student flatmates', badge: null },
+          { to: '/teachers',           icon: Users,          label: 'Find Teachers',      description: 'Connect with expert tutors & coaching', badge: null },
         ],
       },
     ],
@@ -132,11 +192,11 @@ const Navbar: React.FC = () => {
   const isDeadOrEmptyNavPath = (path?: string) => {
     if (SHOW_EMPTY_NAV) return false;
     if (!path) return false;
-    if (['/counselors', '/roadmaps', '/faq', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
+    if (['/counselors', '/roadmaps', '/faq', '/coaching'].includes(path)) return true;
     return false;
   };
 
-  const activeNavKeys = ['services', 'resources', 'colleges'] as const;
+  const activeNavKeys = ['exams', 'colleges', 'papers', 'careers', 'tools'] as const;
 
   const showGuidesHub = true;
 
@@ -223,19 +283,19 @@ const Navbar: React.FC = () => {
         <div className="hidden lg:block bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-b border-slate-800">
           <div className="max-w-screen-xl mx-auto px-4 sm:px-6">
             <div className="flex items-center justify-center h-9 gap-4 text-xs">
-              <div className="flex items-center gap-1.5 text-orange-400">
-                <Home className="w-3.5 h-3.5 animate-pulse" />
-                <span className="font-semibold">TRENDING:</span>
+              <div className="flex items-center gap-1.5 text-indigo-400">
+                <Calendar className="w-3.5 h-3.5 animate-pulse" />
+                <span className="font-semibold">EXAM CALENDAR:</span>
               </div>
-              <span className="text-slate-300">Find PG &amp; Hostels near your college</span>
-              <Link to="/accommodation" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors flex items-center gap-1">
-                Find PG <ArrowRight className="w-3 h-3" />
+              <span className="text-slate-300">Track 2026 Entrance Exam Schedules &amp; Deadlines</span>
+              <Link to="/exam-calendar" className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors flex items-center gap-1">
+                View Calendar <ArrowRight className="w-3 h-3" />
               </Link>
               <span className="text-slate-700">|</span>
-              <Users2 className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-              <span className="text-slate-300">Looking for a roommate?</span>
-              <Link to="/rentmate/discover" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
-                Find Roommate <ArrowRight className="w-3 h-3" />
+              <Compass className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+              <span className="text-slate-300">Explore 6 Authoritative Career Roadmaps</span>
+              <Link to="/careers" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
+                Explore Roadmaps <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
           </div>
@@ -273,10 +333,13 @@ const Navbar: React.FC = () => {
                 </div>
               ))}
 
-              {/* Direct links — Teachers & About are in dropdown menus */}
-              <Link to="/jobs" className={navLinkCls('/jobs')}>
-                Jobs
-                <span className="px-1.5 py-0.5 text-[9px] font-bold bg-emerald-500 text-white rounded-full">NEW</span>
+              {/* Direct links: AI Guidance, About */}
+              <Link to="/ai-chat" className={navLinkCls('/ai-chat')}>
+                <Bot className="w-3.5 h-3.5 text-indigo-500" />
+                AI Guidance
+              </Link>
+              <Link to="/about" className={navLinkCls('/about')}>
+                About
               </Link>
             </nav>
 
@@ -462,65 +525,41 @@ const Navbar: React.FC = () => {
           >
             <div className="max-w-screen-xl mx-auto px-6 py-8">
               <div className="grid grid-cols-12 gap-8">
-                {/* Services: left info panel */}
-                {activeMenu === 'services' && menuConfig.services.sections[0] && (
-                  <div className="col-span-3 border-r border-slate-100 dark:border-gray-800 pr-8">
+                {/* Menu item columns */}
+                {menuConfig[activeMenu as keyof typeof menuConfig]?.sections.map((section, idx) => (
+                  <div key={idx} className="col-span-4">
                     <p className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tracking-wider uppercase mb-3">
-                      {menuConfig.services.sections[0].title}
+                      {section.title}
                     </p>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                      {menuConfig.services.sections[0].description}
-                    </p>
-                    <Link
-                      to={menuConfig.services.sections[0].link || '/'}
-                      className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
-                    >
-                      {menuConfig.services.sections[0].linkText}
-                    </Link>
-                    <div className="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
-                      <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">AI-Powered Career Guidance</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Free platform for Indian students exploring career paths</p>
+                    <div className="space-y-0.5">
+                      {section.items?.filter(item => !isDeadOrEmptyNavPath(item.to)).map((item, iIdx) => (
+                        <Link
+                          key={iIdx}
+                          to={item.to}
+                          onMouseEnter={() => prefetchRoute(item.to)}
+                          className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group"
+                        >
+                          <div className="w-8 h-8 bg-slate-100 dark:bg-slate-800 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/40 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors">
+                            <item.icon className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                {item.label}
+                              </span>
+                              {item.badge && (
+                                <span className={`px-1.5 py-0.5 text-[9px] font-bold rounded-full ${badgeClass[item.badge as BadgeColor] || 'bg-slate-100 text-slate-600'}`}>
+                                  {item.badge}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.description}</p>
+                          </div>
+                        </Link>
+                      ))}
                     </div>
                   </div>
-                )}
-
-                {/* Menu item columns */}
-                {menuConfig[activeMenu as keyof typeof menuConfig]?.sections
-                  .slice(activeMenu === 'services' ? 1 : 0)
-                  .map((section, idx) => (
-                    <div key={idx} className="col-span-4">
-                      <p className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tracking-wider uppercase mb-3">
-                        {section.title}
-                      </p>
-                      <div className="space-y-0.5">
-                        {section.items?.filter(item => !isDeadOrEmptyNavPath(item.to)).map((item, iIdx) => (
-                          <Link
-                            key={iIdx}
-                            to={item.to}
-                            onMouseEnter={() => prefetchRoute(item.to)}
-                            className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group"
-                          >
-                            <div className="w-8 h-8 bg-slate-100 dark:bg-slate-800 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/40 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors">
-                              <item.icon className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                  {item.label}
-                                </span>
-                                {item.badge && (
-                                  <span className={`px-1.5 py-0.5 text-[9px] font-bold rounded-full ${badgeClass[item.badge as BadgeColor] || 'bg-slate-100 text-slate-600'}`}>
-                                    {item.badge}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.description}</p>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                ))}
               </div>
 
               {/* Footer strip */}
@@ -534,9 +573,15 @@ const Navbar: React.FC = () => {
                     <Bot className="w-4 h-4" /> Chat with AI Guide
                   </Link>
                 </div>
-                <Link to="/contact" className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Contact Support →
-                </Link>
+                <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+                  <Link to="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                    About Platform
+                  </Link>
+                  <span>•</span>
+                  <Link to="/contact" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                    Contact Support →
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -557,6 +602,24 @@ const Navbar: React.FC = () => {
                   <span>Search careers, colleges, jobs…</span>
                 </button>
 
+                {/* Direct quick links: AI Chat & About */}
+                <div className="grid grid-cols-2 gap-2 mb-1">
+                  <Link
+                    to="/ai-chat"
+                    onClick={closeMobileMenu}
+                    className="flex items-center justify-center gap-2 px-3 py-2.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-xl text-sm font-semibold"
+                  >
+                    <Bot className="w-4 h-4" /> AI Guidance
+                  </Link>
+                  <Link
+                    to="/about"
+                    onClick={closeMobileMenu}
+                    className="flex items-center justify-center gap-2 px-3 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-semibold"
+                  >
+                    <Globe className="w-4 h-4" /> About Platform
+                  </Link>
+                </div>
+
                 {/* Accordion sections */}
                 {activeNavKeys.map(key => (
                   <div key={key} className="border border-slate-100 dark:border-gray-800 rounded-xl overflow-hidden">
@@ -570,8 +633,8 @@ const Navbar: React.FC = () => {
                     {mobileSubmenu === key && (
                       <div className="p-3 grid grid-cols-2 gap-2">
                         {menuConfig[key].sections
-                          .slice(key === 'services' ? 1 : 0)
                           .flatMap(s => s.items || [])
+                          .filter(item => !isDeadOrEmptyNavPath(item.to))
                           .map((item, idx) => (
                             <Link
                               key={idx}
@@ -598,34 +661,35 @@ const Navbar: React.FC = () => {
                   </div>
                 ))}
 
-                {/* Jobs — quick access (Teachers & About live in accordion menus) */}
-                <Link
-                  to="/jobs"
-                  onClick={closeMobileMenu}
-                  className={`relative flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                    isActive('/jobs')
-                      ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
-                  }`}
-                >
-                  <Briefcase className="w-4 h-4" />
-                  Jobs &amp; Internships
-                  <span className="ml-auto w-2 h-2 bg-emerald-500 rounded-full" />
-                </Link>
-
-                {/* Featured quick links */}
+                {/* Popular hubs */}
                 <div className="pt-3 border-t border-slate-100 dark:border-gray-800">
-                  <p className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1 mb-2">Popular</p>
+                  <p className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1 mb-2">Popular Hubs</p>
                   <div className="grid grid-cols-2 gap-2">
-                    <Link to="/accommodation" onClick={closeMobileMenu}
-                      className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl text-sm font-medium">
-                      <Home className="w-4 h-4" /> Find PG
-                      <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-yellow-400 text-yellow-900 text-[9px] font-bold rounded-full">HOT</span>
+                    <Link to="/exam-calendar" onClick={closeMobileMenu}
+                      className="relative flex items-center gap-2 px-3.5 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-xl text-xs font-semibold">
+                      <Calendar className="w-4 h-4" /> Exam Calendar
+                      <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-yellow-400 text-yellow-900 text-[8px] font-bold rounded-full">2026</span>
                     </Link>
-                    <Link to="/rentmate/discover" onClick={closeMobileMenu}
-                      className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl text-sm font-medium">
-                      <Users2 className="w-4 h-4" /> RentMate
-                      <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-green-400 text-green-900 text-[9px] font-bold rounded-full">NEW</span>
+                    <Link to="/careers" onClick={closeMobileMenu}
+                      className="relative flex items-center gap-2 px-3.5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl text-xs font-semibold">
+                      <Compass className="w-4 h-4" /> Career Hubs
+                      <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-emerald-400 text-emerald-950 text-[8px] font-bold rounded-full">6 HUBS</span>
+                    </Link>
+                    <Link to="/papers" onClick={closeMobileMenu}
+                      className="relative flex items-center gap-2 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-medium">
+                      <FileText className="w-4 h-4 text-indigo-500" /> Exam Papers
+                    </Link>
+                    <Link to="/colleges/predictor" onClick={closeMobileMenu}
+                      className="relative flex items-center gap-2 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-medium">
+                      <Brain className="w-4 h-4 text-purple-500" /> Cutoff Predictor
+                    </Link>
+                    <Link to="/jobs" onClick={closeMobileMenu}
+                      className="relative flex items-center gap-2 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-medium">
+                      <Briefcase className="w-4 h-4 text-emerald-500" /> Jobs &amp; Internships
+                    </Link>
+                    <Link to="/accommodation" onClick={closeMobileMenu}
+                      className="relative flex items-center gap-2 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-medium">
+                      <Home className="w-4 h-4 text-orange-500" /> Find PG &amp; Hostels
                     </Link>
                   </div>
                 </div>

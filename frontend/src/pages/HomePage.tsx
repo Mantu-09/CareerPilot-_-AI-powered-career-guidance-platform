@@ -731,7 +731,7 @@ const HomePage: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link to="/about" className="btn-secondary inline-flex items-center justify-center gap-2 text-base px-8 py-4">
-              Learn More
+              About CareerPilot Platform
             </Link>
           </div>
         </div>

@@ -1232,6 +1232,30 @@ const PapersCategoryPage: React.FC = () => {
                 </button>
               </div>
             )}
+
+            {/* Paper Request Board Callout */}
+            <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/40 dark:to-purple-950/30 border border-indigo-100 dark:border-indigo-900/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold flex-shrink-0">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white">
+                    Can't find a specific question paper or solution?
+                  </h4>
+                  <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">
+                    Post a request on our community board. Our student network and educators regularly source and upload requested papers.
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/paper-requests"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold whitespace-nowrap shadow-sm transition-colors flex items-center gap-1.5 flex-shrink-0"
+              >
+                <span>Request Missing Paper</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

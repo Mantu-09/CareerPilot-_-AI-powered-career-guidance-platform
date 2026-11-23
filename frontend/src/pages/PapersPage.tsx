@@ -571,12 +571,28 @@ const PapersPage: React.FC = () => {
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-3">More from CareerPilot</h2>
             <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-              Stay on top of upcoming exams and help shape our paper library
+              Stay on top of upcoming exams and collaborate on the community paper archive
             </p>
           </div>
           <div className="grid lg:grid-cols-2 gap-8 items-start">
-            <ExamCalendar defaultCategory="competitive" />
-            <PaperRequestBoard />
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Upcoming Exam Dates</h3>
+                <Link to="/exam-calendar" className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  Full 2026 Calendar →
+                </Link>
+              </div>
+              <ExamCalendar defaultCategory="competitive" />
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Community Request Board</h3>
+                <Link to="/paper-requests" className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  View Full Board →
+                </Link>
+              </div>
+              <PaperRequestBoard />
+            </div>
           </div>
         </div>
       </div>
