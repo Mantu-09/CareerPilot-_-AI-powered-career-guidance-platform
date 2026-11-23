@@ -114,7 +114,7 @@ git push origin main
 
 ## 5. DNS Configuration for `www` Apex Redirect
 
-To resolve GSC canonical fragmentation and ensure `www.careerpilot.software` seamlessly single-hops to `https://careerpilot.software`:
+`www.careerpilot.software` currently fails with a DNS resolution failure (`NXDOMAIN` / `curl: (6) Could not resolve host: www.careerpilot.software`) because no DNS record exists for the `www` subdomain. To fix this DNS failure and ensure any visitor or bot requesting `www` seamlessly single-hops to the canonical apex `https://careerpilot.software`:
 
 1. **DNS Provider (Domain Registrar / Cloudflare / Route53):**
    - **Host:** `www`
@@ -128,13 +128,16 @@ To resolve GSC canonical fragmentation and ensure `www.careerpilot.software` sea
 3. **Verification Command:**
    ```bash
    curl -s -I "https://www.careerpilot.software/about"
-   # Expected HTTP/2 301 or 308
+   # Expected HTTP/2 301 or 308 (single hop, no DNS resolution error)
    # Location: https://careerpilot.software/about
    ```
 
 ---
 
 ## 6. Post-Deploy Google Search Console Steps
+
+> [!NOTE]
+> Google deprecated and completely retired the HTTP sitemap ping endpoint (`google.com/ping?sitemap=...`) in December 2023. Do not attempt HTTP ping requests; all sitemap submissions must be performed directly in the Google Search Console UI or via the Search Console API.
 
 Log into Google Search Console (`https://search.google.com/search-console`):
 

@@ -134,7 +134,7 @@ const PUBLIC_ROUTES = [
           <li><strong>Psychometric Career Assessment:</strong> Discover your natural aptitudes, interests, and matching career streams with self-paced diagnostic evaluations.</li>
           <li><strong>AI Career Guide:</strong> On-demand intelligent career companion answering questions regarding academic streams, higher education options, and entrance examinations.</li>
           <li><strong>Structured Career Guides:</strong> In-depth, practical articles covering stream selection, college evaluation, resume writing, and placement preparation.</li>
-          <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, and board exams.</li>
+          <li><strong>Previous Year Examination Papers:</strong> Practice previous year papers for JEE Main, NEET UG, CBSE board exams, and SSC CGL.</li>
           <li><strong>Smart Study Planner:</strong> Generate customized study timetables, track syllabus milestones, and optimize daily revision habits.</li>
           <li><strong>Student Accommodation (FindPG):</strong> Search student hostels and paying guest accommodations near major universities with direct inquiries.</li>
           <li><strong>Internship &amp; Job Board:</strong> Curated entry-level jobs, summer internships, and fresher opportunities across engineering, commerce, and creative industries.</li>
@@ -551,26 +551,23 @@ const PUBLIC_ROUTES = [
   {
     path: '/papers',
     title: 'Previous Year Papers | JEE Main, NEET & CBSE Board Papers',
-    description: 'Download previous year question papers with answer keys for JEE Main, NEET, CBSE Class 10 & 12, and state exams on CareerPilot.',
+    description: 'Download and practice previous year question papers for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'Download Previous Year Question Papers',
 bodyContent: `
       <section style="margin-bottom:28px">
         <h2>Previous Year Examination Papers Archive</h2>
-        <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download authentic question papers and practice offline with answer keys to master exam patterns, question difficulty, and time management.</p>
+        <p>Access authentic previous year question papers for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Download papers and practice offline to master exam patterns, question difficulty, and time management.</p>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>Featured Examination Papers</h2>
         <ul>
-          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Official papers covering multiple shifts from 2020 through 2024 with detailed numerical and multiple-choice solutions.</li>
-          <li><strong>JEE Advanced (Paper 1 &amp; Paper 2):</strong> Rigorous engineering entrance papers covering advanced problem-solving in physics, chemistry, and higher mathematics.</li>
-          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Complete medical entrance papers with 200 questions covering botany, zoology, organic chemistry, and mechanics.</li>
-          <li><strong>CUET UG (Common University Entrance Test):</strong> Section IA, Section II domain subjects, and Section III General Test papers for central university admissions.</li>
-          <li><strong>GATE (Graduate Aptitude Test in Engineering):</strong> Previous papers for Computer Science (CS), Mechanical Engineering (ME), Electronics (EC), and Civil Engineering (CE).</li>
-          <li><strong>CAT (Common Admission Test):</strong> Management entrance papers covering Quantitative Aptitude, Data Interpretation &amp; Logical Reasoning (DILR), and Verbal Ability.</li>
-          <li><strong>UPSC Civil Services Examination:</strong> General Studies Paper I and Civil Services Aptitude Test (CSAT Paper II) preliminary examination papers.</li>
-          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination papers for Science, Mathematics, Accountancy, Business Studies, and Economics.</li>
+          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Official previous year papers for engineering entrance preparation.</li>
+          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Official medical entrance question papers for comprehensive practice.</li>
+          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination papers for Mathematics, Science, Physics, Chemistry, and English.</li>
+          <li><strong>SSC CGL (Tier-1):</strong> Central government recruitment examination practice papers.</li>
+          <li><strong>AKTU B.Tech Semester Papers:</strong> University semester examination question papers for engineering disciplines.</li>
         </ul>
       </section>
 
@@ -733,8 +730,8 @@ bodyContent: `
       </ul>
       <h2>Most Frequently Requested Papers</h2>
       <ul>
-        <li>JEE Main and JEE Advanced previous year papers with solutions</li>
-        <li>NEET UG papers with detailed answer keys</li>
+        <li>JEE Main and JEE Advanced previous year question papers</li>
+        <li>NEET UG previous year question papers</li>
         <li>GATE papers for all 29 engineering and science branches</li>
         <li>CAT, XAT, SNAP management entrance exam papers</li>
         <li>UPSC Civil Services IAS Prelims and Mains papers</li>

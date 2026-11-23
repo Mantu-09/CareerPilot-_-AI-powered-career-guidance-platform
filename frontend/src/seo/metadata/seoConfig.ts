@@ -577,7 +577,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // PREVIOUS YEAR PAPERS
   '/papers': {
     title: 'Previous Year Papers | JEE Main, NEET & CBSE Board Papers',
-    description: 'Download previous year question papers with answer keys for JEE Main, NEET, CBSE Class 10 & 12, and state exams on CareerPilot.',
+    description: 'Download and practice previous year question papers for JEE Main, NEET UG, CBSE Class 10 & 12, and SSC CGL on CareerPilot.',
     keywords: [
       'previous year papers',
       'jee previous papers',
