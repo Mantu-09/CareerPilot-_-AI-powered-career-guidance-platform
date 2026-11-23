@@ -93,6 +93,11 @@ const MyInquiriesPage = lazy(() => import('./pages/accommodation/MyInquiriesPage
 const RoommateOnboarding = lazy(() => import('./pages/RoommateOnboarding'));
 const RoommateProfileView = lazy(() => import('./pages/RoommateProfileView'));
 
+// Startup Credibility & Trust Pages (Phase 7)
+const ChangelogPage = lazy(() => import('./pages/ChangelogPage'));
+const PressPage = lazy(() => import('./pages/PressPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
 // RentMate Enhanced Features
 const DiscoverPage = lazy(() => import('./pages/accommodation/DiscoverPage'));
 const MatchesPage = lazy(() => import('./pages/accommodation/MatchesPage'));
@@ -210,6 +215,10 @@ function App() {
             <Route path="/dmca" element={<DMCAPage />} />
             <Route path="/feedback" element={<FeedbackPage />} />
             <Route path="/reviews" element={<FeedbackPage />} />
+            {/* Startup Credibility & Freshness — Phase 7 */}
+            <Route path="/changelog" element={<LazyRoute><ChangelogPage /></LazyRoute>} />
+            <Route path="/roadmap" element={<LazyRoute><ChangelogPage /></LazyRoute>} />
+            <Route path="/press" element={<LazyRoute><PressPage /></LazyRoute>} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -332,6 +341,9 @@ function App() {
                 <PGOwnerLayout />
               </ProtectedRoute>
             } />
+
+            {/* In-App Catch-All 404 Route */}
+            <Route path="*" element={<LazyRoute><NotFoundPage /></LazyRoute>} />
           </Routes>
           </AppLayout>
           </Router>

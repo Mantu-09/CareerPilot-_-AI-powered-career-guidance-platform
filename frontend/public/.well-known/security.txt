@@ -1,0 +1,8 @@
+Contact: mailto:security@careerpilot.software
+Contact: mailto:mantu@careerpilot.software
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://careerpilot.software/.well-known/security.txt
+Policy: https://careerpilot.software/terms
+Hiring: https://careerpilot.software/about
+Acknowledgments: https://careerpilot.software/about

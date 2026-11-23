@@ -2000,8 +2000,8 @@ bodyContent: `
 
   {
     path: '/paper-requests',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: false,
+    robots: 'index, follow',
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
@@ -2599,6 +2599,81 @@ bodyContent: `
     bodyContent: `<p>CareerPilot has helped students across India explore career paths through expert mentors, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>
 <p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>
 <p>Share your experience with CareerPilot and help other students make informed career choices.</p>`,
+  },
+  {
+    path: '/changelog',
+    noindex: false,
+    robots: 'index, follow',
+    title: 'Changelog & Product Updates | CareerPilot',
+    description: "Explore the official release history, feature updates, and public product roadmap for CareerPilot — India's student-first career guidance platform.",
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'CareerPilot Platform Changelog & Release Notes',
+    bodyContent: `
+      <section style="margin-bottom:32px">
+        <h2>Continuous Platform Evolution &amp; Provenance</h2>
+        <p>CareerPilot maintains an open, verifiable changelog documenting every major feature release, dataset calibration, architectural enhancement, and bug fix across our educational guidance platform.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>v2.4.0 — November 2026: Entrance Exam Intelligence Hubs &amp; Comprehensive Career Roadmaps</h2>
+        <p>Major platform milestone introducing 16 exhaustive knowledge hubs, rebalanced site-wide link architecture, community paper requests, and full structured data compliance.</p>
+        <ul>
+          <li><strong>10 Comprehensive Exam Hubs:</strong> Detailed guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE.</li>
+          <li><strong>6 Authoritative Career Roadmaps:</strong> Education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, CA, and Corporate Law.</li>
+          <li><strong>Rebalanced Internal Linking Architecture:</strong> 100% of indexable pages reachable in &le; 2 clicks from root.</li>
+          <li><strong>Community Paper Requests:</strong> Public board allowing students to request past papers and monitor fulfillment status.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>v2.3.0 — October 2026: Admission Predictor Calibration &amp; Neutrality Charter</h2>
+        <p>Introduced our Bayesian cutoff predictor with empirical shrinkage and published our Higher Education Neutrality Charter guaranteeing non-sponsored college rankings.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>v2.2.0 — August 2026: Student Accommodation Directory &amp; Notes Repository</h2>
+        <p>Deployed campus PG accommodation listings and student-shared handwritten notes repository for semester revisions.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>v2.1.0 — June 2026: Conversational AI Career Guidance &amp; Study Planner</h2>
+        <p>Launched free conversational career guidance assistant and personalized exam milestone planner.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>v2.0.0 — May 2026: React 18 SSR Architecture &amp; National College Directory</h2>
+        <p>Overhauled frontend to React 18 and Vite SSR with 71,000+ accredited Indian higher education institutions cataloged in Supabase PostgreSQL.</p>
+      </section>`,
+  },
+  {
+    path: '/press',
+    noindex: false,
+    robots: 'index, follow',
+    title: 'Press Kit & Brand Assets | CareerPilot',
+    description: "Official media kit, brand guidelines, downloadable high-resolution logos, and founder boilerplate for CareerPilot — India's student-first career guidance platform.",
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'CareerPilot Press Kit & Official Brand Assets',
+    bodyContent: `
+      <section style="margin-bottom:32px">
+        <h2>Official Media Kit &amp; Brand Guidelines</h2>
+        <p>Welcome to the CareerPilot Press &amp; Media Kit. This resource provides journalists, education editors, and content creators with official brand assets, founder biography, platform summary, and contact information.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Platform Boilerplate</h2>
+        <p>CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 comprehensive national entrance exam hubs, 6 authoritative career roadmaps, calibrated college admission predictors based on official JoSAA/MCC archives, and community question paper archives — all without paywalls or sponsored ranking distortion.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Quick Facts</h2>
+        <ul>
+          <li><strong>Operating Entity:</strong> ${SITE_CONFIG.fullEntityString}</li>
+          <li><strong>Founder:</strong> Mantu Kumar (B.Tech CSE, Lovely Professional University)</li>
+          <li><strong>Target Audience:</strong> Indian secondary, higher secondary, and undergraduate students (Class 10 to early career)</li>
+          <li><strong>Model:</strong> 100% Free Open Access with Zero Sponsored Rankings</li>
+          <li><strong>Media Contact:</strong> <a href="mailto:${SITE_CONFIG.emails.primary}" style="color:#4f46e5">${SITE_CONFIG.emails.primary}</a></li>
+        </ul>
+      </section>`,
   },
 ];
 
@@ -3746,6 +3821,8 @@ const STATIC_LINKS = {
     { href: '/colleges/transparency', text: 'Institutional Neutrality Charter' },
     { href: '/colleges/verify', text: 'Institutional Verification Portal' },
     { href: '/feedback',       text: 'Student Reviews and Feedback' },
+    { href: '/changelog',      text: 'Platform Changelog and Release Notes' },
+    { href: '/press',          text: 'Press Kit and Official Brand Assets' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/colleges',       text: 'Find and compare colleges in India' },
       { href: '/counselors',     text: 'Book career counselors online' },

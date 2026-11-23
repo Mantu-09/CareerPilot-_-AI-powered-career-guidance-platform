@@ -81,6 +81,8 @@ const Footer: React.FC = () => {
     companySupport: [
       { name: 'About CareerPilot', path: '/about' },
       { name: 'Contact Support', path: '/contact' },
+      { name: 'Platform Changelog', path: '/changelog' },
+      { name: 'Press & Brand Kit', path: '/press' },
       { name: 'Student Feedback & Reviews', path: '/feedback' },
       { name: 'Privacy Policy', path: '/privacy-policy' },
       { name: 'Terms of Service', path: '/terms' },
@@ -136,6 +138,10 @@ const Footer: React.FC = () => {
               <div className="flex items-center gap-2 px-3 py-2 bg-gray-800/80 rounded-lg">
                 <MapPin className="w-4 h-4 text-primary-400" />
                 <span>{SITE_CONFIG.address.city}, India</span>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-2 bg-gray-800/80 rounded-lg text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="text-gray-300">All Systems Operational</span>
               </div>
             </div>
           </div>

@@ -93,12 +93,16 @@
       "statusCode": 301
     },
     {
-      "source": "/colleges/transparency",
-      "destination": "/colleges/data-and-methods",
+      "source": "/roadmap",
+      "destination": "/changelog",
       "statusCode": 301
     }
   ],
   "rewrites": [
+    {
+      "source": "/.well-known/:path*",
+      "destination": "/.well-known/:path*"
+    },
     {
       "source": "/sitemap.xml",
       "destination": "/sitemap.xml"
@@ -162,6 +166,10 @@
     {
       "source": "/colleges/data-and-methods",
       "destination": "/colleges/data-and-methods/index.html"
+    },
+    {
+      "source": "/colleges/transparency",
+      "destination": "/colleges/transparency/index.html"
     },
     {
       "source": "/colleges/management/profile-fit",
@@ -278,6 +286,14 @@
     {
       "source": "/contact",
       "destination": "/contact/index.html"
+    },
+    {
+      "source": "/changelog",
+      "destination": "/changelog/index.html"
+    },
+    {
+      "source": "/press",
+      "destination": "/press/index.html"
     },
     {
       "source": "/privacy",

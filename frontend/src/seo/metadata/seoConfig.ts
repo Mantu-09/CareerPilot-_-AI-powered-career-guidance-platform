@@ -1420,6 +1420,36 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       { name: 'Home', url: `${BASE_URL}/` },
       { name: 'Student Feedback', url: `${BASE_URL}/feedback` }
     ])
+  },
+
+  // CHANGELOG & ROADMAP PAGE
+  '/changelog': {
+    title: 'Changelog & Product Updates | CareerPilot',
+    description: 'Explore the official release history, feature updates, and public product roadmap for CareerPilot — India\'s student-first career guidance platform.',
+    keywords: ['careerpilot changelog', 'product updates', 'release notes', 'careerpilot roadmap'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/changelog`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Changelog', url: `${BASE_URL}/changelog` }
+    ])
+  },
+
+  // PRESS & BRAND KIT PAGE
+  '/press': {
+    title: 'Press Kit & Brand Assets | CareerPilot',
+    description: 'Official media kit, brand guidelines, downloadable high-resolution logos, and founder boilerplate for CareerPilot — India\'s student-first career guidance platform.',
+    keywords: ['careerpilot press kit', 'brand assets', 'media kit', 'careerpilot logo download'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/press`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Press Kit', url: `${BASE_URL}/press` }
+    ])
   }
 };
 
@@ -1438,7 +1468,8 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/internships': '/jobs',
     '/careers': '/jobs',
     '/home-tuition': '/home-tutors',
-    '/coaching-institutes': '/coaching'
+    '/coaching-institutes': '/coaching',
+    '/roadmap': '/changelog'
   };
 
   // Use the primary/canonical route for both metadata lookup AND canonical URL
