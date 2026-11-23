@@ -14,6 +14,19 @@ import PaperRequestBoard from '../components/PaperRequestBoard';
 import { AdBannerHorizontal } from '../components/ads/AdUnit';
 import notesApi from '../services/notesApi';
 
+// ─── Placeholder PDF Detector (Hides test/placeholder solutions until real files uploaded) ──
+const isPlaceholderPdf = (url?: string | null): boolean => {
+  if (!url) return true;
+  const u = url.toLowerCase();
+  return u.includes('orimi.com') || u.includes('pdf-test.pdf') || u.includes('w3.org') || u.includes('example.com') || u === '#';
+};
+
+const hasRealSolution = (paper: Paper): boolean => {
+  if (!paper.hasSolution) return false;
+  const solUrl = (paper as any).solutionEnUrl || paper.solutionUrl;
+  return !isPlaceholderPdf(solUrl);
+};
+
 // Category View Type
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
 
@@ -1419,7 +1432,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
             </svg>
             {paper.downloadCount?.toLocaleString() || 0}
           </div>
-          {paper.hasSolution && (
+          {hasRealSolution(paper) && (
             <span className="flex items-center text-green-600 dark:text-green-400">
               <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />

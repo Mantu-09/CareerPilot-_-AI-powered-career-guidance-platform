@@ -54,4 +54,13 @@ This tracker documents all external data, configuration facts, and assets needed
 | **INF-02** | Render free tier instance hours budget and sleep schedule confirmation | Background verification safety | Confirmation that local testing is used exclusively | **P0** | Hard rule followed: 100% local testing, zero live load on Render |
 
 ---
-*Created during Phase 0 Audit (13 Nov 2026). Will be updated after each phase checkpoint.*
+
+## 6. Examination Question Papers & Verified Solution PDFs
+
+| Item | What is Needed | Unblocks | Desired Format | Priority | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PAP-01** | Real authentic question paper PDFs for the 10 active papers (CBSE Class 10 Math/Science, CBSE Class 12 Physics/Chemistry/English, JEE Main 2024 Jan/Apr shifts, NEET UG 2024, SSC CGL 2024 Tier-1, AKTU B.Tech CSE Sem 3) | Full authenticity of paper downloads on `/papers` and category routes | PDF files uploaded to Supabase Storage / CDN URLs replacing `orimi.com/pdf-test.pdf` | **P1** | Database currently holds placeholder `orimi.com/pdf-test.pdf` for all 10 rows |
+| **PAP-02** | Verified official answer keys and step-by-step solution PDFs for each of the 10 papers | Restoring "Solutions (EN)" button, solution preview, and "With Solutions" search filter on `/papers` | PDF files uploaded to Supabase Storage / CDN URLs | **P1** | Placeholder detector currently suppresses solution buttons in UI until real PDFs are configured |
+
+---
+*Created during Phase 0 Audit (13 Nov 2026). Updated Nov 2026.*

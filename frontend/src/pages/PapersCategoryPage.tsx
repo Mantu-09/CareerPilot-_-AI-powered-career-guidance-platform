@@ -11,6 +11,19 @@ import papersApi, { Paper, Board, Subject } from '../services/papersApi';
 import examApi from '../services/examApi';
 import { SEOHead } from '../seo';
 
+// ─── Placeholder PDF Detector (Hides test/placeholder solutions until real files uploaded) ──
+const isPlaceholderPdf = (url?: string | null): boolean => {
+  if (!url) return true;
+  const u = url.toLowerCase();
+  return u.includes('orimi.com') || u.includes('pdf-test.pdf') || u.includes('w3.org') || u.includes('example.com') || u === '#';
+};
+
+const hasRealSolution = (paper: Paper): boolean => {
+  if (!paper.hasSolution) return false;
+  const solUrl = (paper as any).solutionEnUrl || paper.solutionUrl;
+  return !isPlaceholderPdf(solUrl);
+};
+
 // ─── Category Config ──────────────────────────────────────────────────────────
 const CATEGORY_CONFIG: Record<string, {
   title: string; emoji: string; slug: string;
@@ -326,7 +339,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
         {/* Badges row 2 */}
         <div className="flex flex-wrap gap-1.5 mb-3">
           <DifficultyBadge difficulty={paper.difficulty} />
-          {paper.hasSolution && (
+          {hasRealSolution(paper) && (
             <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-medium flex items-center gap-1">
               <CheckCircle size={10} /> Solutions
             </span>
@@ -498,7 +511,7 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
                   🇮🇳 Download Hindi
                 </button>
               )}
-              {paper.hasSolution && (
+              {hasRealSolution(paper) && (
                 <button onClick={() => window.open((paper as any).solutionEnUrl || paper.solutionUrl || '#', '_blank')} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-all">
                   <CheckCircle size={14} /> Solutions (EN)
                 </button>
