@@ -1072,6 +1072,182 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ]
   },
 
+  '/exams/cuet-ug': {
+    title: 'CUET-UG Guide: Pattern, Domain Subjects & Central University Cutoffs | CareerPilot',
+    description: 'Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.',
+    keywords: [
+      'cuet ug exam pattern',
+      'cuet syllabus',
+      'cuet domain subjects',
+      'cuet central universities cutoffs',
+      'delhi university cuet eligibility',
+      'cuet general test'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/cuet-ug`,
+    onPage: {
+      h1: 'CUET-UG: Complete Exam Pattern, Domain Subjects, Eligibility & Strategy',
+      h2: [
+        'Examination Overview & Conducting Authority',
+        'Exam Pattern, Sections & Marking Scheme (+5 / -1)',
+        'Eligibility Criteria & Subject-Mapping Norms',
+        'Subject-Wise High-Yield Chapters',
+        'Structured 4-Phase Preparation Roadmap',
+        'Frequently Asked Questions'
+      ],
+      primaryKeyword: 'cuet ug exam pattern and syllabus',
+      lsiKeywords: ['cuet domain subjects', 'cuet central university cutoffs', 'cuet marking scheme']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'CUET-UG', url: `${BASE_URL}/exams/cuet-ug` }
+      ]),
+      getArticleSchema({
+        headline: 'CUET-UG: Comprehensive Guide to Exam Pattern, Domain Subjects, Eligibility & Preparation',
+        description: 'Complete breakdown of CUET-UG multi-section pattern, NTA marking (+5/-1), Central University cutoffs, and strategy.',
+        url: `${BASE_URL}/exams/cuet-ug`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['cuet-ug'].faqs)
+    ]
+  },
+
+  '/exams/clat': {
+    title: 'CLAT Guide: Pattern, Legal Reasoning, NLU Cutoffs & Strategy | CareerPilot',
+    description: 'Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.',
+    keywords: [
+      'clat exam pattern',
+      'clat syllabus',
+      'clat legal reasoning',
+      'nlu cutoffs',
+      'nlsiu bengaluru closing rank',
+      'clat negative marking'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/clat`,
+    onPage: {
+      h1: 'CLAT: Complete Exam Pattern, Legal Reasoning, Eligibility & Strategy',
+      h2: [
+        'Examination Overview & Conducting Authority',
+        'Exam Pattern, Passage-Based Sections & Marking Scheme (+1 / -0.25)',
+        'Eligibility Criteria & Domicile Quota Policies',
+        'Subject-Wise High-Yield Chapters',
+        'Structured 4-Phase Preparation Roadmap',
+        'Frequently Asked Questions'
+      ],
+      primaryKeyword: 'clat exam pattern and syllabus',
+      lsiKeywords: ['clat legal reasoning', 'nlu cutoffs', 'clat marking scheme']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'CLAT', url: `${BASE_URL}/exams/clat` }
+      ]),
+      getArticleSchema({
+        headline: 'CLAT: Comprehensive Guide to Exam Pattern, Legal Reasoning, NLU Cutoffs & Preparation',
+        description: 'Complete breakdown of CLAT 120-question comprehension pattern, Consortium of NLUs marking (+1/-0.25), and 4-phase strategy.',
+        url: `${BASE_URL}/exams/clat`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['clat'].faqs)
+    ]
+  },
+
+  '/exams/bitsat': {
+    title: 'BITSAT Guide: Pattern, 12 Bonus Questions, BITS Cutoffs & Strategy | CareerPilot',
+    description: 'Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.',
+    keywords: [
+      'bitsat exam pattern',
+      'bitsat syllabus',
+      'bits pilani cse cutoff',
+      'bitsat bonus questions',
+      'bitsat eligibility 75 percent',
+      'bitsat marking scheme'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/bitsat`,
+    onPage: {
+      h1: 'BITSAT: Complete Exam Pattern, 12 Bonus Questions, Eligibility & Strategy',
+      h2: [
+        'Examination Overview & Conducting Authority',
+        'Exam Pattern, 130 Questions & 12 Bonus Questions Mechanics',
+        'Eligibility Criteria & The 75% Board Rule',
+        'Subject-Wise High-Yield Chapters',
+        'Structured 4-Phase Preparation Roadmap',
+        'Frequently Asked Questions'
+      ],
+      primaryKeyword: 'bitsat exam pattern and syllabus',
+      lsiKeywords: ['bitsat bonus questions', 'bits pilani cutoffs', 'bitsat eligibility']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'BITSAT', url: `${BASE_URL}/exams/bitsat` }
+      ]),
+      getArticleSchema({
+        headline: 'BITSAT: Comprehensive Guide to Exam Pattern, 12 Bonus Questions, Eligibility & Preparation',
+        description: 'Complete breakdown of BITSAT 130-question CBT pattern, +3/-1 marking, 12 bonus questions, and BITS cutoffs.',
+        url: `${BASE_URL}/exams/bitsat`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['bitsat'].faqs)
+    ]
+  },
+
+  '/exams/wbjee': {
+    title: 'WBJEE Guide: Pattern, Category 1 2 3 Marking, Jadavpur Cutoffs | CareerPilot',
+    description: 'Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.',
+    keywords: [
+      'wbjee exam pattern',
+      'wbjee syllabus',
+      'wbjee category 1 2 3 marking',
+      'jadavpur university cutoff',
+      'wbjee domicile rules',
+      'wbjee mathematics weightage'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/wbjee`,
+    onPage: {
+      h1: 'WBJEE: Complete Exam Pattern, Category 1 2 3 Marking, Eligibility & Strategy',
+      h2: [
+        'Examination Overview & Conducting Authority',
+        'Exam Pattern, 200 Marks & 3-Category Marking Scheme',
+        'Eligibility Criteria & West Bengal Domicile Norms',
+        'Subject-Wise High-Yield Chapters',
+        'Structured 4-Phase Preparation Roadmap',
+        'Frequently Asked Questions'
+      ],
+      primaryKeyword: 'wbjee exam pattern and syllabus',
+      lsiKeywords: ['wbjee category 1 2 3 marking', 'jadavpur university cutoff', 'wbjee domicile']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'WBJEE', url: `${BASE_URL}/exams/wbjee` }
+      ]),
+      getArticleSchema({
+        headline: 'WBJEE: Comprehensive Guide to Exam Pattern, 3-Category Marking, Jadavpur Cutoffs & Strategy',
+        description: 'Complete breakdown of WBJEE 200-mark pattern, Category 1, 2, 3 marking rules, Jadavpur University cutoffs, and roadmap.',
+        url: `${BASE_URL}/exams/wbjee`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['wbjee'].faqs)
+    ]
+  },
+
   // PAPER REQUEST BOARD — route in App.tsx is /paper-requests (not /papers/requests)
   '/paper-requests': {
     title: 'Paper Request Board | Vote for Question Papers You Need',

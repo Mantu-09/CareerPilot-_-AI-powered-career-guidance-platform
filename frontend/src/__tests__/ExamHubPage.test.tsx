@@ -167,6 +167,86 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByText(/Frequently Asked Questions \(JEE Advanced\)/i)).toBeInTheDocument();
   });
 
+  it('renders CUET-UG hub with NTA citation and multi-section structure', () => {
+    renderExamHub('cuet-ug');
+
+    // Title and Conducting Body
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/CUET-UG: Complete Exam Pattern/i);
+    expect(screen.getByText(/Conducted by National Testing Agency \(NTA\)/i)).toBeInTheDocument();
+
+    // Key Stats
+    expect(screen.getByText(/13.5\+ Lakh Registered Students/i)).toBeInTheDocument();
+    expect(screen.getByText(/\+5 for Correct, -1 for Incorrect/i)).toBeInTheDocument();
+
+    // Official portal link
+    const officialLink = screen.getByRole('link', { name: /Official CUET-UG Portal/i });
+    expect(officialLink).toHaveAttribute('href', 'https://cuetug.ntaonline.in');
+
+    // Sections
+    expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();
+    expect(screen.getByText(/Frequently Asked Questions \(CUET-UG\)/i)).toBeInTheDocument();
+  });
+
+  it('renders CLAT hub with Consortium of NLUs citation and passage-based pattern', () => {
+    renderExamHub('clat');
+
+    // Title and Conducting Body
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/CLAT: Complete Exam Pattern/i);
+    expect(screen.getByText(/Conducted by Consortium of National Law Universities \(Consortium of NLUs\)/i)).toBeInTheDocument();
+
+    // Key Stats
+    expect(screen.getByText(/120 Passage-Based Questions/i)).toBeInTheDocument();
+    expect(screen.getByText(/\+1.00 for Correct, -0.25 for Incorrect/i)).toBeInTheDocument();
+
+    // Official portal link
+    const officialLink = screen.getByRole('link', { name: /Official CLAT Portal/i });
+    expect(officialLink).toHaveAttribute('href', 'https://consortiumofnlus.ac.in');
+
+    // Sections
+    expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();
+    expect(screen.getByText(/Frequently Asked Questions \(CLAT\)/i)).toBeInTheDocument();
+  });
+
+  it('renders BITSAT hub with BITS Pilani citation and 12 bonus questions', () => {
+    renderExamHub('bitsat');
+
+    // Title and Conducting Body
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/BITSAT: Complete Exam Pattern/i);
+    expect(screen.getByText(/Conducted by Birla Institute of Technology and Science \(BITS Pilani\)/i)).toBeInTheDocument();
+
+    // Key Stats
+    expect(screen.getByText(/130 Questions \(\+12 Extra Bonus Questions\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/\+3 for Correct, -1 for Incorrect/i)).toBeInTheDocument();
+
+    // Official portal link
+    const officialLink = screen.getByRole('link', { name: /Official BITSAT Portal/i });
+    expect(officialLink).toHaveAttribute('href', 'https://www.bitsadmission.com');
+
+    // Sections
+    expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();
+    expect(screen.getByText(/Frequently Asked Questions \(BITSAT\)/i)).toBeInTheDocument();
+  });
+
+  it('renders WBJEE hub with WBJEEB citation, Jadavpur University and Category 3 marking', () => {
+    renderExamHub('wbjee');
+
+    // Title and Conducting Body
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/WBJEE: Complete Exam Pattern/i);
+    expect(screen.getByText(/Conducted by West Bengal Joint Entrance Examinations Board \(WBJEEB\)/i)).toBeInTheDocument();
+
+    // Key Stats
+    expect(screen.getByText(/200 Marks \(Math 100 \+ Physics 50 \+ Chem 50\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Jadavpur University FET/i)).toBeInTheDocument();
+
+    // Official portal link
+    const officialLink = screen.getByRole('link', { name: /Official WBJEE Portal/i });
+    expect(officialLink).toHaveAttribute('href', 'https://wbjeeb.nic.in');
+
+    // Sections
+    expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();
+    expect(screen.getByText(/Frequently Asked Questions \(WBJEE\)/i)).toBeInTheDocument();
+  });
+
   it('renders a friendly fallback when the slug does not exist', () => {
     renderExamHub('non-existent-exam');
 
@@ -177,11 +257,15 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByRole('link', { name: /CAT Guide/i })).toHaveAttribute('href', '/exams/cat');
     expect(screen.getByRole('link', { name: /UPSC CSE Guide/i })).toHaveAttribute('href', '/exams/upsc-cse');
     expect(screen.getByRole('link', { name: /JEE Advanced Guide/i })).toHaveAttribute('href', '/exams/jee-advanced');
+    expect(screen.getByRole('link', { name: /CUET-UG Guide/i })).toHaveAttribute('href', '/exams/cuet-ug');
+    expect(screen.getByRole('link', { name: /CLAT Guide/i })).toHaveAttribute('href', '/exams/clat');
+    expect(screen.getByRole('link', { name: /BITSAT Guide/i })).toHaveAttribute('href', '/exams/bitsat');
+    expect(screen.getByRole('link', { name: /WBJEE Guide/i })).toHaveAttribute('href', '/exams/wbjee');
   });
 
-  it('verifies all 6 national exam hubs contain content that comfortably exceeds the 800-word quality threshold', () => {
+  it('verifies all 10 national and state exam hubs contain content that comfortably exceeds the 800-word quality threshold', () => {
     const allHubs = getAllExamHubs();
-    expect(allHubs.length).toBe(6);
+    expect(allHubs.length).toBe(10);
 
     const countWords = (obj: any): number => {
       const text = JSON.stringify(obj);

@@ -37,7 +37,7 @@ export interface ExamHubDetail {
   officialTitle: string;
   conductingAuthority: string;
   officialPortal: string;
-  category: 'Engineering' | 'Medical' | 'Management' | 'Civil Services';
+  category: 'Engineering' | 'Medical' | 'Management' | 'Civil Services' | 'Central Universities' | 'Law' | 'State Engineering';
   tagline: string;
   metaDescription: string;
   primaryTargetKeyword: string;
@@ -1571,6 +1571,1021 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       }
     ]
   }
+
+,
+
+  'cuet-ug': {
+  slug: 'cuet-ug',
+  name: 'CUET-UG',
+  shortName: 'CUET-UG',
+  officialTitle: 'Common University Entrance Test (Undergraduate)',
+  conductingAuthority: 'National Testing Agency (NTA)',
+  officialPortal: 'https://cuetug.ntaonline.in',
+  category: 'Central Universities',
+  tagline: 'Comprehensive guide to CUET-UG: Section IA & IB languages, 27 domain subjects, General Test, NTA +5/-1 marking, and Central University cutoffs.',
+  metaDescription: 'Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.',
+  primaryTargetKeyword: 'cuet ug exam pattern and syllabus',
+  lastUpdated: '2026-11-20',
+  datePublished: '2026-11-20',
+
+  overview: {
+    purpose: 'The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.',
+    admissionScope: [
+      'Universal mandatory admissions gateway for all 45+ Central Universities including University of Delhi (DU), Banaras Hindu University (BHU), Jawaharlal Nehru University (JNU), Jamia Millia Islamia (JMI), Aligarh Muslim University (AMU), and University of Allahabad.',
+      'Adopted by prominent State and Autonomous Universities including Guru Gobind Singh Indraprastha University (GGSIPU), Dr. B.R. Ambedkar University Delhi (AUD), and Barkatullah University.',
+      'Grants admission into over 3,00,000 undergraduate degree seats across premier programs including B.A. (Hons), B.Sc. (Hons), B.Com. (Hons), BBA, BMS, Integrated B.A.-LL.B., and Bachelor of Fine Arts (BFA).',
+      'Accepted by over 250 participating higher education institutions nationwide, making it the single largest undergraduate entrance examination in India by institutional reach.',
+      'Governs seat allocation through the centralized Common Seat Allocation System (CSAS) at Delhi University and individual institutional portals.'
+    ],
+    keyStats: [
+      { label: 'Conducting Body', value: 'National Testing Agency (NTA)' },
+      { label: 'Exam Mode', value: 'Hybrid (Pen & Paper / CBT)' },
+      { label: 'Annual Aspirants', value: '13.5+ Lakh Registered Students' },
+      { label: 'Sections Available', value: 'Languages, Domains & General Test' },
+      { label: 'Marking Rule', value: '+5 for Correct, -1 for Incorrect' },
+      { label: 'Normalization', value: 'Equipercentile Method (Multi-Session)' }
+    ],
+    detailedDescription: [
+      'CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.',
+      'The examination is designed with extreme flexibility: candidates can customize their subject combinations to match the distinct eligibility criteria of hundreds of university courses. Rather than taking an arbitrary composite test, students select specific Class 12 domain subjects and appear in designated morning and afternoon shifts across a multi-week national testing window.'
+    ]
+  },
+
+  pattern: {
+    mode: 'Hybrid Mode: Pen-and-Paper (OMR Sheet) for High-Registration Subjects, CBT for Specialized Tests',
+    duration: '45 Minutes for most subjects (60 Minutes for Mathematics, Physics, Chemistry, Accountancy, Economics, Computer Science, and General Test)',
+    totalMarks: 800,
+    totalQuestions: 'Varies by subject selection: Typically 50 questions (attempt 40) per Domain/Language, 60 questions (attempt 50) for General Test',
+    markingScheme: {
+      correct: '+5 marks awarded for each correct answer',
+      incorrect: '-1 mark deducted for each incorrect answer (Negative Marking)',
+      unattempted: '0 marks (no deduction for unanswered questions)'
+    },
+    mediumOfPaper: '13 Languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu',
+    sections: [
+      {
+        subject: 'Section IA & IB: Languages (13 Indian + 20 Foreign/Classical)',
+        sectionA: 'Reading Comprehension (Factual, Narrative, Literary)',
+        sectionB: 'Vocabulary, Synonyms, Antonyms, Literary Aptitude',
+        totalMarks: 200
+      },
+      {
+        subject: 'Section II: Domain-Specific Subjects (27 Subjects)',
+        sectionA: 'Class 12 NCERT Core Concepts & Applied MCQs',
+        sectionB: 'Case-Based, Assertion-Reason & Computational Problems',
+        totalMarks: 200
+      },
+      {
+        subject: 'Section III: General Test (General Awareness & Aptitude)',
+        sectionA: 'General Knowledge, Current Affairs & Mental Ability',
+        sectionB: 'Numerical Ability, Quantitative & Logical Reasoning',
+        totalMarks: 250
+      }
+    ],
+    patternHighlights: [
+      'Candidates can choose a maximum of 6 test papers across Languages, Domain Subjects, and the General Test.',
+      'Computational subjects (Math, Applied Math, Physics, Chemistry, Accountancy, Economics, CS) receive a full 60 minutes.',
+      'Section IA/IB and Section II give internal choice: candidates attempt 40 out of 50 questions (or 35 out of 45).',
+      'The General Test features 60 questions with 50 to attempt within 60 minutes.',
+      'Raw marks are normalized using the equipercentile method for papers administered across multiple shifts.'
+    ]
+  },
+
+  eligibility: {
+    ageLimit: 'No statutory upper or lower age restriction is enforced by the NTA for CUET-UG.',
+    qualifyingExam: 'Successful completion of Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). Candidates appearing in their Class 12 examination in the current academic year are fully eligible on a provisional basis.',
+    compulsorySubjects: [
+      'Varies by desired undergraduate degree program and individual university regulations.',
+      'Delhi University (DU) Rule: Candidates MUST appear in CUET only in those subjects that they have passed in Class 12.',
+      'For B.Com (Hons) at DU: Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects.',
+      'For B.A. (Hons) Economics at DU: Any 1 Language + Mathematics + Any 2 Domain Subjects.',
+      'For B.Sc. (Hons) programs: Physics + Chemistry + Mathematics/Biology with minimum 30% qualifying score in 1 Language.'
+    ],
+    minimumMarks: 'No statutory minimum percentage set by NTA. Individual universities enforce qualifying criteria (typically 50% aggregate in Class 12 for General/OBC and 45% for SC/ST/PwD).',
+    attemptLimit: 'No restriction on the number of attempts across consecutive years, provided qualifying board conditions are met.',
+    reservationRules: [
+      '15% seats reserved for Scheduled Castes (SC)',
+      '7.5% seats reserved for Scheduled Tribes (ST)',
+      '27% seats reserved for Other Backward Classes - Non-Creamy Layer (OBC-NCL)',
+      '10% seats reserved for Economically Weaker Sections (EWS)',
+      '5% horizontal reservation across all categories for Persons with Benchmark Disabilities (PwD)'
+    ],
+    detailedNotes: [
+      'Statutory reservation certificates (OBC-NCL, EWS) must be issued on or after the official financial cutoff date (typically April 1 of the admission year) by designated revenue authorities.',
+      'Single-gender colleges (e.g. Miranda House, Lady Shri Ram College at DU) admit female candidates exclusively based on CUET scores.'
+    ]
+  },
+
+  highYieldTopics: [
+    {
+      subject: 'Mathematics & Applied Mathematics',
+      weightage: 'Compulsory for Engineering, B.Com (Hons), Economics (Hons), and Statistics admissions',
+      summary: 'Strictly based on Class 12 NCERT syllabus; divided into Section A (compulsory common topics) and Section B1/B2 (pure/applied math).',
+      chapters: [
+        { name: 'Calculus', focusAreas: 'Continuity, differentiability, rate of change, integration by parts, definite integrals, differential equations' },
+        { name: 'Algebra & Matrices', focusAreas: 'Matrices, determinants, inverse of matrix, system of linear equations, adjoint matrices' },
+        { name: 'Probability & Statistics', focusAreas: 'Conditional probability, Bayes theorem, random variables, probability distributions' },
+        { name: 'Vectors & 3D Geometry', focusAreas: 'Direction cosines, scalar and vector products, equation of lines and planes in 3D' }
+      ]
+    },
+    {
+      subject: 'Humanities & Social Sciences',
+      weightage: 'Primary drivers for Delhi University North Campus BA (Hons) cutoffs',
+      summary: 'High-speed factual and analytical MCQs requiring granular NCERT textual recall.',
+      chapters: [
+        { name: 'Political Science', focusAreas: 'Cold War era, contemporary South Asia, democratic resurgence, crisis of democratic order, Indian foreign policy' },
+        { name: 'History', focusAreas: 'Harappan archaeology, Mauryan to Gupta political history, Bhakti-Sufi traditions, Mughal agrarian relations, framing of Constitution' },
+        { name: 'Economics', focusAreas: 'National income accounting, money and banking, determination of income, government budget, balance of payments, Indian economic development' },
+        { name: 'Psychology', focusAreas: 'Theories of intelligence, psychological disorders, therapeutic approaches, social influence and group dynamics' }
+      ]
+    },
+    {
+      subject: 'Commerce & Accountancy',
+      weightage: 'Decisive for SRCC, Hindu, Hansraj B.Com (Hons) and BBA/BMS programs',
+      summary: 'Combines financial statement analysis, partnership accounting, and management principles.',
+      chapters: [
+        { name: 'Accountancy', focusAreas: 'Accounting for partnership dissolution, admission/retirement, share capital, debentures, cash flow statements' },
+        { name: 'Business Studies', focusAreas: 'Principles of management, planning, organizing, financial markets, marketing management, Consumer Protection Act' }
+      ]
+    },
+    {
+      subject: 'General Test (Section III)',
+      weightage: 'Essential for BMS, BBA-FIA, B.Voc, and multidisciplinary degree pathways',
+      summary: 'Broad assessment of quantitative aptitude, logical reasoning, and current affairs.',
+      chapters: [
+        { name: 'Quantitative Reasoning', focusAreas: 'Percentages, profit and loss, simple/compound interest, time and work, ratios, basic mensuration up to Grade 8' },
+        { name: 'Logical Reasoning', focusAreas: 'Blood relations, seating arrangements, syllogisms, coding-decoding, series completion, Venn diagrams' },
+        { name: 'Current Affairs & GK', focusAreas: 'National politics, government welfare schemes, international summits, sports, scientific awards' }
+      ]
+    }
+  ],
+
+  preparationRoadmap: [
+    {
+      phase: 'Phase 1: Board Exam Integration & Syllabus Mapping',
+      timeline: 'Months 1–3',
+      milestones: [
+        'Download official NTA subject-wise syllabus PDFs for each chosen domain and language paper.',
+        'Read Class 12 NCERT textbooks line-by-line, paying attention to topics deleted from board exams but retained in CUET.',
+        'Read daily national newspaper editorials (The Hindu or Indian Express) to build reading comprehension speed for Section IA.',
+        'Map out target university program prerequisites (such as DU subject-mapping rules).'
+      ],
+      recommendedStrategy: 'Integrate board preparation directly with CUET objective question practice to build dual competency.'
+    },
+    {
+      phase: 'Phase 2: Speed Building & MCQ Conversion',
+      timeline: 'Months 4–5',
+      milestones: [
+        'Practice 40-question domain sets under strict 45-minute countdown timers to adapt to time pressure.',
+        'Master calculation shortcuts (Vedic math squares, fraction-to-percentage conversions) for the General Test.',
+        'Create concise formula sheets and flashcards for quick revision of dates, definitions, case laws, and scientific equations.',
+        'Identify high-error topics in domain subjects and review NCERT theoretical summaries thoroughly.'
+      ],
+      recommendedStrategy: 'Transition from descriptive answer writing to rapid elimination of MCQ distractor options.'
+    },
+    {
+      phase: 'Phase 3: Full-Length Multi-Subject Simulation',
+      timeline: 'Month 6',
+      milestones: [
+        'Take full-length mock examinations simulating the actual NTA test window (Language + 2 Domains + General Test in one day).',
+        'Analyze score reports to enforce negative marking control: eliminate wild guessing where elimination yields no statistical advantage.',
+        'Practice OMR bubbling speed for pen-and-paper subjects to avoid transfer errors on test day.',
+        'Review official past-year CUET question papers to understand question phrasing and distractor options.'
+      ],
+      recommendedStrategy: 'Simulate full multi-session test days with back-to-back papers and negative marking discipline.'
+    },
+    {
+      phase: 'Phase 4: Final Revision & Preference Planning',
+      timeline: 'Final Month',
+      milestones: [
+        'Conduct daily timed mini-drills on vocabulary, current affairs dossiers, and key formulas.',
+        'Finalize admit card documentation, valid government photo ID, and test day logistics.',
+        'Research historical college cutoffs and opening-closing percentiles across Delhi University CSAS, BHU, and JNU portals.',
+        'Formulate a comprehensive backup choice-list of colleges and multidisciplinary degree pathways.'
+      ],
+      recommendedStrategy: 'Peak performance readiness and preparation for Common Seat Allocation System (CSAS) counseling.'
+    }
+  ],
+
+  examDayGuidelines: [
+    'Arrive at the examination center at least 90 minutes before the scheduled reporting time to complete biometric verification.',
+    'Carry a printed copy of the NTA Admit Card with the self-declaration undertaking duly filled and photo affixed.',
+    'Carry one original valid government-issued photo ID (Aadhaar Card, Passport, Voter ID, Driving License, or School ID with photo).',
+    'Carry one passport-size photograph identical to the uploaded registration photo for the attendance sheet.',
+    'Electronic devices, mobile phones, smartwatches, Bluetooth devices, and calculators are strictly prohibited inside the center.',
+    'For offline OMR sessions, use only a transparent ballpoint pen (black or blue) as instructed on the admit card.'
+  ],
+
+  faqs: [
+    {
+      question: 'Can candidates choose any domain subject regardless of their Class 12 stream?',
+      answer: 'While the NTA allows candidates to select any of the 27 domain subjects, individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.'
+    },
+    {
+      question: 'What is the marking scheme and time limit for CUET-UG domain papers?',
+      answer: 'In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. Most domain and language tests have a duration of 45 minutes for 40 questions. However, computational subjects (Mathematics, Applied Mathematics, Physics, Chemistry, Accountancy, Economics, and Computer Science) and the General Test are granted 60 minutes.'
+    },
+    {
+      question: 'Is the General Test (Section III) compulsory for all undergraduate courses?',
+      answer: 'No. The General Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations.'
+    },
+    {
+      question: 'How does the University of Delhi (DU) calculate merit scores from CUET percentiles/normalized marks?',
+      answer: 'Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (out of a total of 800 marks). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts.'
+    },
+    {
+      question: 'How many subjects can a candidate select in CUET-UG?',
+      answer: 'As per updated NTA regulations, candidates can choose a maximum of 6 test papers from across Section IA/IB (Languages), Section II (Domain Subjects), and Section III (General Test). The recommended combination for maximum university eligibility is 1 or 2 Languages, 3 or 4 Domain Subjects, and the General Test.'
+    },
+    {
+      question: 'Is NCERT sufficient for scoring 100 percentile in CUET domain subjects?',
+      answer: 'Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is entirely sufficient to score full marks (200/200). Practicing high-speed MCQ questions and previous year question papers is essential to master the 45-minute time constraint.'
+    }
+  ],
+
+  relatedPlatformTools: [
+    {
+      title: 'College Admission Predictor',
+      description: 'Estimate your admission chances for Delhi University, BHU, and Central Universities based on your CUET scores and category.',
+      href: '/colleges/predictor',
+      ctaText: 'Launch Predictor'
+    },
+    {
+      title: 'Official Exam Calendar',
+      description: 'Track official NTA CUET-UG registration dates, test city intimation, admit card releases, and answer key windows.',
+      href: '/exam-calendar',
+      ctaText: 'View Exam Calendar'
+    },
+    {
+      title: 'Previous Year Papers & Formats',
+      description: 'Inspect past CUET-UG question paper patterns, domain subject structures, and General Test sections.',
+      href: '/papers',
+      ctaText: 'Explore Papers'
+    },
+    {
+      title: 'Student Guides & Career Articles',
+      description: 'Read expert advice on DU CSAS preference filling, stream selection, and undergraduate degree career roadmaps.',
+      href: '/guides',
+      ctaText: 'Browse Guides'
+    }
+  ]
+},
+
+  'clat': {
+  slug: 'clat',
+  name: 'CLAT',
+  shortName: 'CLAT',
+  officialTitle: 'Common Law Admission Test (Undergraduate)',
+  conductingAuthority: 'Consortium of National Law Universities (Consortium of NLUs)',
+  officialPortal: 'https://consortiumofnlus.ac.in',
+  category: 'Law',
+  tagline: 'Comprehensive guide to CLAT UG: 120-question passage-based pattern, legal reasoning, +1/-0.25 marking, NLU cutoffs, and reading speed strategy.',
+  metaDescription: 'Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.',
+  primaryTargetKeyword: 'clat exam pattern and syllabus',
+  lastUpdated: '2026-11-20',
+  datePublished: '2026-11-20',
+
+  overview: {
+    purpose: 'The Common Law Admission Test (Undergraduate), universally recognized as CLAT UG, is India’s premier centralized national entrance examination for admission into five-year integrated undergraduate law degree programs. Conducted annually by the Consortium of National Law Universities (consisting of 24 apex state law universities), CLAT assesses an applicant’s aptitude for legal scholarship through comprehension, critical reasoning, and analytical evaluation rather than rote legal knowledge.',
+    admissionScope: [
+      'The mandatory admissions test for 24 National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar.',
+      'Governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons).',
+      'Grants admission into over 3,200 prestigious undergraduate seats, leading directly to top corporate law firms, litigation chambers, public policy think tanks, and judicial clerkships.',
+      'Recognized and accepted by over 60 affiliated private law institutions, corporate recruitment boards, and public sector undertakings.'
+    ],
+    keyStats: [
+      { label: 'Conducting Body', value: 'Consortium of National Law Universities' },
+      { label: 'Exam Mode', value: 'Offline Pen & Paper (OMR Sheet)' },
+      { label: 'Total Questions', value: '120 Passage-Based Questions' },
+      { label: 'Total Marks', value: '120 Marks' },
+      { label: 'Duration', value: '2 Hours (120 Minutes)' },
+      { label: 'Marking Rule', value: '+1.00 for Correct, -0.25 for Incorrect' }
+    ],
+    detailedDescription: [
+      'CLAT UG underwent a landmark structural reform in 2020, shifting entirely from rote legal memory and isolated trivia to an immersive reading comprehension format. Every section (with the partial exception of Quantitative Techniques) is built around 450-word passages derived from contemporary journalism, judicial treatises, philosophical texts, and policy debates.',
+      'With the total question count reduced to 120 questions for 120 minutes, CLAT tests cognitive stamina, processing speed, and analytical precision under intense time pressure. A candidate must process nearly 15,000 words of complex prose while maintaining zero-error reasoning across legal, logical, and linguistic domains.'
+    ]
+  },
+
+  pattern: {
+    mode: 'Offline Pen-and-Paper Examination using Optical Mark Recognition (OMR) Answer Sheets',
+    duration: '2 Hours (120 Minutes, from 2:00 PM to 4:00 PM IST)',
+    totalMarks: 120,
+    totalQuestions: '120 Objective Multiple-Choice Questions based on 450-Word Passages',
+    markingScheme: {
+      correct: '+1 mark for every correct response',
+      incorrect: '-0.25 mark deduction for every incorrect response (25% Negative Marking)',
+      unattempted: '0 marks (no deduction for unattempted questions)'
+    },
+    mediumOfPaper: 'English only',
+    sections: [
+      {
+        subject: 'English Language',
+        sectionA: 'Passages (~450 words) from contemporary/historical non-fiction & literary works',
+        sectionB: 'Comprehension, author arguments, contextual vocabulary & grammatical inferences',
+        totalMarks: 24
+      },
+      {
+        subject: 'Current Affairs & General Knowledge',
+        sectionA: 'Passages (~450 words) drawn from news, policy reports & international treaties',
+        sectionB: 'Historical context, constitutional developments, scientific advances & global affairs',
+        totalMarks: 28
+      },
+      {
+        subject: 'Legal Reasoning',
+        sectionA: 'Passages (~450 words) on contracts, torts, criminal law & constitutional principles',
+        sectionB: 'Fact-scenario application: applying stated rules without external legal assumptions',
+        totalMarks: 32
+      },
+      {
+        subject: 'Logical Reasoning',
+        sectionA: 'Passages (300–450 words) setting up arguments, premises & propositions',
+        sectionB: 'Critical reasoning: assumptions, strengthening/weakening arguments, fallacies & inferences',
+        totalMarks: 24
+      },
+      {
+        subject: 'Quantitative Techniques',
+        sectionA: 'Caselets, narrative passages, graphical charts & data tables',
+        sectionB: 'Grade 10 mathematics: percentages, ratios, data interpretation & commercial math',
+        totalMarks: 12
+      }
+    ],
+    patternHighlights: [
+      'Every question is derived directly from a 300 to 450-word context passage.',
+      'Legal Reasoning tests the application of stated principles, NOT prior legal knowledge.',
+      'Negative marking is strictly 0.25 marks per wrong answer; intelligent elimination is critical.',
+      'The exam is conducted simultaneously across 130+ national centers in offline OMR format.',
+      'Top NLUs (NLSIU Bengaluru, NALSAR, WBNUJS) typically require scores above 90–95 out of 120 marks.'
+    ]
+  },
+
+  eligibility: {
+    ageLimit: 'No upper age limit for appearing in CLAT UG (as established by the Supreme Court of India).',
+    qualifyingExam: 'Successful completion of 10+2 higher secondary examination or its equivalent from any recognized central or state board. Candidates appearing in their 10+2 final exams in the exam year are eligible on a provisional basis.',
+    compulsorySubjects: [
+      'No specific stream or subject mandate: students from Science, Commerce, and Humanities are equally eligible.',
+      'Must have studied English as a subject in the qualifying examination.'
+    ],
+    minimumMarks: 'Minimum 45% aggregate marks in 10+2 for General, OBC, PwD, NRI, PIO, and OCI categories; minimum 40% aggregate marks for SC and ST candidates.',
+    attemptLimit: 'No restriction on the number of attempts.',
+    reservationRules: [
+      'Statutory central reservations: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% PwD (horizontal).',
+      'State Domicile Quotas: Participating NLUs reserve 25% to 50% of their seats for permanent residents of their respective host states.',
+      'Special reservations: Wards of defense personnel, women reservation (horizontal), and NRI/Foreign sponsored seats.'
+    ],
+    detailedNotes: [
+      'Domicile certificates must be obtained from competent state revenue authorities in accordance with each participating NLU’s admission brochure.',
+      'Seat allocation is conducted strictly through centralized online counseling administered by the Consortium.'
+    ]
+  },
+
+  highYieldTopics: [
+    {
+      subject: 'Legal Reasoning',
+      weightage: 'Highest weightage section (~25% of paper); decisive for top NLU rankings',
+      summary: 'Passage-driven application of statutory and common-law principles to realistic fact patterns.',
+      chapters: [
+        { name: 'Law of Torts', focusAreas: 'Negligence, strict and absolute liability, vicarious liability, nuisance, defamation, volenti non fit injuria' },
+        { name: 'Law of Contracts', focusAreas: 'Offer and acceptance, consideration, free consent, coercion, undue influence, breach of contract, liquidated damages' },
+        { name: 'Criminal Law (BNS / IPC)', focusAreas: 'General exceptions, mens rea, culpable homicide vs murder, theft, extortion, criminal misappropriation, abetment' },
+        { name: 'Constitutional Law', focusAreas: 'Fundamental Rights (Articles 14, 19, 21), judicial review, basic structure doctrine, emergency provisions, federalism' }
+      ]
+    },
+    {
+      subject: 'Current Affairs & General Knowledge',
+      weightage: 'Fastest scoring section (~25% of paper); high return on invested time',
+      summary: 'Passage-based questions evaluating awareness of national and global socio-political developments.',
+      chapters: [
+        { name: 'National Affairs', focusAreas: 'Supreme Court constitutional rulings, landmark parliamentary statutes, election reforms, welfare schemes' },
+        { name: 'International Affairs', focusAreas: 'United Nations conventions, bilateral summits, international court decisions, multilateral treaties' },
+        { name: 'Legal Developments', focusAreas: 'Chief Justice tenures, Law Commission reports, data privacy legislation, environmental tribunals' }
+      ]
+    },
+    {
+      subject: 'English & Logical Reasoning',
+      weightage: 'Core critical aptitude sections (~40% of paper); tests reading efficiency',
+      summary: 'Critical reasoning, inference deduction, and passage-level comprehension under strict time constraints.',
+      chapters: [
+        { name: 'Critical Reasoning', focusAreas: 'Identifying unstated assumptions, strengthening/weakening arguments, flaw in reasoning, paradox resolution' },
+        { name: 'Reading Comprehension', focusAreas: 'Central thesis extraction, tone of author, contextual vocabulary, inference vs explicit fact' }
+      ]
+    },
+    {
+      subject: 'Quantitative Techniques',
+      weightage: '10% of paper (12 questions); frequently acts as the rank differentiator for NLSIU Bengaluru',
+      summary: 'Passage and caselet-based data interpretation based on Class 10 mathematics.',
+      chapters: [
+        { name: 'Data Interpretation', focusAreas: 'Caselet conversion into tables, graphical charts, ratio and percentage calculations' },
+        { name: 'Commercial Arithmetic', focusAreas: 'Profit, loss, discount, simple and compound interest, partnership shares, averages' }
+      ]
+    }
+  ],
+
+  preparationRoadmap: [
+    {
+      phase: 'Phase 1: Reading Stamina & Legal Frameworks',
+      timeline: 'Months 1–3',
+      milestones: [
+        'Cultivate a daily reading habit of minimum 60 minutes spanning national editorials, legal portals (LiveLaw/Bar & Bench), and non-fiction.',
+        'Study fundamental frameworks of Indian law: Law of Torts, Indian Contract Act, Criminal Law (BNS/IPC), and Constitutional Law.',
+        'Master the mechanics of Critical Reasoning: identifying premises, conclusions, unstated assumptions, and logical fallacies.',
+        'Maintain a monthly categorized Current Affairs compendium covering national, international, and legal news.'
+      ],
+      recommendedStrategy: 'Build reading speed (aim for 300+ words per minute) while developing zero-assumptions legal reasoning.'
+    },
+    {
+      phase: 'Phase 2: Sectional Mastery & Zero-Assumptions Application',
+      timeline: 'Months 4–6',
+      milestones: [
+        'Solve 5 passage-based Legal Reasoning sets daily, training to strictly obey stated principles even if they contradict real-world law.',
+        'Practice timed 25-minute sectional drills for English Language and Logical Reasoning.',
+        'Solve 3 Caselet Data Interpretation sets weekly to guarantee full marks on the 10–12 Quantitative Techniques questions.',
+        'Review monthly GK roundups with reverse question formulation to retain static background facts.'
+      ],
+      recommendedStrategy: 'Strictly adhere to passage boundaries: never import external legal knowledge into legal reasoning questions.'
+    },
+    {
+      phase: 'Phase 3: Full-Length OMR Mocks & Time Strategy',
+      timeline: 'Months 7–9',
+      milestones: [
+        'Take 2 full-length CLAT mocks weekly strictly between 2:00 PM and 4:00 PM to align your circadian rhythm with the official test schedule.',
+        'Incorporate OMR bubbling time into your strategy: allocate 5 to 7 minutes strictly for sheet bubbling.',
+        'Establish an optimal section attempt sequence (e.g., GK -> English -> Legal -> Logic -> Quant) based on personal speed strengths.',
+        'Maintain an error log tracking every mistake: classify errors into misread premise, time panic, negative marking gamble, or knowledge gap.'
+      ],
+      recommendedStrategy: 'Transition to full 120-minute pen-and-paper mock simulations with authentic OMR sheet bubbling.'
+    },
+    {
+      phase: 'Phase 4: Tapering, Accuracy Lockdown & Test-Day Composure',
+      timeline: 'Final Month',
+      milestones: [
+        'Cease taking new mock tests 5 days before the examination to prevent burnout and preserve confidence.',
+        'Review the last 12 months of legal developments, Chief Justice appointments, and constitutional bench judgments.',
+        'Strictly enforce negative marking discipline: never guess on questions where you cannot eliminate at least 2 incorrect options.',
+        'Prepare your official Consortium admit card, black/blue ballpoint pens, valid photo ID, and transparent water bottle.'
+      ],
+      recommendedStrategy: 'Eliminate unforced negative marking errors and consolidate legal and current affairs dossiers.'
+    }
+  ],
+
+  examDayGuidelines: [
+    'Report to the allotted test center by 1:00 PM (one hour before the 2:00 PM examination commencement).',
+    'Carry a printed copy of the CLAT Admit Card and one original government-issued photo ID.',
+    'Bring at least two black or blue ballpoint pens for marking the OMR response sheet.',
+    'Electronic watches, digital bands, calculators, mobile phones, and bags are strictly prohibited inside the hall.',
+    'Do not fold, tear, or mutilate the OMR sheet; ensure the OMR response circles are darkened completely.'
+  ],
+
+  faqs: [
+    {
+      question: 'Does CLAT require prior legal knowledge or rote memorization of Indian law sections?',
+      answer: 'No. Since the comprehensive pattern reform in 2020, CLAT UG does not test prior legal knowledge or memorization of Indian Penal Code / Bharatiya Nyaya Sanhita section numbers or case citations. The Legal Reasoning section provides self-contained passages outlining specific legal principles and factual scenarios. Candidates are required to apply strictly the stated principle to the given facts, acting as an analytical judge rather than an encyclopedic lawyer.'
+    },
+    {
+      question: 'What is the updated question count and duration for CLAT UG?',
+      answer: 'The Consortium of National Law Universities reduced the question count from 150 to 120 questions, while keeping the total duration unchanged at 2 hours (120 minutes). This change provides students with approximately 1 minute per passage-based question, emphasizing deep reading comprehension, critical analysis, and reduced physical fatigue during the exam.'
+    },
+    {
+      question: 'How does negative marking work in CLAT, and what is the optimal attempt strategy?',
+      answer: 'In CLAT UG, every correct answer awards +1.00 mark, while an incorrect response deducts -0.25 marks. Unattempted questions carry zero penalty. Because the negative marking penalty is exactly 25% of the positive mark, statistical probability dictates that if you can confidently eliminate two out of four options, attempting the question yields a positive expected value over a 120-question paper. Blind guessing without elimination must be strictly avoided.'
+    },
+    {
+      question: 'Is there an upper age limit to appear for CLAT?',
+      answer: 'No. Following directives from the Supreme Court of India, the Consortium of NLUs removed all upper age barriers for CLAT UG. Any candidate who has completed or is appearing for their Class 12 board examination with the required minimum marks is eligible to sit for the exam, regardless of age.'
+    },
+    {
+      question: 'What is the difference between NLSIU Bengaluru, NALSAR, and other NLUs in cutoff closing ranks?',
+      answer: 'National Law School of India University (NLSIU) Bengaluru is India’s tier-1 flagship law institution, with General Category opening and closing ranks typically falling within the top 80 to 110 All India Ranks. NALSAR Hyderabad and WBNUJS Kolkata generally close between ranks 150 and 260. Other top-tier institutions (NLU Jodhpur, GNLU Gandhinagar, and NLIU Bhopal) typically close within the top 400 to 500 ranks.'
+    },
+    {
+      question: 'Does NLU Delhi accept CLAT scores for BA LLB admission?',
+      answer: 'No. National Law University Delhi (NLU Delhi) is not a member of the Consortium of NLUs and does not accept CLAT scores. NLU Delhi conducts its own independent national entrance examination called the All India Law Entrance Test (AILET) for admission to its five-year B.A. LL.B. (Hons) and LL.M. programs.'
+    }
+  ],
+
+  relatedPlatformTools: [
+    {
+      title: 'College Admission Predictor',
+      description: 'Input your estimated CLAT rank to evaluate admission odds across all 24 National Law Universities based on official closing ranks.',
+      href: '/colleges/predictor',
+      ctaText: 'Launch Predictor'
+    },
+    {
+      title: 'Official Exam Calendar',
+      description: 'Track official Consortium of NLUs notification cycles, registration windows, admit card releases, and counseling rounds.',
+      href: '/exam-calendar',
+      ctaText: 'View Exam Calendar'
+    },
+    {
+      title: 'Previous Year Papers & Formats',
+      description: 'Analyze previous CLAT passage-based papers, legal reasoning structures, and sectional question breakdowns.',
+      href: '/papers',
+      ctaText: 'Explore Papers'
+    },
+    {
+      title: 'Student Guides & Career Articles',
+      description: 'Read expert advice on law school selection, corporate law vs litigation career paths, and legal internship strategies.',
+      href: '/guides',
+      ctaText: 'Browse Guides'
+    }
+  ]
+},
+
+  'bitsat': {
+  slug: 'bitsat',
+  name: 'BITSAT',
+  shortName: 'BITSAT',
+  officialTitle: 'BITS Admission Test',
+  conductingAuthority: 'Birla Institute of Technology and Science (BITS Pilani)',
+  officialPortal: 'https://www.bitsadmission.com',
+  category: 'Engineering',
+  tagline: 'Comprehensive guide to BITSAT: 130-question CBT pattern, 12 extra bonus questions, +3/-1 marking, 75% PCM board eligibility, and BITS cutoffs.',
+  metaDescription: 'Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.',
+  primaryTargetKeyword: 'bitsat exam pattern and syllabus',
+  lastUpdated: '2026-11-20',
+  datePublished: '2026-11-20',
+
+  overview: {
+    purpose: 'The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.',
+    admissionScope: [
+      'The exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS: Pilani Campus, K.K. Birla Goa Campus, and Hyderabad Campus.',
+      'Governs entry into flagship engineering disciplines including Computer Science (CSE), Electrical & Electronics (EEE), Electronics & Communication (ECE), Mechanical, and Chemical Engineering.',
+      'Offers flexible dual-degree programs (M.Sc. in Physics, Chemistry, Mathematics, Biological Sciences, or Economics combined with a second B.E. degree based on first-year CGPA).',
+      'Provides entry to Bachelor of Pharmacy (B.Pharm) programs for PCB/PCM candidates with world-class laboratory infrastructure and industry Practice School internships.'
+    ],
+    keyStats: [
+      { label: 'Conducting Body', value: 'BITS Pilani (Institution of Eminence)' },
+      { label: 'Exam Mode', value: 'Computer Based Test (CBT)' },
+      { label: 'Total Questions', value: '130 Questions (+12 Extra Bonus Questions)' },
+      { label: 'Total Marks', value: '390 Marks (+36 Potential Bonus Marks)' },
+      { label: 'Duration', value: '3 Hours (180 Minutes, No Sectional Timers)' },
+      { label: 'Marking Rule', value: '+3 for Correct, -1 for Incorrect' }
+    ],
+    detailedDescription: [
+      'BITSAT is distinguished among Indian engineering entrance examinations by its speed-first testing format and absence of sectional time restrictions. While JEE Advanced demands deep multi-step mathematical derivations, BITSAT evaluates rapid problem-solving fluency across 130 questions in 180 minutes—providing candidates just 83 seconds per question.',
+      'A signature feature of BITSAT is the 12 Extra Bonus Questions. Candidates who successfully answer all 130 questions before the 3-hour timer expires can unlock 12 additional questions (36 marks). However, this unlock is a high-stakes decision: once bonus questions are initiated, the testing system strictly locks the regular 130 questions, preventing any future revisions.'
+    ]
+  },
+
+  pattern: {
+    mode: 'Online Computer Based Test (CBT) with instantaneous score reporting upon submission',
+    duration: '3 Hours (180 Minutes) without any sectional time limits',
+    totalMarks: 390,
+    totalQuestions: '130 Questions total (+12 Extra Bonus Questions unlocked after completing regular questions)',
+    markingScheme: {
+      correct: '+3 marks for every correct answer',
+      incorrect: '-1 mark deduction for every incorrect answer (Negative Marking)',
+      unattempted: '0 marks (no penalty for unanswered questions)'
+    },
+    mediumOfPaper: 'English only',
+    sections: [
+      {
+        subject: 'Part I: Physics',
+        sectionA: '30 Questions covering Class 11 and 12 NCERT Physics',
+        sectionB: 'Formula applications in mechanics, electrodynamics, optics & modern physics',
+        totalMarks: 90
+      },
+      {
+        subject: 'Part II: Chemistry',
+        sectionA: '30 Questions covering Physical, Organic and Inorganic Chemistry',
+        sectionB: 'Rapid factual recall and stoichiometry numericals',
+        totalMarks: 90
+      },
+      {
+        subject: 'Part III: English & Logical Reasoning',
+        sectionA: 'English Proficiency (10 Questions): Grammar, vocabulary, sentence completion',
+        sectionB: 'Logical Reasoning (20 Questions): Patterns, analogies, syllogisms & spatial puzzles',
+        totalMarks: 90
+      },
+      {
+        subject: 'Part IV: Mathematics (or Biology for B.Pharm)',
+        sectionA: '40 Questions covering Calculus, Coordinate Geometry, Algebra & Vectors',
+        sectionB: 'Calculations, algebraic shortcuts & geometry visualization',
+        totalMarks: 120
+      }
+    ],
+    patternHighlights: [
+      'No sectional timers: candidates can navigate between all parts freely.',
+      'Unlocking the 12 Bonus Questions requires answering all 130 regular questions first.',
+      'Score card with raw marks is displayed on the screen immediately after submitting the test.',
+      'Conducted in two distinct sessions (May and June); higher score is utilized for counseling.',
+      'Admission to flagship Pilani CSE typically requires 325+ marks out of 390.'
+    ]
+  },
+
+  eligibility: {
+    ageLimit: 'No calendar age limit. Strictly determined by Class 12 passing year.',
+    qualifyingExam: 'Successful completion of 10+2 higher secondary examination or its equivalent from a recognized central or state board with Physics, Chemistry, and Mathematics (or Biology for B.Pharm applicants), with adequate proficiency in English.',
+    compulsorySubjects: [
+      'Physics, Chemistry, and Mathematics (compulsory for all B.E. programs).',
+      'Physics, Chemistry, and Biology (or Mathematics) for B.Pharm applicants.',
+      'Adequate English proficiency.'
+    ],
+    minimumMarks: 'Minimum 75% aggregate marks in PCM (or PCB for B.Pharm) in the Class 12 board examination. In addition, candidates must score at least 60% marks in each individual subject (Physics, Chemistry, and Math/Bio separately).',
+    attemptLimit: 'Maximum 2 consecutive years: only candidates appearing in Class 12 in the exam year or who passed in the immediately preceding year are eligible.',
+    reservationRules: [
+      'BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all programs.',
+      'Board Toppers Scheme: All-India Rank 1 holders in their respective central or state board examinations (science stream) receive guaranteed direct admission into the branch of their choice, regardless of BITSAT score.'
+    ],
+    detailedNotes: [
+      'The 75% aggregate PCM board requirement is strictly audited during counseling document verification; no relaxations are granted for any category.',
+      'Improvement examination marks are accepted only if the candidate re-appears for all subjects of the Class 12 board examination.'
+    ]
+  },
+
+  highYieldTopics: [
+    {
+      subject: 'Mathematics',
+      weightage: 'Largest single subject (40 questions, 120 marks); decisive for BITS Pilani CSE cutoff',
+      summary: 'High-speed problem-solving across calculus, coordinate geometry, and vectors.',
+      chapters: [
+        { name: 'Calculus', focusAreas: 'Limits, continuity, applications of derivatives (tangents, maxima/minima), definite integrals, area under curves, differential equations' },
+        { name: 'Coordinate Geometry', focusAreas: 'Straight lines, circles, parabola, ellipse, hyperbola (standard equations, tangents, focal properties)' },
+        { name: 'Algebra', focusAreas: 'Quadratic equations, complex numbers, progressions (AP/GP), matrices, determinants, binomial theorem, probability' },
+        { name: 'Vectors & 3D Geometry', focusAreas: 'Dot and cross products, shortest distance between skew lines, intersection of planes and lines' }
+      ]
+    },
+    {
+      subject: 'Physics',
+      weightage: '30 questions (90 marks); speed-oriented numericals and conceptual assertions',
+      summary: 'Covers mechanics, electrodynamics, optics, and thermodynamics with direct formula recall.',
+      chapters: [
+        { name: 'Mechanics', focusAreas: 'Kinematics, Newton laws, work-energy theorem, center of mass, rotational dynamics, gravitation' },
+        { name: 'Electrodynamics', focusAreas: 'Coulomb law, electric field/potential, Gauss law, capacitors, current electricity, magnetic effects, EMI & AC' },
+        { name: 'Optics & Modern Physics', focusAreas: 'Ray optics, wave optics (interference/diffraction), photoelectric effect, Bohr model, de Broglie wavelength' }
+      ]
+    },
+    {
+      subject: 'Chemistry',
+      weightage: '30 questions (90 marks); rapid scoring section requiring under 30 minutes',
+      summary: 'Direct NCERT textbook coverage across physical stoichiometry, organic mechanisms, and inorganic trends.',
+      chapters: [
+        { name: 'Physical Chemistry', focusAreas: 'Mole concept, chemical equilibrium, electrochemistry, chemical kinetics, solutions and colligative properties' },
+        { name: 'Organic Chemistry', focusAreas: 'Reaction mechanisms, hydrocarbons, haloalkanes, alcohols, aldehydes, ketones, carboxylic acids, amines, biomolecules' },
+        { name: 'Inorganic Chemistry', focusAreas: 'Periodic trends, chemical bonding, coordination compounds, p-block, d-block and f-block elements' }
+      ]
+    },
+    {
+      subject: 'English Proficiency & Logical Reasoning',
+      weightage: '30 questions (90 marks); unique section often determining campus branch allocations',
+      summary: 'Verbal aptitude and logical deduction testing linguistic precision and pattern detection.',
+      chapters: [
+        { name: 'English Proficiency', focusAreas: 'Reading comprehension, synonyms, antonyms, sentence completion, spotting errors, idioms and phrases' },
+        { name: 'Logical Reasoning', focusAreas: 'Series completion, analogies, classification, blood relations, seating arrangement, coding-decoding, figure completion' }
+      ]
+    }
+  ],
+
+  preparationRoadmap: [
+    {
+      phase: 'Phase 1: Syllabus Synchronization & Speed Arithmetic',
+      timeline: 'Months 1–3',
+      milestones: [
+        'Master formula memorization across Physics, Chemistry, and Mathematics so standard formulas can be recalled instantly without derivation.',
+        'Practice mental calculations, tables up to 30, square roots, and algebraic approximations to minimize scratchpad calculation time.',
+        'Begin daily 20-minute practice drills on English vocabulary (Word Power Made Easy) and analytical reasoning puzzles.',
+        'Ensure Class 12 board preparation meets the mandatory 75% PCM aggregate and 60% per-subject threshold.'
+      ],
+      recommendedStrategy: 'Focus on rapid calculation fluency and direct formula recall without deriving results from first principles.'
+    },
+    {
+      phase: 'Phase 2: Question Volume & Accuracy Refinement',
+      timeline: 'Months 4–5',
+      milestones: [
+        'Solve minimum 100 mixed MCQs daily, timing each question to average 60 to 75 seconds.',
+        'Review NCERT Chemistry line-by-line, highlighting inorganic trends and organic reaction reagents.',
+        'Take topic-wise timed tests for English and Logical Reasoning to aim for 25+ correct out of 30 questions.',
+        'Develop an attempt strategy: solve Chemistry in 25–30 minutes, English/Logic in 20 minutes, Physics in 45 minutes, and Math in 65 minutes.'
+      ],
+      recommendedStrategy: 'High-volume problem solving under strict countdown timers to adapt to the 83-seconds-per-question pace.'
+    },
+    {
+      phase: 'Phase 3: CBT Platform Mocks & Bonus Question Decision Trees',
+      timeline: 'Months 6–7',
+      milestones: [
+        'Take 15 to 20 full-length 3-hour computer-based mock examinations on authentic simulation platforms.',
+        'Formulate a strict decision rule for the 12 Extra Bonus Questions: only attempt bonus questions if all 130 regular questions are finished with at least 20 minutes remaining and unattempted/doubtful questions are fewer than 5.',
+        'Analyze mock test score reports to identify negative marking leakages and reduce unforced errors to under 8 questions per test.',
+        'Register for both Session 1 and Session 2 to maximize examination day odds.'
+      ],
+      recommendedStrategy: 'Simulate the exact computer-based testing interface and establish clear bonus question decision rules.'
+    },
+    {
+      phase: 'Phase 4: Revision Tapering & Test-Day Peak',
+      timeline: 'Final Month',
+      milestones: [
+        'Review comprehensive formula handbooks and inorganic chemistry exception tables daily.',
+        'Get accustomed to solving problems on plain scratch paper with a ballpoint pen as provided in BITS test centers.',
+        'Ensure full rest and mental relaxation 48 hours prior to test day to maximize cognitive speed and concentration.',
+        'Bring the official printed BITSAT hall ticket, original government photo ID, and passport photographs to the exam center.'
+      ],
+      recommendedStrategy: 'Consolidate formula sheets, review error notebooks, and maintain psychological composure.'
+    }
+  ],
+
+  examDayGuidelines: [
+    'Report to the test center at least 60 minutes before the scheduled batch commencement for biometric registration.',
+    'Carry a printed copy of the BITSAT Hall Ticket with a recent photograph pasted in the designated space.',
+    'Carry one original valid government photo ID (Aadhaar Card, Passport, Voter ID, Driving License).',
+    'Pen/pencil is allowed for rough work; blank scratch sheets will be provided inside the computer lab.',
+    'Calculators, digital watches, mobile phones, bags, and electronic communication devices are strictly banned.'
+  ],
+
+  faqs: [
+    {
+      question: 'What is the 75% board marks eligibility criterion for BITSAT?',
+      answer: 'To be eligible for admission to BITS Pilani, Goa, or Hyderabad campuses, candidates must secure at least 75% aggregate marks in Physics, Chemistry, and Mathematics (PCM) or Physics, Chemistry, and Biology (PCB for B.Pharm) in their Class 12 board examination. In addition, candidates must score a minimum of 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately). Even if a candidate secures a 350+ score in BITSAT, failing to meet this board criterion results in immediate disqualification.'
+    },
+    {
+      question: 'How do the 12 bonus questions work in BITSAT, and what is the risk involved?',
+      answer: 'In BITSAT, if a candidate completes and submits answers to all 130 regular questions within the 3-hour duration, they unlock an exclusive set of 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Mathematics/Biology, and 3 Logical Reasoning). Each bonus question carries +3 marks with a -1 penalty. However, once the candidate opts to unlock the bonus questions, they CANNOT return to or edit any of the previous 130 questions. Therefore, candidates should only unlock bonus questions if they are confident in their earlier answers and have at least 15 to 20 minutes remaining.'
+    },
+    {
+      question: 'Are there sectional time limits or negative markings in BITSAT?',
+      answer: 'No, BITSAT has NO sectional time limits. Candidates are free to distribute their 180 minutes across Physics, Chemistry, English/Logic, and Mathematics in any order and can switch between sections at will. However, negative marking is strictly enforced: every correct answer awards +3 marks, while each incorrect answer deducts -1 mark. Unattempted questions carry zero penalty.'
+    },
+    {
+      question: 'Does BITS Pilani offer reservations for SC, ST, or OBC categories?',
+      answer: 'No. BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all its programs. The only special category is the Board Toppers scheme, wherein candidates who achieve All-India Rank 1 in their respective Central or State Board examinations in the science stream receive direct admission into the program of their choice, irrespective of their BITSAT score.'
+    },
+    {
+      question: 'Can a candidate appear in both Session 1 and Session 2 of BITSAT?',
+      answer: 'Yes. BITS Pilani conducts BITSAT in two separate iterations (Session 1 usually in May and Session 2 in June). Candidates may choose to appear in Session 1, Session 2, or both sessions. If a candidate appears in both sessions, their higher (best) score of the two sessions will be considered for the compilation of the final merit list and admission counseling.'
+    },
+    {
+      question: 'What is the historical BITS Pilani Computer Science cutoff score?',
+      answer: 'Historically, out of a total maximum score of 390 marks, securing Computer Science and Engineering (CSE) at the flagship Pilani campus typically requires a score between 325 and 335 marks. CSE at BITS Goa Campus generally closes around 295 to 305 marks, while CSE at BITS Hyderabad Campus typically closes around 285 to 295 marks. Core engineering branches (Electrical, Mechanical) across the campuses generally range from 240 to 280 marks.'
+    }
+  ],
+
+  relatedPlatformTools: [
+    {
+      title: 'College Admission Predictor',
+      description: 'Predict your admission odds and campus branches across BITS Pilani, Goa, and Hyderabad based on your BITSAT scores.',
+      href: '/colleges/predictor',
+      ctaText: 'Launch Predictor'
+    },
+    {
+      title: 'Official Exam Calendar',
+      description: 'Track BITSAT Session 1 and Session 2 registration deadlines, test center slot booking, and iteration counseling dates.',
+      href: '/exam-calendar',
+      ctaText: 'View Exam Calendar'
+    },
+    {
+      title: 'Previous Year Papers & Formats',
+      description: 'Explore question formats, speed-based difficulty levels, and section distributions for BITSAT practice.',
+      href: '/papers',
+      ctaText: 'Explore Papers'
+    },
+    {
+      title: 'Student Guides & Career Articles',
+      description: 'Read expert comparisons of BITS Pilani vs Top IITs/NITs, dual-degree academic structures, and campus placements.',
+      href: '/guides',
+      ctaText: 'Browse Guides'
+    }
+  ]
+},
+
+  'wbjee': {
+  slug: 'wbjee',
+  name: 'WBJEE',
+  shortName: 'WBJEE',
+  officialTitle: 'West Bengal Joint Entrance Examination',
+  conductingAuthority: 'West Bengal Joint Entrance Examinations Board (WBJEEB)',
+  officialPortal: 'https://wbjeeb.nic.in',
+  category: 'State Engineering',
+  tagline: 'Comprehensive guide to WBJEE: Category 1, 2, and 3 marking schemes, Jadavpur University cutoffs, West Bengal domicile rules, and preparation roadmap.',
+  metaDescription: 'Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.',
+  primaryTargetKeyword: 'wbjee exam pattern and syllabus',
+  lastUpdated: '2026-11-20',
+  datePublished: '2026-11-20',
+
+  overview: {
+    purpose: 'The West Bengal Joint Entrance Examination (WBJEE) is India’s premier state-level engineering and technology entrance examination, conducted annually by the West Bengal Joint Entrance Examinations Board (WBJEEB). Established as a statutory state body, WBJEE governs undergraduate admissions to government engineering colleges, state universities, and private technical institutions across West Bengal. Most notably, it serves as the exclusive gateway to Jadavpur University’s Faculty of Engineering and Technology (FET)—celebrated nationally for world-class technical education, NIRF top-10 engineering standing, nominal 4-year tuition fees (~₹10,000), and premier campus placements.',
+    admissionScope: [
+      'The exclusive admission gateway for Jadavpur University Faculty of Engineering and Technology (FET) for flagship programs including Computer Science & Engineering, Information Technology, Electronics & Telecommunication, Electrical, and Mechanical Engineering.',
+      'Governs entry into premier state universities and government engineering colleges including Calcutta University, Kalyani Government Engineering College (KGEC), Jalpaiguri Government Engineering College (JGEC), and MAKAUT in-house programs.',
+      'Directs admissions into top private engineering institutions across West Bengal including Institute of Engineering and Management (IEM Kolkata), Heritage Institute of Technology, and Techno India.',
+      'Grants admission into Bachelor of Pharmacy (B.Pharm) programs across recognized government and private pharmacy institutions in the state.'
+    ],
+    keyStats: [
+      { label: 'Conducting Body', value: 'WBJEEB (Statutory State Body)' },
+      { label: 'Exam Mode', value: 'Offline Pen & Paper (OMR Sheet)' },
+      { label: 'Total Papers', value: '2 Papers (Paper 1: Math, Paper 2: Physics & Chem)' },
+      { label: 'Total Marks', value: '200 Marks (Math 100 + Physics 50 + Chem 50)' },
+      { label: 'Question Categories', value: '3 Distinct Categories (Single & Multi-Correct)' },
+      { label: 'Key Institution', value: 'Jadavpur University FET' }
+    ],
+    detailedDescription: [
+      'WBJEE is uniquely structured around a 2-paper offline format where Mathematics accounts for a full 50% of the total merit score (100 out of 200 marks). Administered in two distinct 2-hour shifts on a single Sunday, the examination tests deep analytical stamina and computational precision.',
+      'A distinctive hallmark of WBJEE is its 3-category question architecture. While Category 1 and 2 feature standard single-choice questions with negative marking, Category 3 introduces complex multiple-correct questions with zero negative marking and a specialized partial marking formula, heavily penalizing guesswork while rewarding precise partial knowledge.'
+    ]
+  },
+
+  pattern: {
+    mode: 'Offline Pen-and-Paper Examination using Optical Mark Recognition (OMR) Answer Sheets',
+    duration: '4 Hours total across two separate sessions: Paper 1 (2 Hours) and Paper 2 (2 Hours) on the same exam day',
+    totalMarks: 200,
+    totalQuestions: '155 Questions total (Mathematics: 75 Questions, Physics: 40 Questions, Chemistry: 40 Questions)',
+    markingScheme: {
+      correct: 'Category 1: +1 mark; Category 2 & 3: +2 marks each',
+      incorrect: 'Category 1: -0.25 mark; Category 2: -0.50 mark; Category 3: 0 marks (zero negative marking)',
+      unattempted: '0 marks (no deduction for unattempted questions)'
+    },
+    mediumOfPaper: 'English and Bengali',
+    sections: [
+      {
+        subject: 'Paper 1: Mathematics (11:00 AM – 1:00 PM)',
+        sectionA: 'Category 1: 50 Questions (1 mark each, -0.25 negative)',
+        sectionB: 'Category 2: 15 Questions (2 marks each, -0.50 negative); Category 3: 10 Questions (2 marks each, multi-correct)',
+        totalMarks: 100
+      },
+      {
+        subject: 'Paper 2: Physics (2:00 PM – 4:00 PM)',
+        sectionA: 'Category 1: 30 Questions (1 mark each, -0.25 negative)',
+        sectionB: 'Category 2: 5 Questions (2 marks each, -0.50 negative); Category 3: 5 Questions (2 marks each, multi-correct)',
+        totalMarks: 50
+      },
+      {
+        subject: 'Paper 2: Chemistry (2:00 PM – 4:00 PM)',
+        sectionA: 'Category 1: 30 Questions (1 mark each, -0.25 negative)',
+        sectionB: 'Category 2: 5 Questions (2 marks each, -0.50 negative); Category 3: 5 Questions (2 marks each, multi-correct)',
+        totalMarks: 50
+      }
+    ],
+    patternHighlights: [
+      'Mathematics constitutes exactly 50% of the total score (100 out of 200 marks).',
+      'Category 3 partial marking formula: Marks = 2 × (correct options marked) / (total correct options).',
+      'In Category 3, marking even one incorrect option results in zero marks for that question.',
+      'Paper 1 and Paper 2 are held on the same day with a 1-hour midday break.',
+      'Jadavpur University CSE/IT generally requires a General Merit Rank (GMR) within the top 100–150.'
+    ]
+  },
+
+  eligibility: {
+    ageLimit: 'Minimum age of 17 years as of December 31 of admission year; no upper age limit (except 25 years for Marine Engineering).',
+    qualifyingExam: 'Successful completion of 10+2 qualifying examination from a recognized central or state board with Physics and Mathematics as compulsory subjects, along with any one of Chemistry, Biotechnology, Biology, Computer Science, or Computer Application.',
+    compulsorySubjects: [
+      'Physics and Mathematics (compulsory for engineering).',
+      'Chemistry / Biotechnology / Biology / Computer Science / Computer Application (any one as third subject).',
+      'Pass marks in English (minimum 30% marks).'
+    ],
+    minimumMarks: 'Minimum 45% aggregate marks in the three subjects taken together for General category (40% for SC, ST, OBC-A, OBC-B, and PwD). For Jadavpur University, higher board criteria apply: minimum 60% in PCM, 60% in Mathematics separately, and 45% for reserved categories.',
+    attemptLimit: 'No restriction on the number of attempts.',
+    reservationRules: [
+      'West Bengal State Domicile reservation: SC (22%), ST (6%), OBC-A (10%), OBC-B (7%), EWS (10%), PwD (5%).',
+      'In Jadavpur University and Government Engineering Colleges, 90% of general seats and 100% of reserved seats are strictly reserved for WB domicile candidates.',
+      '10% All-India Open Quota seats are available for non-domicile candidates in state government universities.'
+    ],
+    detailedNotes: [
+      'Domicile eligibility requires continuous residence in West Bengal for at least 10 years, verified via statutory Proforma a1, a2, or b.',
+      'Non-domicile candidates are fully eligible for 100% of seats in private engineering colleges across West Bengal.'
+    ]
+  },
+
+  highYieldTopics: [
+    {
+      subject: 'Mathematics',
+      weightage: '50% of the total exam weightage (100 out of 200 marks); single most decisive paper for WBJEE ranks',
+      summary: 'Heavy emphasis on deep calculus, coordinate geometry, and classical algebra.',
+      chapters: [
+        { name: 'Calculus', focusAreas: 'Limits, continuity, differentiability, Rolle/Mean Value theorems, maxima/minima, definite integrals, differential equations' },
+        { name: 'Coordinate Geometry', focusAreas: 'Straight lines, circles, parabola, ellipse, hyperbola, tangent equations, normal properties, polar coordinates' },
+        { name: 'Algebra', focusAreas: 'Quadratic equations, complex numbers (De Moivre theorem, cube roots of unity), progressions, matrices, determinants' },
+        { name: 'Vectors & 3D Geometry', focusAreas: 'Dot product, cross product, scalar triple product, line and plane equations, shortest distance' }
+      ]
+    },
+    {
+      subject: 'Physics',
+      weightage: '50 marks (40 questions); deep conceptual derivation focus',
+      summary: 'Rigorous state-board numerical problem solving without calculator aids.',
+      chapters: [
+        { name: 'Mechanics', focusAreas: 'Laws of motion, work-energy-power, rotational dynamics (moment of inertia, angular momentum), gravitation, SHM' },
+        { name: 'Electrodynamics', focusAreas: 'Electrostatics, Gauss theorem, capacitors, current electricity (Kirchhoff laws), magnetic effects, EMI & AC' },
+        { name: 'Optics & Modern Physics', focusAreas: 'Wave optics (interference, YDSE, diffraction), photoelectric effect, Bohr atom, nuclear binding energy' }
+      ]
+    },
+    {
+      subject: 'Chemistry',
+      weightage: '50 marks (40 questions); fastest scoring section in Paper 2',
+      summary: 'Balanced coverage of physical equilibrium, organic mechanisms, and coordination chemistry.',
+      chapters: [
+        { name: 'Physical Chemistry', focusAreas: 'Chemical kinetics, chemical/ionic equilibrium (pH, buffer solutions, solubility product), electrochemistry, solutions' },
+        { name: 'Organic Chemistry', focusAreas: 'Reaction mechanisms (SN1, SN2, E1, E2), aromatic substitution, carbonyl compounds (Aldol, Cannizzaro), amines, carbohydrates' },
+        { name: 'Inorganic Chemistry', focusAreas: 'Chemical bonding, periodic classification, coordination chemistry (isomerism, crystal field theory), p-block elements' }
+      ]
+    }
+  ],
+
+  preparationRoadmap: [
+    {
+      phase: 'Phase 1: Mathematics Foundation & Calculus Mastery',
+      timeline: 'Months 1–3',
+      milestones: [
+        'Dedicate 50% of daily study hours strictly to Mathematics: complete deep problem-solving in calculus, coordinate geometry, and complex numbers.',
+        'Study NCERT and standard higher secondary textbooks (e.g., S.N. Dey / R.D. Sharma) for rigorous derivation and proof understanding.',
+        'Master the distinct mechanics of WBJEE Category 1, 2, and 3 questions.',
+        'Review the West Bengal domicile criteria and begin procuring necessary domicile certifications (Proforma a1/a2/b) from designated authorities.'
+      ],
+      recommendedStrategy: 'Anchor preparation in Mathematics since it constitutes half of the entire examination score.'
+    },
+    {
+      phase: 'Phase 2: Physics Problem-Solving & Chemistry Precision',
+      timeline: 'Months 4–5',
+      milestones: [
+        'Practice solving multi-step Physics numerical problems focusing on mechanics and electromagnetism without using calculators.',
+        'Memorize inorganic chemistry trends and organic synthesis reaction roadmaps from NCERT textbooks.',
+        'Solve 15 years of past WBJEE question papers to master recurring state-board mathematical concepts.',
+        'Track question attempt times: aim to complete the 40 Chemistry questions in 45 minutes, reserving 75 minutes for Physics in Paper 2.'
+      ],
+      recommendedStrategy: 'Build high-speed problem-solving in Physics and complete NCERT memorization in Chemistry.'
+    },
+    {
+      phase: 'Phase 3: Category 3 Multi-Correct Precision & Full-Day Mocks',
+      timeline: 'Months 6–7',
+      milestones: [
+        'Take 10 full-length mock examinations strictly simulating the two-session day: Paper 1 (11:00 AM–1:00 PM) followed by a 1-hour break and Paper 2 (2:00 PM–4:00 PM).',
+        'Master Category 3 partial marking strategy: choose ONLY those options you are 100% certain of. Selecting even a single incorrect option awards 0 marks.',
+        'Refine OMR bubble-filling speed for Paper 1 (75 questions) to avoid last-minute bubbling errors.',
+        'Identify weak chapters from mock analytics and revisit fundamental concepts.'
+      ],
+      recommendedStrategy: 'Simulate the exact 4-hour two-session exam day and master the zero-negative partial marking formula.'
+    },
+    {
+      phase: 'Phase 4: Final Revision & Jadavpur Cutoff Alignment',
+      timeline: 'Final Month',
+      milestones: [
+        'Review short formula notebooks for Mathematics, Physics laws, and Chemistry name reactions daily.',
+        'Target a safe score for Jadavpur University: 125+ marks for CSE/IT/ETCE, 105+ marks for Electrical/Mechanical, and 90+ marks for core engineering.',
+        'Ensure admit card, photo ID, black ballpoint pens, and official documents are ready.',
+        'Get adequate rest before test day to maintain peak concentration throughout 4 intense hours of offline examination.'
+      ],
+      recommendedStrategy: 'Peak physical and mental endurance, formula revision, and strategic target score setting.'
+    }
+  ],
+
+  examDayGuidelines: [
+    'Arrive at the examination venue at least 60 minutes before the 11:00 AM start time of Paper 1.',
+    'Carry a printed copy of the WBJEE Admit Card with a colored photograph.',
+    'Carry one original valid photo identity card (Aadhaar Card, Passport, Voter ID, Class 10 Admit Card).',
+    'Carry at least two black ballpoint pens; bubbling OMR sheets with blue pen or gel pen is prohibited.',
+    'Calculators, logarithmic tables, wristwatches, and electronic devices are strictly prohibited in the hall.'
+  ],
+
+  faqs: [
+    {
+      question: 'How does the Category 3 marking scheme work in WBJEE?',
+      answer: 'Category 3 questions carry 2 marks each and feature one or more than one correct option. There is NO negative marking in Category 3. If a candidate marks all correct options and no incorrect option, they receive the full 2 marks. If some correct options are marked without selecting any incorrect option, marks are awarded proportionately using the official formula: Marks = 2 × (number of correct options marked) ÷ (total number of actual correct options). However, if even ONE incorrect option is selected, ZERO marks are awarded for that question.'
+    },
+    {
+      question: 'Is West Bengal domicile mandatory for all colleges through WBJEE?',
+      answer: 'No. West Bengal domicile is NOT mandatory for private engineering colleges in West Bengal or for the 10% All-India general quota seats in state government universities and colleges. Non-domicile candidates from any state in India can compete for these seats. However, 90% of general seats and 100% of reserved category seats in Jadavpur University and Government Engineering Colleges are strictly reserved for permanent residents of West Bengal.'
+    },
+    {
+      question: 'What is the tuition fee structure of Jadavpur University through WBJEE?',
+      answer: 'Jadavpur University’s Faculty of Engineering and Technology (FET) offers one of the most affordable premier engineering educations in the world. The total tuition fee for most 4-year B.E. programs (such as Computer Science, Mechanical, Civil, Electrical) is approximately ₹10,000 for the entire four-year degree (roughly ₹2,400 per year). Information Technology has a self-financed fee structure of approximately ₹30,000 per year.'
+    },
+    {
+      question: 'Can non-domicile candidates get admission into Jadavpur University?',
+      answer: 'Yes, but competition is exceptionally intense. Non-domicile candidates from other Indian states can compete for the 10% All-India general seats at Jadavpur University. Securing Computer Science & Engineering (CSE) or Information Technology (IT) in the All-India open quota typically requires a WBJEE General Merit Rank within the top 50 to 120.'
+    },
+    {
+      question: 'What is the syllabus difference between JEE Main and WBJEE?',
+      answer: 'While both examinations are broadly based on Class 11 and 12 Physics, Chemistry, and Mathematics, WBJEE places significantly greater weightage on Mathematics (50% of the total score) and features a distinct structural format with 3 question categories. In Mathematics, WBJEE tests deep coordinate geometry, calculus properties, and classical algebra with higher computational rigor than typical JEE Main shifts.'
+    },
+    {
+      question: 'Are calculators allowed in the WBJEE examination hall?',
+      answer: 'No. Physical calculators, logarithmic tables, mobile phones, smartwatches, or any electronic calculation aids are strictly prohibited in the WBJEE examination hall. Candidates must perform all mathematical calculations manually on the rough work pages provided inside the test question booklet.'
+    }
+  ],
+
+  relatedPlatformTools: [
+    {
+      title: 'College Admission Predictor',
+      description: 'Predict your admission odds for Jadavpur University, Calcutta University, and top WB engineering colleges based on your WBJEE rank.',
+      href: '/colleges/predictor',
+      ctaText: 'Launch Predictor'
+    },
+    {
+      title: 'Official Exam Calendar',
+      description: 'Track official WBJEEB registration dates, admit card downloads, exam dates, answer key objections, and e-counseling rounds.',
+      href: '/exam-calendar',
+      ctaText: 'View Exam Calendar'
+    },
+    {
+      title: 'Previous Year Papers & Formats',
+      description: 'Inspect previous WBJEE Paper 1 (Mathematics) and Paper 2 (Physics & Chemistry) papers across Category 1, 2, and 3 formats.',
+      href: '/papers',
+      ctaText: 'Explore Papers'
+    },
+    {
+      title: 'Student Guides & Career Articles',
+      description: 'Read expert advice on Jadavpur University campus placements, engineering branch selection, and domicile documentation.',
+      href: '/guides',
+      ctaText: 'Browse Guides'
+    }
+  ]
+}
 
 };
 
