@@ -23,7 +23,7 @@ const Footer: React.FC = () => {
 
   const isDeadOrEmptyFooterPath = (path: string) => {
     if (SHOW_EMPTY_NAV) return false;
-    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/feedback', '/accommodation', '/hostels'].includes(path)) return true;
+    if (['/roadmaps', '/faq', '/coaching'].includes(path)) return true;
     return false;
   };
 
@@ -34,29 +34,54 @@ const Footer: React.FC = () => {
   };
 
   const footerLinks = {
-    careerTools: [
-      { name: 'Home', path: '/' },
-      { name: 'AI Career Guide', path: '/ai-chat' },
-      { name: 'Career Assessment', path: '/assessment' },
-      { name: 'Exam Calendar', path: '/exam-calendar' },
-      { name: 'Study Planner', path: '/study-planner' },
+    exams: [
+      { name: 'JEE Main Guide', path: '/exams/jee-main' },
+      { name: 'NEET UG Guide', path: '/exams/neet-ug' },
+      { name: 'GATE Exam Hub', path: '/exams/gate' },
+      { name: 'CAT MBA Blueprint', path: '/exams/cat' },
+      { name: 'UPSC CSE Civil Services', path: '/exams/upsc-cse' },
+      { name: 'JEE Advanced Guide', path: '/exams/jee-advanced' },
+      { name: 'CUET UG Hub', path: '/exams/cuet-ug' },
+      { name: 'CLAT Law Guide', path: '/exams/clat' },
+      { name: 'BITSAT Blueprint', path: '/exams/bitsat' },
+      { name: 'WBJEE Hub', path: '/exams/wbjee' },
+      { name: '2026 Exam Calendar', path: '/exam-calendar' },
     ],
-    discover: [
-      { name: 'College Finder', path: '/colleges' },
+    careers: [
+      { name: 'Software Engineer Roadmap', path: '/careers/software-engineer' },
+      { name: 'Data Scientist Roadmap', path: '/careers/data-scientist' },
+      { name: 'Doctor (MBBS) Roadmap', path: '/careers/doctor' },
+      { name: 'Civil Services (IAS) Roadmap', path: '/careers/civil-services' },
+      { name: 'Chartered Accountant Roadmap', path: '/careers/chartered-accountant' },
+      { name: 'Commercial Lawyer Roadmap', path: '/careers/commercial-lawyer' },
+      { name: 'All Career Hubs', path: '/careers' },
+      { name: 'Career Guides Hub', path: '/guides' },
+    ],
+    colleges: [
+      { name: 'College Search Engine', path: '/colleges' },
+      { name: 'Cutoff Predictor', path: '/colleges/predictor' },
+      { name: 'Compare Colleges', path: '/colleges/compare' },
+      { name: 'AI College Advisor', path: '/colleges/advisor' },
+      { name: 'Data & Methodology', path: '/colleges/data-and-methods' },
+      { name: 'Neutrality Charter', path: '/colleges/transparency' },
+      { name: 'Verify College Profile', path: '/colleges/verify' },
+      { name: 'Admission Counseling', path: '/counselors' },
+    ],
+    resources: [
       { name: 'Previous Year Papers', path: '/papers' },
-      { name: 'Career Guides', path: '/guides' },
+      { name: 'Paper Request Board', path: '/paper-requests' },
+      { name: 'Handwritten Notes', path: '/notes' },
+      { name: 'Study Planner', path: '/study-planner' },
+      { name: 'Career Assessment', path: '/assessment' },
+      { name: 'AI Career Guide', path: '/ai-chat' },
       { name: 'Jobs & Internships', path: '/jobs' },
-      { name: 'Paper Requests', path: '/paper-requests' },
-    ],
-    studentLiving: [
-      { name: 'RentMate — Roommates', path: '/rentmate/discover' },
-      { name: 'AI Career Companion', path: '/ai-chat' },
-      { name: 'Entrance Exam Hub', path: '/exam-calendar' },
-      { name: 'Engineering & Medical Guides', path: '/guides' },
+      { name: 'PG & Hostels', path: '/accommodation' },
+      { name: 'RentMate Roommates', path: '/rentmate/discover' },
     ],
     companySupport: [
       { name: 'About CareerPilot', path: '/about' },
       { name: 'Contact Support', path: '/contact' },
+      { name: 'Student Feedback & Reviews', path: '/feedback' },
       { name: 'Privacy Policy', path: '/privacy-policy' },
       { name: 'Terms of Service', path: '/terms' },
       { name: 'Disclaimer', path: '/disclaimer' },
@@ -79,51 +104,57 @@ const Footer: React.FC = () => {
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-secondary-500"></div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Footer Content */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center space-x-3 mb-6">
-              <img
-                src="/cp-brand.png"
-                alt="CareerPilot"
-                className="w-14 h-14 rounded-xl"
-              />
-              <span className="text-2xl font-display font-bold text-white">
-                CareerPilot
-              </span>
-            </Link>
-            <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
-              Empowering students and professionals to navigate their career journey 
-              with structured guidance, personalized assessments, and AI-powered insights.
-            </p>
+        {/* Brand Banner Header */}
+        <div className="pt-16 pb-10 border-b border-gray-800">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-xl">
+              <Link to="/" className="flex items-center space-x-3 mb-4">
+                <img
+                  src="/cp-brand.png"
+                  alt="CareerPilot"
+                  className="w-12 h-12 rounded-xl"
+                />
+                <span className="text-2xl font-display font-bold text-white">
+                  CareerPilot
+                </span>
+              </Link>
+              <p className="text-gray-400 text-sm leading-relaxed">
+                Empowering Indian students with authoritative entrance exam blueprints, verified career roadmaps, college predictor tools, and AI-powered admissions guidance.
+              </p>
+            </div>
             
-            {/* Contact Info */}
-            <div className="space-y-3">
-              <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
-                <Mail className="w-5 h-5" />
+            {/* Quick Contact Chips */}
+            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400">
+              <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="flex items-center gap-2 px-3 py-2 bg-gray-800/80 rounded-lg hover:text-primary-400 hover:bg-gray-800 transition-colors">
+                <Mail className="w-4 h-4 text-primary-400" />
                 <span>{SITE_CONFIG.emails.primary}</span>
               </a>
-              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
-                <Phone className="w-5 h-5" />
+              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="flex items-center gap-2 px-3 py-2 bg-gray-800/80 rounded-lg hover:text-primary-400 hover:bg-gray-800 transition-colors">
+                <Phone className="w-4 h-4 text-primary-400" />
                 <span>{SITE_CONFIG.phone}</span>
               </a>
-              <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400">
-                <MapPin className="w-5 h-5" />
-                <span>{SITE_CONFIG.address.full}</span>
+              <div className="flex items-center gap-2 px-3 py-2 bg-gray-800/80 rounded-lg">
+                <MapPin className="w-4 h-4 text-primary-400" />
+                <span>{SITE_CONFIG.address.city}, India</span>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Services Links */}
+        {/* Main Footer Content: 5 Authoritative Link Columns */}
+        <div className="py-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          {/* Column 1: Entrance Exams */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Career Tools</h3>
-            <ul className="space-y-3">
-              {footerLinks.careerTools.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+              Entrance Exams
+            </h3>
+            <ul className="space-y-2.5">
+              {footerLinks.exams.map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -132,15 +163,18 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Column 2: Career Roadmaps */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Discover</h3>
-            <ul className="space-y-3">
-              {footerLinks.discover.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+              Career Roadmaps
+            </h3>
+            <ul className="space-y-2.5">
+              {footerLinks.careers.map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -149,15 +183,18 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Support Links */}
+          {/* Column 3: Colleges & Predictor */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Student Living</h3>
-            <ul className="space-y-3">
-              {footerLinks.studentLiving.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-500"></span>
+              Colleges &amp; Predictor
+            </h3>
+            <ul className="space-y-2.5">
+              {footerLinks.colleges.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -166,14 +203,38 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
+          {/* Column 4: Study Resources & Tools */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Company & Support</h3>
-            <ul className="space-y-3">
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Resources &amp; Tools
+            </h3>
+            <ul className="space-y-2.5">
+              {footerLinks.resources.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    to={link.path}
+                    className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 5: Company & Legal */}
+          <div>
+            <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+              Company &amp; Legal
+            </h3>
+            <ul className="space-y-2.5">
               {footerLinks.companySupport.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
                   >
                     {link.name}
                   </Link>
@@ -182,7 +243,7 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href="/sitemap.xml"
-                  className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                  className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
                 >
                   XML Sitemap
                 </a>
