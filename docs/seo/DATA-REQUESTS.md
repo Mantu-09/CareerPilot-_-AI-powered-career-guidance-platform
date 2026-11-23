@@ -1,4 +1,22 @@
-# CareerPilot SEO Data Requests & Inputs (Batch 1 — Phase 0 Checkpoint 1)
+# CareerPilot SEO data requests
+
+## Checkpoint 1 update · 24 November 2026
+
+Use this batch for the current audit. The earlier entries below retain their historical dates. The current logo, founder photo, code-level contact addresses, Supabase row counts and ten local JoSAA comparison rows have already been located.
+
+| Priority | Owner input still needed | Format | Decision or work it unblocks |
+| --- | --- | --- | --- |
+| P0 | GSC Pages affected-URL examples exported separately for all six exclusion reasons, including validation status and snapshot date. Include any historical export matching the original 37. | GSC CSVs or ZIP. If Google limits examples, include the reported totals and export date. | Identifying the actual noindex, blocked, redirect, missing, discovered and crawled URL groups. |
+| P1 | GSC Performance by query and page for the stated three months, external/internal Links exports, and tranche-level URL inspection or indexing results with dates. | CSV/ZIP or property screenshots | Branded baseline, referring domains, actual tranche eligibility and post-fix recovery. |
+| P0 | Confirm that the Supabase project configured in this checkout is the same project used by the deployed API. If different, provide read-only aggregate counts or a redacted project identifier comparison. | Short confirmation or aggregate CSV. No secrets. | Binding the verified counts to the public API. A separate Phase 14B decision is outside this sprint. |
+| P1 | Verified public directory records, or an attestation that the current listings are authorized and current. Include availability and verification date. | CSV with public listing ID, display name, service or locality, verification date and publication permission | Rehabilitating teachers and accommodation and reconciling their section sitemaps. |
+| P1 | Confirm which social URL belongs to the company versus the founder, the public support/status destination, support response expectation, editorial bylines and any legal or operational claims approved for publication. | List of URLs or brief text. Reference existing assets and addresses when correct. | Trust, structured data, status and press content. |
+| P1 | For non-public papers or solutions, provide licensed source URLs and permission scope only where an official publicly linkable source is unavailable. For the college hand-check, supply any already completed independent official comparison for the rows in `docs/college-finder/verification/handCheckSample.md`. | Exam/year/shift/source/rights CSV or existing signed-off worksheet | Original year-specific resources and cutoff evidence. No new production data is requested. |
+| P2 | Where already completed, provide dated evidence of GSC/Bing actions, GA4 key-event settings, owned external profiles, uptime monitoring and security carry-overs. | Redacted screenshots or public URLs | Distinguishing verified account work from planned manual actions. |
+
+
+
+## Historical requests · 13 November 2026
 
 This tracker documents all external data, configuration facts, and assets needed from Mantu to unblock specific SEO sprint fixes without blocking independent execution.
 
