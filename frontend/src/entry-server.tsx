@@ -200,3 +200,5 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
 
   return pages;
 }
+
+export { getSEOMetadata } from './seo/metadata/seoConfig';
