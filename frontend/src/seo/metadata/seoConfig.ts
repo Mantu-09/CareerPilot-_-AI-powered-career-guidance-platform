@@ -1463,6 +1463,13 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
   const cleanPath = pathname.split('?')[0]; // Remove query params
   const aliasMap: Record<string, string> = {
     '/chatbot': '/ai-chat',
+    '/exams': '/exam-calendar',
+    '/reviews': '/feedback',
+    '/roommate/search': '/rentmate/discover',
+    '/roommate/matches': '/rentmate/matches',
+    '/colleges/indian-institute-of-management-ahmedabad-u-1016': '/colleges/indian-institute-of-management-ahmedabad',
+    '/colleges/national-institute-of-electronics-and-information-technology-nielit-c-8301': '/colleges/national-institute-of-electronics-and-information-technology-nielit',
+
     '/universities': '/colleges',
     '/pg': '/accommodation',
     '/hostels': '/accommodation',
