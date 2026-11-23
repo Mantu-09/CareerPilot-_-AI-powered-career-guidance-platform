@@ -892,6 +892,186 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ]
   },
 
+  // GATE EXAM HUB
+  '/exams/gate': {
+    title: 'GATE Guide: Pattern, Syllabus, PSU Cutoffs & Preparation | CareerPilot',
+    description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
+    keywords: [
+      'gate exam pattern and syllabus',
+      'gate pattern',
+      'gate psu recruitment cutoffs',
+      'gate virtual calculator',
+      'gate msq marking scheme',
+      'gate preparation roadmap'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/gate`,
+    onPage: {
+      h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+      h2: [
+        'Admission Scope & National Regulatory Mandate',
+        'Exam Pattern, Section Allocation & Marking Rules',
+        'Eligibility Criteria & Statutory Reservation Norms',
+        'High-Yield Syllabus & High-Frequency Chapters',
+        'Month-by-Month Structured Preparation Roadmap',
+        'Frequently Asked Questions (GATE)'
+      ],
+      primaryKeyword: 'gate exam pattern and syllabus',
+      lsiKeywords: ['gate pattern', 'gate psu recruitment cutoffs', 'gate virtual calculator', 'gate preparation roadmap']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'GATE', url: `${BASE_URL}/exams/gate` }
+      ]),
+      getArticleSchema({
+        headline: 'GATE: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
+        description: 'Complete breakdown of GATE 100-mark CBT pattern, negative marking rules, PSU cutoffs, and 4-phase roadmap.',
+        url: `${BASE_URL}/exams/gate`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['gate'].faqs)
+    ]
+  },
+
+  // CAT EXAM HUB
+  '/exams/cat': {
+    title: 'CAT Guide: Pattern, Syllabus, IIM Composite Score & Strategy | CareerPilot',
+    description: 'Complete CAT guide: 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility, and preparation roadmap.',
+    keywords: [
+      'cat exam pattern and syllabus',
+      'cat exam pattern',
+      'cat sectional time limit',
+      'iim composite score criteria',
+      'cat dilr preparation',
+      'cat preparation roadmap'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/cat`,
+    onPage: {
+      h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+      h2: [
+        'Admission Scope & National Regulatory Mandate',
+        'Exam Pattern, Section Allocation & Marking Rules',
+        'Eligibility Criteria & Statutory Reservation Norms',
+        'High-Yield Syllabus & High-Frequency Chapters',
+        'Month-by-Month Structured Preparation Roadmap',
+        'Frequently Asked Questions (CAT)'
+      ],
+      primaryKeyword: 'cat exam pattern and syllabus',
+      lsiKeywords: ['cat exam pattern', 'cat sectional time limit', 'iim composite score criteria', 'cat preparation roadmap']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'CAT', url: `${BASE_URL}/exams/cat` }
+      ]),
+      getArticleSchema({
+        headline: 'CAT: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
+        description: 'Complete breakdown of CAT 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, and roadmap.',
+        url: `${BASE_URL}/exams/cat`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['cat'].faqs)
+    ]
+  },
+
+  // UPSC CSE EXAM HUB
+  '/exams/upsc-cse': {
+    title: 'UPSC CSE Guide: Pattern, 3 Stages, Syllabus & Preparation | CareerPilot',
+    description: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
+    keywords: [
+      'upsc cse exam pattern and syllabus',
+      'upsc exam pattern',
+      'upsc prelims csat passing marks',
+      'upsc mains 1750 marks syllabus',
+      'upsc optional subject weightage',
+      'civil services roadmap'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/upsc-cse`,
+    onPage: {
+      h1: 'UPSC CSE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+      h2: [
+        'Admission Scope & National Regulatory Mandate',
+        'Exam Pattern, Section Allocation & Marking Rules',
+        'Eligibility Criteria & Statutory Reservation Norms',
+        'High-Yield Syllabus & High-Frequency Chapters',
+        'Month-by-Month Structured Preparation Roadmap',
+        'Frequently Asked Questions (UPSC CSE)'
+      ],
+      primaryKeyword: 'upsc cse exam pattern and syllabus',
+      lsiKeywords: ['upsc exam pattern', 'upsc prelims csat passing marks', 'upsc mains syllabus', 'civil services roadmap']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'UPSC CSE', url: `${BASE_URL}/exams/upsc-cse` }
+      ]),
+      getArticleSchema({
+        headline: 'UPSC CSE: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
+        description: 'Complete breakdown of UPSC CSE 3-stage pattern, Prelims CSAT rules, Mains 1750-mark syllabus, and roadmap.',
+        url: `${BASE_URL}/exams/upsc-cse`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['upsc-cse'].faqs)
+    ]
+  },
+
+  // JEE ADVANCED EXAM HUB
+  '/exams/jee-advanced': {
+    title: 'JEE Advanced Guide: Pattern, Syllabus, IIT Eligibility & Strategy | CareerPilot',
+    description: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
+    keywords: [
+      'jee advanced exam pattern and syllabus',
+      'jee advanced pattern',
+      'jee advanced partial marking rules',
+      'iit eligibility 75 percent rule',
+      'jee advanced high weightage topics',
+      'jee advanced preparation roadmap'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/exams/jee-advanced`,
+    onPage: {
+      h1: 'JEE Advanced: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+      h2: [
+        'Admission Scope & National Regulatory Mandate',
+        'Exam Pattern, Section Allocation & Marking Rules',
+        'Eligibility Criteria & Statutory Reservation Norms',
+        'High-Yield Syllabus & High-Frequency Chapters',
+        'Month-by-Month Structured Preparation Roadmap',
+        'Frequently Asked Questions (JEE Advanced)'
+      ],
+      primaryKeyword: 'jee advanced exam pattern and syllabus',
+      lsiKeywords: ['jee advanced pattern', 'jee advanced partial marking rules', 'iit eligibility criteria', 'jee advanced roadmap']
+    },
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Exams', url: `${BASE_URL}/exam-calendar` },
+        { name: 'JEE Advanced', url: `${BASE_URL}/exams/jee-advanced` }
+      ]),
+      getArticleSchema({
+        headline: 'JEE Advanced: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
+        description: 'Complete breakdown of JEE Advanced dual-paper pattern, partial marking rules, IIT eligibility, and roadmap.',
+        url: `${BASE_URL}/exams/jee-advanced`,
+        datePublished: '2026-11-20',
+        dateModified: '2026-11-20'
+      }),
+      getFAQSchema(EXAM_HUBS['jee-advanced'].faqs)
+    ]
+  },
+
   // PAPER REQUEST BOARD — route in App.tsx is /paper-requests (not /papers/requests)
   '/paper-requests': {
     title: 'Paper Request Board | Vote for Question Papers You Need',

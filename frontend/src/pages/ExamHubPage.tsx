@@ -144,7 +144,7 @@ const ExamHubPage: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm transition-all focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
             >
-              <span>Official NTA Portal</span>
+              <span>Official {exam.shortName} Portal</span>
               <ExternalLink className="w-4 h-4" />
             </a>
 

@@ -749,34 +749,58 @@ bodyContent: `
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
       {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the 75% board aggregate marks rule mandatory simply to appear in JEE Main?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Any candidate who has passed Class 12 can appear in JEE Main to obtain an NTA percentile score. The 75% aggregate requirement (or top 20 percentile) is strictly an admission requirement enforced during JoSAA and CSAB counseling for NITs, IIITs, and CFTIs."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Section B have negative marking in JEE Main?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. As per current NTA guidelines, negative marking of -1 is applicable to both Section A (MCQs) and Section B (Numerical Value Questions). +4 marks are awarded for a correct answer, -1 for an incorrect answer, and 0 for unattempted questions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How many times can a candidate sit for JEE Main?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Candidates can appear in JEE Main for a maximum of 3 consecutive academic years starting from the year they pass Class 12. In each year, they may appear in either Session 1, Session 2, or both."
-            }
-          }
-        ]
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "Is the 75% board marks criterion mandatory to appear in JEE Main?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. There is no minimum percentage requirement in Class 12 simply to sit for JEE Main and obtain an NTA percentile score. However, to secure admission into NITs, IIITs, and CFTIs through JoSAA or CSAB counseling, candidates must score at least 75% aggregate marks in their Class 12 board examination (65% for SC/ST/PwD candidates), or rank within the top 20 percentile cutoff of their respective board."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Does Section B (Numerical Value Questions) have negative marking?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. As per current NTA examination guidelines, negative marking of -1 is strictly applicable to both Section A (MCQs) and Section B (Numerical Value Questions). For every correct numerical answer, +4 marks are awarded, while -1 mark is deducted for incorrect numerical entries. Unattempted questions carry zero marks."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How many times can a student appear for JEE Main?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Candidates can appear for JEE Main for a maximum of 3 consecutive academic years starting from the year they appear for their Class 12 board examinations. Within each academic year, candidates may choose to appear in either one or both conducted sessions (Session 1 and Session 2)."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How is the final All India Rank (AIR) calculated if I appear in both sessions?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "If you appear in both Session 1 and Session 2, the NTA considers the higher (best) of the two NTA percentile scores for the compilation of the final All India Rank list. Ranks are determined based on normalized percentiles across all test sessions, and tie-breaking criteria prioritize higher percentiles in Mathematics, followed by Physics and Chemistry."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is the ideal order of attempting subjects during the 3-hour exam?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "While individual preferences vary, the most widely recommended and time-tested order is Chemistry first (taking 35 to 45 minutes), followed by Physics (taking 50 to 60 minutes), and finally Mathematics (taking 70 to 80 minutes). Finishing Chemistry rapidly builds confidence and leaves an adequate time cushion for the lengthier calculations typically found in the Mathematics section."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What documents are mandatory to enter the JEE Main exam center?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Candidates must carry: 1) Printed NTA Admit Card with the self-declaration (undertaking) signed in advance where indicated, 2) One original valid government-issued photo identification proof (e.g., Aadhaar Card with photo, Passport, Voter ID, Driving License, or School ID with photograph), and 3) One additional passport-size photograph identical to the one uploaded during online registration to be affixed on the attendance sheet."
+                        }
+                  }
+            ]
       }
     ]
   },
@@ -863,34 +887,610 @@ bodyContent: `
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
       {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "Is there an upper age limit to appear for NEET UG?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. As per National Medical Commission (NMC) directives and Supreme Court orders, the upper age ceiling for NEET UG has been completely abolished. Candidates who are at least 17 years of age by December 31 of the examination year are eligible to apply, regardless of how old they are."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Are students with Biology as an additional subject eligible for NEET UG?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. In accordance with the latest NMC guidelines and judicial rulings, candidates who have cleared Biology or Biotechnology as an additional (optional) subject in Class 12 after passing their core examinations are fully eligible to appear for NEET UG and participate in medical counseling."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How is negative marking calculated in NEET UG?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "For every correct response, +4 marks are awarded. For every incorrect response marked on the OMR sheet, -1 mark is deducted from the total score. Unattempted questions carry zero penalty. If more than one bubble is darkened for a single question, it is treated as an incorrect response with a -1 mark penalty."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Can candidates attempt more than 10 questions in Section B?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Candidates can see 15 questions in Section B of each subject, but they are evaluated on only a maximum of 10 questions. If a candidate marks more than 10 questions in Section B, only the first 10 attempted questions in sequential order will be evaluated by the optical mark scoring software, while any subsequent answers are ignored."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is the safe score in NEET UG to secure a government MBBS seat?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Cutoffs fluctuate annually based on paper difficulty and applicant volume. However, for unreserved (General) category candidates competing through the 15% All India Quota (AIQ), a score of 650+ out of 720 is generally required to secure an MBBS seat in top government medical colleges. For state quota seats (85%), cutoffs typically range between 580 and 640 depending on your home state."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Is NCERT sufficient to score 340+ marks in NEET Biology?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. Analysis of NEET UG question papers over the past five years demonstrates that 90 to 95 percent of Biology questions are derived verbatim or near-verbatim from NCERT Class 11 and 12 Biology textbooks. Reading NCERT line-by-line, mastering all diagram labels, summary paragraphs, and tables, and pairing it with extensive PYQ practice is the most effective path to 340+ marks in Biology."
+                        }
+                  }
+            ]
+      }
+    ]
+  },
+  {
+    path: '/exams/gate',
+    title: 'GATE Guide: Pattern, Syllabus, PSU Cutoffs & Preparation | CareerPilot',
+    description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>Graduate Aptitude Test in Engineering (GATE) — Executive Overview</h2>
+        <p>The Graduate Aptitude Test in Engineering (GATE) is India’s premier national examination testing comprehensive understanding of undergraduate subjects in Engineering, Technology, Architecture, Science, Commerce, and Humanities. Administered by the Indian Institute of Science (IISc) and seven zonal Indian Institutes of Technology (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee) on behalf of the National Coordination Board (NCB)-GATE, it serves as the benchmark evaluation for post-graduate admissions and prestigious public sector recruitment.</p>
+        <p>GATE scores govern admission to Master of Technology (M.Tech), Master of Engineering (M.E.), and direct Ph.D. programs across all 23 IITs, IISc Bangalore, and 31 NITs (via COAP and CCMT counseling). Additionally, scores are utilized directly by premier Maharatna and Navratna Public Sector Undertakings (PSUs)—including ONGC, IOCL, NTPC, BHEL, BARC, HPCL, PGCIL, and GAIL—for recruitment to Executive Trainee and Group A engineering positions. GATE scores remain valid for higher education admissions for three consecutive academic years.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Exam Pattern, Question Types &amp; Virtual Calculator Rules</h2>
+        <p>The GATE examination is a single-paper Computer Based Test (CBT) lasting 3 hours (180 minutes) with 65 questions totaling 100 marks. The paper features three distinct question types across all 30 test disciplines:</p>
+        <ul>
+          <li><strong>General Aptitude (GA):</strong> 10 mandatory questions (5 questions of 1-mark and 5 questions of 2-marks) totaling 15 marks, testing verbal ability and numerical reasoning.</li>
+          <li><strong>Core Discipline &amp; Engineering Mathematics:</strong> 55 questions (25 questions of 1-mark and 30 questions of 2-marks) totaling 85 marks.</li>
+          <li><strong>Multiple Choice Questions (MCQs):</strong> 4 options with exactly one correct answer. Negative marking applies: -1/3 mark for 1-mark questions, and -2/3 mark for 2-mark questions.</li>
+          <li><strong>Multiple Select Questions (MSQs):</strong> 4 options where one or more choices may be correct. Full marks awarded only if all correct options are selected without any incorrect choice. There is NO partial marking and NO negative marking for MSQs.</li>
+          <li><strong>Numerical Answer Type (NAT):</strong> Value entered via on-screen virtual numeric keypad rounded to specified decimal precision. There is NO negative marking for NAT questions.</li>
+          <li><strong>Virtual Calculator:</strong> Physical calculators are strictly banned. An official virtual scientific calculator is provided directly on the testing interface for all calculations.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Eligibility Norms &amp; Pre-Final Year Criteria</h2>
+        <p>GATE features progressive eligibility standards designed to enable early academic and career planning:</p>
+        <ul>
+          <li><strong>Pre-Final Year Students:</strong> Candidates currently in the 3rd year or higher of any undergraduate degree program in Engineering, Technology, Architecture, Science, Commerce, or Arts are fully eligible to appear.</li>
+          <li><strong>Graduates:</strong> Any candidate who has already completed a recognized undergraduate degree program is eligible.</li>
+          <li><strong>Age Limit:</strong> There is NO upper age limit for appearing in GATE.</li>
+          <li><strong>Paper Combinations:</strong> Candidates may appear in either one paper or up to two approved paper combinations (such as CS + DA, or EC + EE) upon payment of requisite application fees.</li>
+          <li><strong>Central Reservations:</strong> General-EWS (10%), OBC-NCL (27%), Scheduled Castes (15%), Scheduled Tribes (7.5%), and Persons with Disabilities (5% horizontal reservation).</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>High-Yield Syllabus &amp; High-Frequency Topics</h2>
+        <ul>
+          <li><strong>Engineering Mathematics &amp; General Aptitude (28–30 Marks):</strong> Linear Algebra (eigenvalues, systems of equations), Calculus (maxima/minima, multiple integrals), Probability and Statistics (Bayes theorem, normal distributions), and critical verbal/numerical aptitude.</li>
+          <li><strong>Computer Science (CS Core):</strong> Data Structures &amp; Algorithms (trees, graphs, dynamic programming), Theory of Computation (DFA/NFA, Turing machines), Operating Systems (process sync, paging), DBMS (SQL, BCNF, transactions), and Computer Networks (TCP/IP, sliding window, routing).</li>
+          <li><strong>Mechanical / Civil Engineering Core:</strong> Thermodynamics and fluid power cycles, Strength of Materials (Mohr circle, beam deflection), Manufacturing metal cutting, Soil Mechanics, and Structural indeterminate analysis.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <ol>
+          <li><strong>Phase 1: Conceptual Foundations &amp; Mathematics (Months 1–4):</strong> Complete Engineering Mathematics and General Aptitude thoroughly. Build concise short notes for core subjects focusing on derivations and boundary assumptions.</li>
+          <li><strong>Phase 2: Chapter-Wise PYQ Solving (Months 5–7):</strong> Solve 15 to 20 years of authentic GATE previous year question papers. Practice calculations strictly with the virtual calculator interface to build speed.</li>
+          <li><strong>Phase 3: National-Level Test Series &amp; Slot Simulations (Months 8–9):</strong> Attempt 15 to 20 full-length 3-hour mocks during official slot hours (9:30 AM–12:30 PM or 2:30 PM–5:30 PM). Refine your strategy for tackling 1-mark questions first before attempting 2-mark problems.</li>
+          <li><strong>Phase 4: High-Yield Revision Sprint (Final 30 Days):</strong> Daily formula sweeps, re-solving Error Log questions, and reviewing MSQ trap patterns. Avoid studying new topics in the final month.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Frequently Asked Questions</h2>
+        <div style="margin-bottom:16px">
+          <h3>Are 3rd-year engineering students eligible to appear for GATE?</h3>
+          <p>Yes. Candidates currently studying in their 3rd year or higher of any undergraduate degree program in Engineering, Technology, Architecture, Science, Commerce, or Arts are fully eligible to appear. The obtained score remains valid for 3 years for higher education admissions.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Is there any negative marking for MSQs or NAT questions in GATE?</h3>
+          <p>No. Negative marking applies strictly to Multiple Choice Questions (MCQs). For Multiple Select Questions (MSQs) and Numerical Answer Type (NAT) questions, there is zero negative marking and zero penalty for incorrect entries.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>How long is the GATE score valid for admission and PSU recruitment?</h3>
+          <p>The GATE score is valid for 3 academic years for admission to M.Tech, M.E., MS, and Ph.D. programs across IITs, IISc, and NITs. However, for PSU recruitment, most organizations accept only the current-year GATE score as per their individual employment notifications.</p>
+        </div>
+      </section>`,
+    schema: [
+      {
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is there an upper age limit to appear for NEET UG?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Under current National Medical Commission directives and Supreme Court rulings, the upper age limit for NEET UG has been removed. Any candidate who is at least 17 years old by December 31 of the admission year is eligible to appear."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are students with Biology as an additional subject eligible for NEET UG?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. As per the latest NMC guidelines and judicial rulings, students who passed Biology or Biotechnology as an additional (optional) subject in Class 12 are fully eligible to take NEET UG and qualify for medical admissions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can candidates attempt more than 10 questions in Section B of NEET UG?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Candidates can see 15 questions in Section B, but are evaluated on only a maximum of 10. If more than 10 questions are answered, only the first 10 attempted questions in sequential order will be evaluated, while any subsequent answers are disregarded."
-            }
-          }
-        ]
+        "@type": "Article",
+        "headline": "GATE: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation",
+        "description": "Complete breakdown of GATE 100-mark CBT pattern, negative marking rules, PSU cutoffs, and 4-phase roadmap.",
+        "url": `${BASE_URL}/exams/gate`,
+        "datePublished": "2026-11-20",
+        "dateModified": "2026-11-20",
+        "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
+      },
+      {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "Are pre-final year (3rd year) undergraduate students eligible for GATE?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. Candidates currently studying in the 3rd or higher year of any undergraduate degree program in Engineering, Technology, Architecture, Science, Commerce, or Arts are fully eligible to appear for GATE. The obtained score remains valid for 3 years from the date of result declaration."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Is there any negative marking for MSQs or NAT questions in GATE?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. Negative marking applies strictly to Multiple Choice Questions (MCQs), where 1/3 mark is deducted for 1-mark questions and 2/3 mark is deducted for 2-mark questions. For Multiple Select Questions (MSQs) and Numerical Answer Type (NAT) questions, there is zero negative marking and zero penalty for incorrect entries."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How long is the GATE score valid for admission and PSU recruitment?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "The GATE score is valid for 3 academic years from the date of announcement of results for admission to M.Tech, M.E., MS, and direct Ph.D. programs across IITs, IISc, and NITs. However, for recruitment in Public Sector Undertakings (PSUs), most organizations accept only the current-year GATE score as per their individual employment notifications."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Can a candidate appear for two papers in the same GATE examination?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. Candidates are permitted to appear in either one paper or up to two approved paper combinations from the official two-paper combination list (such as Computer Science and Data Science/AI, or Mechanical Engineering and Production). Additional application fees apply for the second paper, and the examination schedule is organized to avoid slot clashes."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is the difference between GATE Marks and GATE Score?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "GATE Marks are the actual raw marks (out of 100) obtained by a candidate in their examination paper. The GATE Score is a normalized score calculated on a scale of 1000 using a statutory formula that accounts for paper difficulty, mean marks, and standard deviation across sessions. Ranks and IIT shortlists are evaluated primarily using the GATE Score."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Can candidates bring their own physical scientific calculator into the GATE hall?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. Physical calculators of any kind are strictly prohibited inside the examination center. Candidates must perform all mathematical operations using the official virtual scientific calculator provided directly on the computer screen during the test."
+                        }
+                  }
+            ]
+      }
+    ]
+  },
+  {
+    path: '/exams/cat',
+    title: 'CAT Guide: Pattern, Syllabus, IIM Composite Score & Strategy | CareerPilot',
+    description: 'Complete CAT guide: 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility, and preparation roadmap.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>Common Admission Test (CAT) — Executive Overview</h2>
+        <p>The Common Admission Test (CAT) is India’s premier computer-based management entrance examination conducted annually by the Indian Institutes of Management (IIMs) on a rotational convenor basis. It serves as the primary screening examination for admission into postgraduate business administration programs (MBA / PGDM) across all 21 IIMs and over 100 top-tier management institutions across India, including FMS Delhi, SPJIMR Mumbai, MDI Gurgaon, and IIT management departments.</p>
+        <p>Conducted across three testing sessions (morning, afternoon, and evening shifts) on a single test day in late November, CAT evaluates candidates across three distinct analytical domains: Verbal Ability and Reading Comprehension (VARC), Data Interpretation and Logical Reasoning (DILR), and Quantitative Ability (QA). The test is distinguished by its strict sectional time limit: candidates receive exactly 40 minutes per section and cannot navigate between sections or bank unused time.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Exam Pattern, Strict Sectional Limits &amp; TITA Format</h2>
+        <p>The CAT examination comprises 66 questions for 198 total marks over a duration of 2 hours (120 minutes):</p>
+        <ul>
+          <li><strong>Sectional Time Allocation:</strong> Exactly 40 minutes per section in an unalterable sequence: VARC (minutes 0 to 40), DILR (minutes 40 to 80), and QA (minutes 80 to 120). Unused time cannot be carried over, and section switching is disabled.</li>
+          <li><strong>Verbal Ability &amp; Reading Comprehension (VARC):</strong> ~24 questions (16 RC questions across 4 passages + 8 Verbal Ability questions) totaling 72 marks.</li>
+          <li><strong>Data Interpretation &amp; Logical Reasoning (DILR):</strong> ~20 questions (4 to 5 caselet puzzle sets) totaling 60 marks.</li>
+          <li><strong>Quantitative Ability (QA):</strong> ~22 questions totaling 66 marks, heavily weighted toward Arithmetic and Algebra.</li>
+          <li><strong>Marking Scheme:</strong> +3 marks for each correct response, -1 mark for each incorrect MCQ. Non-MCQ (TITA - Type In The Answer) questions carry ZERO negative marking penalty.</li>
+          <li><strong>Virtual Calculator:</strong> An on-screen basic virtual calculator is provided on the desktop terminal for basic arithmetic calculations.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Eligibility Criteria &amp; IIM Composite Scoring</h2>
+        <ul>
+          <li><strong>Academic Qualification:</strong> Bachelor’s Degree in any discipline with at least 50% aggregate marks (45% for SC, ST, and PwD candidates) or equivalent CGPA from a recognized university.</li>
+          <li><strong>Final Year Students:</strong> Candidates appearing for their final year bachelor’s degree examination are fully eligible to apply.</li>
+          <li><strong>Age Benchmark:</strong> There is NO upper age limit for appearing in CAT.</li>
+          <li><strong>Work Experience:</strong> Work experience is NOT mandatory; fresh graduates compete alongside experienced corporate professionals.</li>
+          <li><strong>IIM Composite Shortlisting:</strong> Shortlisting for WAT-PI rounds balances CAT percentile (sectional and overall), Class 10 and 12 marks, graduation CGPA, work experience, and academic/gender diversity points.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>High-Yield Focus Areas by Section</h2>
+        <ul>
+          <li><strong>VARC (72 Marks):</strong> Reading comprehension passages from philosophy, sociology, economics, and art history; central idea extraction, inference questions, para-summary, and para-jumbles.</li>
+          <li><strong>DILR (60 Marks):</strong> Unstructured multi-variable caselets, arrangements, games and tournaments, set theory 4-set Venn diagrams, and missing cell tables. Cracking 2 to 3 sets cleanly yields a 95+ percentile.</li>
+          <li><strong>QA (66 Marks):</strong> Arithmetic (percentages, profit/loss, TSD, time-work, mixtures) and Algebra (quadratic equations, inequalities, logarithms, functions) dominate over 70% of the section.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <ol>
+          <li><strong>Phase 1: Arithmetic Mastery &amp; Long-Form Reading (Months 1–3):</strong> Read 2 high-level editorial essays daily (Aeon, The Economist). Master Arithmetic and Algebra foundational concepts and eliminate reliance on physical calculators.</li>
+          <li><strong>Phase 2: DILR Caselet Drills &amp; Sectional Tests (Months 4–6):</strong> Solve 250+ diverse DILR puzzle sets from past CAT papers. Practice 40-minute timed sectional tests to calibrate pacing and set-selection discernment.</li>
+          <li><strong>Phase 3: Full-Length 120-Minute Mocks (Months 7–8):</strong> Attempt 20 to 25 full-length computer-based mocks under realistic test conditions matching your assigned slot timings. Conduct detailed 3-hour post-mock audits.</li>
+          <li><strong>Phase 4: Percentile Preservation Sprint (Final 30 Days):</strong> Review formula sheets and error logs. Maintain strict accuracy discipline: avoid blind guessing in MCQs while leveraging non-negative TITA questions.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Frequently Asked Questions</h2>
+        <div style="margin-bottom:16px">
+          <h3>What is the sectional time limit rule in CAT?</h3>
+          <p>CAT enforces a strict, non-negotiable 40-minute time limit per section: VARC (minutes 0 to 40), DILR (minutes 40 to 80), and QA (minutes 80 to 120). When 40 minutes lapse, the section auto-submits and you cannot return to it.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Do TITA (Type In The Answer) questions have negative marking?</h3>
+          <p>No. TITA (Non-MCQ) questions carry zero negative marking. Candidates enter numerical answers using an on-screen virtual keyboard. Correct answers earn +3 marks, while incorrect or unattempted entries incur zero penalty.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Is work experience mandatory to get admission into top IIMs?</h3>
+          <p>No. Work experience is not mandatory to appear for CAT or secure admission into top IIMs. Many fresh graduates receive admission offers every year by achieving high percentiles and demonstrating strong academic records.</p>
+        </div>
+      </section>`,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "CAT: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation",
+        "description": "Complete breakdown of CAT 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, and roadmap.",
+        "url": `${BASE_URL}/exams/cat`,
+        "datePublished": "2026-11-20",
+        "dateModified": "2026-11-20",
+        "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
+      },
+      {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "What is the sectional time limit rule in CAT?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "CAT has a strict, non-negotiable 40-minute time limit for each of the three sections: VARC (minutes 0 to 40), DILR (minutes 40 to 80), and QA (minutes 80 to 120). When 40 minutes lapse, the system automatically submits the section and moves to the next. You cannot revisit a section or carry forward unused minutes."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Do TITA (Type In The Answer) questions have negative marking?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. TITA (Non-MCQ) questions carry zero negative marking. Candidates enter numerical or short text values using an on-screen keypad. Correct answers earn +3 marks, while incorrect or unattempted TITA entries incur 0 penalties."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Is work experience mandatory to get a call from IIM Ahmedabad or IIM Bangalore?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. Work experience is not mandatory to appear for CAT or receive an interview shortlist. Thousands of fresh undergraduate graduates secure admission to IIM A, B, and C every year by achieving top percentiles and presenting strong Class 10/12/degree academic records."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How is the IIM Composite Score calculated for interview shortlisting?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Each IIM publishes its own independent admission criteria. The Composite Score is typically derived by weighting: CAT performance (40–60%), Class 10 board percentage (10–15%), Class 12 board percentage (10–15%), Graduation score (10–20%), Work experience duration (typically 5–10%), and Gender/Academic Diversity points (2–5%)."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Can candidates use a physical calculator during CAT?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. Physical scientific or basic calculators are strictly prohibited. A basic on-screen virtual calculator (capable of addition, subtraction, multiplication, division, and square roots) is embedded directly into the testing terminal interface."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is academic diversity in IIM admissions?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "To ensure a balanced classroom profile, most IIMs award additional composite score points (ranging from 2 to 5 percentage points) to candidates holding non-engineering undergraduate degrees, such as Commerce, Economics, Arts, Humanities, Medicine, and Law."
+                        }
+                  }
+            ]
+      }
+    ]
+  },
+  {
+    path: '/exams/upsc-cse',
+    title: 'UPSC CSE Guide: Pattern, 3 Stages, Syllabus & Preparation | CareerPilot',
+    description: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'UPSC CSE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>Civil Services Examination (CSE) — Executive Overview</h2>
+        <p>The Civil Services Examination (CSE), conducted annually by the Union Public Service Commission (UPSC), is India’s premier central recruitment examination for appointment to the higher civil services of the Government of India. It selects executive leaders for the All India Services—including the Indian Administrative Service (IAS) and Indian Police Service (IPS)—and prestigious Group A and Group B Central Services including the Indian Foreign Service (IFS) and Indian Revenue Service (IRS).</p>
+        <p>The Civil Services Examination is an intense, year-long three-stage evaluation cycle. Stage 1 (Civil Services Preliminary Examination) serves as an objective screening filter consisting of General Studies Paper I (which determines the Prelims cutoff) and General Studies Paper II / CSAT (which is qualifying with a 33% passing requirement). Only approximately 12,000 to 14,000 candidates qualify Prelims to reach the descriptive stage.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Three-Stage Exam Pattern &amp; 2025-Mark Evaluation</h2>
+        <p>The examination spans three rigorous evaluation stages totaling 2025 merit marks:</p>
+        <ul>
+          <li><strong>Stage 1 (Preliminary Examination — Screening Only):</strong> Two objective papers of 200 marks each on a single day. GS Paper I (100 MCQs, decides cutoff, -0.66 penalty); GS Paper II / CSAT (80 MCQs, strictly qualifying with 33% / 66 marks required, -0.83 penalty). Marks do NOT count in final rank.</li>
+          <li><strong>Stage 2 (Main Written Examination — 1750 Merit Marks):</strong> 9 descriptive papers over 5 days. Two qualifying language papers (Paper A Indian Language and Paper B English of 300 marks each, 25% passing needed). Seven merit papers of 250 marks each: Essay, GS-I, GS-II, GS-III, GS-IV Ethics, and two Optional Subject papers.</li>
+          <li><strong>Stage 3 (Personality Test / Interview — 275 Marks):</strong> Oral evaluation conducted at UPSC Dholpur House in New Delhi assessing moral integrity, leadership temperament, and analytical judgment.</li>
+          <li><strong>Final Merit List:</strong> Calculated out of 2025 marks (1750 Mains written marks + 275 Personality Test marks).</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Eligibility Benchmark &amp; Attempt Boundaries</h2>
+        <ul>
+          <li><strong>Age Limit:</strong> Minimum 21 years and maximum 32 years as of August 1 of the examination year. Category relaxations: 3 years for OBC-NCL (up to 35 years), 5 years for SC/ST (up to 37 years), and 10 years for PwD candidates (up to 42 years).</li>
+          <li><strong>Academic Qualification:</strong> Bachelor’s Degree in any discipline from a recognized university. Final year students awaiting degree results may appear for the Preliminary examination.</li>
+          <li><strong>Attempt Limits:</strong> General / EWS: 6 attempts. OBC-NCL: 9 attempts. SC / ST: Unlimited attempts up to upper age limit. PwD: 9 attempts (General/OBC) or unlimited (SC/ST).</li>
+          <li><strong>Attempt Counting Rule:</strong> An attempt is counted if a candidate appears in ANY one paper of the Preliminary examination. Merely applying online does not consume an attempt.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>High-Yield Preparation Focus &amp; Optional Subject Role</h2>
+        <ul>
+          <li><strong>Optional Subject (500 Marks):</strong> Decisive component representing nearly 29% of Mains merit marks. Achieving 280+ to 300+ marks in your chosen optional subject is the most reliable predictor of a top 100 rank.</li>
+          <li><strong>General Studies (GS I to IV):</strong> History, Culture, Geography, Polity, Governance, Economy, Security, Environment, and Applied Ethics case studies.</li>
+          <li><strong>CSAT Passing Discipline:</strong> Regular quantitative aptitude and comprehension practice to comfortably exceed the mandatory 66-mark qualifying threshold.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <ol>
+          <li><strong>Phase 1: NCERT Foundation &amp; Daily Newspaper Analysis (Months 1–4):</strong> Read foundational NCERT textbooks (Class 6 to 12) across History, Geography, Polity, and Economics. Establish a daily habit of reading The Hindu or The Indian Express.</li>
+          <li><strong>Phase 2: Standard Reference Texts &amp; Optional Completion (Months 5–8):</strong> Cover Laxmikanth (Polity), Spectrum (Modern History), and complete 100% of your Optional Subject syllabus with consolidated notes. Begin daily answer writing.</li>
+          <li><strong>Phase 3: Prelims Test Series &amp; CSAT Simulation (Months 9–11):</strong> Solve 40 to 50 full-length mock tests across GS-I and CSAT. Master elimination techniques and simulate exact test hours (GS-I at 9:30 AM, CSAT at 2:30 PM).</li>
+          <li><strong>Phase 4: Mains Answer Writing &amp; Full Simulation (Post-Prelims to Mains):</strong> Write full-length 3-hour descriptive tests under strict time limits (7 mins for 10-markers, 11 mins for 15-markers), incorporating diagrams, articles, and case laws.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Frequently Asked Questions</h2>
+        <div style="margin-bottom:16px">
+          <h3>Does appearing in only one paper of Prelims count as a UPSC attempt?</h3>
+          <p>Yes. An attempt is counted if a candidate appears in ANY one paper of the Civil Services Preliminary Examination (e.g., GS Paper I). Merely submitting the application form without appearing in the exam does not count as an attempt.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>What is the qualifying passing mark in the CSAT paper?</h3>
+          <p>Candidates must score at least 33% marks (66 marks out of 200) in General Studies Paper II (CSAT). Marks in CSAT do not count toward the Prelims cutoff, but qualifying is mandatory to have GS Paper I evaluated.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>Is graduation percentage considered during the UPSC selection process?</h3>
+          <p>No. UPSC requires only that a candidate has passed a recognized bachelor’s degree in any discipline. Whether you graduated with 50% or 95% marks has zero bearing on eligibility or final rank allocation.</p>
+        </div>
+      </section>`,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "UPSC CSE: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation",
+        "description": "Complete breakdown of UPSC CSE 3-stage pattern, Prelims CSAT rules, Mains 1750-mark syllabus, and roadmap.",
+        "url": `${BASE_URL}/exams/upsc-cse`,
+        "datePublished": "2026-11-20",
+        "dateModified": "2026-11-20",
+        "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
+      },
+      {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "Does appearing in only one paper of Prelims count as a UPSC attempt?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. An attempt is deemed to be taken if a candidate appears in ANY one paper of the Civil Services Preliminary Examination (e.g., General Studies Paper I). Merely applying or downloading the admit card without stepping into the exam room does not count as an attempt."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is the qualifying passing mark in the CSAT paper?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Candidates must score at least 33% marks (66 marks out of 200) in General Studies Paper II (CSAT). Marks in CSAT do not count toward the Prelims cutoff, but qualifying is mandatory: if a candidate scores below 66 in CSAT, their GS Paper I is not evaluated and they cannot qualify for Mains."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Is graduation percentage considered during the UPSC selection process?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. UPSC requires only that a candidate has passed a recognized bachelor’s degree in any discipline. Whether you graduated with 50% or 95% marks has zero bearing on eligibility or the compilation of the final merit list."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How many marks does the Optional Subject carry in UPSC Mains?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "The Optional Subject accounts for 500 marks out of the 1750 total merit marks in the written Main examination (Paper VI and Paper VII of 250 marks each). Performing well in the optional subject (targeting 280+ to 300+ marks) is historically the most reliable path to securing an All India Rank in the top 100."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Can candidates write the UPSC Main examination in regional Indian languages?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. Candidates have the option to answer their Mains descriptive papers (including General Studies, Essay, and Optional Subject) in English, Hindi, or any of the 22 languages included in the Eighth Schedule of the Constitution of India, regardless of the medium of their graduation degree."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is the format of the UPSC Personality Test / Interview?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "The Personality Test is a 275-mark oral assessment conducted by a panel of senior civil servants, diplomats, and educators at UPSC Dholpur House in New Delhi. Lasting 25 to 40 minutes, it assesses analytical judgment, moral integrity, balanced perspective under pressure, and mental alertness based on the candidate's Detailed Application Form (DAF)."
+                        }
+                  }
+            ]
+      }
+    ]
+  },
+  {
+    path: '/exams/jee-advanced',
+    title: 'JEE Advanced Guide: Pattern, Syllabus, IIT Eligibility & Strategy | CareerPilot',
+    description: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'JEE Advanced: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>Joint Entrance Examination (Advanced) — Executive Overview</h2>
+        <p>The Joint Entrance Examination (Advanced), widely regarded as one of the world’s most intellectually demanding undergraduate entrance examinations, is the exclusive admission test for undergraduate engineering, technology, and science programs across all 23 Indian Institutes of Technology (IITs). Conducted annually by one of the seven zonal IITs under the oversight of the Joint Admission Board (JAB), it screens the nation’s top engineering talent.</p>
+        <p>Only the top 2,50,000 rank holders across all categories in JEE Main are eligible to register for JEE Advanced. The examination consists strictly of two compulsory computer-based papers conducted on the same day: Paper 1 in the morning (9:00 AM to 12:00 PM) and Paper 2 in the afternoon (2:30 PM to 5:30 PM). Candidates must appear in BOTH papers; missing either paper results in immediate disqualification.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Exam Pattern, Mandatory Dual Papers &amp; Partial Marking</h2>
+        <p>The examination features an unfixed structure designed to evaluate deep analytical intellect across Physics, Chemistry, and Mathematics:</p>
+        <ul>
+          <li><strong>Dual Compulsory Papers:</strong> Appearance in both Paper 1 (morning) and Paper 2 (afternoon) is strictly mandatory on exam day. Missing either paper disqualifies the candidate.</li>
+          <li><strong>Variable Total Marks:</strong> Total marks typically range from 360 to 396 marks, and question formats change annually without prior notice.</li>
+          <li><strong>Partial Marking Mechanism:</strong> In Multiple Correct questions, selecting only a subset of correct options without choosing any incorrect option earns partial points (+1, +2, or +3). Selecting even a single incorrect option results in negative penalties (-1 or -2).</li>
+          <li><strong>Numerical Precision:</strong> Numerical Answer Type questions require entering exact decimal values rounded to the specified place as directed in the question instructions.</li>
+          <li><strong>Subject &amp; Aggregate Cutoffs:</strong> Candidates must satisfy both minimum subject-wise qualifying marks (Physics, Chemistry, Math) and minimum aggregate qualifying marks to receive a Common Rank List (CRL) rank.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Eligibility Criteria &amp; IIT Admission Norms</h2>
+        <ul>
+          <li><strong>Screening Threshold:</strong> Ranked within the top 2,50,000 candidates in JEE Main B.E./B.Tech Paper across categories.</li>
+          <li><strong>Attempt Limits:</strong> A candidate can attempt JEE Advanced a maximum of TWO times in consecutive years.</li>
+          <li><strong>Class 12 Eligibility (75% Rule):</strong> Must secure at least 75% aggregate marks in Class 12 board examination (65% for SC/ST/PwD), OR rank within the top 20 percentile cutoff of the respective state/national education board.</li>
+          <li><strong>Prior IIT Admission Rule:</strong> Candidates who previously accepted admission at an IIT or whose admission was cancelled after reporting are NOT eligible to appear again.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>High-Yield Multi-Concept Topics</h2>
+        <ul>
+          <li><strong>Physics:</strong> Rotational mechanics and rigid body dynamics, non-uniform magnetic fields and electromagnetic induction, wave optics interference, and polytropic thermodynamics.</li>
+          <li><strong>Chemistry:</strong> Stereochemistry and advanced carbocation rearrangement mechanisms, crystal field splitting in coordination compounds, concentration cells, and multi-stage kinetics.</li>
+          <li><strong>Mathematics:</strong> Calculus using Leibniz rule and reduction formulas, vector triple product identities, complex numbers geometric loci, and Bayes theorem with multi-stage probability models.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <ol>
+          <li><strong>Phase 1: First-Principles Derivation &amp; Advanced Problems (Months 1–3):</strong> Solve advanced problem collections (Irodov, MS Chouhan, Black Book). Practice deriving all formulas from first principles.</li>
+          <li><strong>Phase 2: 15 Years of JEE Advanced Paper Pairs (Months 4–5):</strong> Solve past papers strictly in Paper 1 and Paper 2 pairs. Develop partial marking exploitation strategies: bank safe partial marks rather than gambling for full marks.</li>
+          <li><strong>Phase 3: Consecutive 6-Hour Stamina Simulations (Month 6):</strong> Take full-day 6-hour test simulations once every 5 days: Paper 1 from 9:00 AM to 12:00 PM, 2.5-hour break, then Paper 2 from 2:30 PM to 5:30 PM to eliminate afternoon mental fatigue.</li>
+          <li><strong>Phase 4: Final Consolidation &amp; Error Review (Final 15 Days):</strong> Review your Error Log, short notes, and reaction charts daily. Cease full mocks 5 days prior to the test to ensure complete nervous system recovery.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Frequently Asked Questions</h2>
+        <div style="margin-bottom:16px">
+          <h3>Is it compulsory to appear in both Paper 1 and Paper 2 of JEE Advanced?</h3>
+          <p>Yes. Appearance in BOTH Paper 1 (morning) and Paper 2 (afternoon) on the exam day is strictly mandatory. If a candidate appears for Paper 1 but fails to sit for Paper 2, their candidature is cancelled and no rank is awarded.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>How does partial marking work in Multiple Correct Questions?</h3>
+          <p>In Multiple Correct questions with partial marking, choosing only correct options without any incorrect choice awards partial marks (+1, +2, or +3). However, selecting even a single incorrect option results in negative penalties (-1 or -2).</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3>How many attempts are permitted for JEE Advanced?</h3>
+          <p>A candidate can attempt JEE Advanced a maximum of TWO times in consecutive years. The attempts must be in the year of appearing for the Class 12 board examination for the first time and the immediately following academic year.</p>
+        </div>
+      </section>`,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "JEE Advanced: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation",
+        "description": "Complete breakdown of JEE Advanced dual-paper pattern, partial marking rules, IIT eligibility, and roadmap.",
+        "url": `${BASE_URL}/exams/jee-advanced`,
+        "datePublished": "2026-11-20",
+        "dateModified": "2026-11-20",
+        "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
+      },
+      {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "Is it compulsory to appear in both Paper 1 and Paper 2 of JEE Advanced?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. Appearance in BOTH Paper 1 (morning) and Paper 2 (afternoon) on the exam day is strictly mandatory. If a candidate appears for Paper 1 but fails to sit for Paper 2, their candidature is cancelled, their papers are not evaluated, and no rank or result is awarded."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How does partial marking work in Multiple Correct Questions?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "In Multiple Correct Questions with partial marking: Selecting all correct options and no incorrect option awards full marks (+4). If all correct options are not chosen, partial marks (+1, +2, or +3) are awarded for each correct option chosen, provided NO incorrect option is selected. Choosing even a single incorrect option results in negative marks (-1 or -2)."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "How many attempts are permitted for JEE Advanced?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "A candidate can attempt JEE Advanced a maximum of TWO times in consecutive years. The attempts must be in the year of appearing for the Class 12 board examination for the first time and the immediately following academic year."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Are there minimum qualifying marks for each subject in JEE Advanced?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Yes. To qualify in JEE Advanced and secure a rank on the Common Rank List (CRL), a candidate must achieve both the minimum percentage of marks in each individual subject (Physics, Chemistry, Mathematics) AND the minimum aggregate percentage across all three subjects combined. The exact cutoffs are announced with the results."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "What is the Class 12 board marks eligibility criterion for IIT admission?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "To secure admission to the IITs, candidates must score at least 75% aggregate marks in their Class 12 (or equivalent) board examination (65% for SC, ST, and PwD candidates), OR rank within the top 20 percentile cutoff of their respective state or national education board."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "If a student was previously admitted to an IIT, can they appear for JEE Advanced again?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "No. Candidates who have previously been admitted to an IIT by accepting a seat and reporting at an institute, or whose admission was cancelled after joining, are NOT eligible to appear for JEE Advanced again."
+                        }
+                  }
+            ]
       }
     ]
   },
@@ -1739,11 +2339,15 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/exam-calendar': [
-    { href: '/exams/jee-main', text: 'JEE Main exam pattern and syllabus guide' },
-    { href: '/exams/neet-ug',  text: 'NEET UG exam pattern and syllabus guide' },
-    { href: '/papers',         text: 'Explore previous year question papers' },
-    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
-    { href: '/about',          text: 'About CareerPilot' },
+    { href: '/exams/jee-main',     text: 'JEE Main exam pattern and syllabus guide' },
+    { href: '/exams/jee-advanced', text: 'JEE Advanced IIT entrance pattern and eligibility' },
+    { href: '/exams/neet-ug',      text: 'NEET UG exam pattern and syllabus guide' },
+    { href: '/exams/gate',         text: 'GATE exam pattern, scoring and PSU eligibility' },
+    { href: '/exams/cat',          text: 'CAT exam pattern, IIM selection and percentile roadmap' },
+    { href: '/exams/upsc-cse',     text: 'UPSC CSE Civil Services pattern and prelims syllabus' },
+    { href: '/papers',             text: 'Explore previous year question papers' },
+    { href: '/jobs',               text: 'Explore internships and entry-level jobs' },
+    { href: '/about',              text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/paper-requests', text: 'Request papers not yet in our library' },
       { href: '/teachers',       text: 'Find qualified tutors and teachers' },
@@ -1757,11 +2361,35 @@ const STATIC_LINKS = {
     { href: '/papers',             text: 'Practice JEE question paper patterns' },
     { href: '/guides',             text: 'Read stream and college guidance articles' },
   ],
+  '/exams/jee-advanced': [
+    { href: '/colleges/predictor', text: 'Predict IIT admission cutoffs and opening-closing ranks' },
+    { href: '/exam-calendar',      text: 'Track official JEE Advanced portal and schedule' },
+    { href: '/papers',             text: 'Practice IIT JEE Advanced question paper patterns' },
+    { href: '/guides',             text: 'Read IIT engineering admissions and career roadmaps' },
+  ],
   '/exams/neet-ug': [
     { href: '/colleges/predictor', text: 'Predict medical college admission cutoffs' },
     { href: '/exam-calendar',      text: 'Track official NTA NEET UG schedule' },
     { href: '/papers',             text: 'Practice NEET question paper patterns' },
     { href: '/guides',             text: 'Read medical career guidance articles' },
+  ],
+  '/exams/gate': [
+    { href: '/colleges/predictor', text: 'Explore M.Tech and PSU admission pathways' },
+    { href: '/exam-calendar',      text: 'Track official GATE exam schedule and dates' },
+    { href: '/papers',             text: 'Practice engineering question paper patterns' },
+    { href: '/guides',             text: 'Read postgraduate career and higher studies guides' },
+  ],
+  '/exams/cat': [
+    { href: '/colleges/predictor', text: 'Explore MBA and IIM selection criteria' },
+    { href: '/exam-calendar',      text: 'Track official IIM CAT registration and exam schedule' },
+    { href: '/papers',             text: 'Practice management aptitude question paper patterns' },
+    { href: '/guides',             text: 'Read management career and MBA roadmap articles' },
+  ],
+  '/exams/upsc-cse': [
+    { href: '/exam-calendar',      text: 'Track official UPSC Civil Services exam calendar' },
+    { href: '/papers',             text: 'Practice civil services GS and CSAT question papers' },
+    { href: '/guides',             text: 'Read public service and administration career guides' },
+    { href: '/about',              text: 'About CareerPilot educational mission' },
   ],
   '/paper-requests': [
     { href: '/papers',         text: 'Browse available question papers' },
