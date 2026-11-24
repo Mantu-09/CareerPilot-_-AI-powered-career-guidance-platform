@@ -704,7 +704,32 @@ export const CollegePredictorPage: React.FC = () => {
           </section>
         )}
 
-        {predictionData && predictionData.status !== 'insufficient_data' && !predictionData.refused && predictionData.status !== 'profile_fit_only' && predictionData.status !== 'not_available' && (
+
+        {/* A3: Honest empty-data state — shown when backend returns no cutoff rows */}
+        {predictionData && (predictionData.items_v2?.length === 0 || (predictionData.summary?.total_eligible === 0 && predictionData.summary?.total_viable === 0)) && predictionData.status !== 'insufficient_data' && !predictionData.refused && predictionData.status !== 'profile_fit_only' && predictionData.status !== 'not_available' && (
+          <section className="space-y-4 animate-fadeIn">
+            <div
+              data-testid="predictor-no-cutoff-data-banner"
+              className="p-6 rounded-3xl bg-slate-100 dark:bg-slate-800/60 border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 space-y-3 shadow-sm"
+            >
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="space-y-1.5">
+                  <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Cutoff Data Under Verification</h3>
+                  <p className="text-sm leading-relaxed">
+                    Cutoff data is being verified; predictions are unavailable until verified data is loaded.
+                    We only publish calibrated probabilities once official counselling records are confirmed.
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    In the meantime, use the official counselling portals (JoSAA, MCC, Consortium of NLUs) for authoritative closing rank data.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {predictionData && predictionData.status !== 'insufficient_data' && !predictionData.refused && predictionData.status !== 'profile_fit_only' && predictionData.status !== 'not_available' && (predictionData.items_v2?.length ?? 0) > 0 && (
           <section className="space-y-6 animate-fadeIn">
             {/* Mandatory Regulatory Notice */}
             <div
