@@ -763,7 +763,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // EXAM CALENDAR
   '/exam-calendar': {
     title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
-    description: 'Comprehensive directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, and NDA. Official portal links and guidance on tracking current schedules.',
+    description: 'Directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NDA. Official portal links and schedule tracking guidance.',
     keywords: [
       'exam calendar',
       'jee main official portal',

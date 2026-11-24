@@ -65,6 +65,7 @@
     {"source": "/admin/support", "destination": "/spa-noindex.html"},
     {"source": "/admin/bookings", "destination": "/spa-noindex.html"},
     {"source": "/admin/financials", "destination": "/spa-noindex.html"},
+    {"source": "/admin/system-health", "destination": "/spa-noindex.html"},
     {"source": "/admin/analytics", "destination": "/spa-noindex.html"},
     {"source": "/admin/reports", "destination": "/spa-noindex.html"},
     {"source": "/admin/audit-logs", "destination": "/spa-noindex.html"},

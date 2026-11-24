@@ -117,8 +117,6 @@ In 95% of cases between Rounds 1 and 5, **'Float' is the mathematically superior
 
 ## 6. How CareerPilot Calibrates Admission Probabilities
 
-Rather than relying on naive single-year cutoff lookups, CareerPilot's [Admission Predictor](/colleges/predictor) employs **Bayesian shrinkage across 5 consecutive JoSAA and MCC admission cycles**. This accounts for annual seat matrix expansions, category reservation adjustments, and candidate volume fluctuations.
-
-For a full explanation of how our statistical models prevent overconfidence and guarantee monotonic ranking consistency, consult our [Predictor Methodology Guide](/colleges/predictor/methodology) and our [Higher Education Neutrality Charter](/colleges/transparency).
+Rather than relying on naive single-year cutoff lookups, students can explore rank estimates via CareerPilot's [Rank Estimator](/tools/rank-predictor) and review our admissions data integrity standards in the [Higher Education Neutrality Charter](/colleges/transparency).
 `
 };

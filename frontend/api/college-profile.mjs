@@ -2,28 +2,58 @@ import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+// Helper to check if a JWT has role 'anon' (never service_role)
+function isAnonKey(token) {
+  if (!token || typeof token !== 'string') return false;
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return false;
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
+    return payload.role === 'anon';
+  } catch {
+    return false;
+  }
+}
+
 // Load credentials from local env file (dev only; Vercel injects env vars in production)
 // NEVER loads SUPABASE_SERVICE_KEY — this function uses only the ANON public key
-if (!process.env.SUPABASE_ANON_KEY && existsSync(path.join(process.cwd(), 'backend/.env'))) {
+if (existsSync(path.join(process.cwd(), 'backend/.env'))) {
   try {
     const dotenv = readFileSync(path.join(process.cwd(), 'backend/.env'), 'utf8');
     for (const line of dotenv.split('\n')) {
       const [k, ...v] = line.trim().split('=');
       // Explicitly skip service key — anon key only
       if (k && k !== 'SUPABASE_SERVICE_KEY' && k !== 'SUPABASE_SERVICE_ROLE_KEY' && v.length) {
-        process.env[k] = v.join('=');
+        if (!process.env[k]) {
+          process.env[k] = v.join('=');
+        }
       }
     }
   } catch {}
 }
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://auvvadchtgnvgynctfwc.supabase.co';
-// Uses SUPABASE_ANON_KEY (public key, safe to expose). RLS policy on cf_colleges
-// restricts anon reads to id, slug, aishe_code columns only.
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
+
+// Resolves anon key from supported env var names.
+// If generic SUPABASE_KEY is used, we verify its role is strictly 'anon'.
+function getAnonKey() {
+  const candidates = [
+    process.env.SUPABASE_ANON_KEY,
+    process.env.VITE_SUPABASE_ANON_KEY,
+    process.env.REACT_APP_SUPABASE_ANON_KEY,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  ];
+  for (const c of candidates) {
+    if (c && typeof c === 'string' && c.trim()) return c.trim();
+  }
+  if (process.env.SUPABASE_KEY && isAnonKey(process.env.SUPABASE_KEY)) {
+    return process.env.SUPABASE_KEY.trim();
+  }
+  return '';
+}
 
 async function shell(filename) {
-  for (const dir of ['build', 'frontend/build']) {
+  for (const dir of ['build', 'frontend/build', '../frontend/build']) {
     try {
       return await readFile(path.join(process.cwd(), dir, filename), 'utf8');
     } catch (error) {
@@ -40,13 +70,16 @@ export default async function collegeProfile(req, res) {
     res.setHeader('Allow', 'GET, HEAD');
     return res.status(405).end();
   }
-  const slug = req.query.slug;
+  const slug = req.query?.slug;
   let status = 404;
+  let lookupSource = 'notfound'; // 'supabase' | 'fallback' | 'notfound'
+
   if (typeof slug === 'string' && slug.length <= 300 && !/[/\\\x00-\x1f]/.test(slug) && slug.trim()) {
     let resolved = false;
+    const anonKey = getAnonKey();
 
     // 1. Supabase REST lookup with ANON key (RLS policy allows id/slug/aishe_code read)
-    if (SUPABASE_ANON_KEY) {
+    if (anonKey) {
       try {
         const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
         let filter = `or=(slug.eq.${encodeURIComponent(slug)},aishe_code.eq.${encodeURIComponent(slug)})`;
@@ -57,8 +90,8 @@ export default async function collegeProfile(req, res) {
         const endpoint = `${SUPABASE_URL}/rest/v1/cf_colleges?select=id,slug&${filter}&limit=1`;
         const sbRes = await fetch(endpoint, {
           headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            'apikey': anonKey,
+            'Authorization': `Bearer ${anonKey}`
           },
           signal: AbortSignal.timeout(5000)
         });
@@ -66,8 +99,10 @@ export default async function collegeProfile(req, res) {
           const rows = await sbRes.json();
           if (Array.isArray(rows) && rows.length > 0) {
             status = 200; // College exists in DB
+            lookupSource = 'supabase';
           } else {
             status = 404; // Supabase positively confirmed: slug not found
+            lookupSource = 'notfound';
           }
           resolved = true;
         }
@@ -85,28 +120,47 @@ export default async function collegeProfile(req, res) {
         });
         if (upstream.status === 404) {
           status = 404; // Upstream confirms not found
+          lookupSource = 'notfound';
         } else if (upstream.ok) {
           const body = await upstream.json();
-          status = body.success && body.data?.id ? 200 : 503;
+          if (body.success && body.data?.id) {
+            status = 200;
+            lookupSource = 'fallback';
+          } else {
+            status = 503;
+            lookupSource = 'fallback';
+          }
         } else {
           // Upstream returned an error — do NOT 404; we don't know if college exists
           status = 503;
+          lookupSource = 'fallback';
         }
       } catch {
         // Both Supabase and Render are unavailable.
         // Return 503 (SPA shell with noindex) — never 404 on uncertainty.
         status = 503;
+        lookupSource = 'fallback';
       }
     }
+  } else {
+    status = 404;
+    lookupSource = 'notfound';
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'noindex, follow');
+  res.setHeader('X-College-Lookup', lookupSource);
   res.setHeader('Cache-Control', status === 503 ? 'no-store' : 'public, max-age=0, s-maxage=60');
   if (status === 503) res.setHeader('Retry-After', '60');
-  // 503 → SPA shell (200 response, noindex header above); 404 → 404 page; 200 → SPA shell
+
+  // 503 -> SPA shell (200 response, noindex header above); 404 -> 404 page; 200 -> SPA shell
   const htmlFile = status === 404 ? '404.html' : 'spa-noindex.html';
-  const html = await shell(htmlFile);
+  let html = '';
+  try {
+    html = await shell(htmlFile);
+  } catch {
+    html = status === 404 ? '<!DOCTYPE html><html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1></body></html>' : '<!DOCTYPE html><html><head><title>College Profile</title><meta name="robots" content="noindex, follow" /></head><body></body></html>';
+  }
   // For 503: return 200 with noindex (not 503) so Googlebot doesn't penalise temporarily unavailable colleges
   const httpStatus = status === 503 ? 200 : status;
   return res.status(httpStatus).end(req.method === 'HEAD' ? undefined : html);

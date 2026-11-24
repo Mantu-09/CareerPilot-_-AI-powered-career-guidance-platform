@@ -20,11 +20,11 @@
   {
     "path": "/papers/jee-main-2024",
     "title": "JEE Main 2024 Papers and Official NTA Answer Keys",
-    "description": "Comprehensive reference guide for JEE Main 2024 Session 1 and Session 2 official question papers, NTA final answer key verification, shift-wise Question ID matching, and dropped question marks accounting.",
+    "description": "Official JEE Main 2024 question papers and verified NTA answer keys across Session 1 and Session 2 shifts with question ID mapping and answer keys.",
     "sections": [
       {
         "heading": "Overview and Examination Structure",
-        "text": "The Joint Entrance Examination (Main) 2024 was conducted by the National Testing Agency (NTA) in two computer-based test (CBT) sessions. Session 1 was conducted between 24 January and 1 February 2024 (with B.Tech Paper 1 administered on 27, 29, 30, 31 January and 1 February across Shift 1 and Shift 2). Session 2 was administered between 4 April and 9 April 2024. A total of 11,79,569 unique candidates appeared across both sessions for Paper 1 (B.E./B.Tech), competing for admission to National Institutes of Technology (NITs), Indian Institutes of Information Technology (IIITs), and Government Funded Technical Institutes (GFTIs), as well as qualifying eligibility for JEE Advanced 2024."
+        "text": "The Joint Entrance Examination (Main) 2024 was conducted by the National Testing Agency (NTA) in two computer-based test (CBT) sessions. Session 1 was conducted between 24 January and 1 February 2024 (with B.Tech Paper 1 administered on 27, 29, 30, 31 January and 1 February across Shift 1 and Shift 2). Session 2 was administered between 4 April and 9 April 2024. According to NTA press statements, approximately 11.79 lakh unique candidates appeared across both sessions for Paper 1 (B.E./B.Tech), competing for admission to National Institutes of Technology (NITs), Indian Institutes of Information Technology (IIITs), and Government Funded Technical Institutes (GFTIs), as well as qualifying eligibility for JEE Advanced 2024."
       },
       {
         "heading": "Session 1 Final Answer Key & Question ID Matching",
@@ -197,15 +197,15 @@
   {
     "path": "/tools/rank-predictor",
     "title": "JEE Main Percentile to Rank Estimator & Seat Matrix Guide",
-    "description": "Estimate your approximate All India Rank (AIR) from your JEE Main NTA percentile score using candidate cohort data, with JoSAA opening/closing rank benchmarks and statistical methodology disclaimers.",
+    "description": "Estimate your approximate All India Rank (AIR) from your JEE Main NTA percentile score using a cohort formula with statistical disclaimers.",
     "sections": [
       {
         "heading": "Percentile Calculation Methodology & Formula",
-        "text": "An NTA percentile score reflects candidate performance relative to all test-takers in the same shift. The estimated All India Rank (AIR) across the entire national cohort is calculated using the standard mathematical formula: Estimated Rank = floor(((100 - P) / 100) * N) + 1, where P represents your NTA composite percentile score and N denotes the total number of unique candidates registered or appearing in the examination cycle (approximately 11.7 lakh unique candidates in JEE Main 2024 Paper 1, as reported by NTA — verify the exact figure in the official NTA result notice). For example, with an NTA percentile of 99.00 in a cohort of 1,170,000 candidates, approximately 1% of the cohort (11,700 candidates) scored higher, placing the estimated All India Rank near 11,701. This tool uses only two inputs: your entered percentile and the candidate count — it does not read JoSAA, CSAB, or NTA record systems."
+        "text": "An NTA percentile score reflects candidate performance relative to all test-takers in the same shift. The estimated All India Rank (AIR) across the entire national cohort is calculated using the standard mathematical formula: Estimated Rank = floor(((100 - P) / 100) * N) + 1, where P represents your NTA composite percentile score and N denotes the total number of unique candidates registered or appearing in the examination cycle (for example, approximately 11.7 lakh candidates appeared in JEE Main 2024 Paper 1 according to NTA public statements). This tool uses only two inputs: your entered percentile and the candidate count — it does not read JoSAA, CSAB, or NTA record systems."
       },
       {
-        "heading": "Authoritative Data Sources (for Admission Reference Only)",
-        "text": "This percentile-to-rank estimation tool uses only user-entered percentile and total candidate count — it does not query JoSAA, CSAB, or NTA record systems. For college seat allocation benchmarks, the sources below are listed as external references for students to verify independently: JoSAA opening and closing ranks (OR-CR archives), official NTA JEE Main candidate count notices, and CSAB special round archives. Always verify admission cutoffs directly at the official portals before making decisions."
+        "heading": "Inputs Used & Calculation Principles",
+        "text": "This percentile-to-rank estimator operates exclusively on two numerical inputs provided by the user: (1) your NTA Percentile Score (0 to 100) and (2) the Total Candidate Cohort size (N). It does not connect to, query, or ingest live databases from JoSAA, CSAB, or NTA record systems. Results are computed locally in real time using the mathematical relationship between percentile rank and population cohort size. For official admission counseling and certified cutoffs, students should consult official government portals directly."
       },
       {
         "heading": "Limitations, Tie-Breaking Rules, and Shift Normalization",
@@ -216,20 +216,7 @@
         "text": "Disclaimer: This estimator provides an indicative mathematical projection based on user-entered cohort sizes and past distribution curves. It is NOT an official rank certificate or admission guarantee. CareerPilot does not issue official ranks; final official All India Ranks and Category Ranks are determined exclusively by the National Testing Agency (NTA). Actual admission cutoffs and seat allotments are governed by JoSAA/CSAB counselling processes, annual category seat reservations (GEN-EWS, OBC-NCL, SC, ST, PwD, Female Supernumerary), home-state quotas, and student choice preferences. Never make final academic or financial commitments based solely on projected rank estimates."
       }
     ],
-    "sources": [
-      [
-        "JoSAA Official Opening and Closing Ranks Archive",
-        "https://josaa.nic.in/or-cr/"
-      ],
-      [
-        "CSAB Official Counselling Portal",
-        "https://csab.nic.in/"
-      ],
-      [
-        "NTA JEE Main Examination Portal",
-        "https://jeemain.nta.ac.in/"
-      ]
-    ],
+    "sources": [],
     "exams": [
       "jee-main"
     ],

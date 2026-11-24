@@ -631,7 +631,7 @@ bodyContent: `
   {
     path: '/exam-calendar',
     title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
-    description: 'Comprehensive directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, and NDA. Official portal links and guidance on tracking current schedules.',
+    description: 'Directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NDA. Official portal links and schedule tracking guidance.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'Indian Entrance Exams Directory — Official Portals & Schedule Guide',
     bodyContent: `
