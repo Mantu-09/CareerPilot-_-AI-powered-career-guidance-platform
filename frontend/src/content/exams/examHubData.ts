@@ -330,10 +330,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ctaText: 'Read Data Scientist Roadmap'
       },
           {
-                "title": "College Admission Predictor",
-                "description": "Input your estimated or actual JEE Main percentile and category to see realistic admission odds for NITs, IIITs, and state universities based on official JoSAA closing ranks.",
-                "href": "/colleges/predictor?exam=JEE-Main",
-                "ctaText": "Launch Predictor"
+                "title": "Rank & Percentile Estimator",
+                "description": "Estimate your JEE Main rank from your percentile score and understand NIT/IIT admission bands before choosing your college list.",
+                "href": "/tools/rank-predictor",
+                "ctaText": "Estimate Your Rank"
           },
           {
                 "title": "Official Exam Calendar",
@@ -601,10 +601,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ctaText: 'Read Data Scientist Roadmap'
       },
           {
-                "title": "NEET College Predictor",
-                "description": "Analyze MCC All India Quota (15%) and State Quota (85%) historical cutoffs across government medical colleges using your expected NEET score.",
-                "href": "/colleges/predictor?exam=NEET-UG",
-                "ctaText": "Predict Medical Colleges"
+                "title": "NEET Papers & Answer Keys",
+                "description": "Practice with official NEET UG question papers, subject-wise analysis, and NTA answer keys to sharpen your Biology, Physics, and Chemistry scores.",
+                "href": "/papers/neet",
+                "ctaText": "Practice NEET Papers"
           },
           {
                 "title": "Official Exam Calendar",
@@ -855,10 +855,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ctaText: 'Read Doctor Career Roadmap'
       },
           {
-                "title": "M.Tech & PSU Cutoff Predictor",
-                "description": "Assess admission chances for IIT COAP and NIT CCMT counseling based on previous year GATE score cutoffs.",
-                "href": "/colleges/predictor?exam=GATE",
-                "ctaText": "Assess Cutoffs"
+                "title": "GATE Papers & Solutions",
+                "description": "Solve GATE previous year papers by subject — CSE, ECE, ME, CE — with detailed solutions to identify high-weightage topics and scoring patterns.",
+                "href": "/papers/gate",
+                "ctaText": "Practice GATE Papers"
           },
           {
                 "title": "National Exam Calendar",
@@ -1111,10 +1111,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ctaText: 'Read Data Scientist Roadmap'
       },
           {
-                "title": "IIM Shortlist Predictor",
-                "description": "Estimate your chances across top IIMs and tier-1 B-schools based on sectional percentiles, academic records, and work experience.",
-                "href": "/colleges/predictor?exam=CAT",
-                "ctaText": "Check Admission Odds"
+                "title": "CAT Papers & Analysis",
+                "description": "Solve official CAT previous year papers with VARC, DILR, and QA section-wise analysis to benchmark your percentile target.",
+                "href": "/papers/cat",
+                "ctaText": "Practice CAT Papers"
           },
           {
                 "title": "Official Exam Calendar",
@@ -1612,10 +1612,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ctaText: 'Read Civil Services Roadmap'
       },
           {
-                "title": "IIT Admission Predictor",
-                "description": "Input your expected or actual JEE Advanced rank to see opening and closing ranks across all 23 IITs based on official JoSAA closing ranks.",
-                "href": "/colleges/predictor?exam=JEE-Advanced",
-                "ctaText": "Predict IIT Seats"
+                "title": "JEE Advanced Papers & Patterns",
+                "description": "Inspect past JEE Advanced Paper 1 and Paper 2 question formats, partial marking schemes, and section-by-section difficulty benchmarks.",
+                "href": "/papers/jee",
+                "ctaText": "Explore JEE Papers"
           },
           {
                 "title": "Official Exam Calendar",
@@ -1873,10 +1873,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   relatedPlatformTools: [
           {
-                "title": "Central University Predictor",
-                "description": "Estimate your admission chances for Delhi University (DU CSAS), BHU, JNU, and other central universities based on domain subject scores.",
-                "href": "/colleges/predictor?exam=CUET",
-                "ctaText": "Predict Central Colleges"
+                "title": "CUET Papers & Formats",
+                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Test formats.",
+                "href": "/papers/cuet",
+                "ctaText": "Practice CUET Papers"
           },
           {
                 "title": "Official Exam Calendar",
@@ -2141,10 +2141,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ctaText: 'Read Commercial Lawyer Roadmap'
       },
           {
-                "title": "NLU Admission Predictor",
-                "description": "Input your expected CLAT score or rank to evaluate admission chances across all 24 National Law Universities based on Consortium closing ranks.",
-                "href": "/colleges/predictor?exam=CLAT",
-                "ctaText": "Predict NLU Ranks"
+                "title": "CLAT Papers & Legal Reasoning",
+                "description": "Inspect previous CLAT passage-based comprehension question structures, legal reasoning scenarios, and logical reasoning sets.",
+                "href": "/papers/clat",
+                "ctaText": "Practice CLAT Papers"
           },
           {
                 "title": "Official Exam Calendar",
@@ -2398,10 +2398,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   relatedPlatformTools: [
           {
-                "title": "BITS Admission Predictor",
-                "description": "Forecast admission probabilities for BITS Pilani, K.K. Birla Goa, and Hyderabad campuses based on previous iteration cutoffs across engineering branches.",
-                "href": "/colleges/predictor?exam=BITSAT",
-                "ctaText": "Predict BITS Cutoffs"
+                "title": "JEE / Engineering Papers",
+                "description": "Inspect BITSAT CBT 130-question structures, Logical Reasoning & English formats, and 12-bonus question speed dynamics.",
+                "href": "/papers/jee",
+                "ctaText": "Practice Engineering Papers"
           },
           {
                 "title": "Official Exam Calendar",
@@ -2641,10 +2641,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   relatedPlatformTools: [
           {
-                "title": "WBJEE College Predictor",
-                "description": "Input your General Merit Rank (GMR) to see admission odds for Jadavpur University FET, Calcutta University, and top state engineering institutes.",
-                "href": "/colleges/predictor?exam=WBJEE",
-                "ctaText": "Predict State Colleges"
+                "title": "WBJEE Papers & Formats",
+                "description": "Inspect previous WBJEE Paper 1 (Mathematics) and Paper 2 (Physics & Chemistry) papers across Category 1, 2, and 3 formats.",
+                "href": "/papers/jee",
+                "ctaText": "Practice WBJEE Papers"
           },
           {
                 "title": "Official Exam Calendar",

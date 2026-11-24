@@ -337,10 +337,10 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         ctaText: 'View GATE Guide'
       },
       {
-        title: 'College Cutoff Predictor',
-        description: 'Predict your chances of admission to NITs, IITs based on JEE score.',
-        href: '/colleges/predictor?exam=JEE-Main',
-        ctaText: 'Predict Admission Odds'
+        title: 'Rank & Percentile Estimator',
+        description: 'Estimate your JEE Main rank from percentile to understand NIT/IIT admission bands.',
+        href: '/tools/rank-predictor',
+        ctaText: 'Estimate Your Rank'
       },
       {
         title: 'Placement Preparation Guide',
@@ -586,10 +586,10 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         ctaText: 'View CAT Guide'
       },
       {
-        title: 'College Cutoff Predictor',
-        description: 'Predict your chances of admission to NITs and IITs for CSE/AI programs.',
-        href: '/colleges/predictor?exam=JEE-Main',
-        ctaText: 'Predict Admission Odds'
+        title: 'Rank & Percentile Estimator',
+        description: 'Estimate your JEE Main rank from percentile to understand NIT/IIT CSE admission bands.',
+        href: '/tools/rank-predictor',
+        ctaText: 'Estimate Your Rank'
       }
     ]
   },
@@ -823,10 +823,10 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         ctaText: 'View NEET UG Guide'
       },
       {
-        title: 'College Cutoff Predictor',
-        description: 'Predict MBBS admission chances across government and private medical colleges.',
-        href: '/colleges/predictor?exam=NEET-UG',
-        ctaText: 'Predict MBBS Admission'
+        title: 'Rank & Percentile Estimator',
+        description: 'Understand NEET rank bands and medical college admission cutoff ranges.',
+        href: '/tools/rank-predictor',
+        ctaText: 'Estimate Admission Odds'
       },
       {
         title: 'Exam Calendar',

@@ -211,14 +211,14 @@ describe('Phase 5 Tranche 4: Exam Hubs Interlinking & Cross-Navigation', () => {
         screen.getByText(/Explore All 10 National & State Entrance Exam Guides/i)
       ).toBeInTheDocument();
 
-      // Targeted platform tools
-      const predictorLink = screen.getByRole('link', { name: /Launch Predictor/i });
-      expect(predictorLink).toHaveAttribute('href', '/colleges/predictor?exam=JEE-Main');
+      // Targeted platform tools — predictor links replaced with papers/rank-estimator links
+      const rankEstimatorLink = screen.getByRole('link', { name: /Estimate Your Rank/i });
+      expect(rankEstimatorLink).toHaveAttribute('href', '/tools/rank-predictor');
 
       const calendarLink = screen.getByRole('link', { name: /View Exam Calendar/i });
       expect(calendarLink).toHaveAttribute('href', '/exam-calendar?category=engineering');
 
-      const papersLink = screen.getByRole('link', { name: /Explore Papers/i });
+      const papersLink = screen.getByRole('link', { name: /Explore JEE Papers/i });
       expect(papersLink).toHaveAttribute('href', '/papers/jee');
     });
   });
