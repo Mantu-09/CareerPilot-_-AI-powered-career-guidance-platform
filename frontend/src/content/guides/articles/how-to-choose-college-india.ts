@@ -3,6 +3,7 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "How to Choose the Right College in India: A Practical Evaluation Framework",
+    metaTitle: "How to Choose a College in India",
     slug: "how-to-choose-college-india",
     category: "College Selection",
     description: "A systematic method to evaluate and choose a college in India beyond rankings — covering accreditation, placements, faculty, fees, and fit.",

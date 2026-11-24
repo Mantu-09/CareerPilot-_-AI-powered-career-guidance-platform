@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "JoSAA Cutoff Trends: Opening vs. Closing Ranks Analysis Across IITs & NITs",
+    metaTitle: "JoSAA Cutoff Trends & Analysis",
     slug: "josaa-round-wise-cutoff-trends",
     category: "College Selection",
-    description: "An empirical analysis of 5 years of JoSAA opening and closing ranks: how cutoffs shift across Rounds 1 through 6, Home State vs Other State quota impacts, and CSAB special rounds.",
+    description: "5-year empirical analysis of JoSAA opening and closing ranks: cutoff shifts across Rounds 1–6, Home State vs Other State quota impacts, and CSAB rounds.",
     status: 'published',
     datePublished: "2026-11-20",
     dateModified: "2026-11-20",

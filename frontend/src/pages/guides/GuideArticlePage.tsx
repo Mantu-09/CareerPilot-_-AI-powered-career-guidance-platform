@@ -42,8 +42,8 @@ const GuideArticlePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 pt-20 pb-12">
       <Helmet>
-        <title>{fm.title} | CareerPilot Guides</title>
-        <meta name="description" content={fm.description} />
+        <title>{(fm.metaTitle ? `${fm.metaTitle} | CareerPilot` : `${fm.title} | CareerPilot`).slice(0, 65)}</title>
+        <meta name="description" content={fm.description.slice(0, 155)} />
       </Helmet>
       
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

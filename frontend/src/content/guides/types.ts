@@ -2,6 +2,7 @@ export type GuideStatus = 'draft' | 'published';
 
 export interface GuideFrontmatter {
   title: string;
+  metaTitle?: string;
   slug: string;
   category: string;
   description: string;

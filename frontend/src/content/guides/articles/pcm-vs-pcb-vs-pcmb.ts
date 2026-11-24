@@ -3,6 +3,7 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "PCM vs PCB vs PCMB: Which Science Combination Should You Choose?",
+    metaTitle: "PCM vs PCB vs PCMB Comparison",
     slug: "pcm-vs-pcb-vs-pcmb",
     category: "Choosing a Stream and Career",
     description: "A practical comparison of PCM, PCB, and PCMB for Class 11 students in India — covering workload, career options, and entrance exams.",

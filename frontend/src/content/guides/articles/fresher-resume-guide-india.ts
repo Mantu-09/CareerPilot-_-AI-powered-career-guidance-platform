@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "How to Write a Fresher Resume in India: Format, Content, and Common Mistakes",
+    metaTitle: "Fresher Resume Guide for India",
     slug: "fresher-resume-guide-india",
     category: "Job Search & Career Launch",
-    description: "A practical guide for Indian students and freshers to write a resume that gets shortlisted — covering format, sections, action verbs, and ATS optimisation.",
+    description: "Practical guide for Indian students and freshers to write a resume that gets shortlisted — covering format, sections, action verbs, and ATS optimisation.",
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-10-11",

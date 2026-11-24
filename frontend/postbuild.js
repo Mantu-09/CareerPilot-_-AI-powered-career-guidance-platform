@@ -229,13 +229,14 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/predictor',
-    robots: 'index, follow',
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'College Admission Chance Predictor',
-    bodyContent: `
-      <p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on archived government cutoffs and allotment records.</p>`,
+    bodyContent: CF_INDEX_COLLEGES
+      ? `<p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on archived government cutoffs and allotment records.</p>`
+      : `<div data-testid="predictor-no-cutoff-data-banner"><p>Cutoff data is being verified; predictions are unavailable until verified data is loaded. Historical cutoffs and admission matrices are undergoing editorial audit. No speculative admission probabilities or predictive ranks are shown.</p></div>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -279,8 +280,8 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/counselling/dasa-ciwg',
     robots: 'index, follow',
-    title: 'DASA & CIWG Scheme 2026 | NIT & IIIT Admission for NRIs & Foreign Students',
-    description: 'Comprehensive guide for DASA and CIWG admission scheme. Eligibility, documents, fee structure in USD/INR, and JEE Main cutoffs for NRIs, PIOs, OCIs and foreign nationals.',
+    title: 'DASA & CIWG 2026 Scheme | NRI NIT Admissions',
+    description: 'Guide for DASA and CIWG admission scheme: eligibility, documents, fee structure, and JEE Main cutoffs for NRIs and foreign students.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'DASA & CIWG Admission Guide: Supernumerary Seats for NRI & International Students',
     bodyContent: `
@@ -295,8 +296,8 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/counselling/josaa',
     robots: 'index, follow',
-    title: 'JoSAA Counselling 2026 | IIT, NIT, IIIT Seat Matrix, Rules & Cutoffs',
-    description: 'Joint Seat Allocation Authority (JoSAA) 2026 official guidance: business rules, opening and closing ranks across all rounds, document checklists, and seat acceptance guidelines.',
+    title: 'JoSAA Counselling 2026 | Seat Matrix & Cutoffs',
+    description: 'JoSAA 2026 official guidance: business rules, opening and closing ranks across all rounds, document checklists, and seat rules.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'JoSAA Counselling Authority Guide & Business Rules',
     bodyContent: `
@@ -311,8 +312,8 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/counselling/neet',
     robots: 'index, follow',
-    title: 'MCC NEET UG Counselling 2026 | AIQ & State Quota Medical Admissions',
-    description: 'Medical Counselling Committee (MCC) NEET UG 2026 complete admission overview: 15% All India Quota, 85% state quota rules, AIIMS/JIPMER seat matrix, and fee structures.',
+    title: 'MCC NEET UG Counselling 2026 | AIQ Admissions',
+    description: 'MCC NEET UG 2026 complete overview: 15% All India Quota, 85% state quota rules, AIIMS seat matrix, and fee structures.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'MCC NEET UG Counselling: MBBS & BDS Admission Architecture',
     bodyContent: `
@@ -344,7 +345,7 @@ const PUBLIC_ROUTES = [
     path: '/colleges/state/karnataka',
     robots: 'index, follow',
     title: 'Top Colleges in Karnataka 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore top colleges and universities in Karnataka. Compare official NIRF rankings, KCET/COMEDK cutoffs, median salaries, and fee structures in Bangalore and beyond.',
+    description: 'Explore top colleges in Karnataka: official NIRF rankings, KCET/COMEDK cutoffs, median salaries, and fee structures.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Colleges and Universities in Karnataka',
     bodyContent: `
@@ -655,7 +656,7 @@ bodyContent: `
   },
   {
     path: '/exams/jee-main',
-    title: 'JEE Main Guide: Pattern, Eligibility, Syllabus & Preparation | CareerPilot',
+    title: 'JEE Main Guide: Pattern, Eligibility & Strategy | CareerPilot',
     description: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'JEE Main: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
@@ -793,7 +794,7 @@ bodyContent: `
   },
   {
     path: '/exams/neet-ug',
-    title: 'NEET UG Guide: Pattern, 720 Marks, Eligibility & Preparation | CareerPilot',
+    title: 'NEET UG Guide: Pattern, Syllabus & Cutoffs | CareerPilot',
     description: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'NEET UG: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
@@ -931,7 +932,7 @@ bodyContent: `
   },
   {
     path: '/exams/gate',
-    title: 'GATE Guide: Pattern, Syllabus, PSU Cutoffs & Preparation | CareerPilot',
+    title: 'GATE Exam Guide: Pattern, PSUs & Strategy | CareerPilot',
     description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
@@ -1071,7 +1072,7 @@ bodyContent: `
   },
   {
     path: '/exams/cat',
-    title: 'CAT Guide: Pattern, Syllabus, IIM Composite Score & Strategy | CareerPilot',
+    title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
     description: 'Complete CAT guide: 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility, and preparation roadmap.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
@@ -1210,7 +1211,7 @@ bodyContent: `
   },
   {
     path: '/exams/upsc-cse',
-    title: 'UPSC CSE Guide: Pattern, 3 Stages, Syllabus & Preparation | CareerPilot',
+    title: 'UPSC CSE Guide: 3 Stages, Syllabus & Plan | CareerPilot',
     description: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'UPSC CSE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
@@ -1346,7 +1347,7 @@ bodyContent: `
   },
   {
     path: '/exams/jee-advanced',
-    title: 'JEE Advanced Guide: Pattern, Syllabus, IIT Eligibility & Strategy | CareerPilot',
+    title: 'JEE Advanced Guide: Pattern & IIT Admissions | CareerPilot',
     description: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'JEE Advanced: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
@@ -1483,7 +1484,7 @@ bodyContent: `
   },
   {
     "path": "/exams/cuet-ug",
-    "title": "CUET-UG Guide: Pattern, Domain Subjects & Central University Cutoffs | CareerPilot",
+    "title": "CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot",
     "description": "Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.",
     "ogImage": `${BASE_URL}/og-image-papers.png`,
     "h1": "CUET-UG: Complete Exam Pattern, Domain Subjects, Eligibility & Strategy",
@@ -1598,7 +1599,7 @@ bodyContent: `
   },
   {
     "path": "/exams/clat",
-    "title": "CLAT Guide: Pattern, Legal Reasoning, NLU Cutoffs & Strategy | CareerPilot",
+    "title": "CLAT Exam Guide: Pattern & NLU Cutoffs | CareerPilot",
     "description": "Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.",
     "ogImage": `${BASE_URL}/og-image-papers.png`,
     "h1": "CLAT: Complete Exam Pattern, Legal Reasoning, Eligibility & Strategy",
@@ -1713,7 +1714,7 @@ bodyContent: `
   },
   {
     "path": "/exams/bitsat",
-    "title": "BITSAT Guide: Pattern, 12 Bonus Questions, BITS Cutoffs & Strategy | CareerPilot",
+    "title": "BITSAT Guide: Exam Pattern & Cutoffs | CareerPilot",
     "description": "Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.",
     "ogImage": `${BASE_URL}/og-image-papers.png`,
     "h1": "BITSAT: Complete Exam Pattern, 12 Bonus Questions, Eligibility & Strategy",
@@ -1828,7 +1829,7 @@ bodyContent: `
   },
   {
     "path": "/exams/wbjee",
-    "title": "WBJEE Guide: Pattern, Category 1 2 3 Marking, Jadavpur Cutoffs | CareerPilot",
+    "title": "WBJEE Guide: Pattern & Jadavpur Cutoffs | CareerPilot",
     "description": "Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.",
     "ogImage": `${BASE_URL}/og-image-papers.png`,
     "h1": "WBJEE: Complete Exam Pattern, Category 1 2 3 Marking, Eligibility & Strategy",
@@ -2442,7 +2443,7 @@ bodyContent: `
   {
     path: '/cookie-policy',
     title: 'Cookie Policy - CareerPilot',
-    description: "Read CareerPilot's Cookie Policy. Understand what cookies and local storage we use, why, and how to manage your preferences including Google Analytics and AdSense.",
+    description: "CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.",
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Cookie Policy',
     bodyContent: `
@@ -2637,7 +2638,7 @@ bodyContent: `
     noindex: false,
     robots: 'index, follow',
     title: 'Press Kit & Brand Assets | CareerPilot',
-    description: "Official media kit, brand guidelines, downloadable high-resolution logos, and founder boilerplate for CareerPilot — India's student-first career guidance platform.",
+    description: "Official media kit, brand guidelines, downloadable logos, and founder boilerplate for CareerPilot — India's student-first career guidance platform.",
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'CareerPilot Press Kit & Official Brand Assets',
     bodyContent: `
@@ -2802,8 +2803,8 @@ if (fs.existsSync(guidesArticlesDir)) {
 const CAREER_HUBS_ROUTES = [
   {
     path: '/careers/software-engineer',
-    title: 'Software Engineer Career Roadmap India: Education, Exams, Salary | CareerPilot',
-    description: "Complete software engineering career roadmap for Indian students: JEE, B.Tech programs, salary benchmarks (NASSCOM 2024), progression from fresher to tech lead.",
+    title: 'Software Engineer Career Roadmap in India | CareerPilot',
+    description: "Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Software Engineer: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -2916,7 +2917,7 @@ const CAREER_HUBS_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Software Engineer: Complete Career Roadmap for Indian Students",
-        "description": "Complete software engineering career roadmap for Indian students: JEE, B.Tech programs, salary benchmarks (NASSCOM 2024), progression from fresher to tech lead.",
+        "description": "Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.",
         "url": `${BASE_URL}/careers/software-engineer`,
         "datePublished": "2026-11-24",
         "dateModified": "2026-11-24",
@@ -2973,8 +2974,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/data-scientist',
-    title: 'Data Scientist Career Roadmap India: Education, Exams, Salary | CareerPilot',
-    description: "Complete data science career roadmap for Indian students: education pathways, GATE/JEE routes, salary benchmarks, ML skills, and progression from analyst to AI engineer.",
+    title: 'Data Scientist Career Roadmap in India | CareerPilot',
+    description: "Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Data Scientist: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3087,7 +3088,7 @@ const CAREER_HUBS_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Data Scientist: Complete Career Roadmap for Indian Students",
-        "description": "Complete data science career roadmap for Indian students: education pathways, GATE/JEE routes, salary benchmarks, ML skills, and progression from analyst to AI engineer.",
+        "description": "Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.",
         "url": `${BASE_URL}/careers/data-scientist`,
         "datePublished": "2026-11-24",
         "dateModified": "2026-11-24",
@@ -3144,8 +3145,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/doctor',
-    title: 'Doctor (MBBS) Career Roadmap India: Education, Exams, Salary | CareerPilot',
-    description: "Complete MBBS doctor career roadmap for Indian students: NEET UG eligibility, top medical colleges, residency, specialization (MD/MS), and salary benchmarks (IMA data).",
+    title: 'Doctor (MBBS) Career Roadmap in India | CareerPilot',
+    description: "MBBS doctor career roadmap for Indian students: NEET UG eligibility, medical colleges, residency, specialization, and salary benchmarks.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Doctor (MBBS): Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3256,7 +3257,7 @@ const CAREER_HUBS_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Doctor (MBBS): Complete Career Roadmap for Indian Students",
-        "description": "Complete MBBS doctor career roadmap for Indian students: NEET UG eligibility, top medical colleges, residency, specialization (MD/MS), and salary benchmarks (IMA data).",
+        "description": "MBBS doctor career roadmap for Indian students: NEET UG eligibility, medical colleges, residency, specialization, and salary benchmarks.",
         "url": `${BASE_URL}/careers/doctor`,
         "datePublished": "2026-11-24",
         "dateModified": "2026-11-24",
@@ -3313,8 +3314,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/civil-services',
-    title: 'Civil Services (IAS/IPS/IFS) Career Roadmap India: Education, Exams, Salary | CareerPilot',
-    description: "Complete UPSC Civil Services career roadmap for Indian students: eligibility, 3-stage exam structure, IAS/IPS/IFS pathways, salary (7th Pay Commission), and preparation strategy.",
+    title: 'Civil Services (IAS/IPS) Roadmap in India | CareerPilot',
+    description: "UPSC Civil Services roadmap for Indian students: eligibility, 3-stage exam structure, IAS/IPS pathways, and 7th Pay Commission salary.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Civil Services (IAS/IPS/IFS): Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3422,7 +3423,7 @@ const CAREER_HUBS_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Civil Services (IAS/IPS/IFS): Complete Career Roadmap for Indian Students",
-        "description": "Complete UPSC Civil Services career roadmap for Indian students: eligibility, 3-stage exam structure, IAS/IPS/IFS pathways, salary (7th Pay Commission), and preparation strategy.",
+        "description": "UPSC Civil Services roadmap for Indian students: eligibility, 3-stage exam structure, IAS/IPS pathways, and 7th Pay Commission salary.",
         "url": `${BASE_URL}/careers/civil-services`,
         "datePublished": "2026-11-24",
         "dateModified": "2026-11-24",
@@ -3479,8 +3480,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/chartered-accountant',
-    title: 'Chartered Accountant (CA) Career Roadmap India: Education, Exams, Salary | CareerPilot',
-    description: "Complete Chartered Accountant career roadmap for Indian students: ICAI CA Foundation to Final, articleship, salary benchmarks, Big 4 hiring, and Big Finance roles.",
+    title: 'Chartered Accountant (CA) Roadmap in India | CareerPilot',
+    description: "Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Chartered Accountant (CA): Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3592,7 +3593,7 @@ const CAREER_HUBS_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Chartered Accountant (CA): Complete Career Roadmap for Indian Students",
-        "description": "Complete Chartered Accountant career roadmap for Indian students: ICAI CA Foundation to Final, articleship, salary benchmarks, Big 4 hiring, and Big Finance roles.",
+        "description": "Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.",
         "url": `${BASE_URL}/careers/chartered-accountant`,
         "datePublished": "2026-11-24",
         "dateModified": "2026-11-24",
@@ -3649,8 +3650,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/commercial-lawyer',
-    title: 'Commercial Lawyer Career Roadmap India: Education, Exams, Salary | CareerPilot',
-    description: "Complete commercial lawyer career roadmap for Indian students: CLAT, 5-year integrated law programs, NLU rankings, Bar Council enrolment, salary, and Big Law career progression.",
+    title: 'Commercial Lawyer Career Roadmap in India | CareerPilot',
+    description: "Commercial lawyer career roadmap for Indian students: CLAT, 5-year law programs, NLU rankings, Bar enrolment, and law firm careers.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Commercial Lawyer: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3761,7 +3762,7 @@ const CAREER_HUBS_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Commercial Lawyer: Complete Career Roadmap for Indian Students",
-        "description": "Complete commercial lawyer career roadmap for Indian students: CLAT, 5-year integrated law programs, NLU rankings, Bar Council enrolment, salary, and Big Law career progression.",
+        "description": "Commercial lawyer career roadmap for Indian students: CLAT, 5-year law programs, NLU rankings, Bar enrolment, and law firm careers.",
         "url": `${BASE_URL}/careers/commercial-lawyer`,
         "datePublished": "2026-11-24",
         "dateModified": "2026-11-24",
@@ -4486,10 +4487,24 @@ async function prerenderAll() {
         : '<p>' + (directory ? 'Course, fee and round-specific cutoff records are awaiting verification.'
           : 'This profile is awaiting a match to an active directory record.') + '</p>')
       + '<p><a href="/colleges/data-and-methods">How CareerPilot checks college data</a> · <a href="/colleges/verify">Verify an institution</a></p>';
+    let collegeTitle = `${name} · ${reference} | CareerPilot`;
+    if (collegeTitle.length > 65) {
+      collegeTitle = `${name} | CareerPilot`;
+      if (collegeTitle.length > 65) {
+        const maxLen = 65 - '… | CareerPilot'.length;
+        collegeTitle = `${name.slice(0, maxLen).trim()}… | CareerPilot`;
+      }
+    }
+    let collegeDesc = directory
+      ? `${name} in ${location}. Reference ${reference}. Institutional facts and data sources.`
+      : `Check college directory record ${slug} and search by registered name.`;
+    if (collegeDesc.length > 155) {
+      const maxDesc = 155 - '…'.length;
+      collegeDesc = collegeDesc.slice(0, maxDesc).trim() + '…';
+    }
     const route = {
-      path: routePath, title: escape(name + ' · ' + reference + ' | CareerPilot'),
-      description: escape(directory ? name + ' in ' + location + '. Directory reference ' + reference + '. View institutional facts and data sources.'
-        : 'Check the availability of college directory record ' + slug + ' and search for the institution by its registered name.'),
+      path: routePath, title: escape(collegeTitle),
+      description: escape(collegeDesc),
       h1: escape(name), renderPublicBody: true, bodyContent: body,
       robots: profile ? 'index, follow' : 'noindex, follow',
       schema: directory ? { '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name,
@@ -4684,6 +4699,7 @@ function extractArticleTs(filepath) {
 
   return {
     title:         getStr('title'),
+    metaTitle:     getStr('metaTitle'),
     slug:          getStr('slug'),
     category:      getStr('category'),
     description:   getStr('description'),
@@ -4812,10 +4828,19 @@ function prerenderGuides(baseHtml, ssrPagesMap) {
         const ssrArtBody = ssrPagesMap.get(artPath) || markdownToHtml(data.content);
         const artDir = path.join(buildDir, 'guides', data.slug);
         fs.mkdirSync(artDir, { recursive: true });
+        let artTitle = data.metaTitle ? `${data.metaTitle} | CareerPilot` : `${data.title} | CareerPilot`;
+        if (artTitle.length > 65) {
+          const maxBase = 65 - ' | CareerPilot'.length;
+          artTitle = `${(data.metaTitle || data.title).slice(0, maxBase - 1).trim()}… | CareerPilot`;
+        }
+        let artDesc = data.description || '';
+        if (artDesc.length > 155) {
+          artDesc = artDesc.slice(0, 154).trim() + '…';
+        }
         const artHtml = buildGuideHtml(baseHtml, {
           routePath: artPath,
-          title: `${data.title} | CareerPilot`,
-          description: data.description,
+          title: artTitle,
+          description: artDesc,
           datePublished: data.datePublished,
           dateModified: data.dateModified,
           author: data.author,
@@ -5004,10 +5029,19 @@ function runMarkdownFallback(baseHtml) {
   <a href="/guides" style="color:#6366f1;font-size:14px">← Back to all guides</a>
 </nav>`;
 
+    let artTitle = art.metaTitle ? `${art.metaTitle} | CareerPilot` : `${art.title} | CareerPilot`;
+    if (artTitle.length > 65) {
+      const maxBase = 65 - ' | CareerPilot'.length;
+      artTitle = `${(art.metaTitle || art.title).slice(0, maxBase - 1).trim()}… | CareerPilot`;
+    }
+    let artDesc = art.description || '';
+    if (artDesc.length > 155) {
+      artDesc = artDesc.slice(0, 154).trim() + '…';
+    }
     const artHtml = buildGuideHtml(baseHtml, {
       routePath: `/guides/${art.slug}`,
-      title: `${art.title} | CareerPilot`,
-      description: art.description,
+      title: artTitle,
+      description: artDesc,
       datePublished: art.datePublished,
       dateModified: art.dateModified,
       author: art.author,

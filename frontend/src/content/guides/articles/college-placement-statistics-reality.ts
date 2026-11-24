@@ -3,6 +3,7 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "How to Read College Placement Statistics: Separating Reality from Marketing",
+    metaTitle: "How to Read College Placement Stats",
     slug: "college-placement-statistics-reality",
     category: "College Selection",
     description: "A guide for Indian students to critically evaluate college placement brochures, identify misleading claims, and get to the real placement story.",

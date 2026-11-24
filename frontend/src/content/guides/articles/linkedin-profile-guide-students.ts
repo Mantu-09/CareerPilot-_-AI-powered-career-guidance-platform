@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "How to Build a Strong LinkedIn Profile as an Indian Student",
+    metaTitle: "Student LinkedIn Profile Guide",
     slug: "linkedin-profile-guide-students",
     category: "Job Search & Career Launch",
-    description: "A step-by-step guide for Indian students to set up and optimise a LinkedIn profile that attracts recruiters, internship opportunities, and professional connections.",
+    description: "Step-by-step guide for Indian students to set up and optimise a LinkedIn profile that attracts recruiters, internships, and professional networks.",
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-10-11",

@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "How to Get Your First Internship in India: A Practical Guide",
+    metaTitle: "How to Get Your First Internship",
     slug: "getting-first-internship",
     category: "Job Search & Career Launch",
-    description: "A step-by-step guide for Indian students with no prior experience to land their first internship — covering where to look, how to apply, and what to do when you hear nothing back.",
+    description: "Step-by-step guide for Indian students with no prior experience to land their first internship — where to look, how to apply, and follow-up tips.",
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-10-11",

@@ -244,23 +244,24 @@ for (const r of checkRoutes) {
     } catch {}
   }
 
-  // Unique title
+  // Unique title & length limit <= 65
   const isUniqueTitle = !titlesSeen.has(title);
   titlesSeen.add(title);
-  const isDescValid = desc.length > 0 && desc.length <= 160; // <=155-160
+  const isTitleLengthValid = title.length > 0 && title.length <= 65;
+  const isDescValid = desc.length > 0 && desc.length <= 155;
   const isCanonicalValid = canonical.length > 0 && canonical.startsWith('https://careerpilot.software');
   const isSingleH1 = h1s.length === 1;
 
   console.log(`Route: ${r}`);
-  console.log(`  Title (${title.length} chars, unique: ${isUniqueTitle}): "${title}"`);
-  console.log(`  Description (${desc.length} chars, valid: ${isDescValid}): "${desc.slice(0, 80)}..."`);
+  console.log(`  Title (${title.length} chars, valid <=65: ${isTitleLengthValid}, unique: ${isUniqueTitle}): "${title}"`);
+  console.log(`  Description (${desc.length} chars, valid <=155: ${isDescValid}): "${desc.slice(0, 80)}..."`);
   console.log(`  Canonical: ${canonical} (valid: ${isCanonicalValid})`);
   console.log(`  H1 count: ${h1s.length} ("${h1s[0]?.textContent.trim().replace(/\s+/g, ' ')}")`);
   console.log(`  JSON-LD Types: [${schemas.join(', ')}]`);
   console.log(`  Ineligible schemas (Event/JobPosting/aggregateRating): ${hasIneligibleSchema ? 'FOUND (FAIL)' : 'NONE (PASS)'}`);
   console.log('');
 
-  if (!isUniqueTitle || !isCanonicalValid || !isSingleH1 || hasIneligibleSchema) {
+  if (!isUniqueTitle || !isTitleLengthValid || !isDescValid || !isCanonicalValid || !isSingleH1 || hasIneligibleSchema) {
     rawHtmlPass = false;
   }
   dom.window.close();

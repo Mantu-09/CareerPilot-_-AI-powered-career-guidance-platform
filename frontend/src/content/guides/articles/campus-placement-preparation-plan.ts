@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "6-Month Campus Placement Preparation Plan for Engineering and MBA Students",
+    metaTitle: "Campus Placement Preparation Plan",
     slug: "campus-placement-preparation-plan",
     category: "Job Search & Career Launch",
-    description: "A month-by-month campus placement preparation roadmap for Indian students — covering aptitude, technical skills, DSA, group discussions, and interview preparation.",
+    description: "Month-by-month campus placement preparation roadmap for Indian students — covering aptitude, technical skills, DSA, GDs, and interview preparation.",
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-10-11",

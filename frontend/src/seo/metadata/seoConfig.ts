@@ -114,6 +114,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/colleges/predictor': {
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
+    robots: process.env.CF_INDEX_COLLEGES === 'true' ? 'index, follow' : 'noindex, follow',
     keywords: [
       'college predictor 2026',
       'jee main college predictor',
@@ -498,7 +499,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   '/assessment/results': {
     title: 'Your Assessment Results | CareerPilot Career DNA',
-    description: 'View your RIASEC radar chart, top career clusters, stream recommendation, aptitude scores, and learning style from your CareerPilot psychometric assessment.',
+    description: 'View your RIASEC radar chart, top career clusters, stream recommendation, aptitude scores, and learning style from your assessment.',
     keywords: [
       'career assessment results',
       'RIASEC radar chart',
@@ -720,7 +721,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // JOBS & INTERNSHIPS
   '/jobs': {
     title: 'Jobs & Internships for Freshers India 2026 | Apply Now',
-    description: 'Find jobs for freshers, internships, part-time jobs, and government jobs in India. 1000+ entry-level opportunities across tech, finance, marketing and 50+ sectors. Apply free on CareerPilot.',
+    description: 'Find entry-level fresher jobs, internships, and government roles in India. Explore opportunities across tech, finance, and marketing.',
     keywords: [
       'jobs for freshers india',
       'internships for students india',
@@ -806,7 +807,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // JEE MAIN EXAM HUB
   '/exams/jee-main': {
-    title: 'JEE Main Guide: Pattern, Eligibility, Syllabus & Preparation | CareerPilot',
+    title: 'JEE Main Guide: Pattern, Eligibility & Strategy | CareerPilot',
     description: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
     keywords: [
       'jee main exam pattern and syllabus',
@@ -851,7 +852,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // NEET UG EXAM HUB
   '/exams/neet-ug': {
-    title: 'NEET UG Guide: Pattern, 720 Marks, Eligibility & Preparation | CareerPilot',
+    title: 'NEET UG Guide: Pattern, Syllabus & Cutoffs | CareerPilot',
     description: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
     keywords: [
       'neet ug exam pattern and syllabus',
@@ -896,7 +897,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // GATE EXAM HUB
   '/exams/gate': {
-    title: 'GATE Guide: Pattern, Syllabus, PSU Cutoffs & Preparation | CareerPilot',
+    title: 'GATE Exam Guide: Pattern, PSUs & Strategy | CareerPilot',
     description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
     keywords: [
       'gate exam pattern and syllabus',
@@ -941,7 +942,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // CAT EXAM HUB
   '/exams/cat': {
-    title: 'CAT Guide: Pattern, Syllabus, IIM Composite Score & Strategy | CareerPilot',
+    title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
     description: 'Complete CAT guide: 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility, and preparation roadmap.',
     keywords: [
       'cat exam pattern and syllabus',
@@ -986,7 +987,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // UPSC CSE EXAM HUB
   '/exams/upsc-cse': {
-    title: 'UPSC CSE Guide: Pattern, 3 Stages, Syllabus & Preparation | CareerPilot',
+    title: 'UPSC CSE Guide: 3 Stages, Syllabus & Plan | CareerPilot',
     description: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
     keywords: [
       'upsc cse exam pattern and syllabus',
@@ -1031,7 +1032,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // JEE ADVANCED EXAM HUB
   '/exams/jee-advanced': {
-    title: 'JEE Advanced Guide: Pattern, Syllabus, IIT Eligibility & Strategy | CareerPilot',
+    title: 'JEE Advanced Guide: Pattern & IIT Admissions | CareerPilot',
     description: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
     keywords: [
       'jee advanced exam pattern and syllabus',
@@ -1075,7 +1076,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
 
   '/exams/cuet-ug': {
-    title: 'CUET-UG Guide: Pattern, Domain Subjects & Central University Cutoffs | CareerPilot',
+    title: 'CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot',
     description: 'Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.',
     keywords: [
       'cuet ug exam pattern',
@@ -1119,7 +1120,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
 
   '/exams/clat': {
-    title: 'CLAT Guide: Pattern, Legal Reasoning, NLU Cutoffs & Strategy | CareerPilot',
+    title: 'CLAT Exam Guide: Pattern & NLU Cutoffs | CareerPilot',
     description: 'Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.',
     keywords: [
       'clat exam pattern',
@@ -1163,7 +1164,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
 
   '/exams/bitsat': {
-    title: 'BITSAT Guide: Pattern, 12 Bonus Questions, BITS Cutoffs & Strategy | CareerPilot',
+    title: 'BITSAT Guide: Exam Pattern & Cutoffs | CareerPilot',
     description: 'Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.',
     keywords: [
       'bitsat exam pattern',
@@ -1207,7 +1208,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
 
   '/exams/wbjee': {
-    title: 'WBJEE Guide: Pattern, Category 1 2 3 Marking, Jadavpur Cutoffs | CareerPilot',
+    title: 'WBJEE Guide: Pattern & Jadavpur Cutoffs | CareerPilot',
     description: 'Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.',
     keywords: [
       'wbjee exam pattern',
@@ -1441,7 +1442,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // PRESS & BRAND KIT PAGE
   '/press': {
     title: 'Press Kit & Brand Assets | CareerPilot',
-    description: 'Official media kit, brand guidelines, downloadable high-resolution logos, and founder boilerplate for CareerPilot — India\'s student-first career guidance platform.',
+    description: 'Official media kit, brand guidelines, downloadable logos, and founder boilerplate for CareerPilot — India\'s student-first career guidance platform.',
     keywords: ['careerpilot press kit', 'brand assets', 'media kit', 'careerpilot logo download'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
@@ -1468,7 +1469,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ])
   },
   '/tools/rank-predictor': {
-    title: 'Percentile to Rank Estimator | Entrance Exam Tool - CareerPilot',
+    title: 'Percentile to Rank Estimator | CareerPilot',
     description: 'Estimate your entrance exam rank from percentile scores across JEE Main, NEET, and other competitive examinations.',
     keywords: ['rank predictor', 'percentile to rank', 'jee rank predictor', 'neet rank estimate'],
     ogImage: DEFAULT_OG_IMAGE,
@@ -1491,7 +1492,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ]
   },
   '/tools/stream-selector': {
-    title: 'Class 10 Stream Selector | Science, Commerce, Arts Quiz - CareerPilot',
+    title: 'Class 10 Stream Selector Quiz | CareerPilot',
     description: 'Discover the right stream after Class 10 based on your interests and subject aptitudes across Science, Commerce, and Arts.',
     keywords: ['stream selector', 'which stream after 10th', 'pcm vs pcb vs commerce', 'class 10 decision'],
     ogImage: DEFAULT_OG_IMAGE,
@@ -1562,7 +1563,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ]
   },
   '/papers/gate-cs-2025': {
-    title: 'GATE 2025 Computer Science Papers & Official Answer Keys | CareerPilot',
+    title: 'GATE 2025 CS Question Papers & Answer Keys | CareerPilot',
     description: 'Official GATE 2025 Computer Science and Information Technology (CS) master question papers and final answer keys from IIT Roorkee.',
     keywords: ['gate 2025 cs question paper', 'gate 2025 answer key', 'iit roorkee gate papers', 'gate computer science paper'],
     ogImage: `${BASE_URL}/og-image-papers.png`,
@@ -1658,7 +1659,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/careers': '/career-roadmaps',
     '/home-tuition': '/home-tutors',
     '/coaching-institutes': '/coaching',
-    '/roadmap': '/changelog'
+    '/roadmap': '/career-roadmaps'
   };
 
   // Use the primary/canonical route for both metadata lookup AND canonical URL
@@ -1752,7 +1753,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     const hub = getExamHubBySlug(slug);
     if (hub) {
       return {
-        title: `${hub.name} Guide: Pattern, Eligibility, Syllabus & Preparation | CareerPilot`,
+        title: `${hub.name} Guide: Pattern & Strategy | CareerPilot`,
         description: hub.metaDescription,
         keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`],
         ogImage: `${BASE_URL}/og-image-papers.png`,
@@ -2114,7 +2115,7 @@ export function getCareerHubMetadata(slug: string): SEOMetadata {
   }
   const canonicalUrl = `${BASE_URL}/careers/${career.slug}`;
   return {
-    title: `${career.name} Career Roadmap India: Education, Exams, Salary | CareerPilot`,
+    title: `${career.name} Career Roadmap in India | CareerPilot`,
     description: career.metaDescription,
     keywords: [
       career.primaryTargetKeyword,

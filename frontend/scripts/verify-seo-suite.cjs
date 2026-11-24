@@ -66,8 +66,8 @@ for (const r of sampleRoutes) {
   const words = (bodyClone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
 
   console.log(`Route: ${r}`);
-  console.log(`  Title (${title.length} chars): "${title}"`);
-  console.log(`  Description (${desc.length} chars): "${desc}"`);
+  console.log(`  Title (${title.length} chars, valid <=65: ${title.length <= 65}): "${title}"`);
+  console.log(`  Description (${desc.length} chars, valid <=155: ${desc.length <= 155}): "${desc}"`);
   console.log(`  Canonical: ${canonical}`);
   console.log(`  Robots: ${robots}`);
   console.log(`  H1 Count: ${h1s.length} -> "${h1s[0] || 'NONE'}"`);
@@ -75,8 +75,21 @@ for (const r of sampleRoutes) {
   console.log(`  JSON-LD Schemas: [${schemas.join(', ')}]`);
   console.log('');
   dom.window.close();
+
+  if (desc.length > 155) {
+    console.error(`❌ Description for ${r} exceeds 155 characters (${desc.length} chars)!`);
+    process.exit(1);
+  }
+  if (title.length > 65) {
+    console.error(`❌ Title for ${r} exceeds 65 characters (${title.length} chars)!`);
+    process.exit(1);
+  }
+  if (h1s.length !== 1) {
+    console.error(`❌ H1 count for ${r} is ${h1s.length} (expected exactly 1: [${h1s.join(' | ')}])!`);
+    process.exit(1);
+  }
 }
-console.log('✅ Check 2 Passed: All 10 sampled routes have unique titles, descriptions, canonical=self, exactly 1 H1, valid JSON-LD\n');
+console.log('✅ Check 2 Passed: All 10 sampled routes have titles <=65, descriptions <=155, canonical=self, exactly 1 H1, valid JSON-LD\n');
 
 // ─── CHECK 3: 4 USER-AGENT PARITY & ZERO CLOAKING ───────────────
 console.log('--- CHECK 3: USER-AGENT PARITY (STATIC CORPUS) ---');

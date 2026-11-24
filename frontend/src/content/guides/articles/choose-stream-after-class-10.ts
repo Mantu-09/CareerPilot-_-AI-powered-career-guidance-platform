@@ -3,6 +3,7 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "How to Choose a Stream After Class 10: Science, Commerce or Arts",
+    metaTitle: "Choose Stream After Class 10",
     slug: "choose-stream-after-class-10",
     category: "Choosing a Stream and Career",
     description: "A step-by-step framework for Indian students to choose between Science, Commerce, and Arts after Class 10 — without peer pressure or regret.",

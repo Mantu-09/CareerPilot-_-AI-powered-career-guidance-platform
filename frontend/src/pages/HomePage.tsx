@@ -235,7 +235,7 @@ const HomePage: React.FC = () => {
 
               {/* Headline — shorter, punchier */}
               <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-slate-900 dark:text-white leading-[1.08] tracking-tight mb-5">
-                Find Your Path.<br />
+                Find Your Path. <br />
                 <span className="gradient-text">Land Your Dream Career.</span>
               </h1>
 

@@ -79,7 +79,7 @@ const AboutPage: React.FC = () => {
               Our Story
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Empowering Students to
+              Empowering Students to{' '}
               <span className="block mt-2 bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
                 Find Their Path
               </span>

@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "NEET UG Counselling Dynamics: AIQ 15% vs. State Quota 85% Cutoff Realities",
+    metaTitle: "NEET UG Counselling AIQ vs State",
     slug: "neet-ug-counselling-state-vs-all-india-quota",
     category: "College Selection",
-    description: "A comprehensive breakdown of NEET UG medical admissions: MCC 15% All India Quota vs. 85% State Quota cutoffs, bond conditions, and stray vacancy rules for MBBS aspirants.",
+    description: "Comprehensive guide to NEET UG medical admissions: MCC 15% AIQ vs 85% State Quota cutoffs, bond conditions, and stray vacancy rules for MBBS aspirants.",
     status: 'published',
     datePublished: "2026-11-22",
     dateModified: "2026-11-22",

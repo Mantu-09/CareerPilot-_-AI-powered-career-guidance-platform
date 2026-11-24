@@ -3,9 +3,10 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "Understanding NIRF Rankings: What They Mean and How to Use Them",
+    metaTitle: "Understanding NIRF College Rankings",
     slug: "understanding-nirf-rankings",
     category: "College Selection",
-    description: "A clear explanation of India's NIRF college ranking system — what metrics it uses, what it doesn't measure, and how students should use it in college selection.",
+    description: "Clear guide to India's NIRF college rankings — what metrics are evaluated, what is not measured, and how students should evaluate shortlist colleges.",
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-10-11",

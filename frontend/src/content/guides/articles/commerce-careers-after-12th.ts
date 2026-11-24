@@ -3,6 +3,7 @@ import { GuideArticle } from '../types';
 export const article: GuideArticle = {
   frontmatter: {
     title: "Career Options in Commerce After Class 12: A Complete Guide",
+    metaTitle: "Commerce Career Options After 12th",
     slug: "commerce-careers-after-12th",
     category: "Choosing a Stream and Career",
     description: "A comprehensive look at career paths available to Commerce students after Class 12 in India — from CA and CS to finance, analytics, and entrepreneurship.",
