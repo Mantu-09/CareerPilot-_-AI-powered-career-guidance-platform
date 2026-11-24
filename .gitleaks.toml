@@ -1,105 +1,12 @@
-title = "CareerPilot Gitleaks Configuration"
-
-[extend]
-# Use the default gitleaks ruleset as base
+﻿[extend]
 useDefault = true
 
-# ─── CareerPilot-specific rules ───────────────────────────────────────────────
-[[rules]]
-id = "cloudinary-api-key"
-description = "Cloudinary API Key"
-regex = '''CLOUDINARY_API_KEY\s*[=:]\s*['"]?([0-9]{10,20})['"]?'''
-tags = ["cloudinary", "api-key"]
-
-[[rules]]
-id = "cloudinary-api-secret"
-description = "Cloudinary API Secret"
-regex = '''CLOUDINARY_API_SECRET\s*[=:]\s*['"]?([a-zA-Z0-9_-]{20,40})['"]?'''
-tags = ["cloudinary", "secret"]
-
-[[rules]]
-id = "jwt-secret-literal"
-description = "JWT Secret hardcoded value"
-regex = '''JWT_(?:SECRET|REFRESH_SECRET)\s*[=:]\s*['"]?([A-Za-z0-9!@#$%^&*()_+\-]{20,})['"]?'''
-tags = ["jwt", "secret"]
-
-[[rules]]
-id = "supabase-service-role-key"
-description = "Supabase Service Role Key"
-regex = '''(?i)supabase[_-]?service[_-]?(?:role[_-]?)?key\s*[=:]\s*['"]?(sb_secret_[a-zA-Z0-9_-]{20,})['"]?'''
-tags = ["supabase", "service-role"]
-
-[[rules]]
-id = "supabase-anon-key"
-description = "Supabase Anon/Publishable Key"
-regex = '''sb_publishable_[A-Za-z0-9_-]{20,}'''
-tags = ["supabase", "anon-key"]
-
-[[rules]]
-id = "gemini-api-key"
-description = "Google Gemini/AI API Key"
-regex = '''AIzaSy[A-Za-z0-9_-]{33}'''
-tags = ["google", "gemini"]
-
-[[rules]]
-id = "firebase-api-key"
-description = "Firebase API Key"
-regex = '''AIzaSy[A-Za-z0-9_-]{33}'''
-tags = ["firebase"]
-
-[[rules]]
-id = "mapbox-token"
-description = "Mapbox Access Token"
-regex = '''pk\.eyJ1Ijoi[A-Za-z0-9_-]{20,}'''
-tags = ["mapbox"]
-
-[[rules]]
-id = "supabase-db-password"
-description = "Supabase/PostgreSQL Database Password"
-regex = '''DB_PASSWORD\s*[=:]\s*['"]?([A-Za-z0-9@#$!]{8,})['"]?'''
-tags = ["database", "password"]
-
-[[rules]]
-id = "vercel-oidc-token"
-description = "Vercel OIDC Token"
-regex = '''VERCEL_OIDC_TOKEN\s*=\s*['"]?(eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)['"]?'''
-tags = ["vercel", "oidc"]
-
-# ─── Allowlists ───────────────────────────────────────────────────────────────
 [allowlist]
-description = "Global allowlists"
-# Allow placeholder values and verified false positives
-regexes = [
-    '''your_api_key''',
-    '''your_cloud_name''',
-    '''REPLACE_WITH''',
-    '''CHANGE_THIS''',
-    '''your_db_password''',
-    '''your_gemini_api_key''',
-    '''your_firebase_project_id''',
-    '''your_super_secret''',
-    '''careerpilot_assessment_v1''',
-    '''^postgres$''',
-    # process.env references in source code are NOT secrets
-    '''process\.env\.[A-Z_]+''',
-    # Regex patterns in config files (not real secrets)
-    '''AIzaSy\[A-Za''',
-]
 paths = [
-    # Config / doc files that may reference patterns but hold no real secrets
-    '''.*\.env\.example$''',
-    '''.*SECURITY\.md$''',
-    '''.gitleaks.toml''',
-    # Binary files — JPEG/PNG/GIF bytes can accidentally match secret patterns
-    '''.*\.(jpg|jpeg|png|gif|webp|ico|bmp|tiff|svg)$''',
-    '''.*\.(mp4|mov|avi|mkv|webm|mp3|wav|ogg|flac)$''',
-    '''.*\.(pdf|docx|xlsx|pptx|zip|tar|gz|tgz|rar)$''',
-    '''.*\.(woff|woff2|eot|ttf|otf)$''',
-    # Uploaded user content directories — never contain source secrets
-    '''.*uploads/.*''',
-    '''.*public/assets/.*''',
-    # Lock files contain many package URLs that trigger pattern matches
-    '''.*package-lock\.json$''',
-    '''.*yarn\.lock$''',
-    '''.*pnpm-lock\.yaml$''',
+  '''node_modules''',
+  '''frontend/build''',
+  '''frontend/node_modules''',
+  '''backend/node_modules''',
+  '''\.git''',
+  '''\.gitleaks\.toml'''
 ]

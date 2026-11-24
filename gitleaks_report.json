@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 20,
+  "EndLine": 20,
+  "StartColumn": 8,
+  "EndColumn": 47,
+  "Match": "KEY = 'REDACTED'",
+  "Secret": "REDACTED",
+  "File": "scripts/submit-indexnow.mjs",
+  "SymlinkFile": "",
+  "Commit": "058bd13cccc94398fe65aad2a6ee1803882aa2f1",
+  "Entropy": 3.9056392,
+  "Author": "Mantu-09",
+  "Email": "mantukumar0003571@gmail.com",
+  "Date": "2026-11-13T14:30:19Z",
+  "Message": "feat(seo): add DASA CIWG hub, prerender state routes and IndexNow key",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "058bd13cccc94398fe65aad2a6ee1803882aa2f1:scripts/submit-indexnow.mjs:generic-api-key:20"
+ }
+]

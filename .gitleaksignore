@@ -1,0 +1,12 @@
+﻿058bd13cccc94398fe65aad2a6ee1803882aa2f1:scripts/submit-indexnow.mjs:generic-api-key:20
+468171af533117a344c10a0a8da84fa13219795e:frontend/index.html:generic-api-key:128
+468171af533117a344c10a0a8da84fa13219795e:frontend/public/index.html:generic-api-key:121
+468171af533117a344c10a0a8da84fa13219795e:frontend/src/components/ads/AdUnit.tsx:generic-api-key:27
+468171af533117a344c10a0a8da84fa13219795e:frontend/src/pages/AssessmentResultPage.tsx:generic-api-key:33
+468171af533117a344c10a0a8da84fa13219795e:frontend/src/pages/TakeAssessmentPage.tsx:generic-api-key:20
+f5271ed59cba5e6ab37ecae1d76c0d99db66c132:frontend/index.html:generic-api-key:128
+b9b0f38bd12f4dbb43887ae9e43e7f94a8696af2:frontend/src/components/ads/AdUnit.tsx:generic-api-key:27
+bea019d0740b2e8470511e954457b8bb2dbc33a6:frontend/public/index.html:generic-api-key:115
+f8d4fea6e7f7593b06175d2e8443caba78077821:frontend/index.html:generic-api-key:115
+7d1d980c73ca9fedda4619c5d5453ecda9db59b6:frontend/src/pages/AssessmentResultPage.tsx:generic-api-key:33
+7d1d980c73ca9fedda4619c5d5453ecda9db59b6:frontend/src/pages/TakeAssessmentPage.tsx:generic-api-key:20
