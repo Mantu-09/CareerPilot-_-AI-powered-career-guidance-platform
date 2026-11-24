@@ -83,7 +83,7 @@ Focus on genuine, value-first student contributions:
    - Present CareerPilot at university coding clubs, Google Developer Groups (GDG) on-campus, and student innovation cells.
    - Seek institutional feature on university newsletters and student community Discord/Telegram channels.
 4. **YouTube Creator Collaborations:**
-   - Reach out to independent education creators covering JEE Main and NEET UG. Offer free, unbiased data from the [Admission Predictor](https://careerpilot.software/colleges/predictor) for their counselling webinars.
+   - Reach out to independent education creators covering JEE Main and NEET UG. Offer free, unbiased data from the [Rank Estimator](https://careerpilot.software/tools/rank-predictor) for their counselling webinars.
 
 ---
 
@@ -107,5 +107,35 @@ To transition CareerPilot into an officially recognized educational startup in I
 
 Carry-over security actions from the initial security audit:
 - [ ] **Action A (Git Filter-Repo):** Execute history secret purge on a dedicated fresh clone before any public marketing push (follow `docs/seo/DEPLOY-RUNBOOK.md` Section 0).
+- [ ] **Action A2 (SUPABASE_SERVICE_KEY Rotation):** `college-profile.mjs` previously read `SUPABASE_SERVICE_KEY`. It now uses `SUPABASE_ANON_KEY` (see commit `fix(security): college-profile uses anon key with upstream fallback`). **Rotate the old `SUPABASE_SERVICE_KEY` in Supabase Dashboard → Project Settings → API → Roll Service Role Key.** Update Vercel Environment Variables to remove `SUPABASE_SERVICE_KEY` and ensure only `SUPABASE_ANON_KEY` and `SUPABASE_URL` are set for the `college-profile` function.
 - [ ] **Action C (Two-Factor Authentication):** Enforce 2FA on GitHub, Vercel, Supabase, and Render administrative accounts.
 - [ ] **Action D (Google Maps API Key):** Restrict client-side Google Maps API keys by HTTP referrers (`careerpilot.software/*`) in Google Cloud Console.
+- [ ] **Action E (Vercel ENV Audit):** Remove `SUPABASE_SERVICE_KEY` from Vercel production env vars. Add `SUPABASE_ANON_KEY`. Confirm `SUPABASE_URL` matches `https://auvvadchtgnvgynctfwc.supabase.co`.
+
+---
+
+## 6. Backend & Post-1-Dec Tasks (Render Resumes)
+
+Render backend is **suspended until 1 December 2026** (free tier). Once resumed:
+- [ ] Test `/ai-chat` login flow end-to-end (Supabase auth + Render API)
+- [ ] Test `/colleges/predictor` admission prediction API (Render `/api/v1/colleges/predict`)
+- [ ] Check embedding sync logs — verify `cf_college_embeddings` updated after any new DB rows
+- [ ] Re-run `node backend/check_rls.js` to confirm anon RLS policy survived any Supabase resets
+- [ ] Upload official paper PDFs for `/papers/jee-main-2024` once NTA publishes them
+- [ ] Run Rich Results Test + mobile Lighthouse audit on live site post-deploy
+
+---
+
+## 7. DNS & Domain Actions
+
+- [ ] Add `www` CNAME DNS record pointing to `careerpilot.software` (or Vercel alias) so `www.careerpilot.software` redirects correctly
+- [ ] Verify `careerpilot.software` domain ownership in Google Search Console if not already done
+
+---
+
+## 8. GSC Sitemap Cleanup
+
+After confirming production deploy:
+- In GSC → Indexing → Sitemaps: **delete any previously submitted** `sitemap-accommodation.xml`, `sitemap-teachers.xml`, `sitemap-jobs.xml` entries (these now redirect to empty XML files)
+- Resubmit `sitemap.xml` to trigger fresh crawl
+- Request indexing in batches of ≤ 10 URLs per day for high-priority pages: `/exams/*`, `/papers/*`, `/guides/*`, `/careers/*`
