@@ -360,7 +360,7 @@ const AboutPage: React.FC = () => {
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
                 End-to-end guidance from Class 10/12 to professional practice for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, Chartered Accountancy, and Corporate Law.
               </p>
-              <Link to="/careers" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <Link to="/career-roadmaps" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                 Browse Career Roadmaps →
               </Link>
             </div>

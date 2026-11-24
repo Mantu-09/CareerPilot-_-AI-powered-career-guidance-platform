@@ -1655,7 +1655,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/pg': '/accommodation',
     '/hostels': '/accommodation',
     '/internships': '/jobs',
-    '/careers': '/jobs',
+    '/careers': '/career-roadmaps',
     '/home-tuition': '/home-tutors',
     '/coaching-institutes': '/coaching',
     '/roadmap': '/changelog'
@@ -2131,7 +2131,7 @@ export function getCareerHubMetadata(slug: string): SEOMetadata {
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
-        { name: 'Career Roadmaps', url: `${BASE_URL}/careers` },
+        { name: 'Career Roadmaps', url: `${BASE_URL}/career-roadmaps` },
         { name: career.name, url: canonicalUrl }
       ]),
       getArticleSchema({

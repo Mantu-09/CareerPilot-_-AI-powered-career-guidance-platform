@@ -23,7 +23,7 @@
     { "source": "/pg/:path+", "destination": "/accommodation/:path+", "statusCode": 301 },
     { "source": "/hostels", "destination": "/accommodation", "statusCode": 301 },
     { "source": "/internships", "destination": "/jobs", "statusCode": 301 },
-    { "source": "/careers", "destination": "/jobs", "statusCode": 301 },
+    { "source": "/careers", "destination": "/career-roadmaps", "statusCode": 301 },
     { "source": "/coaching-institutes", "destination": "/coaching", "statusCode": 301 },
     { "source": "/home-tuition", "destination": "/home-tutors", "statusCode": 301 },
     { "source": "/chatbot", "destination": "/ai-chat", "statusCode": 301 },

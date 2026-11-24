@@ -54,7 +54,7 @@
     },
     {
       "source": "/careers",
-      "destination": "/jobs",
+      "destination": "/career-roadmaps",
       "statusCode": 301
     },
     {

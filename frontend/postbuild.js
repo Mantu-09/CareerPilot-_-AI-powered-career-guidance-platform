@@ -2708,7 +2708,7 @@ if (fs.existsSync(studyResourcesFile)) {
         <h2>Related Guidance &amp; Tools</h2>
         <ul>
           ${(item.exams || []).map(slug => `<li><a href="/exams/${slug}">${slug.replace(/-/g, ' ').toUpperCase()} Comprehensive Guide</a></li>`).join('')}
-          <li><a href="/colleges/predictor">Admission Predictor</a></li>
+          <li><a href="/tools/rank-predictor">Rank &amp; Percentile Estimator</a></li>
           <li><a href="/guides/choose-stream-after-class-10">Stream Selection Guide</a></li>
           ${isPaper ? '<li><a href="/paper-requests">Request Additional Shifts or Years</a></li>' : ''}
         </ul>
@@ -2908,7 +2908,7 @@ const CAREER_HUBS_ROUTES = [
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/careers` },
+          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/career-roadmaps` },
           { "@type": "ListItem", "position": 3, "name": "Software Engineer", "item": `${BASE_URL}/careers/software-engineer` }
         ]
       },
@@ -3079,7 +3079,7 @@ const CAREER_HUBS_ROUTES = [
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/careers` },
+          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/career-roadmaps` },
           { "@type": "ListItem", "position": 3, "name": "Data Scientist", "item": `${BASE_URL}/careers/data-scientist` }
         ]
       },
@@ -3248,7 +3248,7 @@ const CAREER_HUBS_ROUTES = [
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/careers` },
+          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/career-roadmaps` },
           { "@type": "ListItem", "position": 3, "name": "Doctor (MBBS)", "item": `${BASE_URL}/careers/doctor` }
         ]
       },
@@ -3414,7 +3414,7 @@ const CAREER_HUBS_ROUTES = [
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/careers` },
+          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/career-roadmaps` },
           { "@type": "ListItem", "position": 3, "name": "Civil Services (IAS/IPS/IFS)", "item": `${BASE_URL}/careers/civil-services` }
         ]
       },
@@ -3584,7 +3584,7 @@ const CAREER_HUBS_ROUTES = [
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/careers` },
+          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/career-roadmaps` },
           { "@type": "ListItem", "position": 3, "name": "Chartered Accountant (CA)", "item": `${BASE_URL}/careers/chartered-accountant` }
         ]
       },
@@ -3753,7 +3753,7 @@ const CAREER_HUBS_ROUTES = [
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/careers` },
+          { "@type": "ListItem", "position": 2, "name": "Career Roadmaps", "item": `${BASE_URL}/career-roadmaps` },
           { "@type": "ListItem", "position": 3, "name": "Commercial Lawyer", "item": `${BASE_URL}/careers/commercial-lawyer` }
         ]
       },

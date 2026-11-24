@@ -5,15 +5,31 @@ import { CAREER_HUBS } from '../content/careers/careerHubData';
 
 function RankEstimate() {
   const [percentile, setPercentile] = useState('');
-  const [cohort, setCohort] = useState('');
+  const [cohort, setCohort] = useState('1179569');
   const n = Number(cohort);
   const p = Number(percentile);
   const valid = percentile.trim() && cohort.trim() && Number.isSafeInteger(n) && n > 0 && Number.isFinite(p) && p >= 0 && p <= 100;
-  return <fieldset className="grid gap-3 rounded-lg border p-5">
-    <legend>Estimate your position</legend>
-    <label>Percentile (0–100) <input className="border p-2" type="number" min="0" max="100" step="any" value={percentile} onChange={e => setPercentile(e.target.value)} /></label>
-    <label>Candidates in the cohort <input className="border p-2" type="number" min="1" value={cohort} onChange={e => setCohort(e.target.value)} /></label>
-    <output aria-live="polite">{valid ? 'Approximate rank: ' + Math.min(n, Math.round(n * (100 - p) / 100) + 1).toLocaleString('en-IN') : 'Enter a percentile and a positive whole-number cohort size.'}</output>
+  return <fieldset className="grid gap-4 rounded-xl border border-slate-300 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/50">
+    <legend className="font-semibold text-base px-2">Percentile to Estimated Rank Calculator</legend>
+    <div className="grid sm:grid-cols-2 gap-4">
+      <label className="flex flex-col gap-1 text-sm font-medium">
+        <span>NTA Percentile Score (0–100)</span>
+        <input className="border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-white dark:bg-slate-900" type="number" min="0" max="100" step="any" placeholder="e.g. 98.75" value={percentile} onChange={e => setPercentile(e.target.value)} />
+      </label>
+      <label className="flex flex-col gap-1 text-sm font-medium">
+        <span>Total Candidates in Cohort</span>
+        <input className="border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-white dark:bg-slate-900" type="number" min="1" placeholder="e.g. 1179569" value={cohort} onChange={e => setCohort(e.target.value)} />
+      </label>
+    </div>
+    <div className="text-xs text-slate-500">
+      Formula: <code>Estimated Rank = ⌊((100 - P) / 100) × N⌋ + 1</code> | Baseline cohort: 11,79,569 (JEE Main 2024 Paper 1 unique test-takers).
+    </div>
+    <output className="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 font-semibold text-indigo-900 dark:text-indigo-200 text-base" aria-live="polite">
+      {valid ? `Estimated All India Rank: ~${Math.min(n, Math.round(n * (100 - p) / 100) + 1).toLocaleString('en-IN')}` : 'Enter a valid percentile (0–100) and cohort size to view projection.'}
+    </output>
+    <div className="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-3 rounded-lg border border-amber-200 dark:border-amber-800 leading-relaxed">
+      <strong>Statistical Disclaimer:</strong> This tool provides an indicative projection for informational purposes based on candidate distribution curves. It is NOT an official rank certificate or admission guarantee. Actual CRL ranks are awarded exclusively by the National Testing Agency (NTA) incorporating multi-session normalization, inter-shift tie-breakers, and category reservations. Official cutoff archives are maintained by JoSAA at <a href="https://josaa.nic.in/or-cr/" className="underline font-semibold" target="_blank" rel="noopener noreferrer">josaa.nic.in/or-cr/</a>.
+    </div>
   </fieldset>;
 }
 
@@ -47,7 +63,7 @@ export default function StudyResourcePage() {
     {page.path === '/career-roadmaps' && <ul>{Object.values(CAREER_HUBS).map(c => <li key={c.slug}><Link className="underline" to={'/careers/'+c.slug}>{c.name}</Link> — {c.tagline}</li>)}</ul>}
     <nav aria-label="Related resources" className="flex flex-wrap gap-4">
       {page.exams.map(slug => <Link className="underline" key={slug} to={'/exams/'+slug}>{slug.replace(/-/g,' ').toUpperCase()} preparation guide</Link>)}
-      <Link to="/colleges/predictor">College predictor</Link><Link to="/guides/choose-stream-after-class-10">Choose a stream after Class 10</Link>
+      <Link to="/tools/rank-predictor">Rank &amp; Percentile Estimator</Link><Link to="/guides/choose-stream-after-class-10">Choose a stream after Class 10</Link>
       {paper && <Link to="/paper-requests">Request a missing paper</Link>}
     </nav>
   </article>;

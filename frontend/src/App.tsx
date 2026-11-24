@@ -301,7 +301,7 @@ function App() {
             <Route path="/internships" element={<JobsPage />} />
             {/* Career Roadmap Hubs (slug-specific — must come BEFORE the /careers alias) */}
             <Route path="/careers/:slug" element={<CareerHubPage />} />
-            <Route path="/careers" element={<JobsPage />} />
+            <Route path="/careers" element={<Navigate to="/career-roadmaps" replace />} />
             
             {/* Coaching Institutes */}
             <Route path="/coaching" element={<CoachingPage />} />

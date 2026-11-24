@@ -19,26 +19,46 @@
   },
   {
     "path": "/papers/jee-main-2024",
-    "title": "JEE Main 2024 papers and official answer keys",
-    "description": "Find the January and April Paper 1 answer keys and match a question ID to your shift and subject.",
+    "title": "JEE Main 2024 Papers and Official NTA Answer Keys",
+    "description": "Comprehensive reference guide for JEE Main 2024 Session 1 and Session 2 official question papers, NTA final answer key verification, shift-wise Question ID matching, and dropped question marks accounting.",
     "sections": [
       {
-        "heading": "January session",
-        "text": "Open the NTA final key dated 12 February and find the page headed with your exam date and shift. The first page covers the first shift on 27 January. The mathematics, physics and chemistry columns each have their own question IDs. Match the ID on your response sheet before comparing your selection with the official option ID."
+        "heading": "Overview and Examination Structure",
+        "text": "The Joint Entrance Examination (Main) 2024 was conducted by the National Testing Agency (NTA) in two computer-based test (CBT) sessions. Session 1 was conducted between 24 January and 1 February 2024 (with B.Tech Paper 1 administered on 27, 29, 30, 31 January and 1 February across Shift 1 and Shift 2). Session 2 was administered between 4 April and 9 April 2024. A total of 11,79,569 unique candidates appeared across both sessions for Paper 1 (B.E./B.Tech), competing for admission to National Institutes of Technology (NITs), Indian Institutes of Information Technology (IIITs), and Government Funded Technical Institutes (GFTIs), as well as qualifying eligibility for JEE Advanced 2024."
       },
       {
-        "heading": "April session",
-        "text": "In the NTA notice archive, look for the Session 2 final keys dated 22 April 2024. Save the date and shift beside your practice score. An answer key lets you check responses, but to repeat the exercise you also need the original questions. Use a question paper supplied by the authority or one you have permission to use."
+        "heading": "Session 1 Final Answer Key & Question ID Matching",
+        "text": "The official Session 1 Final Answer Key was published by NTA on 12 February 2024 under Public Notice Notice_20240212120843.pdf following candidate challenge evaluations. In computer-based tests, NTA randomizes question presentation orders and answer option sequences across candidate consoles. Consequently, static letter options (A, B, C, D) are not used in official scoring. To verify your attempt, open your downloaded candidate response sheet alongside the NTA Final Answer Key PDF. Match the unique alphanumeric Question ID in your subject section (Physics, Chemistry, or Mathematics) with the corresponding Question ID in the official shift table, then verify whether the Option ID you marked matches the Correct Option ID finalized by subject expert committees."
+      },
+      {
+        "heading": "Session 2 Final Answer Keys and Result Normalization",
+        "text": "NTA published the final revised answer keys for Session 2 on 22 April 2024 across all 10 shifts. Because different exam shifts feature slight variations in test difficulty, raw marks are never compared directly across dates. Instead, NTA employs a multi-shift normalization procedure based on percentile scores. A candidate's percentile score indicates the percentage of candidates who scored equal to or lower than that candidate in the specific shift. The best of the two session percentiles is adopted for computing the composite All India Common Rank List (CRL) and category ranks."
+      },
+      {
+        "heading": "Dropped Questions and Marking Scheme Policy",
+        "text": "During final key compilation, questions identified by subject experts as ambiguous or lacking a single correct answer are officially marked as 'Dropped'. Under NTA guidelines for JEE Main 2024 Paper 1: for Section A (Multiple Choice Questions), if a question is dropped, full four marks (+4) are awarded to all candidates who appeared in that shift, regardless of whether the question was attempted or left blank. For Section B (Numerical Value Questions), if a question is dropped, full four marks (+4) are credited to all appeared candidates in that shift. Understanding these dropped question IDs is essential when calculating your final verified raw score against NTA percentile thresholds."
+      },
+      {
+        "heading": "Preparation and Self-Testing Best Practices",
+        "text": "When using past 2024 papers for JEE Main preparation, simulate authentic examination conditions by enforcing a strict 180-minute countdown for 75 questions (25 per subject: 20 MCQs and 5 compulsory numericals out of 10 choices). Calculate your score applying the standard +4 / -1 marking convention (+4 for correct, -1 for incorrect, 0 for unattempted) across both sections. Categorize errors into conceptual gaps, algebraic or numerical computation slips, and time-pressure misreadings to target subsequent revision sprints."
       }
     ],
     "sources": [
       [
-        "January Paper 1 final answer key",
+        "NTA Official JEE Main Portal",
+        "https://jeemain.nta.ac.in/"
+      ],
+      [
+        "NTA Session 1 Final Answer Key PDF (Official Notice)",
         "https://www.nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
       ],
       [
-        "NTA April 2024 final-key archive",
+        "NTA Notice Board & Public Archive",
         "https://www.nta.ac.in/NoticeBoardArchive"
+      ],
+      [
+        "National Testing Agency (NTA) Official Homepage",
+        "https://www.nta.ac.in/"
       ]
     ],
     "exams": [
@@ -176,22 +196,38 @@
   },
   {
     "path": "/tools/rank-predictor",
-    "title": "Percentile to rank estimator",
-    "description": "Estimate where a percentile could place you in a cohort whose size you specify.",
+    "title": "JEE Main Percentile to Rank Estimator & Seat Matrix Guide",
+    "description": "Estimate your approximate All India Rank (AIR) from your JEE Main NTA percentile score using candidate cohort data, with JoSAA opening/closing rank benchmarks and statistical methodology disclaimers.",
     "sections": [
       {
-        "heading": "How the estimate works",
-        "text": "Enter the percentile and the number of candidates in the same comparison group. The calculator counts the share above that percentile and adds one. For a group of 100,000, a percentile of 99 places roughly 1,000 candidates ahead of you."
+        "heading": "Percentile Calculation Methodology & Formula",
+        "text": "An NTA percentile score reflects candidate performance relative to all test-takers in the same shift. The estimated All India Rank (AIR) across the entire national cohort is calculated using the standard mathematical formula: Estimated Rank = floor(((100 - P) / 100) * N) + 1, where P represents your NTA composite percentile score and N denotes the total number of unique candidates registered or appearing in the examination cycle (e.g. 11,79,569 unique candidates in JEE Main 2024 Paper 1). For example, with an NTA percentile of 99.00 in a cohort of 1,180,000 candidates, approximately 1% of the cohort (11,800 candidates) scored higher, placing the estimated All India Rank near 11,801."
       },
       {
-        "heading": "When to use the result",
-        "text": "Use the result to compare scenarios while you wait for your official rank. A session percentile, ties, changes in attendance and the final merit-list rules can all change the eventual position. Compare colleges using your official rank, category, quota, counselling year and round when those details are available."
+        "heading": "Authoritative Data Sources",
+        "text": "This estimation model references historical candidate enrollment datasets published by the National Testing Agency (NTA Information Bulletin and Press Releases) and Joint Seat Allocation Authority (JoSAA) opening and closing ranks (OR-CR archives across Rounds 1 through 6). For college seat allocation benchmarks across NITs, IIITs, and GFTIs, official past-year cutoffs are referenced directly from the JoSAA public portal at https://josaa.nic.in/or-cr/ and CSAB special round archives at https://csab.nic.in/."
+      },
+      {
+        "heading": "Limitations, Tie-Breaking Rules, and Shift Normalization",
+        "text": "Candidates must recognize the inherent mathematical differences between raw percentile distribution and final rank certification. NTA breaks ties in percentile scores using strict hierarchical criteria: higher percentile in Mathematics, followed by higher percentile in Physics, higher percentile in Chemistry, lower proportion of negative responses across all subjects, and candidate age. Furthermore, because Session 1 and Session 2 candidate populations overlap, the final composite Common Rank List (CRL) is determined only after deduplicating candidates across both sessions."
+      },
+      {
+        "heading": "Important Statutory Disclaimer",
+        "text": "Disclaimer: This estimator provides an indicative mathematical projection based on user-entered cohort sizes and past distribution curves. It is NOT an official rank certificate or admission guarantee. CareerPilot does not issue official ranks; final official All India Ranks and Category Ranks are determined exclusively by the National Testing Agency (NTA). Actual admission cutoffs and seat allotments are governed by JoSAA/CSAB counselling processes, annual category seat reservations (GEN-EWS, OBC-NCL, SC, ST, PwD, Female Supernumerary), home-state quotas, and student choice preferences. Never make final academic or financial commitments based solely on projected rank estimates."
       }
     ],
     "sources": [
       [
-        "JoSAA opening and closing ranks",
+        "JoSAA Official Opening and Closing Ranks Archive",
         "https://josaa.nic.in/or-cr/"
+      ],
+      [
+        "CSAB Official Counselling Portal",
+        "https://csab.nic.in/"
+      ],
+      [
+        "NTA JEE Main Examination Portal",
+        "https://jeemain.nta.ac.in/"
       ]
     ],
     "exams": [

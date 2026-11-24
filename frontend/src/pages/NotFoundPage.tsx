@@ -76,7 +76,7 @@ export const NotFoundPage: React.FC = () => {
             </Link>
 
             <Link
-              to="/careers"
+              to="/career-roadmaps"
               className="p-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-500 text-xs font-semibold text-gray-800 dark:text-gray-200 flex items-center gap-2 transition-colors"
             >
               <Layers className="w-4 h-4 text-primary-500 flex-shrink-0" />

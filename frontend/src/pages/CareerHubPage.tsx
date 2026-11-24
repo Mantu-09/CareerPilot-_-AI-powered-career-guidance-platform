@@ -112,7 +112,7 @@ const CareerHubPage: React.FC = () => {
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
           </li>
           <li>
-            <Link to="/careers" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <Link to="/career-roadmaps" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
               Careers
             </Link>
           </li>

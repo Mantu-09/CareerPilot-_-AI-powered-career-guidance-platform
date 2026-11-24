@@ -10,7 +10,7 @@ const container = document.getElementById('root') as HTMLElement;
 
 // Map of route path matchers to dynamic import loaders for code-split prerendered routes
 const ROUTE_LOADERS: Array<{ match: (p: string) => boolean; key: string; load: () => Promise<any> }> = [
-  { match: p => p === '/jobs' || p === '/internships' || p === '/careers', key: 'jobs', load: () => import('./pages/JobsPage') },
+  { match: p => p === '/jobs' || p === '/internships', key: 'jobs', load: () => import('./pages/JobsPage') },
   { match: p => p === '/accommodation' || p === '/pg' || p === '/hostels', key: 'accommodation', load: () => import('./pages/accommodation').then(m => m.AccommodationSearchPage) },
   { match: p => p === '/coaching' || p === '/coaching-institutes', key: 'coaching', load: () => import('./pages/CoachingPage') },
   { match: p => p === '/home-tutors' || p === '/home-tuition', key: 'home-tutors', load: () => import('./pages/HomeTutorSearchPage') },
