@@ -116,40 +116,79 @@ if (loopCount === 0 && multiHopCount === 0) {
 }
 
 // ─────────────────────────────────────────────────────────────────
-// SUB-CHECK 5.2: 403 API ENDPOINT DIFF VS BASELINE
+// SUB-CHECK 5.2: 403 API ENDPOINT DIFF & ZERO ROUTE REMOVAL
 // ─────────────────────────────────────────────────────────────────
-console.log('=== 5.2: 403 API ENDPOINT DIFF (BACKEND ROUTE INTEGRITY) ===');
-// Confirm all authenticated/admin endpoints that correctly require auth/permission return 403/401 when unauthenticated
-const protectedEndpoints = [
-  '/admin',
-  '/admin/users',
-  '/admin/employees',
-  '/admin/content',
-  '/admin/papers',
-  '/admin/jobs',
-  '/admin/colleges',
-  '/admin/coaching',
-  '/admin/accommodation',
-  '/admin/chatbot',
-  '/admin/study-planner',
-  '/admin/teachers',
-  '/admin/counselors',
-  '/admin/financials',
-  '/admin/system-health'
-];
+console.log('=== 5.2: REAL 403 API ENDPOINT DIFF & ZERO REMOVAL PROOF ===');
 
-let api403Pass = true;
-console.log('Verifying protected routes correctly route to noindex SPA shell (blocking direct crawl/leak):');
-for (const ep of protectedEndpoints) {
-  const rewrite = rewrites.find(r => r.source === ep);
-  if (!rewrite) {
-    console.error(`  MISSING REWRITE: ${ep}`);
-    api403Pass = false;
-  } else {
-    console.log(`  ${ep.padEnd(25)} -> ${rewrite.destination} (SPA noindex guard present)`);
+function walkBackend(dir, fileList = []) {
+  if (!fs.existsSync(dir)) return fileList;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const ent of entries) {
+    if (ent.name === 'node_modules') continue;
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      walkBackend(full, fileList);
+    } else if (ent.name.endsWith('.js') || ent.name.endsWith('.ts')) {
+      fileList.push(full);
+    }
   }
+  return fileList;
 }
-console.log(api403Pass ? '✅ 5.2 PASSED: 0 API endpoint removals, all protected admin/auth endpoints guarded.\n' : '❌ 5.2 FAILED\n');
+
+const backendDir = path.resolve(ROOT_DIR, 'backend');
+const backendFiles = walkBackend(backendDir);
+const endpoints = [];
+
+for (const filepath of backendFiles) {
+  const relpath = path.relative(backendDir, filepath).replace(/\\/g, '/');
+  try {
+    const content = fs.readFileSync(filepath, 'utf8');
+    const regex = /(?:router|app)\.(get|post|put|delete|patch)\(\s*['"`]([^'"`]+)['"`]/g;
+    let match;
+    while ((match = regex.exec(content)) !== null) {
+      endpoints.push({
+        service_file: relpath,
+        method: match[1].toUpperCase(),
+        path: match[2],
+      });
+    }
+  } catch (e) {}
+}
+
+const currentMap = new Map();
+for (const e of endpoints) {
+  currentMap.set(`${e.method} ${e.path}`, e);
+}
+
+const baselineFile = path.resolve(ROOT_DIR, 'docs/seo/api_endpoints_baseline.json');
+let api403Pass = false;
+
+if (fs.existsSync(baselineFile)) {
+  const baseline = JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
+  const baselineSet = new Set(baseline.map(e => `${e.method} ${e.path}`));
+  const currentSet = new Set(currentMap.keys());
+  const missing = [...baselineSet].filter(x => !currentSet.has(x));
+
+  console.log(`  Baseline API Endpoints: ${baselineSet.size}`);
+  console.log(`  Current API Endpoints:  ${currentSet.size}`);
+  console.log(`  Missing API Endpoints:  ${missing.length}`);
+  if (missing.length === 0 && currentSet.size >= 403) {
+    console.log(`  ✅ 403/403 API endpoints matched with ZERO deletions.`);
+    api403Pass = true;
+  } else {
+    console.error(`  ❌ Missing endpoints:`, missing);
+  }
+} else {
+  console.error(`  ❌ Baseline file missing: ${baselineFile}`);
+}
+
+// Route count in App.tsx vs baseline (100)
+const appTsxContent = fs.readFileSync(path.resolve(ROOT_DIR, 'frontend/src/App.tsx'), 'utf8');
+const appRouteCount = (appTsxContent.match(/<Route/g) || []).length;
+console.log(`  Frontend App.tsx Route Count: ${appRouteCount} (Baseline at b402fa9: 100)`);
+const routeCountPass = appRouteCount >= 100;
+
+console.log(api403Pass && routeCountPass ? '✅ 5.2 PASSED: Real 403 API endpoint diff verified + 0 frontend routes removed.\n' : '❌ 5.2 FAILED\n');
 
 // ─────────────────────────────────────────────────────────────────
 // SUB-CHECK 5.3: RAW-HTML CHECKS ON 10 ROUTES

@@ -1,0 +1,2017 @@
+[
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "GET",
+    "path": "/"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "PATCH",
+    "path": "/"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "POST",
+    "path": "/"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/:coachingId/courses"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/:coachingId/reviews"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "POST",
+    "path": "/:coachingId/reviews"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "POST",
+    "path": "/:coachingId/save"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "POST",
+    "path": "/:collegeId/review"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "DELETE",
+    "path": "/:collegeId/save"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "POST",
+    "path": "/:collegeId/save"
+  },
+  {
+    "service_file": "auth-service/src/routes/feedback.routes.ts",
+    "method": "DELETE",
+    "path": "/:id"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "GET",
+    "path": "/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/feedback.routes.ts",
+    "method": "PUT",
+    "path": "/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "POST",
+    "path": "/:id/apply"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/:id/bookmark"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/booking.routes.js",
+    "method": "PATCH",
+    "path": "/:id/cancel"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "POST",
+    "path": "/:id/create-payment"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/owner.routes.js",
+    "method": "GET",
+    "path": "/:id/dashboard"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/:id/download"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/:id/download"
+  },
+  {
+    "service_file": "auth-service/src/routes/feedback.routes.ts",
+    "method": "POST",
+    "path": "/:id/helpful"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "GET",
+    "path": "/:id/leaderboard"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/owner.routes.js",
+    "method": "GET",
+    "path": "/:id/properties"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/property.routes.js",
+    "method": "PATCH",
+    "path": "/:id/publish"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/:id/purchase-status"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/:id/rate"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/notification.routes.js",
+    "method": "PATCH",
+    "path": "/:id/read"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/:id/save"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "POST",
+    "path": "/:id/start"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/booking.routes.js",
+    "method": "PATCH",
+    "path": "/:id/status"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "POST",
+    "path": "/:id/submit"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/owner.routes.js",
+    "method": "POST",
+    "path": "/:id/verify"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/:id/view"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "DELETE",
+    "path": "/:tutorId/reviews"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "GET",
+    "path": "/:tutorId/reviews"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "POST",
+    "path": "/:tutorId/reviews"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "POST",
+    "path": "/activity"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "GET",
+    "path": "/activity/heatmap"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/admin"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "POST",
+    "path": "/admin"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "GET",
+    "path": "/admin/:collegeId/courses"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "POST",
+    "path": "/admin/:collegeId/courses"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/admin/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "PUT",
+    "path": "/admin/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/:id/featured"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/:id/toggle"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/:id/verify"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "PUT",
+    "path": "/admin/:id/verify"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/admin/:jobId/applications"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/admin/all"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/admin/applications"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/applications/:applicationId/status"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/bulk/delete"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "PUT",
+    "path": "/admin/bulk/update"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/admin/candidates"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/candidates/:id/approve"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/candidates/:id/reject"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/colleges"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/colleges/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "PUT",
+    "path": "/admin/colleges/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/colleges/insights/:insightId/moderate"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/colleges/insights/:insightId/takedown"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/admin/colleges/insights/queue"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "POST",
+    "path": "/admin/courses"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/courses/:courseId"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "PUT",
+    "path": "/admin/courses/:courseId"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/courses/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/admin/courses/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "PUT",
+    "path": "/admin/courses/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/admin/courses/all"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/cutoffs"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/cutoffs/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "PUT",
+    "path": "/admin/cutoffs/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/admin/dashboard"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/fees"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/fees/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "PUT",
+    "path": "/admin/fees/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/import/:type/confirm"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/import/:type/preview"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/admin/import/:type/template"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/admin/papers"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "DELETE",
+    "path": "/admin/papers/:id"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "PUT",
+    "path": "/admin/papers/:id"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/admin/papers/:id/questions"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "DELETE",
+    "path": "/admin/papers/:id/questions/:qId"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "PUT",
+    "path": "/admin/papers/:id/questions/:qId"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/admin/papers/:id/questions/bulk"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "PUT",
+    "path": "/admin/papers/:id/toggle-status"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "GET",
+    "path": "/admin/pending"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/admin/placements"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/placements/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "PUT",
+    "path": "/admin/placements/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "GET",
+    "path": "/admin/reviews"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "DELETE",
+    "path": "/admin/reviews/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/reviews/:id/approve"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/reviews/:id/reject"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "PATCH",
+    "path": "/admin/reviews/:reviewId/status"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/admin/reviews/all"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/admin/statistics"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/admin/stats"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/admin/sync"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/admin/sync-status"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "GET",
+    "path": "/ai-context"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/index.js",
+    "method": "GET",
+    "path": "/amenities"
+  },
+  {
+    "service_file": "notes-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/analytics"
+  },
+  {
+    "service_file": "auth-service/src/index.ts",
+    "method": "GET",
+    "path": "/api/search/suggestions"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/index.js",
+    "method": "POST",
+    "path": "/api/v1/ai/internal/invalidate-profile"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/index.js",
+    "method": "POST",
+    "path": "/api/v1/ai/internal/queue-sync"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/cfAdminImport.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/cf/admin/dashboard"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/cfAdminImport.unit.test.ts",
+    "method": "POST",
+    "path": "/api/v1/cf/admin/fees"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/cfAdminImport.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/cf/admin/import/:type/template"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/colleges"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/colleges/:slug"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/colleges/compare"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/colleges/facets"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/colleges/shortlist"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "POST",
+    "path": "/api/v1/colleges/shortlist"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "DELETE",
+    "path": "/api/v1/colleges/shortlist/:collegeId"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/collegeFinderApiPrompt4.unit.test.ts",
+    "method": "GET",
+    "path": "/api/v1/colleges/suggest"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "DELETE",
+    "path": "/applications/:applicationId/remove"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "PATCH",
+    "path": "/applications/:applicationId/withdraw"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "POST",
+    "path": "/assessment-result"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/audit-logs"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "POST",
+    "path": "/base64"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/safety.routes.js",
+    "method": "DELETE",
+    "path": "/block/:user_id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/safety.routes.js",
+    "method": "POST",
+    "path": "/block/:user_id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/safety.routes.js",
+    "method": "GET",
+    "path": "/blocked"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/boards"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/bookings"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/bookings"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/bookings/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/bookings/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/bookings/:id/cancel"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/bookings/stats"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/bookmarks"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/room.routes.js",
+    "method": "POST",
+    "path": "/bulk"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/categories"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/chat"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/chat/analyze-file"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/chat/history"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/chat/session/:sessionId"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/chat/stream"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "GET",
+    "path": "/check"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/colleges/campus/stats"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/colleges/deadlines/upcoming"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/colleges/insights/:insightId/report"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/colleges/links/health"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/colleges/mentors/coverage"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "GET",
+    "path": "/compare"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "GET",
+    "path": "/completion-status"
+  },
+  {
+    "service_file": "auth-service/src/routes/rentmate.routes.ts",
+    "method": "GET",
+    "path": "/connections"
+  },
+  {
+    "service_file": "auth-service/src/routes/rentmate.routes.ts",
+    "method": "POST",
+    "path": "/connections"
+  },
+  {
+    "service_file": "auth-service/src/routes/rentmate.routes.ts",
+    "method": "PUT",
+    "path": "/connections/:connectionId"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "POST",
+    "path": "/contact"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "GET",
+    "path": "/contact-requests"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "PUT",
+    "path": "/contact-requests/:requestId"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/content/announcements"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/content/announcements"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/content/announcements/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/content/announcements/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/content/careers"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/content/careers"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/content/careers/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/content/careers/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/content/faqs"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/content/faqs"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/content/faqs/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/content/faqs/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/chat.routes.js",
+    "method": "GET",
+    "path": "/conversations"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/chat.routes.js",
+    "method": "POST",
+    "path": "/conversations"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/chat.routes.js",
+    "method": "GET",
+    "path": "/conversations/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/chat.routes.js",
+    "method": "GET",
+    "path": "/conversations/:id/messages"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/chat.routes.js",
+    "method": "POST",
+    "path": "/conversations/:id/messages"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/chat.routes.js",
+    "method": "PATCH",
+    "path": "/conversations/:id/read"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/counselor-application"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/counselors/applications"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/counselors/applications/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/counselors/applications/:id/review"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/counselors/applications/:id/status"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/counselors/applications/stats"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/counts-by-category"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/upload.routes.js",
+    "method": "POST",
+    "path": "/cover-photo"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "POST",
+    "path": "/create"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/dashboard"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/debug/:noteId"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/employees"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/employees"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/employees/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/employees/:id/terminate"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/exam-types/:categorySlug?"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/exam/:paperId/start"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/exam/attempt/:attemptId"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "PUT",
+    "path": "/exam/attempt/:attemptId/answer"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/exam/attempt/:attemptId/result"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/exam/attempt/:attemptId/result/card"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/exam/attempt/:attemptId/submit"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/exam/history"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/exam/stats"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "GET",
+    "path": "/facts/:table/:id/receipt"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/featured"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "GET",
+    "path": "/filters"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/financial/payouts"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/financial/payouts/:id/process"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/financial/transactions"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/financial/transactions/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/financial/transactions/stats"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "POST",
+    "path": "/firebase-email"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "POST",
+    "path": "/firebase-phone"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "GET",
+    "path": "/folders"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/forgot-password"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/generate-title"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/google"
+  },
+  {
+    "service_file": "study-groups-service/src/index.ts",
+    "method": "GET",
+    "path": "/health"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "POST",
+    "path": "/image"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "DELETE",
+    "path": "/image/:publicId(*)"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/upload.routes.js",
+    "method": "POST",
+    "path": "/images"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "POST",
+    "path": "/inquiries"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "DELETE",
+    "path": "/inquiries/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "POST",
+    "path": "/inquiries/:id/respond"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "GET",
+    "path": "/inquiries/owner/:ownerId"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "GET",
+    "path": "/inquiries/student/:studentId"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "GET",
+    "path": "/invite/:code"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "POST",
+    "path": "/join"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "GET",
+    "path": "/list"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/login"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/logout"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "GET",
+    "path": "/matches"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "POST",
+    "path": "/matches/:match_id/share-contact"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "POST",
+    "path": "/matches/action"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "GET",
+    "path": "/matches/find"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "GET",
+    "path": "/matches/my"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "GET",
+    "path": "/matches/new-since"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "POST",
+    "path": "/matches/recompute-all"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/memories"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/memories"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "DELETE",
+    "path": "/memories/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "POST",
+    "path": "/multiple"
+  },
+  {
+    "service_file": "study-groups-service/src/routes/groups.routes.ts",
+    "method": "GET",
+    "path": "/my"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/my-applications"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "DELETE",
+    "path": "/my-profile"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "GET",
+    "path": "/my-profile"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "PUT",
+    "path": "/my-profile"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/my-purchases"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "GET",
+    "path": "/my-wishlist"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/search.routes.js",
+    "method": "GET",
+    "path": "/near-college/:collegeId"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "GET",
+    "path": "/notes"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/notes"
+  },
+  {
+    "service_file": "notes-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/notes/:id"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/notes/:id"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "PATCH",
+    "path": "/notes/:id/status"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/notes/commit"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/notes/upload-url"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/notifications"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "PATCH",
+    "path": "/notifications/:id/read"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/notifications/read-all"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "DELETE",
+    "path": "/notifications/subscribe"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/notifications/subscribe"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "POST",
+    "path": "/onboarding/:step"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "POST",
+    "path": "/optimize-url"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/booking.routes.js",
+    "method": "GET",
+    "path": "/owner/:ownerId"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "GET",
+    "path": "/owners"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "DELETE",
+    "path": "/owners/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/owners/:id/verify"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/pg-owner-application"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/pg-owners/applications"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/pg-owners/applications/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/pg-owners/applications/:id/review"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/pg-owners/applications/:id/status"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/pg-owners/applications/stats"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/popular"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/property.routes.js",
+    "method": "GET",
+    "path": "/popular-cities"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "GET",
+    "path": "/pre-fill"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "PATCH",
+    "path": "/privacy"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "GET",
+    "path": "/profile"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "POST",
+    "path": "/profile"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "POST",
+    "path": "/profile-image"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/upload.routes.js",
+    "method": "POST",
+    "path": "/profile-photo"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "GET",
+    "path": "/profile/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "POST",
+    "path": "/profile/:profile_id/report"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/discover.routes.js",
+    "method": "GET",
+    "path": "/profile/:user_id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "GET",
+    "path": "/profile/me"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "PATCH",
+    "path": "/profile/me"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "GET",
+    "path": "/properties"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/properties"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "DELETE",
+    "path": "/properties/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/properties/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/properties/:id/amenities"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/properties/:id/images"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/properties/:id/rooms"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/properties/:id/toggle-status"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/properties/:id/verify"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/properties/activate-all-draft"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/room.routes.js",
+    "method": "GET",
+    "path": "/property/:propertyId"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/room.routes.js",
+    "method": "PUT",
+    "path": "/property/:propertyId/availability"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/room.routes.js",
+    "method": "GET",
+    "path": "/property/:propertyId/summary"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "GET",
+    "path": "/provider"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/public"
+  },
+  {
+    "service_file": "auth-service/src/routes/job.routes.ts",
+    "method": "GET",
+    "path": "/public/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/public/:slug"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/notification.routes.js",
+    "method": "PATCH",
+    "path": "/read-all"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/recent"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "GET",
+    "path": "/recommendations"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/refresh-token"
+  },
+  {
+    "service_file": "auth-service/src/routes/home-tutor.routes.ts",
+    "method": "POST",
+    "path": "/register"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "DELETE",
+    "path": "/remove/:user_id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/safety.routes.js",
+    "method": "POST",
+    "path": "/report/:user_id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/reports/audit-logs"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/reports/export-csv"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/reports/generate"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "POST",
+    "path": "/request"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "DELETE",
+    "path": "/request/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "PATCH",
+    "path": "/request/:id/accept"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "PATCH",
+    "path": "/request/:id/decline"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/requests"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "PUT",
+    "path": "/requests/:id/status"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "POST",
+    "path": "/requests/:id/upvote"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/requests/list"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "GET",
+    "path": "/requests/received"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "GET",
+    "path": "/requests/sent"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/requests/stats"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/reset-password"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "POST",
+    "path": "/reviews"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "DELETE",
+    "path": "/reviews/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "PUT",
+    "path": "/reviews/:id"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "POST",
+    "path": "/reviews/:id/helpful"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "POST",
+    "path": "/reviews/:id/respond"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "GET",
+    "path": "/reviews/property/:propertyId"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "GET",
+    "path": "/reviews/user/:studentId"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/roadmaps/:shareId"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/roadmaps/share"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "GET",
+    "path": "/saved"
+  },
+  {
+    "service_file": "auth-service/src/routes/coaching.routes.ts",
+    "method": "PUT",
+    "path": "/saved/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "GET",
+    "path": "/score-trend"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "GET",
+    "path": "/search"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "POST",
+    "path": "/search"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "POST",
+    "path": "/send-email-otp"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "POST",
+    "path": "/send-phone-otp"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "GET",
+    "path": "/session-status"
+  },
+  {
+    "service_file": "notes-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/settings"
+  },
+  {
+    "service_file": "notes-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/settings"
+  },
+  {
+    "service_file": "auth-service/src/routes/college-finder.routes.ts",
+    "method": "POST",
+    "path": "/shortlist"
+  },
+  {
+    "service_file": "auth-service/src/routes/upload.routes.ts",
+    "method": "GET",
+    "path": "/signed-params"
+  },
+  {
+    "service_file": "auth-service/dist/ai-service/routes/ai.routes.js",
+    "method": "GET",
+    "path": "/similar/:entityType/:entityId"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "GET",
+    "path": "/stats"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/connection.routes.js",
+    "method": "GET",
+    "path": "/status/:user_id"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "GET",
+    "path": "/streak"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/streams"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/streams"
+  },
+  {
+    "service_file": "notes-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/streams/:id"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/streams/:id"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/streams/:slug"
+  },
+  {
+    "service_file": "notes-service/src/routes/notes.routes.ts",
+    "method": "GET",
+    "path": "/streams/:slug/subjects"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/booking.routes.js",
+    "method": "GET",
+    "path": "/student/:studentId"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "GET",
+    "path": "/subjects"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "POST",
+    "path": "/subjects"
+  },
+  {
+    "service_file": "notes-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/subjects/:id"
+  },
+  {
+    "service_file": "notes-service/dist/routes/admin.routes.js",
+    "method": "PUT",
+    "path": "/subjects/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "POST",
+    "path": "/subjects/update"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/search.routes.js",
+    "method": "GET",
+    "path": "/suggestions"
+  },
+  {
+    "service_file": "auth-service/src/routes/dashboard.routes.ts",
+    "method": "GET",
+    "path": "/summary"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/support/tickets"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/support/tickets"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/support/tickets/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/support/tickets/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/support/tickets/:id/messages"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/support/tickets/stats"
+  },
+  {
+    "service_file": "auth-service/src/routes/roommate.routes.ts",
+    "method": "POST",
+    "path": "/swipe"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/system/health"
+  },
+  {
+    "service_file": "auth-service/src/routes/auth.routes.ts",
+    "method": "POST",
+    "path": "/teacher-application"
+  },
+  {
+    "service_file": "auth-service/src/routes/profile.routes.ts",
+    "method": "PATCH",
+    "path": "/teacher-photos"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/teachers/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/teachers/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/teachers/applications"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/teachers/applications/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/teachers/applications/:id/review"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/teachers/applications/:id/status"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/teachers/applications/stats"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "POST",
+    "path": "/teachers/direct-add"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/offlineHardening.unit.test.ts",
+    "method": "GET",
+    "path": "/test-buckets"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/offlineHardening.unit.test.ts",
+    "method": "GET",
+    "path": "/test-rate-limit"
+  },
+  {
+    "service_file": "auth-service/scripts/college-finder/verifyC3ConnectionLeakAndRateLimits.ts",
+    "method": "GET",
+    "path": "/test/advisor-limit"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/rateLimiterEnforcement.test.ts",
+    "method": "GET",
+    "path": "/test/limit-100"
+  },
+  {
+    "service_file": "auth-service/src/__tests__/college-finder/rateLimiterEnforcement.test.ts",
+    "method": "GET",
+    "path": "/test/limit-60"
+  },
+  {
+    "service_file": "auth-service/scripts/college-finder/verifyC3ConnectionLeakAndRateLimits.ts",
+    "method": "GET",
+    "path": "/test/suggest-limit"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/roommate.routes.js",
+    "method": "POST",
+    "path": "/toggle-active"
+  },
+  {
+    "service_file": "auth-service/src/routes/college.routes.ts",
+    "method": "GET",
+    "path": "/top"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/trending"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/notification.routes.js",
+    "method": "GET",
+    "path": "/unread-count"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/device.routes.js",
+    "method": "DELETE",
+    "path": "/unregister"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/owner.routes.js",
+    "method": "GET",
+    "path": "/user/:userId"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/users"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "DELETE",
+    "path": "/users/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "GET",
+    "path": "/users/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/admin.routes.ts",
+    "method": "PUT",
+    "path": "/users/:id"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "POST",
+    "path": "/verify-email-otp"
+  },
+  {
+    "service_file": "auth-service/src/routes/verification.routes.ts",
+    "method": "POST",
+    "path": "/verify-phone-otp"
+  },
+  {
+    "service_file": "notes-service/src/routes/webhook.routes.ts",
+    "method": "POST",
+    "path": "/webhook"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "POST",
+    "path": "/wishlist"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "GET",
+    "path": "/wishlist/:studentId"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "DELETE",
+    "path": "/wishlist/:studentId/:propertyId"
+  },
+  {
+    "service_file": "auth-service/dist/accommodation-service/routes/interaction.routes.js",
+    "method": "GET",
+    "path": "/wishlist/:studentId/:propertyId/check"
+  },
+  {
+    "service_file": "auth-service/src/papers/routes.ts",
+    "method": "GET",
+    "path": "/years"
+  }
+]
