@@ -5,7 +5,7 @@ import { CAREER_HUBS } from '../content/careers/careerHubData';
 
 function RankEstimate() {
   const [percentile, setPercentile] = useState('');
-  const [cohort, setCohort] = useState('1170000');
+  const [cohort, setCohort] = useState('1000000');
   const n = Number(cohort);
   const p = Number(percentile);
   const valid = percentile.trim() && cohort.trim() && Number.isSafeInteger(n) && n > 0 && Number.isFinite(p) && p >= 0 && p <= 100;
@@ -17,12 +17,12 @@ function RankEstimate() {
         <input className="border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-white dark:bg-slate-900" type="number" min="0" max="100" step="any" placeholder="e.g. 98.75" value={percentile} onChange={e => setPercentile(e.target.value)} />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
-        <span>Total Candidates in Cohort (N)</span>
-        <input className="border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-white dark:bg-slate-900" type="number" min="1" placeholder="e.g. 1170000" value={cohort} onChange={e => setCohort(e.target.value)} />
+        <span>Total Candidates in Cohort (assumption, enter your session's candidate count)</span>
+        <input className="border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-white dark:bg-slate-900" type="number" min="1" placeholder="e.g. 1000000" value={cohort} onChange={e => setCohort(e.target.value)} />
       </label>
     </div>
     <div className="text-xs text-slate-500">
-      Formula: <code>Estimated Rank = ⌊((100 - P) / 100) × N⌋ + 1</code> | Inputs: Percentile (P) and Cohort Size (N) only.
+      Formula: <code>Estimated Rank = ⌊((100 - P) / 100) × N⌋ + 1</code> | Inputs: Percentile (P) and Cohort Size (N) assumption only.
     </div>
     <output className="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 font-semibold text-indigo-900 dark:text-indigo-200 text-base" aria-live="polite">
       {valid ? `Estimated All India Rank: ~${Math.min(n, Math.round(n * (100 - p) / 100) + 1).toLocaleString('en-IN')}` : 'Enter a valid percentile (0–100) and cohort size to view projection.'}
