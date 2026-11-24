@@ -32,7 +32,7 @@
     { "source": "/roommates", "destination": "/rentmate/discover", "statusCode": 301 },
     { "source": "/terms-of-service", "destination": "/terms", "statusCode": 301 },
     { "source": "/verify", "destination": "/colleges/verify", "statusCode": 301 },
-    { "source": "/roadmap", "destination": "/changelog", "statusCode": 301 },
+    { "source": "/roadmap", "destination": "/career-roadmaps", "statusCode": 301 },
     {"source": "/exams", "destination": "/exam-calendar", "statusCode": 301},
     {"source": "/reviews", "destination": "/feedback", "statusCode": 301},
     {"source": "/roommate/search", "destination": "/rentmate/discover", "statusCode": 301},

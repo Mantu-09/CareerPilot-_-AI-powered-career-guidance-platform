@@ -94,7 +94,7 @@
     },
     {
       "source": "/roadmap",
-      "destination": "/changelog",
+      "destination": "/career-roadmaps",
       "statusCode": 301
     },
     {"source": "/exams", "destination": "/exam-calendar", "statusCode": 301},
