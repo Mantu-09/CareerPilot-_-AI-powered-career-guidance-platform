@@ -107,7 +107,16 @@ To transition CareerPilot into an officially recognized educational startup in I
 
 Carry-over security actions from the initial security audit:
 - [ ] **Action A (Git Filter-Repo):** Execute history secret purge on a dedicated fresh clone before any public marketing push (follow `docs/seo/DEPLOY-RUNBOOK.md` Section 0).
-- [ ] **Action A2 (SUPABASE_SERVICE_KEY Rotation):** `college-profile.mjs` previously read `SUPABASE_SERVICE_KEY`. It now uses `SUPABASE_ANON_KEY` (see commit `fix(security): college-profile uses anon key with upstream fallback`). **Rotate the old `SUPABASE_SERVICE_KEY` in Supabase Dashboard → Project Settings → API → Roll Service Role Key.** Update Vercel Environment Variables to remove `SUPABASE_SERVICE_KEY` and ensure only `SUPABASE_ANON_KEY` and `SUPABASE_URL` are set for the `college-profile` function.
+- [ ] **Action A2 (SUPABASE_SERVICE_KEY Rotation & RLS Rollout Order):** `college-profile.mjs` previously read `SUPABASE_SERVICE_KEY`. It now uses `SUPABASE_ANON_KEY` exclusively.
+  **Exact Rollout Order:**
+  1. **Run RLS SQL in Supabase:** Open Supabase SQL Editor and execute `docs/sql/cf_colleges_anon_readonly.sql` (enables RLS on `cf_colleges`, creates SELECT-only policy for `anon`, and revokes all write permissions).
+  2. **Copy Anon Public Key:** In Supabase Dashboard → **Project Settings** → **API**, copy the `anon` / `public` API key.
+  3. **Configure Vercel Environment Variables:** In Vercel Project Settings → **Environment Variables**:
+     - Add `SUPABASE_ANON_KEY` = `<anon_public_key>` (Production, Preview, Development).
+     - Add `SUPABASE_URL` = `https://auvvadchtgnvgynctfwc.supabase.co`.
+     - Remove `SUPABASE_SERVICE_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
+  4. **Roll Service Role Key in Supabase:** In Supabase Dashboard → **Project Settings** → **API** → click **Roll Service Role Key** to permanently revoke the old secret.
+  5. **Redeploy / Verify Vercel:** Trigger a redeploy on Vercel and verify `/colleges/aarupadai-veedu-medical-college-and-hospital` returns HTTP 200 with header `X-College-Lookup: supabase`, and `/colleges/bogus-slug-xyz-99999` returns HTTP 404 with header `X-College-Lookup: notfound`.
 - [ ] **Action C (Two-Factor Authentication):** Enforce 2FA on GitHub, Vercel, Supabase, and Render administrative accounts.
 - [ ] **Action D (Google Maps API Key):** Restrict client-side Google Maps API keys by HTTP referrers (`careerpilot.software/*`) in Google Cloud Console.
 - [ ] **Action E (Vercel ENV Audit):** Remove `SUPABASE_SERVICE_KEY` from Vercel production env vars. Add `SUPABASE_ANON_KEY`. Confirm `SUPABASE_URL` matches `https://auvvadchtgnvgynctfwc.supabase.co`.
