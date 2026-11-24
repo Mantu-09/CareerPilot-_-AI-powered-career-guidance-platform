@@ -54,12 +54,13 @@ const Footer: React.FC = () => {
       { name: 'Civil Services (IAS) Roadmap', path: '/careers/civil-services' },
       { name: 'Chartered Accountant Roadmap', path: '/careers/chartered-accountant' },
       { name: 'Commercial Lawyer Roadmap', path: '/careers/commercial-lawyer' },
-      { name: 'All Career Hubs', path: '/careers' },
+      { name: 'All Career Roadmaps', path: '/career-roadmaps' },
       { name: 'Career Guides Hub', path: '/guides' },
     ],
     colleges: [
       { name: 'College Search Engine', path: '/colleges' },
       { name: 'Cutoff Predictor', path: '/colleges/predictor' },
+      { name: 'Percentile to Rank Tool', path: '/tools/rank-predictor' },
       { name: 'Compare Colleges', path: '/colleges/compare' },
       { name: 'AI College Advisor', path: '/colleges/advisor' },
       { name: 'Data & Methodology', path: '/colleges/data-and-methods' },
@@ -70,6 +71,7 @@ const Footer: React.FC = () => {
     resources: [
       { name: 'Previous Year Papers', path: '/papers' },
       { name: 'Paper Request Board', path: '/paper-requests' },
+      { name: 'Class 10 Stream Selector', path: '/tools/stream-selector' },
       { name: 'Handwritten Notes', path: '/notes' },
       { name: 'Study Planner', path: '/study-planner' },
       { name: 'Career Assessment', path: '/assessment' },

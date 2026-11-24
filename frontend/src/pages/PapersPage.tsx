@@ -566,6 +566,45 @@ const PapersPage: React.FC = () => {
           </div>
         </div>
 
+        {/* ── Verified Official Question Papers & Answer Keys ── */}
+        <div className="max-w-6xl mx-auto px-4 pt-6 pb-4">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white mb-2">
+              Official Question Papers &amp; Final Answer Keys
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto text-sm">
+              Sourced directly from statutory examination authority archives (NTA, IIT Roorkee, IIT Madras, UPSC)
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {[
+              { name: 'JEE Main 2024', path: '/papers/jee-main-2024', desc: 'Session 1 & 2 NTA final answer keys and shift question IDs' },
+              { name: 'JEE Advanced 2024', path: '/papers/jee-advanced-2024', desc: 'Paper 1 & Paper 2 master English PDFs and IIT Madras keys' },
+              { name: 'GATE 2025 CS', path: '/papers/gate-cs-2025', desc: 'IIT Roorkee CS-1 & CS-2 master question papers and final keys' },
+              { name: 'UPSC Prelims 2025', path: '/papers/upsc-prelims-2025', desc: 'Civil Services Prelims GS Paper I & Paper II (CSAT) archive' },
+              { name: 'NEET UG 2025', path: '/papers/neet-ug-2025', desc: 'NTA verified final answer keys across all booklet codes' },
+            ].map((p) => (
+              <Link
+                key={p.path}
+                to={p.path}
+                className="p-3.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm transition-all group flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[11px] font-mono font-medium text-indigo-600 dark:text-indigo-400">Official Archive</span>
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mt-1">
+                    {p.name}
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+                </div>
+                <span className="mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  <span>View Paper Keys</span>
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* ── Exam Calendar + Paper Request Board ── */}
         <div className="max-w-6xl mx-auto px-4 py-16">
           <div className="text-center mb-10">

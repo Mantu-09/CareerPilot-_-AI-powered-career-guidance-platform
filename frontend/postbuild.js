@@ -2664,6 +2664,77 @@ bodyContent: `
   },
 ];
 
+// --- DYNAMIC STUDY RESOURCES & VERIFIED PAPERS INJECTION (Phase 5) ---
+const studyResourcesFile = path.join(__dirname, 'src', 'content', 'studyResources.json');
+if (fs.existsSync(studyResourcesFile)) {
+  const studyResources = JSON.parse(fs.readFileSync(studyResourcesFile, 'utf8'));
+  for (const item of studyResources) {
+    const isTool = item.path.startsWith('/tools/');
+    const isPaper = item.path.startsWith('/papers/');
+    const schema = isTool
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          'name': item.title,
+          'url': `${BASE_URL}${item.path}`,
+          'applicationCategory': 'EducationalApplication'
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          'headline': item.title,
+          'description': item.description,
+          'url': `${BASE_URL}${item.path}`
+        };
+
+    const sectionsHtml = (item.sections || []).map(s => `
+      <section style="margin-bottom:24px">
+        <h2>${s.heading}</h2>
+        <p>${s.text}</p>
+      </section>
+    `).join('');
+
+    const sourcesHtml = (item.sources || []).length > 0 ? `
+      <section style="margin-bottom:24px">
+        <h2>Official Verification Sources</h2>
+        <ul>
+          ${item.sources.map(([label, url]) => `<li><a href="${url}" style="color:#4f46e5">${label}</a></li>`).join('')}
+        </ul>
+      </section>
+    ` : '';
+
+    const crossLinksHtml = `
+      <section style="margin-bottom:24px">
+        <h2>Related Guidance &amp; Tools</h2>
+        <ul>
+          ${(item.exams || []).map(slug => `<li><a href="/exams/${slug}">${slug.replace(/-/g, ' ').toUpperCase()} Comprehensive Guide</a></li>`).join('')}
+          <li><a href="/colleges/predictor">Admission Predictor</a></li>
+          <li><a href="/guides/choose-stream-after-class-10">Stream Selection Guide</a></li>
+          ${isPaper ? '<li><a href="/paper-requests">Request Additional Shifts or Years</a></li>' : ''}
+        </ul>
+      </section>
+    `;
+
+    PUBLIC_ROUTES.push({
+      path: item.path,
+      noindex: false,
+      robots: 'index, follow',
+      title: item.title + ' | CareerPilot',
+      description: item.description,
+      ogImage: isPaper ? `${BASE_URL}/og-image-papers.png` : DEFAULT_OG_IMAGE,
+      h1: item.title,
+      bodyContent: `
+        <p style="font-size:18px;margin-bottom:20px">${item.description}</p>
+        <p style="color:#64748b;margin-bottom:24px">Official Data Verified &amp; Updated: ${item.updated}</p>
+        ${sectionsHtml}
+        ${sourcesHtml}
+        ${crossLinksHtml}
+      `,
+      schema
+    });
+  }
+}
+
 // --- DYNAMIC GUIDES INJECTION (Phase 2B) ---
 const guidesArticlesDir = path.join(__dirname, 'src', 'content', 'guides', 'articles');
 let guideRoutes = [];

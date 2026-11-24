@@ -1451,6 +1451,187 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       { name: 'Home', url: `${BASE_URL}/` },
       { name: 'Press Kit', url: `${BASE_URL}/press` }
     ])
+  },
+
+  // PHASE 5 STUDY RESOURCES & VERIFIED PAPERS
+  '/career-roadmaps': {
+    title: 'Career Roadmaps for Indian Students | CareerPilot',
+    description: 'Compare career paths after Class 12 and graduation across software engineering, data science, medicine, civil services, law, and finance.',
+    keywords: ['career roadmaps', 'career options after 12th', 'career guidance india', 'which stream to choose'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/career-roadmaps`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Career Roadmaps', url: `${BASE_URL}/career-roadmaps` }
+    ])
+  },
+  '/tools/rank-predictor': {
+    title: 'Percentile to Rank Estimator | Entrance Exam Tool - CareerPilot',
+    description: 'Estimate your entrance exam rank from percentile scores across JEE Main, NEET, and other competitive examinations.',
+    keywords: ['rank predictor', 'percentile to rank', 'jee rank predictor', 'neet rank estimate'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/tools/rank-predictor`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Tools', url: `${BASE_URL}/colleges/predictor` },
+        { name: 'Percentile to Rank Estimator', url: `${BASE_URL}/tools/rank-predictor` }
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'Percentile to Rank Estimator',
+        url: `${BASE_URL}/tools/rank-predictor`,
+        applicationCategory: 'EducationalApplication'
+      }
+    ]
+  },
+  '/tools/stream-selector': {
+    title: 'Class 10 Stream Selector | Science, Commerce, Arts Quiz - CareerPilot',
+    description: 'Discover the right stream after Class 10 based on your interests and subject aptitudes across Science, Commerce, and Arts.',
+    keywords: ['stream selector', 'which stream after 10th', 'pcm vs pcb vs commerce', 'class 10 decision'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/tools/stream-selector`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Tools', url: `${BASE_URL}/colleges/predictor` },
+        { name: 'Class 10 Stream Selector', url: `${BASE_URL}/tools/stream-selector` }
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'Class 10 Stream Selector',
+        url: `${BASE_URL}/tools/stream-selector`,
+        applicationCategory: 'EducationalApplication'
+      }
+    ]
+  },
+  '/papers/jee-main-2024': {
+    title: 'JEE Main 2024 Question Papers & Final Answer Keys | CareerPilot',
+    description: 'Access official JEE Main 2024 Session 1 & Session 2 question papers and final answer keys released by the National Testing Agency (NTA).',
+    keywords: ['jee main 2024 question paper', 'jee main 2024 answer key', 'nta final answer keys', 'jee past papers'],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/papers/jee-main-2024`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Previous Year Papers', url: `${BASE_URL}/papers` },
+        { name: 'JEE Main 2024', url: `${BASE_URL}/papers/jee-main-2024` }
+      ]),
+      getArticleSchema({
+        headline: 'JEE Main 2024 Papers and Official Answer Keys',
+        description: 'Find the January and April Paper 1 answer keys and match question IDs to shifts and subjects.',
+        url: `${BASE_URL}/papers/jee-main-2024`,
+        datePublished: '2026-11-24',
+        dateModified: '2026-11-24',
+        authorName: 'CareerPilot Editorial Team'
+      })
+    ]
+  },
+  '/papers/jee-advanced-2024': {
+    title: 'JEE Advanced 2024 Question Papers & Official Keys | CareerPilot',
+    description: 'Download official JEE Advanced 2024 Paper 1 and Paper 2 question papers with answer keys prepared by IIT Madras.',
+    keywords: ['jee advanced 2024 question paper', 'jee advanced 2024 answer key', 'iit madras jee advanced papers'],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/papers/jee-advanced-2024`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Previous Year Papers', url: `${BASE_URL}/papers` },
+        { name: 'JEE Advanced 2024', url: `${BASE_URL}/papers/jee-advanced-2024` }
+      ]),
+      getArticleSchema({
+        headline: 'JEE Advanced 2024 Question Papers and Official Keys',
+        description: 'Open the official English Paper 1 and Paper 2 PDFs with master keys from IIT Madras.',
+        url: `${BASE_URL}/papers/jee-advanced-2024`,
+        datePublished: '2026-11-24',
+        dateModified: '2026-11-24',
+        authorName: 'CareerPilot Editorial Team'
+      })
+    ]
+  },
+  '/papers/gate-cs-2025': {
+    title: 'GATE 2025 Computer Science Papers & Official Answer Keys | CareerPilot',
+    description: 'Official GATE 2025 Computer Science and Information Technology (CS) master question papers and final answer keys from IIT Roorkee.',
+    keywords: ['gate 2025 cs question paper', 'gate 2025 answer key', 'iit roorkee gate papers', 'gate computer science paper'],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/papers/gate-cs-2025`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Previous Year Papers', url: `${BASE_URL}/papers` },
+        { name: 'GATE 2025 CS', url: `${BASE_URL}/papers/gate-cs-2025` }
+      ]),
+      getArticleSchema({
+        headline: 'GATE 2025 Computer Science Papers and Final Answer Keys',
+        description: 'Master question papers and final answer keys for CS-1 and CS-2 sessions from IIT Roorkee.',
+        url: `${BASE_URL}/papers/gate-cs-2025`,
+        datePublished: '2026-11-24',
+        dateModified: '2026-11-24',
+        authorName: 'CareerPilot Editorial Team'
+      })
+    ]
+  },
+  '/papers/upsc-prelims-2025': {
+    title: 'UPSC Civil Services Prelims 2025 Question Papers | CareerPilot',
+    description: 'Official UPSC CSE Preliminary Examination 2025 General Studies Paper I and Paper II (CSAT) question papers and analysis.',
+    keywords: ['upsc prelims 2025 question paper', 'upsc 2025 gs paper 1', 'upsc csat paper 2025', 'civil services prelims papers'],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/papers/upsc-prelims-2025`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Previous Year Papers', url: `${BASE_URL}/papers` },
+        { name: 'UPSC Prelims 2025', url: `${BASE_URL}/papers/upsc-prelims-2025` }
+      ]),
+      getArticleSchema({
+        headline: 'UPSC Civil Services Prelims 2025 Question Papers',
+        description: 'General Studies Paper I and Paper II from the Union Public Service Commission archive.',
+        url: `${BASE_URL}/papers/upsc-prelims-2025`,
+        datePublished: '2026-11-24',
+        dateModified: '2026-11-24',
+        authorName: 'CareerPilot Editorial Team'
+      })
+    ]
+  },
+  '/papers/neet-ug-2025': {
+    title: 'NEET UG 2025 Question Papers & Official Answer Keys | CareerPilot',
+    description: 'Official NEET UG 2025 question papers and final answer keys released by NTA across all booklet codes with review guidelines.',
+    keywords: ['neet ug 2025 question paper', 'neet 2025 answer key', 'nta neet final keys', 'neet previous year paper'],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'article',
+    canonicalUrl: `${BASE_URL}/papers/neet-ug-2025`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Previous Year Papers', url: `${BASE_URL}/papers` },
+        { name: 'NEET UG 2025', url: `${BASE_URL}/papers/neet-ug-2025` }
+      ]),
+      getArticleSchema({
+        headline: 'NEET UG 2025 Official Question Papers and Answer Keys',
+        description: 'Official NTA final keys and question papers for NEET UG 2025 across all booklet codes.',
+        url: `${BASE_URL}/papers/neet-ug-2025`,
+        datePublished: '2026-11-24',
+        dateModified: '2026-11-24',
+        authorName: 'CareerPilot Editorial Team'
+      })
+    ]
   }
 };
 

@@ -26,6 +26,7 @@ import GuideCategoryPage from './pages/guides/GuideCategoryPage';
 import GuideArticlePage from './pages/guides/GuideArticlePage';
 import PapersPage from './pages/PapersPage';
 import FeedbackPage from './pages/FeedbackPage';
+import StudyResourcePage from './pages/StudyResourcePage';
 
 import { createPreloadable } from './utils/preloadable';
 
@@ -229,11 +230,21 @@ function App() {
             
             {/* Previous Year Papers Routes */}
             <Route path="/papers" element={<PapersPage />} />
+            <Route path="/papers/jee-main-2024" element={<StudyResourcePage />} />
+            <Route path="/papers/jee-advanced-2024" element={<StudyResourcePage />} />
+            <Route path="/papers/gate-cs-2025" element={<StudyResourcePage />} />
+            <Route path="/papers/upsc-prelims-2025" element={<StudyResourcePage />} />
+            <Route path="/papers/neet-ug-2025" element={<StudyResourcePage />} />
             <Route path="/papers/group/create" element={<LazyRoute><ProtectedRoute><StudyGroupCreatePage /></ProtectedRoute></LazyRoute>} />
             <Route path="/papers/group/:id" element={<LazyRoute><ProtectedRoute><StudyGroupLobbyPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/papers/exam/:attemptId" element={<LazyRoute><ProtectedRoute><ExamPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/papers/exam/:attemptId/result" element={<LazyRoute><ProtectedRoute><ExamResultPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/papers/:category" element={<PapersCategoryPage />} />
+
+            {/* Free Tools & Study Resources — Phase 5 */}
+            <Route path="/tools/rank-predictor" element={<StudyResourcePage />} />
+            <Route path="/tools/stream-selector" element={<StudyResourcePage />} />
+            <Route path="/career-roadmaps" element={<StudyResourcePage />} />
 
             {/* Student Progress Dashboard */}
             <Route path="/dashboard" element={<LazyRoute><ProtectedRoute><DashboardPage /></ProtectedRoute></LazyRoute>} />

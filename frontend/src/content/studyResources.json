@@ -1,0 +1,225 @@
+[
+  {
+    "path": "/career-roadmaps",
+    "title": "Career roadmaps after Class 12",
+    "description": "Compare six career paths by the work people do, the education they need and the first decision you can make at school.",
+    "sections": [
+      {
+        "heading": "Start with the work",
+        "text": "If you enjoy explaining a result to someone, compare how a doctor, a data scientist and a lawyer use evidence. If you prefer building things, look at what a software engineer actually ships. Pick two roles and write down a task you would like to try in each."
+      },
+      {
+        "heading": "Compare the next commitment",
+        "text": "For each path, record the school subjects required by your target programme, the length of study and what happens between graduation and the first paid role. Ask a current student what a normal week involves. Use the individual roadmaps below to plan that conversation."
+      }
+    ],
+    "sources": [],
+    "exams": [],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/papers/jee-main-2024",
+    "title": "JEE Main 2024 papers and official answer keys",
+    "description": "Find the January and April Paper 1 answer keys and match a question ID to your shift and subject.",
+    "sections": [
+      {
+        "heading": "January session",
+        "text": "Open the NTA final key dated 12 February and find the page headed with your exam date and shift. The first page covers the first shift on 27 January. The mathematics, physics and chemistry columns each have their own question IDs. Match the ID on your response sheet before comparing your selection with the official option ID."
+      },
+      {
+        "heading": "April session",
+        "text": "In the NTA notice archive, look for the Session 2 final keys dated 22 April 2024. Save the date and shift beside your practice score. An answer key lets you check responses, but to repeat the exercise you also need the original questions. Use a question paper supplied by the authority or one you have permission to use."
+      }
+    ],
+    "sources": [
+      [
+        "January Paper 1 final answer key",
+        "https://www.nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+      ],
+      [
+        "NTA April 2024 final-key archive",
+        "https://www.nta.ac.in/NoticeBoardArchive"
+      ]
+    ],
+    "exams": [
+      "jee-main"
+    ],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/papers/jee-advanced-2024",
+    "title": "JEE Advanced 2024 question papers",
+    "description": "Open the official English Paper 1 and Paper 2 PDFs, then use the version with keys to review the first paper.",
+    "sections": [
+      {
+        "heading": "Take the papers in order",
+        "text": "Download both papers from the organising institute. Attempt one section before looking at the answer key. Record the options you selected and the time spent. Read each section’s own marking instructions before scoring a multiple-correct response."
+      },
+      {
+        "heading": "Review an attempt",
+        "text": "Compare your workings with the official paper that includes keys. A correct option obtained by guessing is worth revisiting. For each missed problem, write down the decision that sent you in the wrong direction and repeat the problem without the key the next day."
+      }
+    ],
+    "sources": [
+      [
+        "Paper 1 in English",
+        "https://jeeadv.ac.in/past_qps/2024_1_English.pdf"
+      ],
+      [
+        "Paper 2 in English",
+        "https://jeeadv.ac.in/past_qps/2024_2_English.pdf"
+      ],
+      [
+        "Paper 1 with official keys",
+        "https://jeeadv.ac.in/documents/Paper1_English_2024_With_Keys.pdf"
+      ],
+      [
+        "Hindi papers and past years",
+        "https://jeeadv.ac.in/archive.html"
+      ]
+    ],
+    "exams": [
+      "jee-advanced"
+    ],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/papers/gate-cs-2025",
+    "title": "GATE 2025 Computer Science papers",
+    "description": "Choose CS-1 or CS-2 and use IIT Roorkee’s matching master paper and final key.",
+    "sections": [
+      {
+        "heading": "Match the session",
+        "text": "The official table separates the CS-1 forenoon and CS-2 afternoon papers. Download the question paper and key from the same row. A candidate’s console may have shown questions in a different order, so use the master paper when looking up an official key."
+      },
+      {
+        "heading": "Score numerical answers",
+        "text": "A numerical-answer entry can accept a range. Read both ends of the range in the key before marking your response. Keep a separate count of mistakes in one-mark and two-mark questions so that accuracy and marks tell you different things about the attempt."
+      }
+    ],
+    "sources": [
+      [
+        "IIT Roorkee master papers and keys",
+        "https://gate2025.iitr.ac.in/question-papers.html"
+      ],
+      [
+        "CS-1 key",
+        "https://gate2025.iitr.ac.in/doc/2025/2025_Key/CS1_Keys.pdf"
+      ],
+      [
+        "CS-2 key",
+        "https://gate2025.iitr.ac.in/doc/2025/2025_Key/CS2_Keys.pdf"
+      ]
+    ],
+    "exams": [
+      "gate"
+    ],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/papers/upsc-prelims-2025",
+    "title": "UPSC Civil Services Prelims 2025 papers",
+    "description": "Find General Studies Paper I and Paper II in the UPSC archive and plan separate practice sessions.",
+    "sections": [
+      {
+        "heading": "Find the correct examination",
+        "text": "Use the Civil Services (Preliminary) Examination entry for 2025. Other examinations in the archive also use the words General Studies. Check the examination name and year on the cover of the file before you begin."
+      },
+      {
+        "heading": "Review Paper I and Paper II separately",
+        "text": "For Paper I, record the subject and the evidence behind each answer you were unsure about. For Paper II, keep a log of comprehension and quantitative questions you left unfinished. The two logs help decide whether the next practice session should focus on knowledge, reading or time management."
+      }
+    ],
+    "sources": [
+      [
+        "UPSC 2025 General Studies Paper I",
+        "https://upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf"
+      ],
+      [
+        "UPSC archive with Paper II",
+        "https://www.upsc.gov.in/examinations/previous-question-papers"
+      ]
+    ],
+    "exams": [
+      "upsc-cse"
+    ],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/papers/neet-ug-2025",
+    "title": "NEET UG 2025 official answer keys",
+    "description": "Use the NTA final key for your 2025 booklet and review responses using the correct paper code.",
+    "sections": [
+      {
+        "heading": "Identify the booklet",
+        "text": "Write down your booklet code before comparing any answers. Use the final keys on the NEET 2025 notices page. Compare against your own recorded responses where available. A provisional key may differ after challenges are resolved."
+      },
+      {
+        "heading": "Make the review actionable",
+        "text": "Put each missed question into one of three groups: a concept you could not recall, a diagram or statement you misread, or a response you marked differently from your intended answer. Choose the largest group for your next study session. Keep the year and code with your score if you return to the paper later."
+      }
+    ],
+    "sources": [
+      [
+        "NTA final keys for NEET UG 2025",
+        "https://neet.nta.nic.in/document/final-answer-keys-for-neetug-2025/"
+      ],
+      [
+        "NTA notices and response-sheet information",
+        "https://neet.nta.nic.in/document-category/neetug-2025-public-notices/"
+      ]
+    ],
+    "exams": [
+      "neet-ug"
+    ],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/tools/rank-predictor",
+    "title": "Percentile to rank estimator",
+    "description": "Estimate where a percentile could place you in a cohort whose size you specify.",
+    "sections": [
+      {
+        "heading": "How the estimate works",
+        "text": "Enter the percentile and the number of candidates in the same comparison group. The calculator counts the share above that percentile and adds one. For a group of 100,000, a percentile of 99 places roughly 1,000 candidates ahead of you."
+      },
+      {
+        "heading": "When to use the result",
+        "text": "Use the result to compare scenarios while you wait for your official rank. A session percentile, ties, changes in attendance and the final merit-list rules can all change the eventual position. Compare colleges using your official rank, category, quota, counselling year and round when those details are available."
+      }
+    ],
+    "sources": [
+      [
+        "JoSAA opening and closing ranks",
+        "https://josaa.nic.in/or-cr/"
+      ]
+    ],
+    "exams": [
+      "jee-main"
+    ],
+    "updated": "2026-11-24"
+  },
+  {
+    "path": "/tools/stream-selector",
+    "title": "Class 10 stream selector",
+    "description": "Explore subject combinations through the activities you would like to practise in Class 11.",
+    "sections": [
+      {
+        "heading": "Choose an activity",
+        "text": "Pick the activity you would most like to try for a week. The suggestion gives you a stream to investigate and a small task to try before deciding. You can revisit all the options without creating an account."
+      },
+      {
+        "heading": "Check the subjects on offer",
+        "text": "Ask your school for its actual subject combinations. Compare them with two degree programmes you might apply for. Universities can specify domain subjects and entrance-test combinations, and those conditions can vary by programme and admission year."
+      }
+    ],
+    "sources": [
+      [
+        "Example of programme-specific eligibility at Delhi University",
+        "https://cuet.nta.nic.in/university-of-delhi/"
+      ]
+    ],
+    "exams": [],
+    "updated": "2026-11-24"
+  }
+]
