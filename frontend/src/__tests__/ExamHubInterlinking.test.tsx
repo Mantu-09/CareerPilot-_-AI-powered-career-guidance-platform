@@ -218,7 +218,7 @@ describe('Phase 5 Tranche 4: Exam Hubs Interlinking & Cross-Navigation', () => {
       const calendarLink = screen.getByRole('link', { name: /View Exam Calendar/i });
       expect(calendarLink).toHaveAttribute('href', '/exam-calendar?category=engineering');
 
-      const papersLink = screen.getByRole('link', { name: /Explore JEE Papers/i });
+      const papersLink = screen.getByRole('link', { name: /Explore Papers/i });
       expect(papersLink).toHaveAttribute('href', '/papers/jee');
     });
   });
