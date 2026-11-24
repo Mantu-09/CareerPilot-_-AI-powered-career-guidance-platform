@@ -28,7 +28,7 @@
       },
       {
         "heading": "Session 1 Final Answer Key & Question ID Matching",
-        "text": "The official Session 1 Final Answer Key was published by NTA on 12 February 2024 under Public Notice Notice_20240212120843.pdf following candidate challenge evaluations. In computer-based tests, NTA randomizes question presentation orders and answer option sequences across candidate consoles. Consequently, static letter options (A, B, C, D) are not used in official scoring. To verify your attempt, open your downloaded candidate response sheet alongside the NTA Final Answer Key PDF. Match the unique alphanumeric Question ID in your subject section (Physics, Chemistry, or Mathematics) with the corresponding Question ID in the official shift table, then verify whether the Option ID you marked matches the Correct Option ID finalized by subject expert committees."
+        "text": "The official Session 1 Final Answer Key was published by NTA in February 2024 following candidate challenge evaluations. In computer-based tests, NTA randomizes question presentation orders and answer option sequences across candidate consoles. Consequently, static letter options (A, B, C, D) are not used in official scoring. To verify your attempt, open your downloaded candidate response sheet alongside the NTA Final Answer Key PDF. Match the unique alphanumeric Question ID in your subject section (Physics, Chemistry, or Mathematics) with the corresponding Question ID in the official shift table, then verify whether the Option ID you marked matches the Correct Option ID finalized by subject expert committees."
       },
       {
         "heading": "Session 2 Final Answer Keys and Result Normalization",
@@ -49,8 +49,8 @@
         "https://jeemain.nta.ac.in/"
       ],
       [
-        "NTA Session 1 Final Answer Key PDF (Official Notice)",
-        "https://www.nta.ac.in/Download/Notice/Notice_20240212120843.pdf"
+        "NTA Session 1 Final Answer Key (check NTA Notice Board for official PDF)",
+        "https://www.nta.ac.in/NoticeBoardArchive"
       ],
       [
         "NTA Notice Board & Public Archive",
@@ -201,11 +201,11 @@
     "sections": [
       {
         "heading": "Percentile Calculation Methodology & Formula",
-        "text": "An NTA percentile score reflects candidate performance relative to all test-takers in the same shift. The estimated All India Rank (AIR) across the entire national cohort is calculated using the standard mathematical formula: Estimated Rank = floor(((100 - P) / 100) * N) + 1, where P represents your NTA composite percentile score and N denotes the total number of unique candidates registered or appearing in the examination cycle (e.g. 11,79,569 unique candidates in JEE Main 2024 Paper 1). For example, with an NTA percentile of 99.00 in a cohort of 1,180,000 candidates, approximately 1% of the cohort (11,800 candidates) scored higher, placing the estimated All India Rank near 11,801."
+        "text": "An NTA percentile score reflects candidate performance relative to all test-takers in the same shift. The estimated All India Rank (AIR) across the entire national cohort is calculated using the standard mathematical formula: Estimated Rank = floor(((100 - P) / 100) * N) + 1, where P represents your NTA composite percentile score and N denotes the total number of unique candidates registered or appearing in the examination cycle (approximately 11.7 lakh unique candidates in JEE Main 2024 Paper 1, as reported by NTA — verify the exact figure in the official NTA result notice). For example, with an NTA percentile of 99.00 in a cohort of 1,170,000 candidates, approximately 1% of the cohort (11,700 candidates) scored higher, placing the estimated All India Rank near 11,701. This tool uses only two inputs: your entered percentile and the candidate count — it does not read JoSAA, CSAB, or NTA record systems."
       },
       {
-        "heading": "Authoritative Data Sources",
-        "text": "This estimation model references historical candidate enrollment datasets published by the National Testing Agency (NTA Information Bulletin and Press Releases) and Joint Seat Allocation Authority (JoSAA) opening and closing ranks (OR-CR archives across Rounds 1 through 6). For college seat allocation benchmarks across NITs, IIITs, and GFTIs, official past-year cutoffs are referenced directly from the JoSAA public portal at https://josaa.nic.in/or-cr/ and CSAB special round archives at https://csab.nic.in/."
+        "heading": "Authoritative Data Sources (for Admission Reference Only)",
+        "text": "This percentile-to-rank estimation tool uses only user-entered percentile and total candidate count — it does not query JoSAA, CSAB, or NTA record systems. For college seat allocation benchmarks, the sources below are listed as external references for students to verify independently: JoSAA opening and closing ranks (OR-CR archives), official NTA JEE Main candidate count notices, and CSAB special round archives. Always verify admission cutoffs directly at the official portals before making decisions."
       },
       {
         "heading": "Limitations, Tie-Breaking Rules, and Shift Normalization",
