@@ -187,13 +187,23 @@ function testRobotsAllowed(pathname, agent = '*') {
 const verifiedSearchBots = [
   '*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user',
   'perplexitybot', 'perplexity-user', 'claude-searchbot', 'claude-user',
-  'applebot', 'duckduckbot'
+  'applebot', 'duckduckbot', 'baiduspider', 'yandexbot'
 ];
 
 let robotsPass = true;
 for (const agent of verifiedSearchBots) {
   if (!robotGroups.has(agent)) {
     console.error(`❌ Missing explicit robots.txt group for: ${agent}`);
+    robotsPass = false;
+    continue;
+  }
+  const rules = robotGroups.get(agent);
+  if (!rules.some(r => !r.allow && r.prefix === '/api/')) {
+    console.error(`❌ Named robots.txt group "${agent}" lacks explicit Disallow: /api/`);
+    robotsPass = false;
+  }
+  if (!testRobotsAllowed('/assets/index.css', agent) || !testRobotsAllowed('/assets/index.js', agent)) {
+    console.error(`❌ Named robots.txt group "${agent}" blocks CSS or JS assets`);
     robotsPass = false;
   }
 }
