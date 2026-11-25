@@ -1,6 +1,5 @@
 ﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { notificationApi } from '../../services/rentmateApi';
 import { prefetchRoute } from '../../App';
@@ -163,13 +162,11 @@ const MobileBottomNav: React.FC = () => {
                 className="relative flex flex-col items-center justify-center flex-1 gap-0.5 py-2 touch-manipulation select-none outline-none"
               >
                 {/* Active pill background */}
-                <AnimatePresence>
-                  {active && (
-                    <span
-                      className="absolute inset-x-3 top-1.5 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-900/40"
-                    />
-                  )}
-                </AnimatePresence>
+                {active && (
+                  <span
+                    className="absolute inset-x-3 top-1.5 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-900/40"
+                  />
+                )}
 
                 {/* Press ripple */}
                 {pressedTab === to && (

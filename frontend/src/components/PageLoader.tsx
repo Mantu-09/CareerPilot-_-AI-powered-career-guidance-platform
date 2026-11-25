@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 /**
  * PageLoader — shown while React.lazy() chunks are loading.
@@ -9,12 +8,7 @@ const PageLoader: React.FC = () => {
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-900">
       {/* Logo mark */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="flex flex-col items-center gap-5"
-      >
+      <div className="flex flex-col items-center gap-5 animate-fade-in">
         {/* Brand icon */}
         <div className="relative">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
@@ -35,14 +29,12 @@ const PageLoader: React.FC = () => {
           </div>
 
           {/* Orbit ring */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-0 rounded-2xl"
-            style={{ padding: 3 }}
+          <div
+            className="absolute inset-0 rounded-2xl animate-spin"
+            style={{ padding: 3, animationDuration: '1.4s' }}
           >
-            <div className="w-full h-full rounded-2xl border-2 border-transparent border-t dark:border-gray-700-indigo-500 border-r dark:border-gray-700-violet-500" />
-          </motion.div>
+            <div className="w-full h-full rounded-2xl border-2 border-transparent border-t-indigo-500 border-r-violet-500" />
+          </div>
         </div>
 
         {/* Wordmark */}
@@ -50,21 +42,16 @@ const PageLoader: React.FC = () => {
           <p className="text-lg font-bold text-gray-800 dark:text-white tracking-tight">
             Career<span className="text-indigo-600 dark:text-indigo-400">Pilot</span>
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-0.5 tracking-wide">
+          <p className="text-xs text-gray-400 dark:text-gray-400 mt-0.5 tracking-wide">
             Loading...
           </p>
         </div>
 
         {/* Progress bar */}
         <div className="w-40 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
-            initial={{ x: '-100%' }}
-            animate={{ x: '100%' }}
-            transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
-          />
+          <div className="h-full w-1/2 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full animate-pulse" />
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

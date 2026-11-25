@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { WifiOff, Wifi } from 'lucide-react';
 
 /**
@@ -38,38 +37,31 @@ const OfflineIndicator: React.FC = () => {
   }, []);
 
   const isVisible = !isOnline || showRestore;
+  if (!isVisible) return null;
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          key={isOnline ? 'online' : 'offline'}
-          initial={{ y: -48, opacity: 0 }}
-          animate={{ y: 0,   opacity: 1 }}
-          exit={{    y: -48, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-          role="status"
-          aria-live="polite"
-          className={`fixed top-0 left-0 right-0 z-[10000] flex items-center justify-center gap-2 py-2 px-4 text-sm font-medium shadow-md ${
-            isOnline
-              ? 'bg-emerald-500 text-white'
-              : 'bg-amber-400 text-amber-950'
-          }`}
-        >
-          {isOnline ? (
-            <>
-              <Wifi className="w-4 h-4 flex-shrink-0" />
-              <span>You're back online</span>
-            </>
-          ) : (
-            <>
-              <WifiOff className="w-4 h-4 flex-shrink-0 animate-pulse" />
-              <span>You're offline — viewing saved data only</span>
-            </>
-          )}
-        </motion.div>
+    <div
+      key={isOnline ? 'online' : 'offline'}
+      role="status"
+      aria-live="polite"
+      className={`fixed top-0 left-0 right-0 z-[10000] flex items-center justify-center gap-2 py-2 px-4 text-sm font-medium shadow-md transition-all ${
+        isOnline
+          ? 'bg-emerald-500 text-white'
+          : 'bg-amber-400 text-amber-950'
+      }`}
+    >
+      {isOnline ? (
+        <>
+          <Wifi className="w-4 h-4 flex-shrink-0" />
+          <span>You're back online</span>
+        </>
+      ) : (
+        <>
+          <WifiOff className="w-4 h-4 flex-shrink-0 animate-pulse" />
+          <span>You're offline — viewing saved data only</span>
+        </>
       )}
-    </AnimatePresence>
+    </div>
   );
 };
 

@@ -30,6 +30,7 @@ export default defineConfig(({ mode, isSsrBuild }): UserConfig => {
         srcDir: 'src',
         filename: 'sw.js',
         outDir: 'build',
+        injectRegister: 'script-defer',
         injectManifest: {
           injectionPoint: undefined,
           // Exclude large files and source maps
@@ -41,6 +42,24 @@ export default defineConfig(({ mode, isSsrBuild }): UserConfig => {
         },
         manifest: false, // We use our own manifest.json in public/
       }),
+      {
+        name: 'prioritize-stylesheet-in-head',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html: string) {
+            const cssLinks: string[] = [];
+            const stripped = html.replace(/\s*<link\b[^>]*rel="stylesheet"[^>]*>\s*/g, (match) => {
+              cssLinks.push(match.trim());
+              return '\n';
+            });
+            if (cssLinks.length === 0) return html;
+            return stripped.replace(
+              /(<script\b[^>]*type="module")/i,
+              `${cssLinks.map(l => `    ${l}`).join('\n')}\n    $1`
+            );
+          },
+        },
+      },
     ],
 
     // Make REACT_APP_* env vars available as process.env.REACT_APP_*

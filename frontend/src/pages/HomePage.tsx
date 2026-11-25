@@ -1,7 +1,6 @@
 import { SITE_CONFIG } from '../config/siteConfig';
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, type Variants } from 'framer-motion';
 import {
   GraduationCap,
   Brain,
@@ -30,21 +29,10 @@ import {
   FileText,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getSEOMetadata, useSEO } from '../seo';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 const AdBanner = lazy(() => import('../components/ads/AdBanner'));
 const ProfileCompletionPrompt = lazy(() => import('../components/profile/ProfileCompletionPrompt'));
-
-// ─── Animation helpers ────────────────────────────────────────────────────────
-const fadeUp: Variants = {
-  hidden:  { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
-
-const stagger: Variants = {
-  visible: { transition: { staggerChildren: 0.08 } },
-};
 
 // ─── Initials avatar — replaces DiceBear cartoon SVGs ────────────────────────
 const InitialsAvatar: React.FC<{ name: string; colorClass: string }> = ({ name, colorClass }) => {
@@ -93,7 +81,6 @@ const HomePage: React.FC = () => {
     setMounted(true);
   }, []);
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
-  useSEO(getSEOMetadata('/'));
   const showInstallBtn = (canInstall || isIOS) && !isInstalled;
 
   // ── Feature cards: all use the same indigo icon style ──────────────────────
