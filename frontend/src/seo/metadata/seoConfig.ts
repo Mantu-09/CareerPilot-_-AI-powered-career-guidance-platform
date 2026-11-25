@@ -20,6 +20,7 @@ import {
 import { publishedCollege } from '../collegePublication.mjs';
 import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
+import { getGuideBySlug } from '../../content/guides';
 
 export interface SEOMetadata {
   title: string;
@@ -1785,6 +1786,50 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
   if (pathForLookup.startsWith('/careers/') && pathForLookup.split('/').length >= 3) {
     const careerSlug = pathForLookup.split('/')[2];
     return getCareerHubMetadata(careerSlug);
+  }
+
+  // Career Guides article pages (/guides/:slug)
+  if (
+    pathForLookup.startsWith('/guides/') &&
+    !pathForLookup.startsWith('/guides/category/') &&
+    pathForLookup.split('/').length >= 3
+  ) {
+    const guideSlug = pathForLookup.split('/')[2];
+    const guide = getGuideBySlug(guideSlug);
+    if (guide) {
+      const fm = guide.frontmatter;
+      const canonicalUrl = `${BASE_URL}/guides/${fm.slug}`;
+      const catSlug = encodeURIComponent(fm.category.toLowerCase());
+      const artTitle = (fm.metaTitle ? `${fm.metaTitle} | CareerPilot` : `${fm.title} | CareerPilot`).slice(0, 65);
+      const schemas: any[] = [
+        getBreadcrumbSchema([
+          { name: 'Home', url: `${BASE_URL}/` },
+          { name: 'Guides', url: `${BASE_URL}/guides` },
+          { name: fm.category, url: `${BASE_URL}/guides/category/${catSlug}` },
+          { name: fm.title, url: canonicalUrl }
+        ]),
+        getArticleSchema({
+          headline: fm.title,
+          description: fm.description.slice(0, 155),
+          url: canonicalUrl,
+          datePublished: fm.datePublished,
+          dateModified: fm.dateModified,
+          authorName: fm.author || 'CareerPilot Editorial Team'
+        })
+      ];
+      if (fm.faqs && fm.faqs.length > 0) {
+        schemas.push(getFAQSchema(fm.faqs));
+      }
+      return {
+        title: artTitle,
+        description: fm.description.slice(0, 155),
+        keywords: fm.tags?.length ? fm.tags : [fm.category.toLowerCase(), 'career guide india'],
+        ogImage: DEFAULT_OG_IMAGE,
+        ogType: 'article',
+        canonicalUrl,
+        schema: schemas
+      };
+    }
   }
 
   // Papers category pages (e.g. /papers/jee-main) — NOT group or exam sub-routes

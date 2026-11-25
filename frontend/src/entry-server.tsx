@@ -34,6 +34,7 @@ import CounselorSearchPage from './pages/CounselorSearchPage';
 import PapersCategoryPage from './pages/PapersCategoryPage';
 import NotesStreamPage from './pages/NotesStreamPage';
 import ExamHubPage from './pages/ExamHubPage';
+import CareerHubPage from './pages/CareerHubPage';
 
 const mockThemeValue: any = {
   theme: 'light',
@@ -99,6 +100,7 @@ function renderPath(urlPath: string): Promise<string> {
                   React.createElement(Route, { path: '/feedback', element: React.createElement(FeedbackPage) }),
                   React.createElement(Route, { path: '/exam-calendar', element: React.createElement(ExamCalendarPage) }),
                   React.createElement(Route, { path: '/exams/:slug', element: React.createElement(ExamHubPage) }),
+                  React.createElement(Route, { path: '/careers/:slug', element: React.createElement(CareerHubPage) }),
                   React.createElement(Route, { path: '/notes', element: React.createElement(NotesPage) }),
                   React.createElement(Route, { path: '/papers', element: React.createElement(PapersPage) }),
                   React.createElement(Route, { path: '/jobs', element: React.createElement(JobsPage) }),
@@ -160,6 +162,12 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/exams/clat', bodyHtml: await renderPath('/exams/clat') },
     { path: '/exams/bitsat', bodyHtml: await renderPath('/exams/bitsat') },
     { path: '/exams/wbjee', bodyHtml: await renderPath('/exams/wbjee') },
+    { path: '/careers/software-engineer', bodyHtml: await renderPath('/careers/software-engineer') },
+    { path: '/careers/data-scientist', bodyHtml: await renderPath('/careers/data-scientist') },
+    { path: '/careers/doctor', bodyHtml: await renderPath('/careers/doctor') },
+    { path: '/careers/civil-services', bodyHtml: await renderPath('/careers/civil-services') },
+    { path: '/careers/chartered-accountant', bodyHtml: await renderPath('/careers/chartered-accountant') },
+    { path: '/careers/commercial-lawyer', bodyHtml: await renderPath('/careers/commercial-lawyer') },
     { path: '/notes', bodyHtml: await renderPath('/notes') },
     { path: '/papers', bodyHtml: await renderPath('/papers') },
     { path: '/jobs', bodyHtml: await renderPath('/jobs') },

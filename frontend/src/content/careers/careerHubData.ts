@@ -109,7 +109,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     tagline: 'From JEE to FAANG: the complete Indian roadmap to a software engineering career.',
     metaDescription: 'Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.',
     primaryTargetKeyword: 'software engineer career path india',
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
 
     overview: {
@@ -360,7 +360,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     tagline: 'Statistics, ML, and domain expertise: the complete Indian roadmap to a data science career.',
     metaDescription: 'Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.',
     primaryTargetKeyword: 'data scientist career path india',
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
 
     overview: {
@@ -603,7 +603,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     tagline: 'From NEET to clinical practice: the complete Indian roadmap to becoming a doctor.',
     metaDescription: 'MBBS doctor career roadmap for Indian students: NEET UG eligibility, medical colleges, residency, specialization, and salary benchmarks.',
     primaryTargetKeyword: 'how to become a doctor in india mbbs',
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
 
     overview: {
@@ -846,7 +846,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     tagline: 'From UPSC CSE to All India Services: the complete roadmap for India\'s most competitive exam.',
     metaDescription: 'UPSC Civil Services roadmap for Indian students: eligibility, 3-stage exam structure, IAS/IPS pathways, and 7th Pay Commission salary.',
     primaryTargetKeyword: 'how to become ias officer india upsc',
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
 
     overview: {
@@ -1073,7 +1073,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     tagline: 'From CPT/Foundation to FCA: India\'s most respected finance credential roadmap.',
     metaDescription: 'Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.',
     primaryTargetKeyword: 'how to become chartered accountant india ca',
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
 
     overview: {
@@ -1314,13 +1314,13 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     tagline: 'From CLAT to the Bar: the complete Indian roadmap to commercial legal practice.',
     metaDescription: 'Commercial lawyer career roadmap for Indian students: CLAT, 5-year law programs, NLU rankings, Bar enrolment, and law firm careers.',
     primaryTargetKeyword: 'how to become commercial lawyer india clat',
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
 
     overview: {
       description: [
-        'Commercial law is one of the most intellectually demanding and financially rewarding professional careers in India. Commercial lawyers advise on mergers and acquisitions (M&A), capital markets (IPOs, QIPs), private equity, banking and finance, project finance, arbitration, and cross-border transactions. The Indian legal services market was valued at approximately $1.3 billion in 2023 (Legal500 / Chambers India data) and is growing with India\'s expanding corporate and infrastructure sectors.',
-        'The legal profession in India is regulated by the Bar Council of India (BCI) under the Advocates Act 1961. Only enrolled advocates who clear the All India Bar Examination (AIBE) hold a Certificate of Practice before Indian courts. The two entry pathways are: (1) 5-year integrated B.A. LL.B. / B.B.A. LL.B. / B.Com LL.B. (after Class 12 via CLAT or AILET), and (2) 3-year LL.B. (after graduation via CUET-PG Law, MH-CET Law, NLSAT, or university entrances; CLAT PG is for LL.M.).',
+        'Commercial law in India centers on advising corporations and financial institutions on mergers and acquisitions (M&A), capital markets, private equity, project finance, and dispute resolution. Commercial lawyers practice across specialized corporate law firms and in-house legal departments under Bar Council of India regulation.',
+        'The Indian legal services market was valued at approximately $1.3 billion in 2023 (Legal500 / Chambers India data) and continues expanding alongside corporate and infrastructure transactions. The legal profession in India is regulated by the Bar Council of India (BCI) under the Advocates Act 1961. Only enrolled advocates who clear the All India Bar Examination (AIBE) hold a Certificate of Practice before Indian courts. The two entry pathways are: (1) 5-year integrated B.A. LL.B. / B.B.A. LL.B. / B.Com LL.B. (after Class 12 via CLAT or AILET), and (2) 3-year LL.B. (after graduation via CUET-PG Law, MH-CET Law, NLSAT, or university entrances; CLAT PG is for LL.M.).',
         'Indian commercial lawyers practice across two primary tracks: (1) law firm practice (Magic Circle India offices, AZB & Partners, Cyril Amarchand Mangaldas, Khaitan & Co, Shardul Amarchand Mangaldas, JSA) handling large commercial transactions, and (2) in-house counsel at corporates (Reliance, Infosys, HDFC, Flipkart). Both tracks offer strong career trajectories with different work-life profiles.'
       ],
       keyStats: [

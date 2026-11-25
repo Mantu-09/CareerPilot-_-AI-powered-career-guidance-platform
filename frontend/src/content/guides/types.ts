@@ -1,5 +1,15 @@
 export type GuideStatus = 'draft' | 'published';
 
+export interface GuideKeyFact {
+  label: string;
+  value: string;
+}
+
+export interface GuideFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface GuideFrontmatter {
   title: string;
   metaTitle?: string;
@@ -12,6 +22,8 @@ export interface GuideFrontmatter {
   author: string;
   tags: string[];
   relatedSlugs: string[];
+  keyFacts?: GuideKeyFact[];
+  faqs?: GuideFAQ[];
 }
 
 export interface GuideArticle {

@@ -106,7 +106,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     tagline: 'Complete syllabus breakdown, exam pattern, eligibility norms, and structured preparation roadmap.',
     metaDescription: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
     primaryTargetKeyword: 'jee main exam pattern and syllabus',
-    lastUpdated: '2026-11-20',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
 
     overview: {
@@ -369,7 +369,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     tagline: 'Definitive guide to NEET UG pattern, 720-mark distribution, eligibility criteria, and NCERT-centric preparation strategy.',
     metaDescription: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
     primaryTargetKeyword: 'neet ug exam pattern and syllabus',
-    lastUpdated: '2026-11-20',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
 
     overview: {
@@ -640,11 +640,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     tagline: 'Comprehensive guide to GATE pattern, 65-question structure, PSU recruitment cutoffs, and M.Tech admissions.',
     metaDescription: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
     primaryTargetKeyword: 'gate exam pattern and syllabus',
-    lastUpdated: '2026-11-20',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
 
     overview: {
-      purpose: 'The Graduate Aptitude Test in Engineering (GATE) is India’s premier national examination testing comprehensive understanding of undergraduate subjects in Engineering, Technology, Architecture, Science, Commerce, and Humanities. Administered by the Indian Institute of Science (IISc) and seven zonal Indian Institutes of Technology (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee) on behalf of the National Coordination Board (NCB)-GATE, it serves as the benchmark evaluation for post-graduate admissions and prestigious public sector recruitment.',
+      purpose: 'The Graduate Aptitude Test in Engineering (GATE) is India’s national computer-based examination conducted by IISc Bengaluru and seven zonal IITs under NCB-GATE. It tests undergraduate subjects across Engineering, Technology, Architecture, Science, Commerce, and Humanities for M.Tech/Ph.D. admissions and PSU recruitment.',
       admissionScope: [
         'Master of Technology (M.Tech), Master of Engineering (M.E.), and Master of Science (MS) programs across all 23 IITs, IISc Bangalore, 31 NITs, and IIITs via COAP and CCMT counseling',
         'Direct Ph.D. admissions in premier engineering institutions with MoE research fellowships',
@@ -661,7 +661,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Question Types', value: 'MCQ, MSQ, and NAT' }
       ],
       detailedDescription: [
-        'GATE is a single-paper computer-based test conducted in designated test centers across India and select international cities. The examination assesses both foundational mathematical and engineering aptitude and deep discipline-specific competence across 30 distinct test papers. Candidates are permitted to appear in either one or up to two approved paper combinations (such as Computer Science and Data Science/AI, or Mechanical Engineering and Production).',
+        'Administered on rotation by IISc Bengaluru and seven zonal IITs (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee), GATE is a single-paper computer-based test conducted in designated test centers across India and select international cities. The examination assesses both foundational mathematical and engineering aptitude and deep discipline-specific competence across 30 distinct test papers. Candidates are permitted to appear in either one or up to two approved paper combinations (such as Computer Science and Data Science/AI, or Mechanical Engineering and Production).',
         'Unlike undergraduate entrance examinations where raw percentiles determine ranks, GATE assigns a normalized GATE Score ranging up to 1000 alongside an All India Rank. For PSU recruitment, public sector enterprises establish their individual shortlist cutoffs based strictly on current-year GATE scores, conducting subsequent personal interviews and group discussions for lucrative technical career placements.'
       ]
     },
@@ -894,7 +894,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     tagline: 'Complete breakdown of CAT pattern, 3-section structure, IIM composite score criteria, and percentile strategy.',
     metaDescription: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
     primaryTargetKeyword: 'cat exam pattern and syllabus',
-    lastUpdated: '2026-11-20',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
 
     overview: {
@@ -1150,11 +1150,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     tagline: 'Comprehensive guide to UPSC Civil Services: 3-stage structure, CSAT qualifying criteria, Mains 1750-mark syllabus, and interview plan.',
     metaDescription: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
     primaryTargetKeyword: 'upsc cse exam pattern and syllabus',
-    lastUpdated: '2026-11-20',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
 
     overview: {
-      purpose: 'The Civil Services Examination (CSE), conducted annually by the Union Public Service Commission (UPSC), is India’s premier central recruitment examination for appointment to the higher civil services of the Government of India. It selects executive leaders for the All India Services—including the Indian Administrative Service (IAS) and Indian Police Service (IPS)—and prestigious Group A and Group B Central Services including the Indian Foreign Service (IFS) and Indian Revenue Service (IRS).',
+      purpose: 'The Civil Services Examination (CSE), conducted annually by the Union Public Service Commission (UPSC), is India’s premier national recruitment test for higher civil services of the Government of India. It selects officers for All India Services (IAS, IPS) and Group A and B Central Services (IFS, IRS).',
       admissionScope: [
         'All India Services: Indian Administrative Service (IAS) and Indian Police Service (IPS)',
         'Indian Foreign Service (IFS) for diplomatic representation in international embassies and multilateral delegations',
@@ -1399,11 +1399,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     tagline: 'Comprehensive guide to JEE Advanced: Two-paper mandatory CBT, partial marking strategies, IIT eligibility, and analytical roadmap.',
     metaDescription: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
     primaryTargetKeyword: 'jee advanced exam pattern and syllabus',
-    lastUpdated: '2026-11-20',
+    lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
 
     overview: {
-      purpose: 'The Joint Entrance Examination (Advanced), widely regarded as one of the world’s most intellectually demanding undergraduate entrance examinations, is the exclusive admission test for undergraduate engineering, technology, and science programs across all 23 Indian Institutes of Technology (IITs). Conducted annually by one of the seven zonal IITs under the oversight of the Joint Admission Board (JAB), it screens the nation’s top engineering talent.',
+      purpose: 'The Joint Entrance Examination (Advanced) is the exclusive admission test for undergraduate engineering, technology, and science programs across all 23 Indian Institutes of Technology (IITs). Conducted annually by a rotating zonal IIT under the Joint Admission Board (JAB), it screens India’s top 2,50,000 JEE Main qualifiers.',
       admissionScope: [
         'All 23 Indian Institutes of Technology (IIT Bombay, IIT Delhi, IIT Madras, IIT Kanpur, IIT Kharagpur, IIT Roorkee, IIT Guwahati, IIT BHU, and newer IITs)',
         'Indian Institute of Petroleum and Energy (IIPE Visakhapatnam) and Rajiv Gandhi Institute of Petroleum Technology (RGIPT Amethi)',
@@ -1653,11 +1653,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   tagline: 'Comprehensive guide to CUET-UG: Section IA & IB languages, 27 domain subjects, General Test, NTA +5/-1 marking, and Central University cutoffs.',
   metaDescription: 'Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.',
   primaryTargetKeyword: 'cuet ug exam pattern and syllabus',
-  lastUpdated: '2026-11-20',
+  lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',
 
   overview: {
-    purpose: 'The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.',
+    purpose: 'The Common University Entrance Test (CUET-UG) is India’s national screening exam administered by NTA for undergraduate admissions into Central Universities and participating state and private universities. Conducted across languages, domain subjects, and aptitude tests, it replaces disparate board score cutoffs with one standardized merit benchmark.',
     admissionScope: [
       'Universal mandatory admissions gateway for all 45+ Central Universities including University of Delhi (DU), Banaras Hindu University (BHU), Jawaharlal Nehru University (JNU), Jamia Millia Islamia (JMI), Aligarh Muslim University (AMU), and University of Allahabad.',
       'Adopted by prominent State and Autonomous Universities including Guru Gobind Singh Indraprastha University (GGSIPU), Dr. B.R. Ambedkar University Delhi (AUD), and Barkatullah University.',
@@ -1674,7 +1674,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       { label: 'Normalization', value: 'Equipercentile Method (Multi-Session)' }
     ],
     detailedDescription: [
-      'CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.',
+      'CUET-UG operates under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC) across arts, humanities, commerce, sciences, and vocational streams, representing a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.',
       'The examination is designed with extreme flexibility: candidates can customize their subject combinations to match the distinct eligibility criteria of hundreds of university courses. Rather than taking an arbitrary composite test, students select specific Class 12 domain subjects and appear in designated morning and afternoon shifts across a multi-week national testing window.'
     ]
   },
@@ -1911,11 +1911,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   tagline: 'Comprehensive guide to CLAT UG: 120-question passage-based pattern, legal reasoning, +1/-0.25 marking, NLU cutoffs, and reading speed strategy.',
   metaDescription: 'Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.',
   primaryTargetKeyword: 'clat exam pattern and syllabus',
-  lastUpdated: '2026-11-20',
+  lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',
 
   overview: {
-    purpose: 'The Common Law Admission Test (Undergraduate), universally recognized as CLAT UG, is India’s premier centralized national entrance examination for admission into five-year integrated undergraduate law degree programs. Conducted annually by the Consortium of National Law Universities (consisting of 24 apex state law universities), CLAT assesses an applicant’s aptitude for legal scholarship through comprehension, critical reasoning, and analytical evaluation rather than rote legal knowledge.',
+    purpose: 'The Common Law Admission Test (CLAT UG) is India’s centralized national entrance examination conducted annually by the Consortium of National Law Universities for admission into five-year integrated law programs across 24 NLUs. CLAT tests passage-based comprehension, legal reasoning, and analytical thinking rather than rote legal trivia.',
     admissionScope: [
       'The mandatory admissions test for 24 National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar.',
       'Governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons).',
@@ -2179,11 +2179,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   tagline: 'Comprehensive guide to BITSAT: 130-question CBT pattern, 12 extra bonus questions, +3/-1 marking, 75% PCM board eligibility, and BITS cutoffs.',
   metaDescription: 'Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.',
   primaryTargetKeyword: 'bitsat exam pattern and syllabus',
-  lastUpdated: '2026-11-20',
+  lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',
 
   overview: {
-    purpose: 'The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.',
+    purpose: 'The BITS Admission Test (BITSAT) is a national computer-based entrance examination conducted by BITS Pilani (an Institution of Eminence) for integrated B.E., M.Sc., and B.Pharm programs across its Pilani, Goa, and Hyderabad campuses under a strictly merit-based admission policy with zero reservations.',
     admissionScope: [
       'The exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS: Pilani Campus, K.K. Birla Goa Campus, and Hyderabad Campus.',
       'Governs entry into flagship engineering disciplines including Computer Science (CSE), Electrical & Electronics (EEE), Electronics & Communication (ECE), Mechanical, and Chemical Engineering.',
@@ -2436,11 +2436,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   tagline: 'Comprehensive guide to WBJEE: Category 1, 2, and 3 marking schemes, Jadavpur University cutoffs, West Bengal domicile rules, and preparation roadmap.',
   metaDescription: 'Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.',
   primaryTargetKeyword: 'wbjee exam pattern and syllabus',
-  lastUpdated: '2026-11-20',
+  lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',
 
   overview: {
-    purpose: 'The West Bengal Joint Entrance Examination (WBJEE) is India’s premier state-level engineering and technology entrance examination, conducted annually by the West Bengal Joint Entrance Examinations Board (WBJEEB). Established as a statutory state body, WBJEE governs undergraduate admissions to government engineering colleges, state universities, and private technical institutions across West Bengal. Most notably, it serves as the exclusive gateway to Jadavpur University’s Faculty of Engineering and Technology (FET)—celebrated nationally for world-class technical education, NIRF top-10 engineering standing, nominal 4-year tuition fees (~₹10,000), and premier campus placements.',
+    purpose: 'The West Bengal Joint Entrance Examination (WBJEE) is an annual state-level entrance test conducted by statutory board WBJEEB for undergraduate engineering and pharmacy admissions across West Bengal government and private colleges, serving as the exclusive admission gateway to Jadavpur University’s Faculty of Engineering and Technology.',
     admissionScope: [
       'The exclusive admission gateway for Jadavpur University Faculty of Engineering and Technology (FET) for flagship programs including Computer Science & Engineering, Information Technology, Electronics & Telecommunication, Electrical, and Mechanical Engineering.',
       'Governs entry into premier state universities and government engineering colleges including Calcutta University, Kalyani Government Engineering College (KGEC), Jalpaiguri Government Engineering College (JGEC), and MAKAUT in-house programs.',
@@ -2456,7 +2456,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       { label: 'Key Institution', value: 'Jadavpur University FET' }
     ],
     detailedDescription: [
-      'WBJEE is uniquely structured around a 2-paper offline format where Mathematics accounts for a full 50% of the total merit score (100 out of 200 marks). Administered in two distinct 2-hour shifts on a single Sunday, the examination tests deep analytical stamina and computational precision.',
+      'WBJEE grants access to Jadavpur University’s Faculty of Engineering and Technology (FET)—celebrated nationally for NIRF top-10 engineering standing, nominal 4-year tuition fees (~₹10,000), and strong campus placements—and is uniquely structured around a 2-paper offline format where Mathematics accounts for a full 50% of the total merit score (100 out of 200 marks). Administered in two distinct 2-hour shifts on a single Sunday, the examination tests deep analytical stamina and computational precision.',
       'A distinctive hallmark of WBJEE is its 3-category question architecture. While Category 1 and 2 feature standard single-choice questions with negative marking, Category 3 introduces complex multiple-correct questions with zero negative marking and a specialized partial marking formula, heavily penalizing guesswork while rewarding precise partial knowledge.'
     ]
   },

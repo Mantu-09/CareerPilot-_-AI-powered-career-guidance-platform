@@ -30,9 +30,9 @@ const ExamHubPage: React.FC = () => {
   const seo = getSEOMetadata(seoPath);
   useSEO(seo);
 
-  // Local state for active subject tab and FAQ accordion
+  // Local state for active subject tab and FAQ accordion (all open by default so full FAQs render in SSR & HTML)
   const [activeSubjectIndex, setActiveSubjectIndex] = useState(0);
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [closedFaqIndices, setClosedFaqIndices] = useState<Set<number>>(() => new Set());
 
   if (!exam) {
     return (
@@ -70,7 +70,12 @@ const ExamHubPage: React.FC = () => {
   }
 
   const toggleFaq = (index: number) => {
-    setOpenFaqIndex(prev => (prev === index ? null : index));
+    setClosedFaqIndices(prev => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
   };
 
   return (
@@ -124,8 +129,8 @@ const ExamHubPage: React.FC = () => {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               Conducted by {exam.conductingAuthority}
             </span>
-            <span className="text-xs text-gray-400 dark:text-gray-500 ml-auto">
-              Updated {exam.lastUpdated}
+            <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
+              Last verified: {exam.lastUpdated}
             </span>
           </div>
 
@@ -167,9 +172,48 @@ const ExamHubPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Quick Facts Strip */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
-        <h2 className="sr-only">Key Examination Metrics</h2>
+      {/* Key Facts Table & Quick Metrics */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 space-y-6">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">
+            What Are the Key Verified Facts for {exam.shortName}?
+          </h2>
+          <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-750 text-xs uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Parameter</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Verified Specification</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Conducting Authority</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{exam.conductingAuthority}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Test Duration &amp; Medium</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{exam.pattern.duration} &bull; {exam.pattern.mediumOfPaper}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Question Structure &amp; Max Score</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Maximum score of {exam.pattern.totalMarks} ({exam.pattern.totalQuestions})</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Marking Scheme</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{exam.pattern.markingScheme.correct}; {exam.pattern.markingScheme.incorrect}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Official Portal &amp; Cycle Dates</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
+                    <a href={exam.officialPortal} target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline font-medium">{exam.officialPortal}</a>
+                    {' '} (specific upcoming registration/exam dates are notified only on the official portal)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {exam.overview.keyStats.map((stat, idx) => (
             <div
@@ -197,7 +241,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Admission Scope &amp; National Regulatory Mandate
+                What Is the Admission Scope &amp; National Regulatory Mandate for {exam.shortName}?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Official institutions, counselling authorities, and seat allocations
@@ -236,7 +280,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Exam Pattern, Section Allocation &amp; Marking Rules
+                What Are the {exam.shortName} Exam Pattern, Section Allocation &amp; Marking Rules?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Comprehensive question paper structure, duration, and penalty evaluation
@@ -339,7 +383,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Eligibility Criteria &amp; Statutory Reservation Norms
+                What Are the {exam.shortName} Eligibility Criteria &amp; Statutory Reservation Norms?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Academic qualifications, minimum percentage, attempt boundaries, and seat quotas
@@ -429,7 +473,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                High-Yield Syllabus &amp; High-Frequency Chapters
+                Which High-Yield Syllabus &amp; High-Frequency Chapters Matter Most for {exam.shortName}?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Subject-by-subject topic distributions and tactical examination focus areas
@@ -496,7 +540,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Month-by-Month Structured Preparation Roadmap
+                What Month-by-Month Structured Preparation Roadmap Works for {exam.shortName}?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Tested four-phase milestone plan from baseline concepts to test-day peak performance
@@ -547,7 +591,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Exam Day Guidelines &amp; Center Security Protocol
+                What Exam Day Guidelines &amp; Center Security Protocol Apply to {exam.shortName}?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Official biometric verification, mandatory documents, and prohibited materials
@@ -577,7 +621,7 @@ const ExamHubPage: React.FC = () => {
               <span>CareerPilot Educational Engine</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black mb-3">
-              Explore Tools Tailored for {exam.name} Aspirants
+              Which Tools Tailored for {exam.name} Aspirants Should You Explore?
             </h2>
             <p className="text-primary-100 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
               Leverage CareerPilot’s objective data models to forecast closing ranks, track official exam notifications, and review verified question structures.
@@ -616,7 +660,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Frequently Asked Questions ({exam.name})
+                Frequently Asked Questions ({exam.name}): What Do Aspirants Ask Most?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Authoritative answers to common questions asked by students and parents
@@ -626,7 +670,7 @@ const ExamHubPage: React.FC = () => {
 
           <div className="space-y-3">
             {exam.faqs.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
+              const isOpen = !closedFaqIndices.has(idx);
               return (
                 <div
                   key={idx}
@@ -665,7 +709,7 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Related Entrance Exam Blueprints &amp; Alternatives
+                Which Related Entrance Exam Blueprints &amp; Alternatives Should You Compare?
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Explore adjacent national and state entrance tests sharing similar syllabus foundations

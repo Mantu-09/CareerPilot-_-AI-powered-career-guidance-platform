@@ -9,10 +9,30 @@ export const article: GuideArticle = {
     description: "5-year empirical analysis of JoSAA opening and closing ranks: cutoff shifts across Rounds 1–6, Home State vs Other State quota impacts, and CSAB rounds.",
     status: 'published',
     datePublished: "2026-11-20",
-    dateModified: "2026-11-20",
+    dateModified: "2026-11-25",
     author: "Mantu Kumar & CareerPilot Research",
     tags: ["josaa", "jee main", "jee advanced", "iit cutoffs", "nit cutoffs"],
-    relatedSlugs: ["how-to-choose-college-india", "understanding-nirf-rankings", "college-placement-statistics-reality"]
+    relatedSlugs: ["how-to-choose-college-india", "understanding-nirf-rankings", "college-placement-statistics-reality"],
+    keyFacts: [
+      { label: "Counselling Authorities", value: "JoSAA (josaa.nic.in) & CSAB (csab.nic.in)" },
+      { label: "Institutes Governed", value: "23 IITs, 31 NITs, 26 IIITs, and GFTIs across India" },
+      { label: "Standard Round Structure", value: "Mock rounds, Rounds 1–6 (IIT/NIT/IIIT/GFTI), plus CSAB Special Rounds for NITs/IIITs/GFTIs" },
+      { label: "Seat Quotas & Cycle Dates", value: "50% Home State / 50% Other State at NITs; check josaa.nic.in for exact cycle dates (unverified dates omitted)" }
+    ],
+    faqs: [
+      {
+        question: "Do IIT seats appear in CSAB Special Rounds?",
+        answer: "No. JoSAA Round 6 is the final round for all 23 IITs; CSAB Special Rounds fill only vacant seats at NITs, IIITs, and GFTIs."
+      },
+      {
+        question: "What is the difference between Float, Slide, and Freeze in JoSAA?",
+        answer: "Freeze locks your allotted seat and exits further upgrades; Float keeps your current seat while allowing upgrades to any higher preference across institutes; Slide restricts upgrades to higher branches inside the same allotted institute."
+      },
+      {
+        question: "Does listing dream IITs at the top waste my rank in JoSAA allotment?",
+        answer: "No. JoSAA checks your preference order strictly sequentially from rank 1 downward and awards the highest eligible preference on the list without penalising you for aspirational top choices."
+      }
+    ]
   },
   content: `# JoSAA Cutoff Trends: Opening vs. Closing Ranks Analysis Across IITs & NITs
 
@@ -24,7 +44,7 @@ This comprehensive guide analyzes official JoSAA allocation trends across Indian
 
 ---
 
-## 1. How JoSAA Rounds Operate: The Allocation Mechanics
+## How Do JoSAA and CSAB Allocation Rounds Operate?
 
 JoSAA conducts **six mandatory online counselling rounds** followed by two special vacancy rounds administered by the Central Seat Allocation Board (CSAB) for NITs, IIITs, and other GFTIs.
 
@@ -37,7 +57,7 @@ JoSAA conducts **six mandatory online counselling rounds** followed by two speci
 
 ---
 
-## 2. Round 1 vs. Round 6 Rank Dynamics
+## How Do Opening and Closing Ranks Shift Between Round 1 and Round 6?
 
 Analyzing five years of JoSAA allocation archives reveals stark differences in rank mobility depending on the tier of the institute and the specific engineering discipline.
 
@@ -66,7 +86,7 @@ Across National Institutes of Technology (NITs), closing rank shifts are even mo
 
 ---
 
-## 3. The Home State vs. Other State Quota Reality
+## How Does the Home State vs. Other State Quota Affect NIT Cutoffs?
 
 Under the NIT allocation framework, **50% of seats are reserved for students who completed their Class 12 within the state where the NIT is located (Home State Quota)**, while the remaining 50% are allocated to students across the rest of the country (Other State Quota).
 
@@ -79,7 +99,7 @@ Understanding this disparity is crucial for candidates from states with lower ca
 
 ---
 
-## 4. Why Ranks Drop in CSAB Special Rounds
+## Why Do Closing Ranks Relax During CSAB Special Rounds?
 
 Many students panic when they do not secure an allocation in JoSAA Round 6 and prematurely enroll in expensive private universities. However, **CSAB Special Rounds** represent an enormous second chance for NIT, IIIT, and GFTI seats.
 
@@ -93,7 +113,7 @@ In CSAB Special Round 2, closing ranks for core branches at mid-tier NITs routin
 
 ---
 
-## 5. Strategic Rules for JoSAA Choice Filling
+## Which Choice-Filling Rules Improve JoSAA Allocation Odds?
 
 Based on historical cutoff analysis, following these mathematical principles will maximize your likelihood of securing your best achievable seat:
 
@@ -116,7 +136,7 @@ In 95% of cases between Rounds 1 and 5, **'Float' is the mathematically superior
 
 ---
 
-## 6. How CareerPilot Calibrates Admission Probabilities
+## How Does CareerPilot Calibrate Admission Probabilities and Data Neutrality?
 
 Rather than relying on naive single-year cutoff lookups, students can explore rank estimates via CareerPilot's [Rank Estimator](/tools/rank-predictor) and review our admissions data integrity standards in the [Higher Education Neutrality Charter](/colleges/transparency).
 `

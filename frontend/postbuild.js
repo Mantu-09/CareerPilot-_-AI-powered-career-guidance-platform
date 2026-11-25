@@ -3654,7 +3654,7 @@ const CAREER_HUBS_ROUTES = [
                   "name": "How long does it take to become a CA in India?",
                   "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "The minimum time is approximately 4.5–5 years from Class 12: CA Foundation (4 months study + exam), CA Intermediate (8 months study + exam), 3-year articleship (concurrent with CA Final preparation), and CA Final (exam after 2.5 years of articleship). Most candidates take 5–6 years due to multiple attempts at CA Intermediate and CA Final (which have 11–17% first-attempt pass rates). The ICAI Revised Scheme (2024) restructures some modules but the overall timeline remains similar."
+                        "text": "The minimum time is approximately 4.5–5 years from Class 12: CA Foundation (4 months study + exam), CA Intermediate (8 months study + exam), 2-year practical training (articleship) under the ICAI New Scheme (July 2023), and CA Final. Most candidates take 5–6 years due to multiple attempts at CA Intermediate and CA Final, which have historical group pass rates around 11–20%."
                   }
             },
             {
@@ -4455,7 +4455,11 @@ async function prerenderAll() {
     
     // Check if SSR rendered body is available for this route
     const ssrBody = ssrPagesMap.get(route.path);
-    const routeHtml = buildRouteHtml(baseHtml, route, false, ssrBody);
+    const dynamicMeta = getSEOMetadata ? getSEOMetadata(route.path) : null;
+    const effectiveRoute = (dynamicMeta && dynamicMeta.schema && (route.path.startsWith('/exams/') || route.path.startsWith('/careers/')))
+      ? { ...route, schema: dynamicMeta.schema }
+      : route;
+    const routeHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
     fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
     const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     console.log(`  ✅ Generated: build${route.path}/index.html (${wordCount} words)   "${route.title}"`);
@@ -4581,7 +4585,7 @@ async function prerenderAll() {
   console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
 
   // Prerender guides using SSR if available or markdown fallback
-  prerenderGuides(baseHtml, ssrPagesMap);
+  prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata);
   if (!getSEOMetadata) throw new Error('SEO metadata unavailable in SSR build');
   const dates = require('./src/seo/content-dates.json');
   const redirects = new Set(require('./vercel.json').redirects.filter(r => !r.has).map(r => r.source));
@@ -4762,7 +4766,7 @@ function extractArticleTs(filepath) {
 function buildGuideHtml(baseHtml, opts) {
   const {
     routePath, title, description, datePublished, dateModified,
-    author, category, bodyHtml, schemaType, robots,
+    author, category, bodyHtml, schemaType, robots, customSchemas,
   } = opts;
 
   const canonical = `${BASE_URL}${routePath}`;
@@ -4784,6 +4788,32 @@ function buildGuideHtml(baseHtml, opts) {
   if (robotsDirective) {
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="${robotsDirective}" />\n</head>`);
+  }
+
+  if (Array.isArray(customSchemas) && customSchemas.length > 0) {
+    out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
+    const schemaTags = customSchemas
+      .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
+      .join('\n');
+    out = out.replace('</head>', `${schemaTags}\n</head>`);
+    const fullBody = (bodyHtml && bodyHtml.includes('min-h-screen'))
+      ? bodyHtml
+      : `<div style="max-width:900px;margin:0 auto;padding:24px 16px 48px">${bodyHtml}</div>`;
+    const rootOpen = out.indexOf('<div id="root">');
+    if (rootOpen !== -1) {
+      const scriptAfterRoot = out.indexOf('<script', rootOpen);
+      const commentAfterRoot = out.indexOf('<!--', rootOpen);
+      const navAfterRoot = out.indexOf('<nav id="seo-internal-links"', rootOpen);
+      const candidates = [scriptAfterRoot, commentAfterRoot, navAfterRoot].filter(x => x > rootOpen);
+      const endSearch = candidates.length > 0 ? Math.min(...candidates) : out.length;
+      const rootClose = out.lastIndexOf('</div>', endSearch);
+      if (rootClose > rootOpen) {
+        out = out.substring(0, rootOpen) + `<div id="root">${fullBody}</div>` + out.substring(rootClose + 6);
+      } else {
+        out = out.replace('<div id="root"></div>', `<div id="root">${fullBody}</div>`);
+      }
+    }
+    return out;
   }
 
   // JSON-LD schema
@@ -4848,7 +4878,7 @@ function buildGuideHtml(baseHtml, opts) {
 // ── MAIN PRERENDERING LOGIC FOR GUIDES ─────────────────────────────────────
 const ARTICLES_SRC_DIR = path.join(__dirname, 'src', 'content', 'guides', 'articles');
 
-function prerenderGuides(baseHtml, ssrPagesMap) {
+function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
   if (ssrPagesMap && ssrPagesMap.size > 0 && ssrPagesMap.has('/guides')) {
     console.log('\n🔄 Prerendering guide pages (SSR via React renderToStaticMarkup)...');
     try {
@@ -4884,6 +4914,7 @@ function prerenderGuides(baseHtml, ssrPagesMap) {
         if (artDesc.length > 155) {
           artDesc = artDesc.slice(0, 154).trim() + '…';
         }
+        const seoMeta = getSEOMetadata ? getSEOMetadata(artPath) : null;
         const artHtml = buildGuideHtml(baseHtml, {
           routePath: artPath,
           title: artTitle,
@@ -4893,7 +4924,8 @@ function prerenderGuides(baseHtml, ssrPagesMap) {
           author: data.author,
           category: data.category,
           bodyHtml: ssrArtBody,
-          schemaType: 'Article'
+          schemaType: 'Article',
+          customSchemas: seoMeta?.schema,
         });
         fs.writeFileSync(path.join(artDir, 'index.html'), artHtml);
         const wc = ssrArtBody.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

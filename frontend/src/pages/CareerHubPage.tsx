@@ -35,8 +35,8 @@ const CareerHubPage: React.FC = () => {
   const seo = getSEOMetadata(seoPath);
   useSEO(seo);
 
-  // Local state for FAQ accordion
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  // Local state for FAQ and roadmap accordions (expanded by default for full SSR visibility)
+  const [closedFaqIndices, setClosedFaqIndices] = useState<Set<number>>(() => new Set());
   const [openRoadmapIndex, setOpenRoadmapIndex] = useState<number | null>(0);
 
   if (!career) {
@@ -80,7 +80,12 @@ const CareerHubPage: React.FC = () => {
   }
 
   const toggleFaq = (index: number) => {
-    setOpenFaqIndex(prev => (prev === index ? null : index));
+    setClosedFaqIndices(prev => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
   };
 
   const toggleRoadmap = (index: number) => {
@@ -138,8 +143,8 @@ const CareerHubPage: React.FC = () => {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               Verified Career Data
             </span>
-            <span className="text-xs text-gray-400 dark:text-gray-500 ml-auto">
-              Updated {career.lastUpdated}
+            <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
+              Last verified: {career.lastUpdated}
             </span>
           </div>
 
@@ -179,9 +184,45 @@ const CareerHubPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Key Stats Strip */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
-        <h2 className="sr-only">Key Career Metrics</h2>
+      {/* Key Facts Table & Stats Strip */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 space-y-6">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">
+            What Are the Key Verified Facts for a {career.shortName} Career?
+          </h2>
+          <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-750 text-xs uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Dimension</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Verified Details</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Sector &amp; Focus</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{career.sector}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Key Entrance Exams</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{career.entranceExams.map(e => e.examName).join(', ')}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Primary Degree Pathways</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{career.topPrograms.map(p => `${p.degree} (${p.duration})`).join(' · ')}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Benchmark Data Citations</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{Array.from(new Set(career.salaryBenchmarks.map(b => b.source))).slice(0, 3).join('; ')}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Cycle Dates &amp; Intakes</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Verify upcoming exam dates on official conducting body portals (unverified exact future dates omitted)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {career.overview.keyStats.map((stat, idx) => (
             <div
@@ -210,7 +251,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Career Overview & Industry Landscape
+                What Is the {career.shortName} Career Overview &amp; Industry Landscape?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">What the profession looks like and where India stands</p>
             </div>
@@ -254,7 +295,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Educational Pathway
+                What Is the Educational Pathway for {career.shortName}s in India?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">Step-by-step from Class 10 to professional entry</p>
             </div>
@@ -291,7 +332,7 @@ const CareerHubPage: React.FC = () => {
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                  Key Entrance Exams
+                  Which Key Entrance Exams Gate the {career.shortName} Path?
                 </h2>
                 <p className="text-sm text-gray-500 dark:text-gray-400">Competitive tests that gate this career pathway</p>
               </div>
@@ -328,7 +369,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Top Degree Programs & Colleges
+                Which Top Degree Programs &amp; Colleges Offer This Path?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">India's leading institutions for this career path</p>
             </div>
@@ -373,7 +414,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Career Progression & Roles
+                How Do Career Progression &amp; Roles Advance Over Time?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">From entry-level to senior leadership — real role benchmarks</p>
             </div>
@@ -411,7 +452,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Salary Benchmarks (India, 2024)
+                What Are the Verified Salary Benchmarks Across Stages in India?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">Official and industry-sourced compensation data — not estimates</p>
             </div>
@@ -452,7 +493,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Skills & Certifications
+                Which Core Skills &amp; Certifications Matter Most?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">What employers and clients look for</p>
             </div>
@@ -491,7 +532,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Preparation Roadmap
+                What Preparation Roadmap Should Aspirants Follow Step by Step?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">Phase-wise action plan from student to professional</p>
             </div>
@@ -542,13 +583,15 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Frequently Asked Questions
+                What Are the Frequently Asked Questions About {career.shortName}s?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">Common questions from Indian students about this career</p>
             </div>
           </div>
           <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
-            {career.faqs.map((faq, idx) => (
+            {career.faqs.map((faq, idx) => {
+              const isFaqOpen = !closedFaqIndices.has(idx);
+              return (
               <div
                 key={idx}
                 className="rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden"
@@ -559,16 +602,16 @@ const CareerHubPage: React.FC = () => {
                 <button
                   className="w-full flex items-start justify-between p-5 text-left bg-gray-50 dark:bg-gray-700/40 hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors gap-3"
                   onClick={() => toggleFaq(idx)}
-                  aria-expanded={openFaqIndex === idx}
+                  aria-expanded={isFaqOpen}
                 >
                   <span className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base leading-snug" itemProp="name">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-gray-500 shrink-0 mt-0.5 transition-transform duration-200 ${openFaqIndex === idx ? 'rotate-180' : ''}`}
+                    className={`w-5 h-5 text-gray-500 shrink-0 mt-0.5 transition-transform duration-200 ${isFaqOpen ? 'rotate-180' : ''}`}
                   />
                 </button>
-                {openFaqIndex === idx && (
+                {isFaqOpen && (
                   <div
                     className="p-5 bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700"
                     itemScope
@@ -581,7 +624,8 @@ const CareerHubPage: React.FC = () => {
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -593,7 +637,7 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                CareerPilot Tools for This Path
+                Which CareerPilot Tools for This Path Should Aspirants Explore?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">Directly relevant tools to accelerate your preparation</p>
             </div>
@@ -626,7 +670,7 @@ const CareerHubPage: React.FC = () => {
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                  Related Career Paths
+                  Which Related Career Paths Should Aspirants Compare?
                 </h2>
                 <p className="text-sm text-gray-500 dark:text-gray-400">Other roadmaps worth exploring alongside {career.shortName}</p>
               </div>

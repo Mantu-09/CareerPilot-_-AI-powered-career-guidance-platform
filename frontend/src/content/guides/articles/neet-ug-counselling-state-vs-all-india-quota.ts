@@ -9,14 +9,34 @@ export const article: GuideArticle = {
     description: "Comprehensive guide to NEET UG medical admissions: MCC 15% AIQ vs 85% State Quota cutoffs, bond conditions, and stray vacancy rules for MBBS aspirants.",
     status: 'published',
     datePublished: "2026-11-22",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: "CareerPilot Medical Admissions Desk",
     tags: ["neet ug", "mbbs counselling", "mcc", "aiq cutoff", "state quota"],
-    relatedSlugs: ["how-to-choose-college-india", "pcm-vs-pcb-vs-pcmb", "college-placement-statistics-reality"]
+    relatedSlugs: ["how-to-choose-college-india", "pcm-vs-pcb-vs-pcmb", "college-placement-statistics-reality"],
+    keyFacts: [
+      { label: "Central Counselling Authority", value: "Medical Counselling Committee (MCC / DGHS) for 15% AIQ, AIIMS, JIPMER, Deemed" },
+      { label: "State Counselling Split", value: "85% State Quota government MBBS seats + private state seats via State DMEs/Boards" },
+      { label: "MBBS Seat Pool", value: "1,15,800+ MBBS seats nationwide (2024–25 NMC/PIB verified total)" },
+      { label: "Schedule & Seat Dates", value: "Check mcc.nic.in and state DME portals (unverified exact cycle dates omitted)" }
+    ],
+    faqs: [
+      {
+        question: "What percentage of government MBBS seats fall under MCC AIQ vs State Quota?",
+        answer: "MCC administers 15% All India Quota (AIQ) in state government medical colleges plus 100% of seats at AIIMS, JIPMER, central universities, and deemed universities, while state authorities administer the remaining 85% State Quota."
+      },
+      {
+        question: "Can a student claim State Quota domicile in more than one Indian state?",
+        answer: "States enforce independent domicile norms via schooling or long-term residence rules, and states like Maharashtra and Gujarat strictly penalize dual-state domicile claims during the same admission cycle."
+      },
+      {
+        question: "What happens if an applicant does not join an MCC Round 2 or Round 3 seat?",
+        answer: "Exiting after MCC Round 2 allotment forfeits the security deposit, while failing to join a Round 3 or Stray Vacancy allotment carries forfeiture and debarment penalties per MCC counselling rules."
+      }
+    ]
   },
   content: `# NEET UG Counselling Dynamics: AIQ 15% vs. State Quota 85% Cutoff Realities
 
-Securing a competitive score in the National Eligibility cum Entrance Test (NEET UG) is only the first hurdle in becoming a medical doctor in India. Every year, over 20 lakh candidates compete for approximately 1,10,000 MBBS seats distributed across government medical colleges, deemed universities, and private institutions.
+Securing a competitive score in the National Eligibility cum Entrance Test (NEET UG) is only the first hurdle in becoming a medical doctor in India. Every year, over 20 lakh candidates compete for 1,15,800+ MBBS seats distributed across government medical colleges, deemed universities, and private institutions.
 
 Once results are declared, the medical admissions landscape splits into two parallel, non-overlapping counselling ecosystems:
 1. **The 15% All India Quota (AIQ), Central Universities, and Deemed Institutions:** Administered centrally by the Medical Counselling Committee (MCC) under the Directorate General of Health Services (DGHS).
@@ -26,7 +46,7 @@ Navigating both systems simultaneously requires understanding how score-to-rank 
 
 ---
 
-## 1. The 15% All India Quota (AIQ) Explained
+## How Does the 15% All India Quota (AIQ) Operate?
 
 In every government medical college across India (with the historic exception of Jammu & Kashmir, which has now joined the central pool), **15% of all undergraduate MBBS and BDS seats are contributed to the All India Quota**.
 
@@ -47,7 +67,7 @@ Because AIQ pools top candidates across the entire nation, its closing cutoffs f
 
 ---
 
-## 2. The 85% State Quota Advantage
+## Why Can the 85% State Quota Offer Different Cutoffs by Domicile?
 
 The remaining **85% of seats in government medical colleges** are reserved strictly for students who meet the state's **domicile criteria**.
 
@@ -75,7 +95,7 @@ As the data illustrates, for candidates from high-competition states like Rajast
 
 ---
 
-## 3. Mandatory Service Bonds & Rural Postings
+## Which States Enforce Mandatory MBBS Service Bonds and Rural Postings?
 
 A factor frequently overlooked by medical aspirants in their rush to secure a GMC seat is the **compulsory service bond**. Every state mandates distinct bond durations and monetary penalties for students completing MBBS from government colleges:
 
@@ -96,7 +116,7 @@ Before placing out-of-state colleges on your AIQ preference list, investigate wh
 
 ---
 
-## 4. MCC Counselling Workflow & Forfeiture Rules
+## What Are the 4 MCC Counselling Rounds and Security Forfeiture Rules?
 
 The Medical Counselling Committee operates a structured **4-round online process**:
 1. **Round 1:** Free exit available. If you are allocated a seat, you may choose not to report without forfeiting your security deposit.
@@ -106,7 +126,7 @@ The Medical Counselling Committee operates a structured **4-round online process
 
 ---
 
-## 5. Strategic Advice for Medical Aspirants
+## What Practical Strategy Should NEET UG Applicants Follow?
 
 To navigate NEET counselling without catastrophic missteps:
 - **Simultaneous Tracking:** Register for both MCC AIQ and your home state counselling simultaneously. Never depend solely on state quota if your rank is near the boundary.
