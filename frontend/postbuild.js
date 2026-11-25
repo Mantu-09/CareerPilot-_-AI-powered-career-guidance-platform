@@ -4622,14 +4622,56 @@ async function prerenderAll() {
   // Prerender guides using SSR if available or markdown fallback
   prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata);
   if (!getSEOMetadata) throw new Error('SEO metadata unavailable in SSR build');
-  const dates = require('./src/seo/content-dates.json');
+
+  const crypto = require('node:crypto');
+  const datesPath = path.join(__dirname, 'src/seo/content-dates.json');
+  const hashesPath = path.join(__dirname, 'src/seo/content-hashes.json');
+  const dates = fs.existsSync(datesPath) ? JSON.parse(fs.readFileSync(datesPath, 'utf8')) : {};
+  const prevHashes = fs.existsSync(hashesPath) ? JSON.parse(fs.readFileSync(hashesPath, 'utf8')) : {};
+  const nextHashes = { ...prevHashes };
+  const nextDates = { ...dates };
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const updateManifest = process.env.UPDATE_CONTENT_HASHES === '1';
+
+  function computeRootHash(routePath) {
+    const htmlFile = path.join(buildDir, routePath === '/' ? 'index.html' : path.join(routePath.slice(1), 'index.html'));
+    if (!fs.existsSync(htmlFile)) return null;
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    const rootOpen = html.indexOf('<div id="root">');
+    if (rootOpen === -1) return null;
+    const scriptAfter = html.indexOf('<script', rootOpen);
+    const navAfter = html.indexOf('<nav id="seo-internal-links"', rootOpen);
+    const endPos = [scriptAfter, navAfter].filter(i => i > rootOpen).sort((a, b) => a - b)[0] || html.length;
+    const rootSlice = html.slice(rootOpen, endPos)
+      // Normalize hashed Vite asset filenames so unrelated JS/CSS bundle rebuilds never drift HTML content hashes
+      .replace(/\/assets\/([a-zA-Z0-9._-]+)-[A-Za-z0-9_-]{6,12}\.(js|css|svg|png|webp|woff2)/g, '/assets/$1.[HASH].$2');
+    return 'sha256:' + crypto.createHash('sha256').update(rootSlice, 'utf8').digest('hex');
+  }
+
   const redirects = new Set(require('./vercel.json').redirects.filter(r => !r.has).map(r => r.source));
   const entries = [];
+  let hashChangedCount = 0;
   for (const route of PUBLIC_ROUTES) {
     const meta = getSEOMetadata(route.path);
     if (redirects.has(route.path) || route.noindex || /noindex/.test(route.robots || '') || /noindex/.test(meta.robots || '')) continue;
     if (meta.canonicalUrl !== BASE_URL + route.path) continue;
-    entries.push({ pathname: route.path, lastmod: route.lastModified || dates[route.path] });
+    const currentHash = computeRootHash(route.path);
+    const existingDate = dates[route.path];
+    let lastmod = route.lastModified || existingDate || todayIso;
+    if (currentHash && prevHashes[route.path] && prevHashes[route.path] === currentHash && existingDate) {
+      lastmod = existingDate;
+    } else if (currentHash && prevHashes[route.path] !== currentHash) {
+      lastmod = route.lastModified || todayIso;
+      hashChangedCount++;
+    }
+    if (currentHash) nextHashes[route.path] = currentHash;
+    nextDates[route.path] = lastmod;
+    entries.push({ pathname: route.path, lastmod });
+  }
+  if (updateManifest) {
+    fs.writeFileSync(hashesPath, JSON.stringify(nextHashes, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(datesPath, JSON.stringify(nextDates, null, 2) + '\n', 'utf8');
+    console.log(`Updated content-hashes.json & content-dates.json (${hashChangedCount} changed/new routes).`);
   }
   writeUrlset(path.join(buildDir, 'sitemap.xml'), entries);
   for (const section of ['jobs', 'teachers', 'accommodation']) {

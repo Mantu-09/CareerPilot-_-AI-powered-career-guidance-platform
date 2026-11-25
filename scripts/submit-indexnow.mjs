@@ -1,135 +1,184 @@
+#!/usr/bin/env node
 /**
- * submit-indexnow.mjs — Automated Search Engine Instant Indexing Script
- *
- * Uses the official IndexNow Protocol (supported by Microsoft Bing, Yandex, Seznam, Naver)
- * to instantly submit all College Finder seed pages, hubs, and college profiles
- * for crawler dispatch.
+ * IndexNow Submission Script for CareerPilot
+ * Submits ONLY canonical indexable URLs verified from frontend/build/sitemap.xml
+ * (never noindex URLs like /colleges/predictor or gated tools).
  *
  * Usage:
- *   node scripts/submit-indexnow.mjs
+ *   node scripts/submit-indexnow.mjs --dry-run
+ *   node scripts/submit-indexnow.mjs --since-ref HEAD~1 --dry-run
+ *   node scripts/submit-indexnow.mjs --since-ref HEAD~1
+ *   node scripts/submit-indexnow.mjs --all
  */
 
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+const FRONTEND_DIR = path.join(ROOT, 'frontend');
+const BUILD_DIR = path.join(FRONTEND_DIR, 'build');
+const PUBLIC_DIR = path.join(FRONTEND_DIR, 'public');
 
-const HOST = 'careerpilot.software';
-const KEY = 'e7b9a528c41f4a98b1e2d7c0f3a65b8e';
-const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
+const INDEXNOW_HOST = 'careerpilot.software';
+const KEY_FILENAME = 'e7b9a528c41f4a98b1e2d7c0f3a65b8e.txt';
+const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 
-// IndexNow API endpoints
-const INDEXNOW_ENDPOINTS = [
-  'https://api.indexnow.org/indexnow',
-  'https://www.bing.com/indexnow',
-];
+function parseArgs(argv) {
+  const opts = { dryRun: false, all: false, sinceRef: null, explicitUrls: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--dry-run') opts.dryRun = true;
+    else if (a === '--all') opts.all = true;
+    else if (a === '--since-ref' && argv[i + 1]) opts.sinceRef = argv[++i];
+    else if (a === '--urls' && argv[i + 1]) {
+      opts.explicitUrls = argv[++i].split(',').map(s => s.trim()).filter(Boolean);
+    }
+  }
+  return opts;
+}
 
-// Seed & Core URLs to prioritize
-const PRIORITY_URLS = [
-  `https://${HOST}/colleges`,
-  `https://${HOST}/colleges/counselling`,
-  `https://${HOST}/colleges/counselling/dasa-ciwg`,
-  `https://${HOST}/colleges/counselling/josaa`,
-  `https://${HOST}/colleges/counselling/neet`,
-  `https://${HOST}/colleges/counselling/mht-cet`,
-  `https://${HOST}/colleges/counselling/kcet`,
-  `https://${HOST}/colleges/counselling/tnea`,
-  `https://${HOST}/colleges/counselling/wbjee`,
-  `https://${HOST}/colleges/counselling/uptac`,
-  `https://${HOST}/colleges/counselling/clat`,
-  `https://${HOST}/colleges/counselling/du-csas`,
-  `https://${HOST}/colleges/predictor`,
-  `https://${HOST}/colleges/predictor/methodology`,
-  `https://${HOST}/colleges/management/profile-fit`,
-  `https://${HOST}/colleges/compare`,
-  `https://${HOST}/colleges/data-and-methods`,
-  `https://${HOST}/colleges/state/maharashtra`,
-  `https://${HOST}/colleges/state/karnataka`,
-  `https://${HOST}/colleges/state/delhi`,
-  `https://${HOST}/colleges/state/tamil-nadu`,
-  `https://${HOST}/colleges/state/uttar-pradesh`,
-];
+function readIndexNowKey() {
+  const buildKeyPath = path.join(BUILD_DIR, KEY_FILENAME);
+  const pubKeyPath = path.join(PUBLIC_DIR, KEY_FILENAME);
+  const filePath = fs.existsSync(buildKeyPath) ? buildKeyPath : pubKeyPath;
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`IndexNow key verification file not found at ${filePath}`);
+  }
+  return fs.readFileSync(filePath, 'utf8').trim();
+}
 
-async function collectAllUrls() {
-  const urlSet = new Set(PRIORITY_URLS);
+function parseSitemapXml(xmlText) {
+  const entries = new Map();
+  const re = /<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]*)<\/lastmod>)?\s*<\/url>/gi;
+  for (const m of xmlText.matchAll(re)) {
+    entries.set(m[1].trim(), (m[2] || '').trim());
+  }
+  return entries;
+}
 
-  // Parse sitemap-colleges if available
-  const sitemapPath = path.resolve(__dirname, '../frontend/public/sitemaps/colleges-1.xml');
-  if (fs.existsSync(sitemapPath)) {
-    const content = fs.readFileSync(sitemapPath, 'utf8');
-    const locMatches = content.match(/<loc>(https:\/\/[^<]+)<\/loc>/g);
-    if (locMatches) {
-      for (const m of locMatches) {
-        const url = m.replace(/<\/?loc>/g, '').trim();
-        urlSet.add(url);
-      }
+function loadIndexableSitemapUrls() {
+  const sitemapPath = path.join(BUILD_DIR, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) {
+    throw new Error(`Missing ${sitemapPath}. Run frontend build before IndexNow submission.`);
+  }
+  const primary = parseSitemapXml(fs.readFileSync(sitemapPath, 'utf8'));
+
+  const collegeChild = path.join(BUILD_DIR, 'sitemaps', 'colleges-1.xml');
+  if (fs.existsSync(collegeChild)) {
+    for (const [loc, lastmod] of parseSitemapXml(fs.readFileSync(collegeChild, 'utf8'))) {
+      primary.set(loc, lastmod);
     }
   }
 
-  return Array.from(urlSet);
+  // Strictly enforce NO noindex URL ever leaves this script
+  const verified = new Map();
+  for (const [loc, lastmod] of primary.entries()) {
+    const pathname = new URL(loc).pathname;
+    const htmlPath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : path.join(pathname.slice(1), 'index.html'));
+    if (!fs.existsSync(htmlPath)) {
+      throw new Error(`Skipping/aborting: built HTML missing for sitemap URL ${loc}`);
+    }
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) {
+      throw new Error(`Blocked noindex URL detected in candidate IndexNow list: ${loc}`);
+    }
+    verified.set(loc, lastmod);
+  }
+  return verified;
 }
 
-async function submitToIndexNow(endpoint, urls) {
-  console.log(`\n📤 Submitting ${urls.length} URLs to: ${endpoint}`);
-
-  const payload = {
-    host: HOST,
-    key: KEY,
-    keyLocation: KEY_LOCATION,
-    urlList: urls,
-  };
-
+function loadRefSitemapEntries(gitRef) {
   try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'User-Agent': 'CareerPilot-IndexNow-Submitter/1.0',
-      },
-      body: JSON.stringify(payload),
+    const content = execFileSync('git', ['show', `${gitRef}:frontend/public/sitemap.xml`], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
     });
-
-    const statusText = res.status === 200
-      ? 'OK (URLs submitted successfully)'
-      : res.status === 202
-      ? 'Accepted (URLs received, will be crawled shortly)'
-      : `Status: ${res.status} (${res.statusText})`;
-
-    console.log(`  ✅ Response from ${new URL(endpoint).hostname}: HTTP ${res.status} — ${statusText}`);
-    return { ok: res.status === 200 || res.status === 202, status: res.status };
-  } catch (err) {
-    console.error(`  ❌ Error submitting to ${endpoint}: ${err.message}`);
-    return { ok: false, error: err.message };
+    return parseSitemapXml(content);
+  } catch {
+    return new Map();
   }
 }
 
 async function main() {
-  console.log('════════════════════════════════════════════════════════════════════════');
-  console.log('🚀 CareerPilot IndexNow Search Engine Push Automation');
-  console.log(`   Host: ${HOST}`);
-  console.log(`   Key : ${KEY}`);
-  console.log('════════════════════════════════════════════════════════════════════════');
+  const opts = parseArgs(process.argv.slice(2));
+  const key = readIndexNowKey();
+  const keyLocation = `https://${INDEXNOW_HOST}/${KEY_FILENAME}`;
+  const currentEntries = loadIndexableSitemapUrls();
 
-  const allUrls = await collectAllUrls();
-  console.log(`\nFound ${allUrls.length} total URLs to index.`);
+  let targetUrls = [];
+  let mode = 'all';
 
-  // Submit in batches of 500 (IndexNow accepts up to 10,000 per request)
-  const batchSize = 500;
-  for (let i = 0; i < allUrls.length; i += batchSize) {
-    const batch = allUrls.slice(i, i + batchSize);
-    console.log(`\n--- Batch ${Math.floor(i / batchSize) + 1} (${batch.length} URLs) ---`);
-
-    for (const endpoint of INDEXNOW_ENDPOINTS) {
-      await submitToIndexNow(endpoint, batch);
+  if (opts.explicitUrls.length > 0) {
+    mode = 'explicit';
+    for (const u of opts.explicitUrls) {
+      const full = u.startsWith('http') ? u : `https://${INDEXNOW_HOST}${u.startsWith('/') ? u : '/' + u}`;
+      if (!currentEntries.has(full)) {
+        throw new Error(`Refusing non-sitemap / potentially noindex URL: ${full}`);
+      }
+      targetUrls.push(full);
     }
+  } else if (opts.sinceRef && !opts.all) {
+    mode = `changed-since(${opts.sinceRef})`;
+    const prior = loadRefSitemapEntries(opts.sinceRef);
+    for (const [loc, lastmod] of currentEntries.entries()) {
+      if (!prior.has(loc) || prior.get(loc) !== lastmod) {
+        targetUrls.push(loc);
+      }
+    }
+  } else {
+    targetUrls = [...currentEntries.keys()];
   }
 
-  console.log('\n════════════════════════════════════════════════════════════════════════');
-  console.log('✨ All URL batches submitted to IndexNow search engine nodes!');
-  console.log('   Bing, Yandex, and partner crawlers have been signaled for instant crawl.');
-  console.log('════════════════════════════════════════════════════════════════════════\n');
+  targetUrls = [...new Set(targetUrls)].sort();
+
+  const summary = {
+    mode,
+    dryRun: opts.dryRun,
+    endpoint: INDEXNOW_ENDPOINT,
+    host: INDEXNOW_HOST,
+    keyLocation,
+    totalIndexableSitemapUrls: currentEntries.size,
+    urlCount: targetUrls.length,
+    urlList: targetUrls,
+  };
+
+  if (targetUrls.length === 0) {
+    console.log(JSON.stringify({ ...summary, status: 'NO_CHANGED_URLS' }, null, 2));
+    return;
+  }
+
+  if (opts.dryRun) {
+    console.log(JSON.stringify({ ...summary, status: 'DRY_RUN_ONLY' }, null, 2));
+    return;
+  }
+
+  const chunkSize = 10000;
+  for (let i = 0; i < targetUrls.length; i += chunkSize) {
+    const batch = targetUrls.slice(i, i + chunkSize);
+    const res = await fetch(INDEXNOW_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host: INDEXNOW_HOST,
+        key,
+        keyLocation,
+        urlList: batch,
+      }),
+    });
+    const text = await res.text();
+    console.log(`Batch ${Math.floor(i / chunkSize) + 1}: HTTP ${res.status} (${batch.length} URLs) ${text.slice(0, 120)}`);
+    if (res.status !== 200 && res.status !== 202) {
+      throw new Error(`IndexNow submission failed with status ${res.status}: ${text}`);
+    }
+  }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error('❌ IndexNow error:', err.message);
+  process.exit(1);
+});

@@ -1,0 +1,48 @@
+name: IndexNow Submit on Main Deploy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: 'Submit all current indexable sitemap URLs'
+        required: false
+        default: 'false'
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci --include=dev
+        working-directory: frontend
+
+      - name: Build static frontend & sitemaps
+        run: npm run build
+        working-directory: frontend
+        env:
+          CF_PREDICTOR_DATA_READY: ${{ vars.CF_PREDICTOR_DATA_READY || 'false' }}
+          CF_INDEX_COLLEGES: ${{ vars.CF_INDEX_COLLEGES || 'false' }}
+          CF_COLLEGE_TOOLS_READY: ${{ vars.CF_COLLEGE_TOOLS_READY || 'false' }}
+
+      - name: Verify IndexNow candidate URLs & submit changed indexable pages
+        run: |
+          if [ "${{ github.event.inputs.submit_all }}" = "true" ]; then
+            node scripts/submit-indexnow.mjs --all
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            node scripts/submit-indexnow.mjs --since-ref "${{ github.event.before }}"
+          else
+            node scripts/submit-indexnow.mjs --since-ref HEAD~1
+          fi
