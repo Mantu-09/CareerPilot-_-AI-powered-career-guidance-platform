@@ -16,6 +16,7 @@ export default defineConfig(({ mode, isSsrBuild }): UserConfig => {
   });
   processEnvDefines['process.env.CF_INDEX_COLLEGES'] = JSON.stringify(process.env.CF_INDEX_COLLEGES || 'false');
   processEnvDefines['process.env.CF_PREDICTOR_DATA_READY'] = JSON.stringify(process.env.CF_PREDICTOR_DATA_READY || 'false');
+  processEnvDefines['process.env.CF_COLLEGE_TOOLS_READY'] = JSON.stringify(process.env.CF_COLLEGE_TOOLS_READY || 'false');
   // Also expose PUBLIC_URL for serviceWorkerRegistration.ts
   processEnvDefines['process.env.PUBLIC_URL'] = JSON.stringify('');
   processEnvDefines['process.env.NODE_ENV'] = JSON.stringify(mode === 'production' ? 'production' : 'development');

@@ -64,6 +64,14 @@ function verifySitemaps(dir) {
           const canonical = doc.querySelectorAll('link[rel~="canonical"]');
           if (canonical.length !== 1 || canonical[0].getAttribute('href') !== loc) throw new Error('Canonical mismatch for ' + loc);
           if ([...doc.querySelectorAll('meta[name="robots" i],meta[name="googlebot" i]')].some(m => /\b(noindex|none)\b/i.test(m.content))) throw new Error('Noindex in sitemap at ' + loc);
+          if (file === 'sitemap.xml') {
+            const rootEl = doc.querySelector('#root');
+            if (!rootEl) throw new Error('Missing #root element for sitemap URL ' + loc);
+            const clone = rootEl.cloneNode(true);
+            clone.querySelectorAll('script, style, noscript, svg').forEach(el => el.remove());
+            const rootWords = (clone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+            if (rootWords < 150) throw new Error('Thin page in sitemap (<150 #root words): ' + loc + ' (' + rootWords + ' words)');
+          }
         } finally { html.window.close(); }
       }
     } finally { xml.window.close(); }

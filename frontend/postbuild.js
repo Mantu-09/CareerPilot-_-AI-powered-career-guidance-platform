@@ -111,6 +111,8 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
 // Separate gate for /colleges/predictor so cutoff indexing stays off until verified cutoff data is loaded.
 const CF_PREDICTOR_DATA_READY = process.env.CF_PREDICTOR_DATA_READY === 'true';
+// Gate API-dependent College Finder tool/listing/counselling routes out of sitemap until backend data is live.
+const CF_COLLEGE_TOOLS_READY = process.env.CF_COLLEGE_TOOLS_READY === 'true';
 
 /**
  * All public indexable routes with their SEO metadata.
@@ -251,12 +253,23 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/predictor/methodology',
     robots: 'index, follow',
+    renderPublicBody: true,
     title: 'Predictor Methodology & Calibration | CareerPilot',
     description: 'Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
-    h1: 'College Predictor Mathematical & Empirical Methodology',
+    h1: 'How Our Admission Predictor Works',
     bodyContent: `
-      <p>Statistical methodology behind CareerPilot's admission predictor, including historical round shift modelling, variance calibration, and zero-hallucination data verification.</p>`,
+      <p>Every year, families are misled by rule-of-thumb college predictors that assume uniform &plusmn;15% cutoff windows. IIT Bombay CSE barely fluctuates year-to-year, whereas newer GFTIs can shift significantly. CareerPilot Predictor v2 models program-specific volatility (&sigma;) and trend (&beta;) using log-normal distributions across five consecutive counselling cycles (2022–2026).</p>
+      <h2>Understanding the Five Calibrated Probability Bands</h2>
+      <ul>
+        <li><strong>Safe (&ge; 85%):</strong> About 9 in 10 similar past cases were admitted (92.9% observed overall admit rate; 90.3% on clean 2026 out-of-sample holdout).</li>
+        <li><strong>Likely (60%–84%):</strong> About 7–8 in 10 similar past cases were admitted (74.7% observed; 76.2% clean 2026 OOS).</li>
+        <li><strong>Target / Borderline (35%–59%):</strong> About 5 in 10 similar past cases were admitted (49.4% observed). Admission hinges on later rounds and withdrawal movements.</li>
+        <li><strong>Reach — Unlikely (15%–34%):</strong> About 1 in 4 similar past cases were admitted (26.1% observed); include behind Safe and Likely options.</li>
+        <li><strong>Reach — Long Shot (&lt; 15%):</strong> Fewer than 1 in 10 similar past cases were admitted (8.1% observed).</li>
+      </ul>
+      <h2>Insufficient Data Protection &amp; Honest Out-of-Sample Accuracy</h2>
+      <p>If a program or exam has fewer than two consecutive years of official counselling records, CareerPilot refuses automated probabilities and labels it Insufficient Data rather than guessing. Under Leave-One-Year-Out validation across 313,379 probes on 312,986 archived JoSAA rows (2022–2026), out-of-sample Brier improves by +5.88% (0.1664 vs 0.1768), with 2026 clean holdout improving +12.47% (0.1574 vs 0.1798; 81.3% coverage) while trailing the baseline in 2024 (-3.19%). MCC NEET UG contains 1,270 Round 1 allotment-derived rows marked unverified until multi-year history exists.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -266,7 +279,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/counselling',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
     description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -282,7 +296,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/counselling/dasa-ciwg',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'DASA & CIWG 2026 Scheme | NRI NIT Admissions',
     description: 'Guide for DASA and CIWG admission scheme: eligibility, documents, fee structure, and JEE Main cutoffs for NRIs and foreign students.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -298,13 +313,14 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/counselling/josaa',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'JoSAA Counselling 2026 | Seat Matrix & Cutoffs',
     description: 'JoSAA 2026 official guidance: business rules, opening and closing ranks across all rounds, document checklists, and seat rules.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'JoSAA Counselling Authority Guide & Business Rules',
     bodyContent: `
-      <p>Centralised seat allocation for 125 premier Indian institutions (23 IITs, 32 NITs/IIEST, 26 IIITs, 44 GFTIs). Multi-year closing ranks, category reservation rules, and freeze/float/slide choice management.</p>`,
+      <p>Centralised seat allocation for premier Indian institutions (IITs, NITs, IIITs, GFTIs). Multi-year closing ranks, category reservation rules, and freeze/float/slide choice management.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -314,7 +330,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/counselling/neet',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'MCC NEET UG Counselling 2026 | AIQ Admissions',
     description: 'MCC NEET UG 2026 complete overview: 15% All India Quota, 85% state quota rules, AIIMS seat matrix, and fee structures.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -330,7 +347,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/state/maharashtra',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'Top Colleges in Maharashtra 2026 | Rankings, Fees & Cutoffs',
     description: 'Explore verified colleges and universities in Maharashtra. Compare official NIRF rankings, MHT-CET/JEE cutoffs, placement packages, and fee structures.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -346,7 +364,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/state/karnataka',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'Top Colleges in Karnataka 2026 | Rankings, Fees & Cutoffs',
     description: 'Explore top colleges in Karnataka: official NIRF rankings, KCET/COMEDK cutoffs, median salaries, and fee structures.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -362,7 +381,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/state/delhi',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'Top Colleges in Delhi NCR 2026 | Rankings, Fees & Cutoffs',
     description: 'Explore leading colleges and central universities in Delhi NCR. Compare NIRF rankings, CUET/JEE cutoffs, fees, and median CTC packages.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -379,12 +399,21 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/data-and-methods',
     robots: 'index, follow',
+    renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
     description: 'Open provenance documentation for CareerPilot College Finder: official sources, licenses, attribution, SHA-256 digests, and update pipelines.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Data Sources, Provenance & Neutrality Charter',
     bodyContent: `
-      <p>Complete data provenance and verification documentation covering 45 official government and statutory sources, data integrity rules, and institutional neutrality charter.</p>`,
+      <p>CareerPilot College Finder indexes 71,024 active Indian higher education institutions sourced directly from government statutory registries and open educational datasets, with zero AI-generated or fabricated institutional numbers.</p>
+      <h2>Statutory Authority Datasets</h2>
+      <ul>
+        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-XXXX</code> and <code>C-XXXX</code>), districts, states, institution categories, and year of establishment.</li>
+        <li><strong>NIRF (<a href="https://www.nirfindia.org/">nirfindia.org</a>):</strong> National Institutional Ranking Framework ranks, ranking cycle years, and public Data Capturing System (DCS) median salary disclosures.</li>
+        <li><strong>JoSAA (<a href="https://josaa.nic.in/">josaa.nic.in</a>) &amp; MCC NEET (<a href="https://neet.nta.nic.in/">neet.nta.nic.in</a>):</strong> Archived seat allotment closing ranks tagged with source URL, round number, and SHA-256 snapshot checksums.</li>
+      </ul>
+      <h2>Mathematical Foundations &amp; Exclusions</h2>
+      <p>Entrance rank movements follow log-normal residuals (<code>ln(R) ~ N(&mu;, &sigma;&sup2;)</code>) with hierarchical Bayesian variance shrinkage for short series and strict monotonicity (a better rank never produces a lower probability). Unresolved raw JoSAA institution rows (3,075 rows across 6 institution names) are quarantined cleanly to prevent off-campus or cross-state data contamination. Fee structures, placement packages, and faculty counts are never fabricated in static HTML snapshots.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "TechArticle",
@@ -396,22 +425,33 @@ const PUBLIC_ROUTES = [
     path: '/colleges/transparency',
     noindex: false,
     robots: 'index, follow',
+    renderPublicBody: true,
     title: 'Data Transparency & Neutrality Statement | CareerPilot',
     description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Institutional Neutrality Charter & Governance',
     bodyContent: `
-      <p>CareerPilot's institutional commitment to unbiased higher education data: zero sponsored rankings, zero pay-to-play college recommendations, and transparent algorithmic audits.</p>`,
+      <p>CareerPilot College Finder operates on an uncompromising charter of algorithmic neutrality, institutional independence, and student-first data ethics. Recommendations exist solely to help students and families evaluate verified options honestly.</p>
+      <h2>Four Enforcement Pillars</h2>
+      <ul>
+        <li><strong>Zero Paid Rankings:</strong> No college or university can pay to be listed, boost its search position, or alter its calculated admission probability. Rankings reflect only statutory sources such as NIRF and NAAC.</li>
+        <li><strong>Zero Student Lead Selling:</strong> Student phone numbers, email addresses, exam ranks, and advisor chats are never sold or transferred to commercial lead aggregators or private college admissions desks.</li>
+        <li><strong>Zero Sponsored Placement:</strong> Counselling choice lists follow deterministic expected-utility mathematics grounded in candidate preferences and historical cutoffs.</li>
+        <li><strong>Audited Primary Sources:</strong> Every verified fact links back to its statutory source authority, academic cycle year, and SHA-256 snapshot digest.</li>
+      </ul>
+      <h2>DPDP Act 2023 Rights &amp; Grievance Redressal</h2>
+      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>grievance@careerpilot.in</code> (48-business-hour initial acknowledgement; 7-calendar-day resolution SLA).</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Data Transparency & Neutrality Statement",
-      "url": `${BASE_URL}/colleges/data-and-methods`
+      "url": `${BASE_URL}/colleges/transparency`
     }
   },
   {
     path: '/colleges/management/profile-fit',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
     description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -427,7 +467,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/compare',
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
     description: 'Direct side-by-side comparison of Indian colleges. Compare official NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -444,7 +485,8 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/advisor',
     noindex: false,
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'AI College Fit Advisor | Personalized College Recommendations',
     description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -461,7 +503,8 @@ const PUBLIC_ROUTES = [
   {
     path: '/colleges/verify',
     noindex: false,
-    robots: 'index, follow',
+    robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'College Data Verification & Institutional Claims | CareerPilot',
     description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,

@@ -173,10 +173,11 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ])
   },
 
-  // COUNSELLING COPILOT HUB
+  // COUNSELLING COPILOT HUB (gated on CF_COLLEGE_TOOLS_READY until API-backed hubs are populated)
   '/colleges/counselling': {
     title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
     description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
+    robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
     keywords: [
       'counselling copilot 2026',
       'josaa counselling guide',
@@ -269,6 +270,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/colleges/management/profile-fit': {
     title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
     description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
+    robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
     keywords: [
       'mba profile fit evaluator',
       'iim composite score calculator',
@@ -300,6 +302,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/colleges/compare': {
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
     description: 'Direct side-by-side comparison of Indian colleges. Compare verified NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
+    robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
     keywords: [
       'compare colleges india',
       'college comparison tool',
@@ -340,7 +343,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/advisor`,
-    robots: 'index, follow',
+    robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
     onPage: {
       h1: 'AI College Fit & Preference Matcher',
       h2: [
@@ -371,7 +374,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/verify`,
-    robots: 'index, follow',
+    robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
     onPage: {
       h1: 'Institutional Verification & Correction Request Portal',
       h2: [
@@ -1822,6 +1825,29 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     };
   }
 
+  if (
+    pathForLookup === '/colleges/counselling' ||
+    pathForLookup.startsWith('/colleges/counselling/') ||
+    pathForLookup.startsWith('/colleges/state/') ||
+    pathForLookup === '/colleges/management/profile-fit' ||
+    pathForLookup === '/colleges/compare' ||
+    pathForLookup === '/colleges/advisor' ||
+    pathForLookup === '/colleges/verify'
+  ) {
+    const toolRobots = process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow';
+    const baseMeta = SEO_CONFIG[pathForLookup] || {
+      title: 'College Finder & Counselling Tools | CareerPilot',
+      description: 'Official Indian higher education directory, counselling guides, and admission tools powered by AISHE and NIRF datasets.',
+      keywords: ['college finder india', 'counselling copilot', 'aishe college directory'],
+      ogImage: `${BASE_URL}/og-image-colleges.png`,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+    };
+    return {
+      ...baseMeta,
+      robots: toolRobots,
+    };
+  }
   if (!SEO_CONFIG[pathForLookup] && /^\/colleges\/[^/]+$/.test(pathForLookup)) {
     const reviewed = publishedCollege(pathForLookup.split('/')[2], process.env.CF_INDEX_COLLEGES === 'true');
     return {

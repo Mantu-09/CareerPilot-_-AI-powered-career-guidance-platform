@@ -2,21 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://careerpilot.software/</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://careerpilot.software/colleges</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/predictor</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://careerpilot.software/colleges/predictor/methodology</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/counselling</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/counselling/dasa-ciwg</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/counselling/josaa</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/counselling/neet</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/state/maharashtra</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/state/karnataka</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/state/delhi</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://careerpilot.software/colleges/data-and-methods</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://careerpilot.software/colleges/transparency</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/management/profile-fit</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/compare</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/advisor</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://careerpilot.software/colleges/verify</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://careerpilot.software/papers</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://careerpilot.software/jobs</loc><lastmod>2026-10-09</lastmod></url>
   <url><loc>https://careerpilot.software/exam-calendar</loc><lastmod>2026-10-09</lastmod></url>
@@ -43,6 +31,14 @@
   <url><loc>https://careerpilot.software/feedback</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://careerpilot.software/changelog</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://careerpilot.software/press</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/career-roadmaps</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/papers/jee-main-2024</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/papers/jee-advanced-2024</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/papers/gate-cs-2025</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/papers/upsc-prelims-2025</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/papers/neet-ug-2025</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/tools/rank-predictor</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://careerpilot.software/tools/stream-selector</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://careerpilot.software/guides</loc><lastmod>2026-10-11</lastmod></url>
   <url><loc>https://careerpilot.software/guides/campus-placement-preparation-plan</loc><lastmod>2026-10-11</lastmod></url>
   <url><loc>https://careerpilot.software/guides/choose-stream-after-class-10</loc><lastmod>2026-10-11</lastmod></url>

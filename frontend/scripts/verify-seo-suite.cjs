@@ -74,6 +74,11 @@ for (const loc of sitemapLocs) {
     } catch {}
   }
 
+  const rootEl = doc.querySelector('#root');
+  const rootClone = rootEl ? rootEl.cloneNode(true) : null;
+  if (rootClone) rootClone.querySelectorAll('script, style, noscript, svg').forEach(el => el.remove());
+  const rootWords = rootClone ? (rootClone.textContent || '').trim().split(/\s+/).filter(Boolean).length : 0;
+
   const bodyClone = doc.body.cloneNode(true);
   bodyClone.querySelectorAll('script, style, noscript, svg').forEach(el => el.remove());
   const words = (bodyClone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
@@ -89,13 +94,14 @@ for (const loc of sitemapLocs) {
   else if (desc.length > 155) routeErrors.push(`desc=${desc.length} chars (>155)`);
   if (h1s.length !== 1) routeErrors.push(`h1Count=${h1s.length} (expected 1)`);
   if (canonical !== loc) routeErrors.push(`canonical="${canonical}" !== "${loc}"`);
+  if (rootWords < 150) routeErrors.push(`thin #root content (${rootWords} words < 150)`);
 
   if (routeErrors.length > 0) {
     for (const err of routeErrors) check2Failures.push(`${r}: ${err}`);
-    console.log(`  ❌ ${r.padEnd(42)} | title(${title.length}) desc(${desc.length}) h1(${h1s.length}) canon(${canonical === loc ? 'self' : 'MISMATCH'}) words(${words}) -> ${routeErrors.join('; ')}`);
+    console.log(`  ❌ ${r.padEnd(42)} | title(${title.length}) desc(${desc.length}) h1(${h1s.length}) root(${rootWords}) canon(${canonical === loc ? 'self' : 'MISMATCH'}) -> ${routeErrors.join('; ')}`);
   } else {
     passedUrlCount++;
-    console.log(`  ✅ ${r.padEnd(42)} | title(${String(title.length).padStart(2)}) desc(${String(desc.length).padStart(3)}) h1(1) canon(self) words(${String(words).padStart(4)}) schemas(${schemas.length})`);
+    console.log(`  ✅ ${r.padEnd(42)} | title(${String(title.length).padStart(2)}) desc(${String(desc.length).padStart(3)}) h1(1) root(${String(rootWords).padStart(4)}) canon(self) schemas(${schemas.length})`);
   }
 }
 
