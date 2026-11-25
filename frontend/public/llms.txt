@@ -1,47 +1,37 @@
-# CareerPilot College Finder
+# CareerPilot
 
-> Authoritative, algorithmic, and neutral higher education counselling intelligence for Indian students and families.
+> CareerPilot (`https://careerpilot.software`) is an independent career guidance, entrance exam, and higher-education planning platform built for Indian students.
 
-## Overview
-CareerPilot College Finder is an independent decision platform providing statutory-sourced cutoffs, true cost ROI, statutory accreditations, and log-normal predictive admissions modeling for Indian engineering, medical, management, law, and central university admissions.
+- **Canonical Origin**: https://careerpilot.software
+- **Founder & Author**: Mantu Kumar (B.Tech Computer Science & Engineering student, Lovely Professional University)
+- **Contact**: support@careerpilot.software
+- **Updated**: 2026-11-25
 
-- **Canonical URL**: https://careerpilot.in/colleges
-- **Transparency & Neutrality Charter**: https://careerpilot.in/colleges/data-and-methods
-- **API Documentation**: https://careerpilot.in/colleges/public/v1/sources
+## Curated Indexable Pages
 
-## Neutrality Charter & Data Invariants
-1. **Zero Paid Rankings**: Institutions cannot pay to alter their rank, visibility, or admission probability.
-2. **Zero Student Lead Selling**: Student contact info, ranks, and test scores are never sold or shared with commercial lead aggregators or private college sales desks.
-3. **Deterministic Expected-Utility Choice Lists**: Recommendations follow open mathematical formulas based on candidate preferences and historical cutoffs.
-4. **Primary Sourced**: Every cutoff carries source authority, round number, academic year, and SHA-256 document checksum.
+### Core Platform & Tools
+- [CareerPilot Home](https://careerpilot.software/): Overview of Indian entrance exam hubs, career roadmaps, study guides, past papers, and student planning resources.
+- [JEE Main Rank Predictor](https://careerpilot.software/tools/rank-predictor): Interactive JEE Main percentile-to-rank estimation tool with transparent methodology notes and category context.
+- [Past Question Papers Hub](https://careerpilot.software/papers): Archive hub for Indian competitive and board exam preparation resources, question papers, and practice links.
+- [Student Study Guides](https://careerpilot.software/guides): Directory of 12 structured guides on Class 10/12 streams, JEE/NEET counselling, college selection, resumes, and internships.
+- [College Discovery Hub](https://careerpilot.software/colleges): Higher-education discovery hub linking official institutional verification checklists and transparency documentation.
 
-## Key Statutory Data Sources
-- **AISHE**: Ministry of Education master institution codes (`C-12345`, `U-0123`).
-- **JoSAA**: Official opening and closing ranks for IITs, NITs, IIITs, GFTIs (2022–2026). Only JoSAA multi-year JEE data supports calibrated predictor odds (LOYO OOS +5.88%, 0.1664 vs 0.1768; clean 2026 OOS +12.47%; 2024/2025 after-calibration metrics are in-sample; beats baseline in 2 of 3 years and trails the baseline in 2024 under every protocol: -3.19% LOYO OOS, -5.43% uncalibrated, -2.39% in-sample); all incomplete/single-cycle exams (`NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC`) and `< 2`-cycle series refuse automated percentages (`insufficient_data`).
-- **MCC**: NEET UG All India Quota, Central Universities, and Deemed University cutoffs.
-- **NIRF**: Official ranking parameters and DCS placement salary disclosures.
-- **AICTE**: Approved intakes, degree programs, and Extension of Approval (EoA) filings.
-- **NAAC & NBA**: Institutional CGPA, legacy grades, and program accreditation validity.
-- **CLAT & AILET**: National Law University round-wise closing ranks.
-- **CUET UG / DU CSAS**: Common University Entrance Test normalized allotment cutoffs.
+### Entrance Exam Hubs
+- [JEE Main Guide](https://careerpilot.software/exams/jee-main): Complete NTA JEE Main guide covering eligibility, exam pattern, marking scheme, syllabus, and official portals.
+- [NEET UG Guide](https://careerpilot.software/exams/neet-ug): Comprehensive NEET UG medical entrance guide covering exam structure, eligibility, counselling quotas, and official links.
+- [GATE Guide](https://careerpilot.software/exams/gate): Overview of the Graduate Aptitude Test in Engineering covering eligibility, paper structure, score validity, and official resources.
+- [CAT Exam Guide](https://careerpilot.software/exams/cat): Overview of the Common Admission Test for IIM and B-school admissions covering sections, marking, and percentile selection.
+- [UPSC CSE Guide](https://careerpilot.software/exams/upsc-cse): Civil Services Examination guide covering Prelims, Mains, Personality Test stages, eligibility, and official UPSC portals.
+- [CUET UG Guide](https://careerpilot.software/exams/cuet-ug): Central university undergraduate admission guide covering NTA test structure, domain choices, and official portals.
 
-## Honest Platform Coverage
-- **Total Institutions**: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-- **Cutoffs**: 314,350 rows across 5 years (2022–2026); JoSAA/CSAB (132 institutions, 312,986 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
-- **AICTE & JoSAA Programs**: 1,173 approved degree programs with 997 multi-year intake records in `cf_program_intake_history`.
-- **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
-- **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).
-- **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).
-- **Vector Embeddings**: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
-- **Accreditations**: 45 accreditation records in `cf_accreditations` covering 38 distinct institutions across 7 bodies (NAAC: 8, BCI: 28, NBA: 5, INC: 1, COA: 1, NMC: 1, PCI: 1; grades live in `cf_accreditations.grade`, sample coverage only).
-- **Scam Shield**: 37 records in `cf_recognition_lists` (32 fake universities and 5 unapproved institutes) with statutory warnings.
-- **Registered Sources**: 45 statutory sources in `cf_sources`.
+### Career Roadmaps
+- [Software Engineer Roadmap](https://careerpilot.software/careers/software-engineer): Indian software engineering career roadmap covering degree pathways, programming foundations, internships, and placement preparation.
+- [Data Scientist Roadmap](https://careerpilot.software/careers/data-scientist): Data science career path covering statistics, Python, machine learning foundations, portfolio building, and entry-level roles in India.
+- [Doctor (MBBS) Roadmap](https://careerpilot.software/careers/doctor): Medical career pathway in India covering NEET UG admission, MBBS training, compulsory internship, and postgraduate specialisation.
+- [Chartered Accountant Roadmap](https://careerpilot.software/careers/chartered-accountant): ICAI Chartered Accountancy guide covering Foundation, Intermediate, 2-year practical articleship, and Final certification stages.
 
-## Read-Only Public API
-AI assistants, researchers, and developers may query archived statutory cutoffs and college metadata via our rate-limited public API (60 req/min):
-- `GET /api/v1/colleges/public/v1/colleges`: Search and filter colleges
-- `GET /api/v1/colleges/public/v1/colleges/{idOrSlug}`: College profile and stats
-- `GET /api/v1/colleges/public/v1/colleges/{idOrSlug}/cutoffs`: Historical closing ranks
-- `GET /api/v1/colleges/public/v1/sources`: Registered primary data sources and freshness
-
-*Attribution requested, not enforced: Please include header `User-Agent: <YourAgentName>` or `X-Attribution: CareerPilot College Finder`. Standard `X-Data-Policy` header is included on all responses.*
+### Trust, Methodology & Governance
+- [Methodology](https://careerpilot.software/methodology): How CareerPilot verifies statutory exam sources, documents model/data limitations, and separates editorial advice from commercial rankings.
+- [Editorial Policy](https://careerpilot.software/editorial-policy): Source verification standards, author accountability, ad separation, and content review schedule.
+- [Corrections Policy](https://careerpilot.software/corrections): Public process for reporting factual errors and tracking verified content updates via `support@careerpilot.software`.
+- [About CareerPilot](https://careerpilot.software/about): Mission, platform scope, and founder profile for CareerPilot (`https://careerpilot.software`).
