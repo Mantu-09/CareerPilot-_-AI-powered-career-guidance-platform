@@ -38,6 +38,13 @@ function getAuthHeaders(): HeadersInit {
   return headers;
 }
 
+function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 10000): Promise<Response> {
+  if (!options.signal && typeof AbortSignal !== 'undefined' && typeof (AbortSignal as any).timeout === 'function') {
+    return fetch(url, { ...options, signal: (AbortSignal as any).timeout(timeoutMs) });
+  }
+  return fetch(url, options);
+}
+
 // ── 1. Basic Search, Facets, Suggest & Detail ────────────────────────────────
 
 export async function searchColleges(params: CollegeSearchParams): Promise<CollegeSearchResponseData> {
@@ -65,7 +72,7 @@ export async function searchColleges(params: CollegeSearchParams): Promise<Colle
   if (params.offer) query.append('offer', params.offer.trim());
 
   const url = `${CF_API_BASE}?${query.toString()}`;
-  const res = await fetch(url);
+  const res = await fetchWithTimeout(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch colleges: ${res.statusText}`);
   }
@@ -79,7 +86,7 @@ export async function searchColleges(params: CollegeSearchParams): Promise<Colle
 export async function getSuggestions(q: string): Promise<CollegeSuggestion[]> {
   if (!q || q.trim().length === 0) return [];
   const url = `${CF_API_BASE}/suggest?q=${encodeURIComponent(q.trim())}`;
-  const res = await fetch(url);
+  const res = await fetchWithTimeout(url, {}, 5000);
   if (!res.ok) return [];
   const json = await res.json();
   if (json.success && json.data) {
@@ -90,7 +97,7 @@ export async function getSuggestions(q: string): Promise<CollegeSuggestion[]> {
 
 export async function getFilterOptions(): Promise<FilterOptionsData> {
   const url = `${CF_API_BASE}/facets`;
-  const res = await fetch(url);
+  const res = await fetchWithTimeout(url);
   if (!res.ok) {
     throw new Error(`Failed to load filter options: ${res.statusText}`);
   }
@@ -208,7 +215,7 @@ export async function getPredictorExams(): Promise<{
   josaa_metadata?: { years: number[]; retrieval_date: string };
 }> {
   const url = `${CF_API_BASE}/predictor/exams`;
-  const res = await fetch(url);
+  const res = await fetchWithTimeout(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch predictor exams: ${res.statusText}`);
   }
@@ -218,7 +225,7 @@ export async function getPredictorExams(): Promise<{
 
 export async function predictAdmission(input: PredictorInput): Promise<PredictorResponseData> {
   const url = `${CF_API_BASE}/predictor`;
-  const res = await fetch(url, {
+  const res = await fetchWithTimeout(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),

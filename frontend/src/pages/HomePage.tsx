@@ -286,7 +286,7 @@ const HomePage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="mt-1 relative z-30 inline-flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-200 group self-start"
               >
-                <img src="/images/lpu-logo.png" alt="LPU" className="w-8 h-8 rounded-full object-contain flex-shrink-0" />
+                <img src="/images/lpu-logo.png" alt="LPU" width={32} height={32} className="w-8 h-8 rounded-full object-contain flex-shrink-0" />
                 <div className="flex flex-col">
                   <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
                   <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 leading-tight group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Lovely Professional University</span>

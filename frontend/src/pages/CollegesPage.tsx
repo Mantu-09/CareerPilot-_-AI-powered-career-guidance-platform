@@ -628,7 +628,7 @@ export const CollegesPage: React.FC = () => {
               ) : (
                 <>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                    {loading ? 'Searching colleges...' : `${totalCount.toLocaleString()} Colleges Found`}
+                    {loading ? 'Searching colleges...' : error ? 'College Directory Temporarily Unavailable' : `${totalCount.toLocaleString()} Colleges Found`}
                   </p>
                   {qParam && (
                     <p className="text-xs text-slate-500 dark:text-slate-400">

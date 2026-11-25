@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -6,31 +6,28 @@ import { CompareProvider } from './features/college-finder/context/CompareContex
 import PageLoader from './components/PageLoader';
 import OfflineIndicator from './components/OfflineIndicator';
 import { Toaster } from 'react-hot-toast';
-// SEORouter is intentionally NOT lazy — it controls <title> and <meta> for every route.
-// Lazy-loading it would mean Googlebot sees the shell title for all pages.
-import SEORouter from './seo/components/SEORouter';
+// SEORouter updates <title>/<meta> on client navigation; static HTML already embeds full head metadata.
+const SEORouter = lazy(() => import('./seo/components/SEORouter'));
 
 import AppLayout from './components/layout/AppLayout';
 
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import TermsOfServicePage from './pages/TermsOfServicePage';
-import DisclaimerPage from './pages/DisclaimerPage';
-import CookiePolicyPage from './pages/CookiePolicyPage';
-import DMCAPage from './pages/DMCAPage';
-import GuidesIndexPage from './pages/guides/GuidesIndexPage';
-import GuideCategoryPage from './pages/guides/GuideCategoryPage';
-
-import GuideArticlePage from './pages/guides/GuideArticlePage';
-import PapersPage from './pages/PapersPage';
-import FeedbackPage from './pages/FeedbackPage';
-import StudyResourcePage from './pages/StudyResourcePage';
-
 import { createPreloadable } from './utils/preloadable';
 
 // Code-split prerendered data routes (preloaded on matching routes before hydration)
+const AboutPage = createPreloadable('about', () => import('./pages/AboutPage'));
+const ContactPage = createPreloadable('contact', () => import('./pages/ContactPage'));
+const PrivacyPolicyPage = createPreloadable('privacy', () => import('./pages/PrivacyPolicyPage'));
+const TermsOfServicePage = createPreloadable('terms', () => import('./pages/TermsOfServicePage'));
+const DisclaimerPage = createPreloadable('disclaimer', () => import('./pages/DisclaimerPage'));
+const CookiePolicyPage = createPreloadable('cookie-policy', () => import('./pages/CookiePolicyPage'));
+const DMCAPage = createPreloadable('copyright', () => import('./pages/DMCAPage'));
+const GuidesIndexPage = createPreloadable('guides-index', () => import('./pages/guides/GuidesIndexPage'));
+const GuideCategoryPage = createPreloadable('guide-category', () => import('./pages/guides/GuideCategoryPage'));
+const GuideArticlePage = createPreloadable('guide-article', () => import('./pages/guides/GuideArticlePage'));
+const PapersPage = createPreloadable('papers', () => import('./pages/PapersPage'));
+const FeedbackPage = createPreloadable('feedback', () => import('./pages/FeedbackPage'));
+const StudyResourcePage = createPreloadable('study-resource', () => import('./pages/StudyResourcePage'));
 const ExamCalendarPage = createPreloadable('exam-calendar', () => import('./pages/ExamCalendarPage'));
 const ExamHubPage = createPreloadable('exam-hub', () => import('./pages/ExamHubPage'));
 const CareerHubPage = createPreloadable('career-hub', () => import('./pages/CareerHubPage'));
@@ -51,18 +48,18 @@ const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
 const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
 const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
-const CollegesPage = lazy(() => import('./pages/CollegesPage'));
+const CollegesPage = createPreloadable('colleges', () => import('./pages/CollegesPage'));
 const CollegeDetailPage = lazy(() => import('./features/college-finder/pages/CollegeDetailPage'));
 const CollegeProgrammaticListingPage = lazy(() => import('./features/college-finder/pages/CollegeProgrammaticListingPage'));
 const CollegePredictorPage = lazy(() => import('./features/college-finder/pages/CollegePredictorPage'));
 const ManagementProfileFitPage = lazy(() => import('./features/college-finder/pages/ManagementProfileFitPage'));
-const PredictorMethodologyPage = lazy(() => import('./features/college-finder/pages/PredictorMethodologyPage'));
+const PredictorMethodologyPage = createPreloadable('predictor-methodology', () => import('./features/college-finder/pages/PredictorMethodologyPage'));
 const AdvisorChatPage = lazy(() => import('./features/college-finder/pages/AdvisorChatPage'));
 const CollegeComparePage = lazy(() => import('./features/college-finder/pages/CollegeComparePage'));
 const CollegeShortlistPage = lazy(() => import('./features/college-finder/pages/CollegeShortlistPage'));
 const CollegeVerifyPage = lazy(() => import('./features/college-finder/pages/CollegeVerifyPage'));
 const CounsellingHubPage = lazy(() => import('./features/college-finder/pages/CounsellingHubPage'));
-const TransparencyPage = lazy(() => import('./features/college-finder/pages/TransparencyPage'));
+const TransparencyPage = createPreloadable('transparency', () => import('./features/college-finder/pages/TransparencyPage'));
 const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
@@ -71,7 +68,7 @@ const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
-const AIChatPage = lazy(() => import('./pages/AIChatPage'));
+const AIChatPage = createPreloadable('ai-chat', () => import('./pages/AIChatPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
@@ -95,11 +92,11 @@ const RoommateOnboarding = lazy(() => import('./pages/RoommateOnboarding'));
 const RoommateProfileView = lazy(() => import('./pages/RoommateProfileView'));
 
 // Startup Credibility & Trust Pages (Phase 7)
-const ChangelogPage = lazy(() => import('./pages/ChangelogPage'));
-const PressPage = lazy(() => import('./pages/PressPage'));
-const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
-const EditorialPolicyPage = lazy(() => import('./pages/EditorialPolicyPage'));
-const CorrectionsPage = lazy(() => import('./pages/CorrectionsPage'));
+const ChangelogPage = createPreloadable('changelog', () => import('./pages/ChangelogPage'));
+const PressPage = createPreloadable('press', () => import('./pages/PressPage'));
+const MethodologyPage = createPreloadable('methodology', () => import('./pages/MethodologyPage'));
+const EditorialPolicyPage = createPreloadable('editorial-policy', () => import('./pages/EditorialPolicyPage'));
+const CorrectionsPage = createPreloadable('corrections', () => import('./pages/CorrectionsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // RentMate Enhanced Features
@@ -163,12 +160,17 @@ const LazyRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 // Layout is provided by AppLayout
 
 function App() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <ThemeProvider>
       <AuthProvider>
         <CompareProvider>
           <Router>
-          <SEORouter />
+          {mounted && <Suspense fallback={null}><SEORouter /></Suspense>}
           {/* 8A — Global offline banner */}
           <OfflineIndicator />
 
@@ -178,12 +180,12 @@ function App() {
             <Route path="/teachers" element={<LazyRoute><TeacherSearchPage /></LazyRoute>} />
             <Route path="/teachers/:id" element={<LazyRoute><TeacherDetailPage /></LazyRoute>} />
             <Route path="/counselors" element={<LazyRoute><CounselorSearchPage /></LazyRoute>} />
-            <Route path="/colleges" element={<LazyRoute><CollegesPage /></LazyRoute>} />
+            <Route path="/colleges" element={<CollegesPage />} />
             <Route path="/colleges/state/:state" element={<LazyRoute><CollegeProgrammaticListingPage /></LazyRoute>} />
             <Route path="/colleges/state/:state/:stream" element={<LazyRoute><CollegeProgrammaticListingPage /></LazyRoute>} />
             <Route path="/colleges/predictor" element={<LazyRoute><CollegePredictorPage /></LazyRoute>} />
             <Route path="/colleges/management/profile-fit" element={<LazyRoute><ManagementProfileFitPage /></LazyRoute>} />
-            <Route path="/colleges/predictor/methodology" element={<LazyRoute><PredictorMethodologyPage /></LazyRoute>} />
+            <Route path="/colleges/predictor/methodology" element={<PredictorMethodologyPage />} />
             <Route path="/colleges/advisor" element={<LazyRoute><AdvisorChatPage /></LazyRoute>} />
             <Route path="/colleges/compare" element={<LazyRoute><CollegeComparePage /></LazyRoute>} />
             <Route path="/colleges/shortlist" element={<LazyRoute><CollegeShortlistPage /></LazyRoute>} />
@@ -191,15 +193,15 @@ function App() {
             <Route path="/verify" element={<Navigate to="/colleges/verify" replace />} />
             <Route path="/colleges/counselling" element={<LazyRoute><CounsellingHubPage /></LazyRoute>} />
             <Route path="/colleges/counselling/:system" element={<LazyRoute><CounsellingHubPage /></LazyRoute>} />
-            <Route path="/colleges/data-and-methods" element={<LazyRoute><TransparencyPage /></LazyRoute>} />
-            <Route path="/colleges/transparency" element={<LazyRoute><TransparencyPage /></LazyRoute>} />
+            <Route path="/colleges/data-and-methods" element={<TransparencyPage />} />
+            <Route path="/colleges/transparency" element={<TransparencyPage />} />
             <Route path="/colleges/:slug" element={<LazyRoute><CollegeDetailPage /></LazyRoute>} />
-            <Route path="/universities" element={<LazyRoute><CollegesPage /></LazyRoute>} />
+            <Route path="/universities" element={<CollegesPage />} />
             <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment" element={<LazyRoute><ProtectedRoute><AssessmentPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment/take" element={<LazyRoute><ProtectedRoute><TakeAssessmentPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment/results" element={<LazyRoute><ProtectedRoute><AssessmentResultPage /></ProtectedRoute></LazyRoute>} />
-            <Route path="/ai-chat" element={<LazyRoute><AIChatPage /></LazyRoute>} />
+            <Route path="/ai-chat" element={<AIChatPage />} />
 
             {/* Public shared roadmap — no auth required */}
             <Route path="/plan/:shareId" element={<LazyRoute><SharedRoadmapPage /></LazyRoute>} />
@@ -220,16 +222,16 @@ function App() {
             <Route path="/feedback" element={<FeedbackPage />} />
             <Route path="/reviews" element={<FeedbackPage />} />
             {/* Startup Credibility & Freshness — Phase 7 */}
-            <Route path="/changelog" element={<LazyRoute><ChangelogPage /></LazyRoute>} />
-            <Route path="/roadmap" element={<LazyRoute><ChangelogPage /></LazyRoute>} />
-            <Route path="/press" element={<LazyRoute><PressPage /></LazyRoute>} />
-            <Route path="/methodology" element={<LazyRoute><MethodologyPage /></LazyRoute>} />
-            <Route path="/editorial-policy" element={<LazyRoute><EditorialPolicyPage /></LazyRoute>} />
-            <Route path="/corrections" element={<LazyRoute><CorrectionsPage /></LazyRoute>} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route path="/changelog" element={<ChangelogPage />} />
+            <Route path="/roadmap" element={<ChangelogPage />} />
+            <Route path="/press" element={<PressPage />} />
+            <Route path="/methodology" element={<MethodologyPage />} />
+            <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
+            <Route path="/corrections" element={<CorrectionsPage />} />
+            <Route path="/login" element={<LazyRoute><LoginPage /></LazyRoute>} />
+            <Route path="/register" element={<LazyRoute><RegisterPage /></LazyRoute>} />
+            <Route path="/forgot-password" element={<LazyRoute><ForgotPasswordPage /></LazyRoute>} />
+            <Route path="/reset-password" element={<LazyRoute><ResetPasswordPage /></LazyRoute>} />
             <Route path="/profile" element={<LazyRoute><ProtectedRoute><ProfilePage /></ProtectedRoute></LazyRoute>} />
             <Route path="/profile/complete" element={<LazyRoute><ProtectedRoute><ProfileCompletionPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/settings" element={<LazyRoute><ProtectedRoute><SettingsPage /></ProtectedRoute></LazyRoute>} />

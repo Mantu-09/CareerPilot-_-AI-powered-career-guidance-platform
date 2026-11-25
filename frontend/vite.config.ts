@@ -72,7 +72,8 @@ export default defineConfig(({ mode, isSsrBuild }): UserConfig => {
                 // Split vendor chunks for better caching
                 'vendor-react': ['react', 'react-dom', 'react-router-dom'],
                 'vendor-firebase': ['firebase/app', 'firebase/auth'],
-                'vendor-ui': ['framer-motion', 'lucide-react', '@headlessui/react'],
+                'vendor-motion': ['framer-motion'],
+                'vendor-ui': ['lucide-react', '@headlessui/react'],
                 'vendor-markdown': ['react-markdown', 'remark-gfm'],
               },
             },

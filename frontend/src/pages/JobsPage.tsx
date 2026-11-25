@@ -178,6 +178,7 @@ const JobsPage: React.FC = () => {
   const [myApplications, setMyApplications] = useState<JobApplication[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('');
   const [filterLocation, setFilterLocation] = useState('');
@@ -206,6 +207,8 @@ const JobsPage: React.FC = () => {
   );
 
   const fetchJobs = useCallback(async () => {
+    setApiError(null);
+    setLoading(true);
     try {
       const params = new URLSearchParams();
       if (search) params.append('search', search);
@@ -215,13 +218,24 @@ const JobsPage: React.FC = () => {
       params.append('limit', '1000');
       params.append('page', '1');
 
-      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/public?${params}`);
+      const fetchOpts: RequestInit =
+        typeof AbortSignal !== 'undefined' && typeof (AbortSignal as any).timeout === 'function'
+          ? { signal: (AbortSignal as any).timeout(10000) }
+          : {};
+      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/public?${params}`, fetchOpts);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
       const data = await response.json();
-      if (data.success) {
+      if (data.success && Array.isArray(data?.data?.jobs)) {
         setJobs(data.data.jobs);
+      } else {
+        throw new Error(data?.message || 'Invalid jobs response');
       }
     } catch (error) {
       console.error('Error fetching jobs:', error);
+      setJobs([]);
+      setApiError('Live job and internship listings are temporarily unavailable.');
     } finally {
       setLoading(false);
       setHasFetched(true);
@@ -483,7 +497,7 @@ const JobsPage: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-8 mt-8">
               <div className="flex items-center gap-2">
                 <Briefcase className="text-indigo-300" />
-                <span data-dynamic-region="true" className="text-lg">{hasFetched ? `${jobs.length}+ Active Jobs` : <span className="inline-block w-20 h-5 bg-indigo-400/40 rounded animate-pulse" aria-hidden="true" />}</span>
+                <span data-dynamic-region="true" className="text-lg">{hasFetched ? (apiError ? 'Live Job Feed' : `${jobs.length}+ Active Jobs`) : <span className="inline-block w-20 h-5 bg-indigo-400/40 rounded animate-pulse" aria-hidden="true" />}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Building2 className="text-indigo-300" />
@@ -682,7 +696,9 @@ const JobsPage: React.FC = () => {
                   <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
                     <span data-dynamic-region="true">
                       {hasFetched ? (
-                        search || filterType || filterLocation || filterExperience
+                        apiError
+                          ? 'Live Listings Temporarily Unavailable'
+                          : search || filterType || filterLocation || filterExperience
                           ? <><span className="text-indigo-500">{jobs.length}</span> Results</>
                           : <><span className="text-indigo-500">{jobs.length}</span> Opportunities</>
                       ) : (
@@ -727,6 +743,31 @@ const JobsPage: React.FC = () => {
                         </div>
                       </div>
                     ))}
+                  </div>
+                ) : apiError ? (
+                  <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-10 text-center space-y-4">
+                    <AlertCircle className="mx-auto text-amber-500" size={48} />
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                      Live Job Listings Temporarily Unavailable
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto">
+                      {apiError} Please check back shortly or explore our preparation guides and career roadmaps in the meantime.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={fetchJobs}
+                        className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors"
+                      >
+                        Try Again
+                      </button>
+                      <a
+                        href="/career-roadmaps"
+                        className="px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                      >
+                        Explore Career Roadmaps
+                      </a>
+                    </div>
                   </div>
                 ) : jobs.length === 0 ? (
                   <div className="space-y-8">

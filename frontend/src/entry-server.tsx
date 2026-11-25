@@ -38,6 +38,8 @@ import PapersCategoryPage from './pages/PapersCategoryPage';
 import NotesStreamPage from './pages/NotesStreamPage';
 import ExamHubPage from './pages/ExamHubPage';
 import CareerHubPage from './pages/CareerHubPage';
+import StudyResourcePage from './pages/StudyResourcePage';
+import studyResources from './content/studyResources.json';
 
 const mockThemeValue: any = {
   theme: 'light',
@@ -118,6 +120,14 @@ function renderPath(urlPath: string): Promise<string> {
                   React.createElement(Route, { path: '/teachers', element: React.createElement(TeacherSearchPage) }),
                   React.createElement(Route, { path: '/counselors', element: React.createElement(CounselorSearchPage) }),
                   React.createElement(Route, { path: '/papers/:category', element: React.createElement(PapersCategoryPage) }),
+                  React.createElement(Route, { path: '/tools/rank-predictor', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/tools/stream-selector', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/career-roadmaps', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/papers/jee-main-2024', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/papers/jee-advanced-2024', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/papers/gate-cs-2025', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/papers/upsc-prelims-2025', element: React.createElement(StudyResourcePage) }),
+                  React.createElement(Route, { path: '/papers/neet-ug-2025', element: React.createElement(StudyResourcePage) }),
                   React.createElement(Route, { path: '/notes/:slug', element: React.createElement(NotesStreamPage) })
                 )
               )
@@ -187,6 +197,12 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/colleges', bodyHtml: await renderPath('/colleges') },
     { path: '/teachers', bodyHtml: await renderPath('/teachers') },
     { path: '/counselors', bodyHtml: await renderPath('/counselors') },
+    ...await Promise.all(
+      (studyResources as Array<{ path: string }>).map(async (item) => ({
+        path: item.path,
+        bodyHtml: await renderPath(item.path),
+      }))
+    ),
   ];
 
   for (const guide of published) {

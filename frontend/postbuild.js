@@ -4501,8 +4501,9 @@ async function prerenderAll() {
   }
 
   // Generate additional SSR pages (paper categories and note streams)
+  const publicRoutePaths = new Set(PUBLIC_ROUTES.map(r => r.path));
   for (const [rPath, bodyHtml] of ssrPagesMap.entries()) {
-    if (rPath.startsWith('/papers/') || rPath.startsWith('/notes/')) {
+    if (!publicRoutePaths.has(rPath) && (rPath.startsWith('/papers/') || rPath.startsWith('/notes/'))) {
       const routeDir = path.join(buildDir, rPath);
       fs.mkdirSync(routeDir, { recursive: true });
       const slugUpper = rPath.split('/').pop().toUpperCase();

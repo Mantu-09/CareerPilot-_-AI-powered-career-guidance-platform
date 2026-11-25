@@ -8,8 +8,41 @@ import { registerPreloaded } from './utils/preloadable';
 
 const container = document.getElementById('root') as HTMLElement;
 
+const STUDY_RESOURCE_ROUTES = new Set([
+  '/tools/rank-predictor',
+  '/tools/stream-selector',
+  '/career-roadmaps',
+  '/papers/jee-main-2024',
+  '/papers/jee-advanced-2024',
+  '/papers/gate-cs-2025',
+  '/papers/upsc-prelims-2025',
+  '/papers/neet-ug-2025',
+]);
+
 // Map of route path matchers to dynamic import loaders for code-split prerendered routes
 const ROUTE_LOADERS: Array<{ match: (p: string) => boolean; key: string; load: () => Promise<any> }> = [
+  { match: p => STUDY_RESOURCE_ROUTES.has(p), key: 'study-resource', load: () => import('./pages/StudyResourcePage') },
+  { match: p => p === '/about', key: 'about', load: () => import('./pages/AboutPage') },
+  { match: p => p === '/contact', key: 'contact', load: () => import('./pages/ContactPage') },
+  { match: p => p === '/privacy' || p === '/privacy-policy', key: 'privacy', load: () => import('./pages/PrivacyPolicyPage') },
+  { match: p => p === '/terms' || p === '/terms-of-service', key: 'terms', load: () => import('./pages/TermsOfServicePage') },
+  { match: p => p === '/disclaimer', key: 'disclaimer', load: () => import('./pages/DisclaimerPage') },
+  { match: p => p === '/cookie-policy', key: 'cookie-policy', load: () => import('./pages/CookiePolicyPage') },
+  { match: p => p === '/copyright' || p === '/dmca', key: 'copyright', load: () => import('./pages/DMCAPage') },
+  { match: p => p === '/feedback' || p === '/reviews', key: 'feedback', load: () => import('./pages/FeedbackPage') },
+  { match: p => p === '/methodology', key: 'methodology', load: () => import('./pages/MethodologyPage') },
+  { match: p => p === '/editorial-policy', key: 'editorial-policy', load: () => import('./pages/EditorialPolicyPage') },
+  { match: p => p === '/corrections', key: 'corrections', load: () => import('./pages/CorrectionsPage') },
+  { match: p => p === '/changelog' || p === '/roadmap', key: 'changelog', load: () => import('./pages/ChangelogPage') },
+  { match: p => p === '/press', key: 'press', load: () => import('./pages/PressPage') },
+  { match: p => p === '/guides', key: 'guides-index', load: () => import('./pages/guides/GuidesIndexPage') },
+  { match: p => p.startsWith('/guides/category/'), key: 'guide-category', load: () => import('./pages/guides/GuideCategoryPage') },
+  { match: p => p.startsWith('/guides/'), key: 'guide-article', load: () => import('./pages/guides/GuideArticlePage') },
+  { match: p => p === '/papers', key: 'papers', load: () => import('./pages/PapersPage') },
+  { match: p => p === '/colleges' || p === '/universities', key: 'colleges', load: () => import('./pages/CollegesPage') },
+  { match: p => p === '/colleges/transparency' || p === '/colleges/data-and-methods', key: 'transparency', load: () => import('./features/college-finder/pages/TransparencyPage') },
+  { match: p => p === '/colleges/predictor/methodology', key: 'predictor-methodology', load: () => import('./features/college-finder/pages/PredictorMethodologyPage') },
+  { match: p => p === '/ai-chat', key: 'ai-chat', load: () => import('./pages/AIChatPage') },
   { match: p => p === '/jobs' || p === '/internships', key: 'jobs', load: () => import('./pages/JobsPage') },
   { match: p => p === '/accommodation' || p === '/pg' || p === '/hostels', key: 'accommodation', load: () => import('./pages/accommodation').then(m => m.AccommodationSearchPage) },
   { match: p => p === '/coaching' || p === '/coaching-institutes', key: 'coaching', load: () => import('./pages/CoachingPage') },
@@ -20,6 +53,7 @@ const ROUTE_LOADERS: Array<{ match: (p: string) => boolean; key: string; load: (
   { match: p => p.startsWith('/notes/'), key: 'notes-stream', load: () => import('./pages/NotesStreamPage') },
   { match: p => p.startsWith('/papers/'), key: 'papers-category', load: () => import('./pages/PapersCategoryPage') },
   { match: p => p.startsWith('/exams/'), key: 'exam-hub', load: () => import('./pages/ExamHubPage') },
+  { match: p => p.startsWith('/careers/'), key: 'career-hub', load: () => import('./pages/CareerHubPage') },
 ];
 
 async function init() {

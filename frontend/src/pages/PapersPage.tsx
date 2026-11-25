@@ -45,6 +45,7 @@ const PapersPage: React.FC = () => {
   const [papers, setPapers] = useState<Paper[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [years, setYears] = useState<number[]>([]);
   const [pagination, setPagination] = useState({ currentPage: 1, totalPages: 1, totalItems: 0 });
   const [viewMode, setViewMode] = useState<ViewMode>('home');
@@ -81,6 +82,7 @@ const PapersPage: React.FC = () => {
 
   const searchPapers = useCallback(async (customFilters?: SearchParams) => {
     setSearchLoading(true);
+    setSearchError(null);
     try {
       const searchFilters = customFilters || filters;
       const result = await papersApi.searchPapers(searchFilters);
@@ -88,6 +90,8 @@ const PapersPage: React.FC = () => {
       setPagination(result.pagination);
     } catch (error) {
       console.error('Search failed:', error);
+      setPapers([]);
+      setSearchError('Live paper catalog is temporarily unavailable. Please try again shortly.');
     }
     setSearchLoading(false);
   }, [filters]);
@@ -652,6 +656,8 @@ const PapersPage: React.FC = () => {
         papers={papers}
         pagination={pagination}
         searchLoading={searchLoading}
+        searchError={searchError}
+        onRetry={() => searchPapers()}
         filters={filters}
         setFilters={setFilters}
         onDownload={handleDownload}
@@ -899,6 +905,8 @@ const PapersPage: React.FC = () => {
         papers={papers}
         pagination={pagination}
         searchLoading={searchLoading}
+        searchError={searchError}
+        onRetry={() => searchPapers()}
         filters={filters}
         setFilters={setFilters}
         onDownload={handleDownload}
@@ -1084,6 +1092,8 @@ const PapersPage: React.FC = () => {
         papers={papers}
         pagination={pagination}
         searchLoading={searchLoading}
+        searchError={searchError}
+        onRetry={() => searchPapers()}
         filters={filters}
         setFilters={setFilters}
         onDownload={handleDownload}
@@ -1280,6 +1290,8 @@ interface CategoryViewProps {
   papers: Paper[];
   pagination: { currentPage: number; totalPages: number; totalItems: number };
   searchLoading: boolean;
+  searchError?: string | null;
+  onRetry?: () => void;
   filters: SearchParams;
   setFilters: React.Dispatch<React.SetStateAction<SearchParams>>;
   onDownload: (paper: Paper, lang: 'en' | 'hi') => void;
@@ -1301,6 +1313,8 @@ const CategoryView: React.FC<CategoryViewProps> = ({
   papers,
   pagination,
   searchLoading,
+  searchError,
+  onRetry,
   filters,
   setFilters,
   onDownload,
@@ -1385,6 +1399,28 @@ const CategoryView: React.FC<CategoryViewProps> = ({
         {searchLoading ? (
           <div className="flex items-center justify-center py-20">
             <div className={`animate-spin rounded-full h-12 w-12 border-t dark:border-gray-700-4 border-b dark:border-gray-700-4 ${colorClasses[accentColor].spinner}`}></div>
+          </div>
+        ) : searchError ? (
+          <div className="text-center py-16 px-6 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl shadow-sm space-y-4">
+            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">Paper Catalog Temporarily Unavailable</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto">{searchError}</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {onRetry && (
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className={`${colorClasses[accentColor].button} text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors`}
+                >
+                  Try Again
+                </button>
+              )}
+              <Link
+                to="/papers/jee-main-2024"
+                className="px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium"
+              >
+                Explore Sample Exam Guides
+              </Link>
+            </div>
           </div>
         ) : papers.length === 0 ? (
           <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30">

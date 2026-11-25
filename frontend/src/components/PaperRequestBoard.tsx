@@ -261,17 +261,21 @@ const RequestRow: React.FC<{
 const PaperRequestBoard: React.FC = () => {
   const [requests, setRequests] = useState<PaperRequestItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [upvotingId, setUpvotingId] = useState<string | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
   const [sort, setSort] = useState<'upvotes' | 'createdAt'>('upvotes');
 
   const loadRequests = async (sortBy = sort) => {
+    setError(null);
+    setLoading(true);
     try {
-      const res = await api.get(`/requests/list?sort=${sortBy}&limit=20`);
-      setRequests(res.data.data.requests || []);
+      const res = await api.get(`/requests/list?sort=${sortBy}&limit=20`, { timeout: 10000 });
+      setRequests(res.data?.data?.requests || []);
     } catch {
       setRequests([]);
+      setError('Live request board is temporarily unavailable.');
     }
     setLoading(false);
   };
@@ -355,6 +359,18 @@ const PaperRequestBoard: React.FC = () => {
         {loading ? (
           <div className="flex justify-center py-10">
             <Loader2 size={24} className="animate-spin text-indigo-500" />
+          </div>
+        ) : error ? (
+          <div className="text-center py-8 px-4 bg-slate-50 dark:bg-gray-800/60 rounded-2xl border border-slate-200 dark:border-gray-700">
+            <AlertCircle size={26} className="mx-auto mb-2 text-amber-500" />
+            <p className="text-sm font-medium text-gray-700 dark:text-gray-200 mb-3">{error}</p>
+            <button
+              type="button"
+              onClick={() => loadRequests(sort)}
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors"
+            >
+              Retry
+            </button>
           </div>
         ) : sortedRequests.length === 0 ? (
           <div className="text-center py-10 text-gray-400">

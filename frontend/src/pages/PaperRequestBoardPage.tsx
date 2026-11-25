@@ -103,6 +103,7 @@ const PaperRequestBoardPage: React.FC = () => {
   const [pagination, setPagination] = useState<Pagination | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<RequestStatus | 'all'>('pending');
   const [sortMode, setSortMode] = useState<SortMode>('upvotes');
   const [searchQuery, setSearchQuery] = useState('');
@@ -123,6 +124,7 @@ const PaperRequestBoardPage: React.FC = () => {
   // ─── Fetch requests ────────────────────────────────────────────────────────
   const fetchRequests = useCallback(async () => {
     setIsLoading(true);
+    setFetchError(null);
     try {
       const params: Record<string, string | number> = {
         status: statusFilter,
@@ -133,6 +135,7 @@ const PaperRequestBoardPage: React.FC = () => {
 
       const response = await axios.get(`${PAPERS_API_BASE_URL}/papers/requests/list`, {
         params,
+        timeout: 10000,
       });
 
       if (response.data.success) {
@@ -151,9 +154,13 @@ const PaperRequestBoardPage: React.FC = () => {
 
         setRequests(data);
         setPagination(response.data.data.pagination);
+      } else {
+        setRequests([]);
+        setFetchError('Community paper requests are temporarily unavailable.');
       }
     } catch (err) {
-      toast.error('Failed to load paper requests');
+      setRequests([]);
+      setFetchError('Community paper requests are temporarily unavailable. Please try again shortly.');
     } finally {
       setIsLoading(false);
       setHasFetched(true);
@@ -382,6 +389,23 @@ const PaperRequestBoardPage: React.FC = () => {
                 </div>
               </div>
             ))}
+          </div>
+        ) : fetchError ? (
+          <div className="text-center py-16 px-6 bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-800">
+            <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-2">
+              Community Paper Request Board Temporarily Unavailable
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-5">
+              {fetchError} You can still browse verified exam guides and study resources in the meantime.
+            </p>
+            <button
+              type="button"
+              onClick={fetchRequests}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-medium transition-colors"
+            >
+              Try Again
+            </button>
           </div>
         ) : requests.length === 0 ? (
           <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700">

@@ -493,6 +493,7 @@ const Navbar: React.FC = () => {
             <div className="flex items-center gap-2 lg:hidden ml-auto">
               <button
                 onClick={toggleTheme}
+                aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
                 className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
@@ -500,7 +501,7 @@ const Navbar: React.FC = () => {
               {isAuthenticated && (
                 <Suspense fallback={null}><NotificationDropdown /></Suspense>
               )}
-              <Link to="/ai-chat" className="p-2 bg-indigo-600 text-white rounded-lg">
+              <Link to="/ai-chat" aria-label="Open AI Career Chat" className="p-2 bg-indigo-600 text-white rounded-lg">
                 <Bot className="w-5 h-5" />
               </Link>
               <button
