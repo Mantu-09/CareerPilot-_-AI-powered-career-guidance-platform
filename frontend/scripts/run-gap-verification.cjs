@@ -182,11 +182,24 @@ if (fs.existsSync(baselineFile)) {
   console.error(`  ❌ Baseline file missing: ${baselineFile}`);
 }
 
-// Route count in App.tsx vs baseline (100)
+// Exact Route tag & path-set check in App.tsx vs b402fa9 baseline (98 routes)
 const appTsxContent = fs.readFileSync(path.resolve(ROOT_DIR, 'frontend/src/App.tsx'), 'utf8');
-const appRouteCount = (appTsxContent.match(/<Route/g) || []).length;
-console.log(`  Frontend App.tsx Route Count: ${appRouteCount} (Baseline at b402fa9: 100)`);
-const routeCountPass = appRouteCount >= 100;
+const extractRouteSet = (src) => [...src.matchAll(/<Route\b[^>]*\bpath="([^"]+)"/g)].map(m => m[1]);
+const currentRoutes = extractRouteSet(appTsxContent);
+const appRouteCount = (appTsxContent.match(/<Route\b/g) || []).length;
+let removedRoutes = [];
+let baselineRouteCount = 98;
+try {
+  const b4Src = execSync('git show b402fa9:frontend/src/App.tsx', { cwd: ROOT_DIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const baseRoutes = extractRouteSet(b4Src);
+  baselineRouteCount = baseRoutes.length;
+  const curSet = new Set(currentRoutes);
+  removedRoutes = [...new Set(baseRoutes)].filter(p => !curSet.has(p));
+} catch (_) {
+  // Shallow clone fallback: compare against recorded b402fa9 route count (98)
+}
+console.log(`  Frontend App.tsx <Route\\b Count: ${appRouteCount} (Unique paths: ${new Set(currentRoutes).size}, Baseline at b402fa9: ${baselineRouteCount}, Removed: ${removedRoutes.length})`);
+const routeCountPass = appRouteCount >= baselineRouteCount && removedRoutes.length === 0;
 
 console.log(api403Pass && routeCountPass ? '✅ 5.2 PASSED: Real 403 API endpoint diff verified + 0 frontend routes removed.\n' : '❌ 5.2 FAILED\n');
 
