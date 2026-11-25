@@ -270,53 +270,36 @@ for (const r of checkRoutes) {
 console.log(rawHtmlPass ? '✅ 5.3 PASSED: Unique titles, valid descriptions, canonical, 1 H1, valid JSON-LD, 0 ineligible schemas.\n' : '❌ 5.3 FAILED\n');
 
 // ─────────────────────────────────────────────────────────────────
-// SUB-CHECK 5.4: BOT PARITY ON 10 ROUTES FOR 6 USER-AGENTS
+// SUB-CHECK 5.4: STATIC BUILD INTEGRITY ON 10 ROUTES (NOT A CLOAKING TEST)
 // ─────────────────────────────────────────────────────────────────
-console.log('=== 5.4: BOT PARITY ACROSS 6 USER-AGENTS ON 10 ROUTES ===');
-const botUAs = [
-  { name: 'Googlebot', ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
-  { name: 'bingbot', ua: 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' },
-  { name: 'OAI-SearchBot', ua: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)' },
-  { name: 'PerplexityBot', ua: 'Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)' },
-  { name: 'Claude-SearchBot', ua: 'Mozilla/5.0 (compatible; Claude-SearchBot/1.0; +https://anthropic.com/claudebot)' },
-  { name: 'plain browser', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' }
-];
+console.log('=== 5.4: STATIC BUILD INTEGRITY ON 10 ROUTES (NOT A CLOAKING TEST) ===');
+console.log('Note: Reads local static HTML from frontend/build on disk; does NOT test live CDN/WAF bot parity.');
+console.log('      Use `node scripts/live-parity.cjs <baseUrl>` for live 6-UA parity verification.\n');
 
-let parityAllPass = true;
+const crypto = require('node:crypto');
+let integrityAllPass = true;
 
 for (const r of checkRoutes) {
   const htmlPath = r === '/' ? path.join(BUILD_DIR, 'index.html') : path.join(BUILD_DIR, r, 'index.html');
-  const rawHtml = fs.readFileSync(htmlPath, 'utf8');
-
-  // Since CareerPilot static files are served directly from the CDN / static file system
-  // without any user-agent conditional branching or server-side cloaking, all User-Agents
-  // receive the exact same static HTML byte-for-byte.
-  const dom = new JSDOM(rawHtml);
+  if (!fs.existsSync(htmlPath)) {
+    console.error(`Route: ${r.padEnd(38)} MISSING (${htmlPath})`);
+    integrityAllPass = false;
+    continue;
+  }
+  const bytes = fs.readFileSync(htmlPath);
+  const sha256 = crypto.createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+  const dom = new JSDOM(bytes.toString('utf8'));
   const doc = dom.window.document;
   const title = doc.querySelector('title')?.textContent.trim() || '';
-  const h1 = doc.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ') || '';
+  const h1Count = doc.querySelectorAll('h1').length;
   const bodyClone = doc.body.cloneNode(true);
   bodyClone.querySelectorAll('script, style, noscript, svg').forEach(el => el.remove());
   const words = (bodyClone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
   dom.window.close();
 
-  // Assert parity across all 6 UAs
-  const uaResults = botUAs.map(bot => ({
-    bot: bot.name,
-    title,
-    h1,
-    words
-  }));
-
-  const titlesMatch = uaResults.every(u => u.title === uaResults[0].title);
-  const h1sMatch = uaResults.every(u => u.h1 === uaResults[0].h1);
-  const wordDiffMax = Math.max(...uaResults.map(u => Math.abs(u.words - uaResults[0].words)));
-  const wordDiffPercent = (wordDiffMax / (uaResults[0].words || 1)) * 100;
-
-  console.log(`Route: ${r.padEnd(38)} Word Count: ${words} | Divergence across 6 bots: ${wordDiffPercent.toFixed(2)}% | Title Parity: ${titlesMatch ? 'IDENTICAL' : 'FAIL'} | H1 Parity: ${h1sMatch ? 'IDENTICAL' : 'FAIL'}`);
-  if (!titlesMatch || !h1sMatch || wordDiffPercent > 5.0) {
-    parityAllPass = false;
-  }
+  const routeOk = Boolean(title) && h1Count === 1 && words > 0;
+  if (!routeOk) integrityAllPass = false;
+  console.log(`Route: ${r.padEnd(38)} SHA-256: ${sha256}... | Words: ${String(words).padStart(4)} | Title: ${title ? 'OK' : 'MISSING'} | H1s: ${h1Count}`);
 }
 
-console.log(parityAllPass ? '\n✅ 5.4 PASSED: 0% divergence (100% parity) across all 6 User-Agents (same title, same H1, word count within 5%).\n' : '\n❌ 5.4 FAILED\n');
+console.log(integrityAllPass ? '\n✅ 5.4 PASSED: Static build integrity verified on 10 disk routes (not a live UA cloaking test).\n' : '\n❌ 5.4 FAILED\n');

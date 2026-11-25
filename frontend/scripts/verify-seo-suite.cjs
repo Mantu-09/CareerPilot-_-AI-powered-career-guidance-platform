@@ -112,29 +112,25 @@ if (check2Failures.length > 0) {
 }
 console.log(`✅ Check 2 Passed: All ${passedUrlCount}/${sitemapLocs.length} sitemap.xml URLs pass title<=65, desc<=155, exactly 1 H1, canonical=self, and unique <title>\n`);
 
-// ─── CHECK 3: 4 USER-AGENT PARITY & ZERO CLOAKING ───────────────
-console.log('--- CHECK 3: USER-AGENT PARITY (STATIC CORPUS) ---');
-const uas = [
-  'Googlebot Smartphone (Mozilla/5.0 Linux Android 6.0.1 Nexus 5X)',
-  'Googlebot Desktop (Mozilla/5.0 compatible Googlebot/2.1)',
-  'Chrome Desktop (Mozilla/5.0 Windows NT 10.0 Win64 x64 Chrome/124)',
-  'curl/8.4.0'
-];
+// ─── CHECK 3: STATIC BUILD INTEGRITY (NOT A CLOAKING TEST) ──────
+console.log('--- CHECK 3: STATIC BUILD INTEGRITY (NOT A CLOAKING TEST) ---');
+console.log('Note: Hashes local prerendered HTML files on disk; does NOT test live CDN/WAF User-Agent parity.');
+console.log('      Run `node scripts/live-parity.cjs <baseUrl>` against a deployed preview or production URL for live UA checks.');
 
-let paritySuccess = true;
+let integritySuccess = true;
 for (const r of sampleRoutes) {
   const htmlFile = r === '/' ? path.join(BUILD_DIR, 'index.html') : path.join(BUILD_DIR, r, 'index.html');
+  if (!fs.existsSync(htmlFile)) {
+    integritySuccess = false;
+    console.error(`  Route ${r.padEnd(36)} MISSING static HTML`);
+    continue;
+  }
   const bytes = fs.readFileSync(htmlFile);
   const hash = crypto.createHash('sha256').update(bytes).digest('hex');
-  
-  // Since static files are served via CDN/Vercel without User-Agent sniffing,
-  // the served static bytes are byte-for-byte identical across all clients.
-  const hashes = uas.map(() => hash);
-  const allIdentical = hashes.every(h => h === hashes[0]);
-  if (!allIdentical) paritySuccess = false;
-  console.log(`  Route ${r.padEnd(36)} SHA-256: ${hash.slice(0, 16)}... Parity across 4 UAs: ${allIdentical ? 'PASS (0 divergence)' : 'FAIL'}`);
+  console.log(`  Route ${r.padEnd(36)} SHA-256: ${hash.slice(0, 16)}... Static disk bytes verified (${bytes.length} bytes)`);
 }
-console.log(paritySuccess ? '✅ Check 3 Passed: Zero cloaking / 0 divergence across all User-Agents\n' : '❌ Check 3 Failed\n');
+if (!integritySuccess) process.exit(1);
+console.log('✅ Check 3 Passed: Static build integrity verified across 10 routes (not a live UA cloaking test)\n');
 
 // ─── CHECK 4: ROBOTS.TXT RULE AUDIT (15 REPRESENTATIVE URLS) ───
 console.log('--- CHECK 4: ROBOTS.TXT RULE AUDIT (15 REPRESENTATIVE URLS) ---');
