@@ -4516,15 +4516,18 @@ async function prerenderAll() {
     if (profile) ready.push({ path: routePath, date: profile.verifiedOn });
   }
 
-  // Legacy sitemap endpoints remain valid XML even between publication tranches.
+  // Legacy sitemap endpoints remain valid EMPTY <urlset> XML files when between publication tranches.
+  const { writeUrlset } = require('./scripts/sitemap-hygiene.cjs');
   const namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
   const child = 'sitemaps/colleges-1.xml';
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   fs.mkdirSync(path.join(buildDir, 'sitemaps'), { recursive: true });
-  fs.writeFileSync(path.join(buildDir, child), xml + '<urlset xmlns="' + namespace + '">'
-    + ready.map(row => '<url><loc>' + BASE_URL + row.path + '</loc><lastmod>' + row.date + '</lastmod></url>').join('') + '</urlset>');
-  fs.writeFileSync(path.join(buildDir, 'sitemap-colleges.xml'), xml + '<sitemapindex xmlns="' + namespace + '">'
-    + (ready.length ? '<sitemap><loc>' + BASE_URL + '/' + child + '</loc></sitemap>' : '') + '</sitemapindex>');
+  writeUrlset(path.join(buildDir, child), ready.map(row => ({ pathname: row.path, lastmod: row.date })));
+  if (ready.length) {
+    fs.writeFileSync(path.join(buildDir, 'sitemap-colleges.xml'), xml + '<sitemapindex xmlns="' + namespace + '">\n  <sitemap><loc>' + BASE_URL + '/' + child + '</loc></sitemap>\n</sitemapindex>\n');
+  } else {
+    writeUrlset(path.join(buildDir, 'sitemap-colleges.xml'), []);
+  }
   const robots = fs.readFileSync(path.join(__dirname, 'public/robots.txt'), 'utf8').trimEnd();
   fs.writeFileSync(path.join(buildDir, 'robots.txt'), robots + (ready.length ? '\nSitemap: ' + BASE_URL + '/sitemap-colleges.xml' : '') + '\n');
   console.log('College profiles rendered:', colleges.length, 'approved for discovery:', ready.length);
@@ -4543,10 +4546,9 @@ async function prerenderAll() {
     if (meta.canonicalUrl !== BASE_URL + route.path) continue;
     entries.push({ pathname: route.path, lastmod: route.lastModified || dates[route.path] });
   }
-  const { writeUrlset } = require('./scripts/sitemap-hygiene.cjs');
   writeUrlset(path.join(buildDir, 'sitemap.xml'), entries);
   for (const section of ['jobs', 'teachers', 'accommodation']) {
-    writeUrlset(path.join(buildDir, 'sitemap-' + section + '.xml'), entries.filter(e => e.pathname === '/' + section));
+    writeUrlset(path.join(buildDir, 'sitemap-' + section + '.xml'), []);
   }
 
 }
