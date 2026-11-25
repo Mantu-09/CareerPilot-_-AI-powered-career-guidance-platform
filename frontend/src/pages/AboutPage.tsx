@@ -537,6 +537,13 @@ const AboutPage: React.FC = () => {
           <p className="text-sm text-gray-600 dark:text-gray-400">
             {SITE_CONFIG.fullEntityString}
           </p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1">
+            <Link to="/methodology" className="underline hover:text-primary-600">Methodology</Link>
+            <span>&bull;</span>
+            <Link to="/editorial-policy" className="underline hover:text-primary-600">Editorial Policy</Link>
+            <span>&bull;</span>
+            <Link to="/corrections" className="underline hover:text-primary-600">Corrections Policy</Link>
+          </p>
         </div>
       </section>
     </div>

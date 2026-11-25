@@ -385,6 +385,18 @@
       "destination": "/press/index.html"
     },
     {
+      "source": "/methodology",
+      "destination": "/methodology/index.html"
+    },
+    {
+      "source": "/editorial-policy",
+      "destination": "/editorial-policy/index.html"
+    },
+    {
+      "source": "/corrections",
+      "destination": "/corrections/index.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy/index.html"
     },

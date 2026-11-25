@@ -786,6 +786,16 @@ const ExamHubPage: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {/* Editorial Trust Footer Strip */}
+        <div className="text-center text-xs text-gray-500 dark:text-gray-400 pt-2">
+          Verified against official conducting body portals &bull;{' '}
+          <Link to="/methodology" className="text-primary-600 dark:text-primary-400 hover:underline">Methodology</Link>
+          {' · '}
+          <Link to="/editorial-policy" className="text-primary-600 dark:text-primary-400 hover:underline">Editorial Policy</Link>
+          {' · '}
+          <Link to="/corrections" className="text-primary-600 dark:text-primary-400 hover:underline">Report a Correction</Link>
+        </div>
       </main>
     </div>
   );

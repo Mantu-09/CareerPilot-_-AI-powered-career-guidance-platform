@@ -425,6 +425,13 @@ export const CollegesPage: React.FC = () => {
               Explore 71,000+ AISHE-listed institutions with official NIRF ranking history,
               fee structures, cutoff trends, and placement packages.
             </p>
+            <p className="text-xs text-indigo-200/80 mt-3 flex flex-wrap gap-x-3 gap-y-1">
+              <Link to="/methodology" className="underline hover:text-white">Verification Methodology</Link>
+              <span>&bull;</span>
+              <Link to="/editorial-policy" className="underline hover:text-white">Editorial Policy</Link>
+              <span>&bull;</span>
+              <Link to="/corrections" className="underline hover:text-white">Corrections &amp; Error Reporting</Link>
+            </p>
           </div>
 
           {/* AI Search Bar as primary hero search */}

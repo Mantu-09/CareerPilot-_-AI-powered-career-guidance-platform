@@ -97,6 +97,9 @@ const RoommateProfileView = lazy(() => import('./pages/RoommateProfileView'));
 // Startup Credibility & Trust Pages (Phase 7)
 const ChangelogPage = lazy(() => import('./pages/ChangelogPage'));
 const PressPage = lazy(() => import('./pages/PressPage'));
+const MethodologyPage = lazy(() => import('./pages/MethodologyPage'));
+const EditorialPolicyPage = lazy(() => import('./pages/EditorialPolicyPage'));
+const CorrectionsPage = lazy(() => import('./pages/CorrectionsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // RentMate Enhanced Features
@@ -220,6 +223,9 @@ function App() {
             <Route path="/changelog" element={<LazyRoute><ChangelogPage /></LazyRoute>} />
             <Route path="/roadmap" element={<LazyRoute><ChangelogPage /></LazyRoute>} />
             <Route path="/press" element={<LazyRoute><PressPage /></LazyRoute>} />
+            <Route path="/methodology" element={<LazyRoute><MethodologyPage /></LazyRoute>} />
+            <Route path="/editorial-policy" element={<LazyRoute><EditorialPolicyPage /></LazyRoute>} />
+            <Route path="/corrections" element={<LazyRoute><CorrectionsPage /></LazyRoute>} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />

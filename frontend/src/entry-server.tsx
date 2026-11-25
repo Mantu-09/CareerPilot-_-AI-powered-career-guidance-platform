@@ -18,6 +18,9 @@ import CookiePolicyPage from './pages/CookiePolicyPage';
 import DMCAPage from './pages/DMCAPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import MethodologyPage from './pages/MethodologyPage';
+import EditorialPolicyPage from './pages/EditorialPolicyPage';
+import CorrectionsPage from './pages/CorrectionsPage';
 import FeedbackPage from './pages/FeedbackPage';
 import ExamCalendarPage from './pages/ExamCalendarPage';
 import NotesPage from './pages/NotesPage';
@@ -97,6 +100,9 @@ function renderPath(urlPath: string): Promise<string> {
                   React.createElement(Route, { path: '/copyright', element: React.createElement(DMCAPage) }),
                   React.createElement(Route, { path: '/about', element: React.createElement(AboutPage) }),
                   React.createElement(Route, { path: '/contact', element: React.createElement(ContactPage) }),
+                  React.createElement(Route, { path: '/methodology', element: React.createElement(MethodologyPage) }),
+                  React.createElement(Route, { path: '/editorial-policy', element: React.createElement(EditorialPolicyPage) }),
+                  React.createElement(Route, { path: '/corrections', element: React.createElement(CorrectionsPage) }),
                   React.createElement(Route, { path: '/feedback', element: React.createElement(FeedbackPage) }),
                   React.createElement(Route, { path: '/exam-calendar', element: React.createElement(ExamCalendarPage) }),
                   React.createElement(Route, { path: '/exams/:slug', element: React.createElement(ExamHubPage) }),
@@ -150,6 +156,9 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/copyright', bodyHtml: await renderPath('/copyright') },
     { path: '/about', bodyHtml: await renderPath('/about') },
     { path: '/contact', bodyHtml: await renderPath('/contact') },
+    { path: '/methodology', bodyHtml: await renderPath('/methodology') },
+    { path: '/editorial-policy', bodyHtml: await renderPath('/editorial-policy') },
+    { path: '/corrections', bodyHtml: await renderPath('/corrections') },
     { path: '/feedback', bodyHtml: await renderPath('/feedback') },
     { path: '/exam-calendar', bodyHtml: await renderPath('/exam-calendar') },
     { path: '/exams/jee-main', bodyHtml: await renderPath('/exams/jee-main') },

@@ -2710,6 +2710,36 @@ bodyContent: `
         </ul>
       </section>`,
   },
+  {
+    path: '/methodology',
+    noindex: false,
+    robots: 'index, follow',
+    title: 'Methodology & Verification Standards | CareerPilot',
+    description: 'How CareerPilot verifies entrance exam facts, AISHE college directory records, and transparent cutoff modeling without invented figures.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Methodology: How CareerPilot Sources and Verifies Educational Data',
+    bodyContent: `<p>CareerPilot verifies entrance exam rules, counselling workflows, and college records strictly against statutory portals such as NTA, IIT JAB, NMC, UPSC, JoSAA, MCC, AISHE, and NIRF.</p>`,
+  },
+  {
+    path: '/editorial-policy',
+    noindex: false,
+    robots: 'index, follow',
+    title: 'Editorial Policy & Source Standards | CareerPilot',
+    description: 'CareerPilot editorial standards covering official primary sources, zero unverified dates or salary claims, independence, and verification dates.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Editorial Policy & Fact-Verification Standards',
+    bodyContent: `<p>CareerPilot publishes exam guides and career roadmaps sourced directly from Indian statutory bulletins with visible verification dates and zero sponsored rankings.</p>`,
+  },
+  {
+    path: '/corrections',
+    noindex: false,
+    robots: 'index, follow',
+    title: 'Corrections & Error Reporting Policy | CareerPilot',
+    description: 'Report inaccurate exam facts, broken official links, or institutional directory errors on CareerPilot with transparent editorial review.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Corrections Policy & How to Report Errors',
+    bodyContent: `<p>Students, educators, and institutions can report factual discrepancies or broken links via mantu@careerpilot.software or the Contact page for verification against official bulletins.</p>`,
+  },
 ];
 
 // --- DYNAMIC STUDY RESOURCES & VERIFIED PAPERS INJECTION (Phase 5) ---
@@ -3930,6 +3960,9 @@ const STATIC_LINKS = {
     { href: '/feedback',       text: 'Student Reviews and Feedback' },
     { href: '/changelog',      text: 'Platform Changelog and Release Notes' },
     { href: '/press',          text: 'Press Kit and Official Brand Assets' },
+    { href: '/methodology',    text: 'Verification Methodology & Data Standards' },
+    { href: '/editorial-policy', text: 'Editorial Policy & Source Verification' },
+    { href: '/corrections',    text: 'Corrections Policy & Error Reporting' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/colleges',       text: 'Find and compare colleges in India' },
       { href: '/counselors',     text: 'Book career counselors online' },

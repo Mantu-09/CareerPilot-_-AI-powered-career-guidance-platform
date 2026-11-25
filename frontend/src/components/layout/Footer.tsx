@@ -82,6 +82,9 @@ const Footer: React.FC = () => {
     ],
     companySupport: [
       { name: 'About CareerPilot', path: '/about' },
+      { name: 'Methodology', path: '/methodology' },
+      { name: 'Editorial Policy', path: '/editorial-policy' },
+      { name: 'Corrections Policy', path: '/corrections' },
       { name: 'Contact Support', path: '/contact' },
       { name: 'Platform Changelog', path: '/changelog' },
       { name: 'Press & Brand Kit', path: '/press' },

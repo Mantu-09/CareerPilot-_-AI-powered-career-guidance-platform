@@ -34,6 +34,9 @@ const APP_ROUTES = [
   '/',
   '/about',
   '/contact',
+  '/methodology',
+  '/editorial-policy',
+  '/corrections',
   '/feedback',
 
   // ── Trust / legal ────────────────────────────────────────

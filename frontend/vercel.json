@@ -145,6 +145,9 @@
     { "source": "/feedback", "destination": "/feedback/index.html" },
     { "source": "/changelog", "destination": "/changelog/index.html" },
     { "source": "/press", "destination": "/press/index.html" },
+    { "source": "/methodology", "destination": "/methodology/index.html" },
+    { "source": "/editorial-policy", "destination": "/editorial-policy/index.html" },
+    { "source": "/corrections", "destination": "/corrections/index.html" },
 
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },

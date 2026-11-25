@@ -156,6 +156,13 @@ const GuideArticlePage: React.FC = () => {
         </section>
 
         <hr className="my-10 border-gray-200 dark:border-gray-800" />
+        <p className="text-xs text-gray-500 dark:text-gray-400 text-center mb-2">
+          <Link to="/methodology" className="underline hover:text-primary-600">Methodology</Link>
+          {' · '}
+          <Link to="/editorial-policy" className="underline hover:text-primary-600">Editorial Policy</Link>
+          {' · '}
+          <Link to="/corrections" className="underline hover:text-primary-600">Report a Correction</Link>
+        </p>
         <p className="text-xs text-gray-400 text-center">
           Disclaimer: This guide is for informational purposes. <Link to="/disclaimer" className="underline hover:text-gray-500">Read full disclaimer</Link>.
         </p>

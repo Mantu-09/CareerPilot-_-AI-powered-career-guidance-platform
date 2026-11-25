@@ -1458,6 +1458,47 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ])
   },
 
+  // E-E-A-T TRUST PAGES: METHODOLOGY, EDITORIAL POLICY, CORRECTIONS
+  '/methodology': {
+    title: 'Methodology & Verification Standards | CareerPilot',
+    description: 'How CareerPilot verifies entrance exam facts, AISHE college directory records, and transparent cutoff modeling without invented figures.',
+    keywords: ['careerpilot methodology', 'exam data verification', 'college predictor methods', 'aishe nirf'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/methodology`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Methodology', url: `${BASE_URL}/methodology` }
+    ])
+  },
+  '/editorial-policy': {
+    title: 'Editorial Policy & Source Standards | CareerPilot',
+    description: 'CareerPilot editorial standards covering official primary sources, zero unverified dates or salary claims, independence, and verification dates.',
+    keywords: ['editorial policy', 'source verification', 'careerpilot editorial standards'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/editorial-policy`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Editorial Policy', url: `${BASE_URL}/editorial-policy` }
+    ])
+  },
+  '/corrections': {
+    title: 'Corrections & Error Reporting Policy | CareerPilot',
+    description: 'Report inaccurate exam facts, broken official links, or institutional directory errors on CareerPilot with transparent editorial review.',
+    keywords: ['corrections policy', 'report error careerpilot', 'institutional verification'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/corrections`,
+    robots: 'index, follow',
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Corrections', url: `${BASE_URL}/corrections` }
+    ])
+  },
+
   // PHASE 5 STUDY RESOURCES & VERIFIED PAPERS
   '/career-roadmaps': {
     title: 'Career Roadmaps for Indian Students | CareerPilot',
