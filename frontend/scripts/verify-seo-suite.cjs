@@ -16,8 +16,16 @@ const { verifySitemaps } = require('./sitemap-hygiene.cjs');
 verifySitemaps(BUILD_DIR);
 console.log('✅ Check 1 Passed: All XML sitemaps verified (200, canonical=self, no noindex, not robots-blocked)\n');
 
-// ─── CHECK 2: PRERENDERED HTML INSPECTION ON 10 ROUTES ─────────
-console.log('--- CHECK 2: RAW PRERENDERED HTML INSPECTION (10 SAMPLED ROUTES) ---');
+// ─── CHECK 2: PRERENDERED HTML INSPECTION ON ALL SITEMAP.XML URLS ─
+console.log('--- CHECK 2: RAW PRERENDERED HTML INSPECTION (ALL SITEMAP.XML URLS) ---');
+const sitemapXmlPath = path.join(BUILD_DIR, 'sitemap.xml');
+const sitemapXml = fs.readFileSync(sitemapXmlPath, 'utf8');
+const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
+if (sitemapLocs.length === 0) {
+  console.error('❌ sitemap.xml contains 0 <loc> URLs!');
+  process.exit(1);
+}
+
 const sampleRoutes = [
   '/',
   '/colleges',
@@ -31,22 +39,28 @@ const sampleRoutes = [
   '/privacy-policy'
 ];
 
-for (const r of sampleRoutes) {
-  const htmlFile = r === '/' ? path.join(BUILD_DIR, 'index.html') : path.join(BUILD_DIR, r, 'index.html');
+const check2Failures = [];
+const titleOwners = new Map();
+let passedUrlCount = 0;
+
+for (const loc of sitemapLocs) {
+  const parsedLoc = new URL(loc);
+  const r = parsedLoc.pathname || '/';
+  const htmlFile = r === '/' ? path.join(BUILD_DIR, 'index.html') : path.join(BUILD_DIR, r.replace(/^\/+/, ''), 'index.html');
   if (!fs.existsSync(htmlFile)) {
-    console.error(`❌ Missing static HTML for ${r}`);
-    process.exit(1);
+    check2Failures.push(`${r}: Missing static HTML file (${htmlFile})`);
+    continue;
   }
   const rawHtml = fs.readFileSync(htmlFile, 'utf8');
   const dom = new JSDOM(rawHtml);
   const doc = dom.window.document;
 
-  const title = doc.querySelector('title')?.textContent || 'MISSING';
-  const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || 'MISSING';
-  const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || 'MISSING';
+  const title = (doc.querySelector('title')?.textContent || '').trim();
+  const desc = (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim();
+  const canonical = (doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '').trim();
   const h1s = [...doc.querySelectorAll('h1')].map(h => h.textContent.trim().replace(/\s+/g, ' '));
-  const robots = doc.querySelector('meta[name="robots"]')?.getAttribute('content') || 'none specified (defaults index, follow)';
-  
+  const robots = (doc.querySelector('meta[name="robots"]')?.getAttribute('content') || 'none specified').trim();
+
   const scripts = [...doc.querySelectorAll('script[type="application/ld+json"]')];
   const schemas = [];
   for (const s of scripts) {
@@ -60,36 +74,43 @@ for (const r of sampleRoutes) {
     } catch {}
   }
 
-  // Word count in main/article or body
   const bodyClone = doc.body.cloneNode(true);
   bodyClone.querySelectorAll('script, style, noscript, svg').forEach(el => el.remove());
   const words = (bodyClone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
-
-  console.log(`Route: ${r}`);
-  console.log(`  Title (${title.length} chars, valid <=65: ${title.length <= 65}): "${title}"`);
-  console.log(`  Description (${desc.length} chars, valid <=155: ${desc.length <= 155}): "${desc}"`);
-  console.log(`  Canonical: ${canonical}`);
-  console.log(`  Robots: ${robots}`);
-  console.log(`  H1 Count: ${h1s.length} -> "${h1s[0] || 'NONE'}"`);
-  console.log(`  Words: ${words}`);
-  console.log(`  JSON-LD Schemas: [${schemas.join(', ')}]`);
-  console.log('');
   dom.window.close();
 
-  if (desc.length > 155) {
-    console.error(`❌ Description for ${r} exceeds 155 characters (${desc.length} chars)!`);
-    process.exit(1);
-  }
-  if (title.length > 65) {
-    console.error(`❌ Title for ${r} exceeds 65 characters (${title.length} chars)!`);
-    process.exit(1);
-  }
-  if (h1s.length !== 1) {
-    console.error(`❌ H1 count for ${r} is ${h1s.length} (expected exactly 1: [${h1s.join(' | ')}])!`);
-    process.exit(1);
+  if (!titleOwners.has(title)) titleOwners.set(title, []);
+  titleOwners.get(title).push(r);
+
+  const routeErrors = [];
+  if (!title) routeErrors.push('missing <title>');
+  else if (title.length > 65) routeErrors.push(`title=${title.length} chars (>65)`);
+  if (!desc) routeErrors.push('missing meta description');
+  else if (desc.length > 155) routeErrors.push(`desc=${desc.length} chars (>155)`);
+  if (h1s.length !== 1) routeErrors.push(`h1Count=${h1s.length} (expected 1)`);
+  if (canonical !== loc) routeErrors.push(`canonical="${canonical}" !== "${loc}"`);
+
+  if (routeErrors.length > 0) {
+    for (const err of routeErrors) check2Failures.push(`${r}: ${err}`);
+    console.log(`  ❌ ${r.padEnd(42)} | title(${title.length}) desc(${desc.length}) h1(${h1s.length}) canon(${canonical === loc ? 'self' : 'MISMATCH'}) words(${words}) -> ${routeErrors.join('; ')}`);
+  } else {
+    passedUrlCount++;
+    console.log(`  ✅ ${r.padEnd(42)} | title(${String(title.length).padStart(2)}) desc(${String(desc.length).padStart(3)}) h1(1) canon(self) words(${String(words).padStart(4)}) schemas(${schemas.length})`);
   }
 }
-console.log('✅ Check 2 Passed: All 10 sampled routes have titles <=65, descriptions <=155, canonical=self, exactly 1 H1, valid JSON-LD\n');
+
+const duplicateTitles = [...titleOwners.entries()].filter(([, routes]) => routes.length > 1);
+for (const [dupTitle, routes] of duplicateTitles) {
+  check2Failures.push(`Duplicate title "${dupTitle}" shared by [${routes.join(', ')}]`);
+}
+
+console.log(`\nSummary: Checked ${sitemapLocs.length} sitemap.xml URLs | Passed single-page checks: ${passedUrlCount}/${sitemapLocs.length} | Unique titles: ${titleOwners.size}/${sitemapLocs.length} | Duplicate title groups: ${duplicateTitles.length}`);
+if (check2Failures.length > 0) {
+  console.error('❌ Check 2 Failures:');
+  for (const f of check2Failures) console.error(`  - ${f}`);
+  process.exit(1);
+}
+console.log(`✅ Check 2 Passed: All ${passedUrlCount}/${sitemapLocs.length} sitemap.xml URLs pass title<=65, desc<=155, exactly 1 H1, canonical=self, and unique <title>\n`);
 
 // ─── CHECK 3: 4 USER-AGENT PARITY & ZERO CLOAKING ───────────────
 console.log('--- CHECK 3: USER-AGENT PARITY (STATIC CORPUS) ---');
