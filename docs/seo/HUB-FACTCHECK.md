@@ -270,6 +270,37 @@ All legacy or TLS-failing domains (`jeemain.nta.ac.in`, `www.nta.ac.in`, `exams.
 
 ---
 
+## 5A. Attributed Statistics & Percentage Audit Log (2026-11-25)
+
+Full line-by-line audit across `examHubData.ts`, `careerHubData.ts`, `studyResources.json`, `guides`, and `postbuild.js` checking every attributed statistic and empirical percentage claim against primary sources:
+
+| Page | Claim | Cited Source | Source URL | Date | Matches |
+|---|---|---|---|---|---|
+| `/papers/jee-main-2024` | `"approximately 11.79 lakh unique candidates appeared across both sessions for Paper 1"` | NTA press releases | `https://jeemain.nta.nic.in/` | 2026-11-25 | **N -> FIXED** (11,79,569 registered S2; combined unique appeared = `14,15,110` out of `14,76,557` unique registered per 24 Apr 2024 NTA release) |
+| `/careers/software-engineer` | `5.4M+` Indian IT-BPM workforce (FY24) | NASSCOM Strategic Review 2024 | `https://www.nasscom.in/` | 2026-11-25 | **Y** (`5.43 million` employees) |
+| `/careers/software-engineer` | `"second-largest developer talent pool globally (Stack Overflow Developer Survey 2024)"` | Stack Overflow Developer Survey 2024 | `https://survey.stackoverflow.co/2024/` | 2026-11-25 | **N -> FIXED** (India placed **3rd** at `7.2%` among respondents after US `18.9%` & Germany `8.4%`) |
+| `/careers/software-engineer` | `"8.4% YoY (NASSCOM 2024)"` | NASSCOM Strategic Review 2024 | `https://www.nasscom.in/` | 2026-11-25 | **N -> FIXED** (`8.4%` was FY23; FY24 revenue growth slowed to `3.8%` YoY) |
+| `/careers/software-engineer` | `1.9M+` GCC professionals across `1,700+` GCCs | Deloitte GCC Report 2024 / NASSCOM | `https://www.deloitte.com/in/` | 2026-11-25 | **Y** |
+| `/careers/software-engineer` | `"NASSCOM Talent Report 2024"` / `"NASSCOM Salary Benchmarking 2024"` / Glassdoor / LinkedIn CTC tables & FAQ | Fake/unverified secondary attributions | N/A | 2026-11-25 | **N -> REMOVED** (No fetchable primary NASSCOM salary report; relabeled indicative + pointed to NIRF DCS) |
+| `/careers/data-scientist` | `"NASSCOM Analytics Talent Report 2024"` / LinkedIn / Glassdoor / AmbitionBox / Exec surveys | Unverified aggregator citations | N/A | 2026-11-25 | **N -> REMOVED** (Kept qualitative NASSCOM AI/GenAI demand; softened pay tables as indicative) |
+| `/careers/doctor` | `1,15,800+ MBBS seats (2024–25)` (`1,08,940` in `2023–24`) | NMC / MoHFW PIB releases | `https://www.nmc.org.in/` | 2026-11-25 | **Y** (`1,15,812` official 2024–25 figure) |
+| `/careers/doctor` | `"IMA Survey on Doctor Remuneration 2023"` (`₹6–15 LPA` / `₹25–80 LPA` Apollo/Fortis / `₹60 LPA–2 Cr+`) | IMA Kerala survey / unverified private disclosures | `https://www.nmc.org.in/` | 2026-11-25 | **N -> REMOVED** (Verified IMA Kerala survey actually reported ~45% earned `< ₹50,000/mo`; kept 7th CPC Level 10–12 statutory pay and softened private ranges) |
+| `/careers/doctor` | `"FMGE pass rate has historically been 15–25% (NBE statistics 2022–23)"` | NBEMS FMGE results | `https://natboard.edu.in/` | 2026-11-25 | **N -> UPDATED** (2023–24 NBEMS cycle pass rates spanned `~10.2%` June 2023 to `~28.9%` Dec 2024) |
+| `/careers/civil-services` | `"In 2024, 10.4 lakh applied; 14,624 Prelims, 2,845 Mains, 1,016 recommended (UPSC 2023–24)"` | UPSC 74th Annual Report & PIB 16 Apr 2024 | `https://www.upsc.gov.in/` | 2026-11-25 | **N -> FIXED** (Mixed years: `14,624` Prelims & `1,016` main recommended were **CSE 2023** [`2,916` interview], whereas `2,845` was CSE 2024 interview & `1,056` CSE 2024 vacancies) |
+| `/careers/civil-services` | `"₹56,100 basic + 46% DA"` | 7th Pay Commission / GoI DoE orders | `https://doe.gov.in/` | 2026-11-25 | **N -> SOFTENED** (`46% DA` outdated after 50%+ revisions; updated to `"applicable Dearness Allowance (DA, revised semi-annually)"`) |
+| `/careers/chartered-accountant` | `4.23+ lakh` ICAI members (`~1.55L` practice) & 2-year articleship | ICAI 76th Annual Report 2024–25 / New Scheme | `https://www.icai.org/` | 2026-11-25 | **Y** |
+| `/careers/chartered-accountant` | `"CA Club India survey"` / AmbitionBox / Naukri / `₹80L–5Cr+` CFO & `₹1–3 Cr` Partner claims | Unverified surveys & speculation | `https://www.icai.org/` | 2026-11-25 | **N -> FIXED** (Removed unverified surveys; cited official ICAI CMI&B 59th/60th 2024 campus averages `₹12.49–13.12 LPA`; softened senior ranges) |
+| `/careers/commercial-lawyer` | `"$1.3 billion in 2023 (Legal500 / Chambers India data)"` + Chambers Partner disclosures + `₹5–50 Cr+` | Unverified market size / interview anecdotes | N/A | 2026-11-25 | **N -> REMOVED** (Replaced market-size claim & Chambers survey citations; kept Bar & Bench RecTracker `2024–25` `~₹15.7–23 LPA` & MoLJ `~20L` advocates) |
+| `/careers/commercial-lawyer` | `"AIBE pass rate approximately 45–60%"` | BCI RTI disclosure (AIBE XVIII) | `https://www.barcouncilofindia.org/` | 2026-11-25 | **N -> UPDATED** (`48.36%` passed AIBE XVIII: `69,646` of `1,44,014` candidates) |
+| `/exams/neet-ug` | `"Over 95% of questions drawn from NCERT"` / `"90 to 95 percent"` / `"over 90% accuracy"` / `"650+ AIQ / 580–640 state"` | Informal heuristics written as hard %/scores | `https://neet.nta.nic.in/` | 2026-11-25 | **N -> SOFTENED** (No NTA % disclosure; 2024 vs 2025 cutoff score shifts vary sharply; pointed to MCC/State DME closing ranks) |
+| `/exams/cat` | `"Arithmetic and Algebra dominate 70%"` / `"90% of solving inference questions"` | Editorial rule of thumb without IIM weight mandate | `https://iimcat.ac.in` | 2026-11-25 | **N -> SOFTENED** (Softened to `"largest share"` / `"central to"`) |
+| `/exams/upsc-cse` | `"500 Marks in Mains + 70% of Prelims GS-I"` | Editorial estimate (no statutory 70% Prelims GS-I rule) | `https://www.upsc.gov.in/` | 2026-11-25 | **N -> SOFTENED** (Changed `"70% of Prelims GS-I"` to `"major share of Prelims GS-I"`) |
+| `/exams/jee-advanced` | `"Approximately 96,187 for Open category, 67,500 OBC-NCL, 37,500 SC, 18,750 ST, 25,000 EWS"` | JEE Advanced Information Brochure | `https://jeeadv.ac.in/` | 2026-11-25 | **N -> FIXED** (`96,187` was OPEN excl. `5,063` PwD while others included PwD; clarified `1,01,250 OPEN (96,187 non-PwD + 5,063 OPEN-PwD)`) |
+| `/exams/wbjee` | `90% General & 100% Reserved WB domicile at Jadavpur Univ; 10% All-India Open` | WBJEEB & Jadavpur University Information Brochure | `https://wbjeeb.nic.in/` | 2026-11-25 | **Y** |
+| `/guides/*` | NIRF weights `30/30/20/10/10` (`nirfindia.org`); AIQ `15%` / State `85%`; ICAI `2-yr` New Scheme | Official MoE NIRF / MCC / ICAI docs | `https://www.nirfindia.org/` | 2026-11-25 | **Y** (Illustrative tables already clearly marked illustrative/percentage-allocation) |
+
+---
+
 ## 6. Verification Sign-Off
 
 - **Exam Hubs Fact-Checked:** 10 / 10

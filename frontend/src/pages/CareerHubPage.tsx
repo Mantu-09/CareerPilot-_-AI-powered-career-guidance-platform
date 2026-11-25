@@ -452,9 +452,9 @@ const CareerHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                What Are the Verified Salary Benchmarks Across Stages in India?
+                What Are the Indicative Salary Benchmarks Across Stages in India?
               </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Official and industry-sourced compensation data — not estimates</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Official pay commissions where statutory; private-sector bands are indicative and vary by firm, city, and role</p>
             </div>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700">
@@ -481,7 +481,7 @@ const CareerHubPage: React.FC = () => {
             </table>
           </div>
           <p className="text-xs text-gray-400 dark:text-gray-500 mt-3">
-            * Salary figures are pre-tax CTC (Cost to Company). In-hand take-home is typically 70–80% of CTC. Figures cited from published reports as of 2024.
+            * Salary figures indicate pre-tax annual CTC (Cost to Company) or basic statutory pay scales where cited. Actual private-sector compensation varies widely by employer, location, and hiring cycle and is never guaranteed.
           </p>
         </section>
 

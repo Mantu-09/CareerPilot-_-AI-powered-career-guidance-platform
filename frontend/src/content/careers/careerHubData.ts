@@ -1,7 +1,7 @@
 /**
  * CareerPilot Career Roadmap Hub Data
  * Authoritative career pathway content for high-intent Indian student audiences.
- * Sources: NASSCOM, IMA, UPSC Annual Reports, ICAI, BCI, MoLE government data.
+ * Sources: NASSCOM Strategic Review, Deloitte GCC Report, 7th CPC, NMC/PIB, UPSC Annual Reports/PIB, ICAI Annual Report/CMI&B, BCI/MoLJ government data.
  * Last updated: 2026-11-24
  */
 
@@ -115,14 +115,14 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     overview: {
       description: [
         'Software engineering is the highest-volume tech employment domain in India, with the IT-BPM sector employing over 5.4 million professionals as of 2024 (NASSCOM Strategic Review 2024). It spans roles across product development, embedded systems, cloud platforms, mobile applications, and enterprise software—spanning service firms, startups, and product companies.',
-        'Indian software engineers are globally competitive: the country contributes the second-largest developer talent pool globally (Stack Overflow Developer Survey 2024). Domestic opportunities have grown sharply with India-first product companies (Zerodha, Zoho, Razorpay, Freshworks), global capability centres (GCCs), and deep-tech startups funded by Sequoia, Accel, and Lightspeed.',
+        'Indian software engineers form one of the largest developer talent pools globally, placing third among country respondents in the Stack Overflow Developer Survey 2024. Domestic opportunities span India-first product companies (Zerodha, Zoho, Razorpay, Freshworks), global capability centres (GCCs), and venture-backed engineering teams.',
         'The career path typically begins with a B.Tech or B.E. in Computer Science, IT, or Electronics, through JEE-based admission to NITs, IITs, and private engineering colleges. Lateral entry through campus placements at IITs/NITs, AMCAT, or competitive bootcamps is an increasingly viable route. Postgraduate programs like M.Tech (via GATE) or MS abroad further accelerate trajectories into research, ML engineering, or technical leadership.'
       ],
       keyStats: [
         { label: 'Industry Size', value: '5.4M+ employees (NASSCOM 2024)' },
-        { label: 'Median Fresher CTC', value: '₹4–8 LPA (Tier-2 colleges)' },
-        { label: 'IIT Fresher Median', value: '₹20–45 LPA (JEE placement data)' },
-        { label: 'Growth Rate', value: '8.4% YoY (NASSCOM 2024)' },
+        { label: 'Service Entry Band', value: 'Indicative ₹3.5–8 LPA (company-dependent)' },
+        { label: 'Premier Institute Medians', value: 'Verify via official NIRF DCS / institute placement reports' },
+        { label: 'FY24 Industry Growth', value: '3.8% YoY (NASSCOM Strategic Review 2024)' },
         { label: 'GCC Jobs in India', value: '1.9M+ (Deloitte GCC Report 2024)' },
         { label: 'Top Hiring Cities', value: 'Bengaluru, Hyderabad, Pune, Chennai' }
       ],
@@ -216,12 +216,12 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     ],
 
     salaryBenchmarks: [
-      { level: 'Fresher (Tier-2 College)', range: '₹4–8 LPA', source: 'NASSCOM Talent Report 2024' },
-      { level: 'Fresher (NIT/BITS)', range: '₹10–20 LPA', source: 'Campus placement data 2023–24' },
-      { level: 'Fresher (IIT)', range: '₹20–50 LPA (domestic)', source: 'IIT placement statistics 2023–24' },
-      { level: '3–5 Years Experience', range: '₹18–40 LPA', source: 'NASSCOM Salary Benchmarking 2024' },
-      { level: '7–10 Years Experience', range: '₹40–90 LPA', source: 'Glassdoor India / LinkedIn Salary 2024' },
-      { level: 'Senior / Staff (10+ years)', range: '₹70 LPA–1.5 Cr', source: 'Company-reported compensation data' }
+      { level: 'Fresher (IT Services Entry)', range: 'Indicative ₹3.5–8 LPA', source: 'Indicative early-career industry range (varies by employer & city)' },
+      { level: 'Fresher (NIT/IIIT/Product Tier)', range: 'Indicative ₹10–20 LPA', source: 'Indicative range; cross-check official NIRF DCS & campus reports' },
+      { level: 'Fresher (Premier / IIT CSE Track)', range: 'Indicative ₹18–40+ LPA (domestic)', source: 'Indicative range; verify audited institute placement disclosures' },
+      { level: 'Mid-Level Engineer (3–5 years)', range: 'Indicative ₹15–35 LPA', source: 'Indicative industry range (product vs services spread)' },
+      { level: 'Senior Engineer (7–10 years)', range: 'Indicative ₹35–75 LPA', source: 'Indicative industry range including equity/bonus' },
+      { level: 'Principal / Staff (10+ years)', range: 'Varies by company scale & equity', source: 'Varies significantly across MNCs, GCCs, and Indian product firms' }
     ],
 
     skillsRequired: [
@@ -299,7 +299,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       },
       {
         question: 'What is the typical fresher salary for a software engineer in India?',
-        answer: 'According to the NASSCOM Talent Report 2024, median fresher CTCs range from ₹4–8 LPA at service companies (TCS, Infosys mass hiring) to ₹10–20 LPA at product and mid-tier companies. IIT campus placements median at ₹20–45 LPA domestic, with select international offers above ₹1 Cr. These are pre-tax CTC figures; in-hand salary is typically 70–80% of CTC after PF and insurance deductions.'
+        answer: 'Compensation varies sharply by hiring tier rather than following a single national average: mass-hiring IT services roles often start around ₹3.5–8 LPA, whereas product firms, global capability centres, and premier-campus placements offer substantially wider domestic packages. Always check official NIRF Data Capturing System (DCS) median salary disclosures per college rather than headline maximum packages, and remember in-hand take-home pay is typically lower than gross CTC after PF, insurance, and tax deductions.'
       },
       {
         question: 'Is GATE necessary for a software engineering career?',
@@ -370,11 +370,11 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         'Entry paths include B.Tech CSE/Math/Statistics → direct placement, B.Sc Statistics → postgraduate M.Sc/M.Tech (Data Science/AI) via GATE or institution entrance, and MBA (Analytics) at ISB, IIM, and XLRI. Many professionals also transition from software engineering roles after 2–3 years by acquiring ML skills through Coursera, fast.ai, and Kaggle competitions.'
       ],
       keyStats: [
-        { label: 'Industry Footprint', value: 'Core AI/GenAI Growth Pillar (NASSCOM)' },
+        { label: 'Industry Footprint', value: 'Enterprise AI/GenAI Growth Pillar (NASSCOM Strategic Review)' },
         { label: 'Demand Drivers', value: 'GCCs, Fintech & SaaS Adoption' },
-        { label: 'Median Fresher CTC', value: '₹6–12 LPA' },
-        { label: 'Senior DS Median', value: '₹25–60 LPA' },
-        { label: 'Skill Gap', value: 'AI/ML among priority shortage skills (NASSCOM)' },
+        { label: 'Entry Band (Indicative)', value: '₹4–12 LPA (role & company dependent)' },
+        { label: 'Experienced Band (Indicative)', value: 'Varies by ML scope, equity & city' },
+        { label: 'Talent Demand', value: 'Strong focus on applied AI/ML & data engineering skills' },
         { label: 'Top Hiring Sectors', value: 'Fintech, E-com, Healthcare, SaaS' }
       ],
       jobOutlook: 'Very high demand. Generative AI has created new specializations: LLM fine-tuning, RAG system design, and prompt engineering. Traditional ML roles (recommendation systems, fraud detection, demand forecasting) remain stable. Data scientists who also code production-grade pipelines (MLOps, Spark, Airflow) command higher salaries than pure modellers.',
@@ -468,11 +468,11 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     ],
 
     salaryBenchmarks: [
-      { level: 'Data Analyst (Fresher)', range: '₹4–8 LPA', source: 'NASSCOM Analytics Talent Report 2024' },
-      { level: 'Data Scientist (1–3 years)', range: '₹8–18 LPA', source: 'LinkedIn Salary Insights India 2024' },
-      { level: 'ML Engineer (3–6 years)', range: '₹18–40 LPA', source: 'Glassdoor India / AmbitionBox 2024' },
-      { level: 'Senior Data Scientist (5–8 years)', range: '₹30–65 LPA', source: 'Company-reported and LinkedIn data 2024' },
-      { level: 'Principal / Head of AI (8+ years)', range: '₹60 LPA–1.2 Cr', source: 'Executive compensation surveys 2024' }
+      { level: 'Data Analyst (Fresher)', range: 'Indicative ₹4–8 LPA', source: 'Indicative entry-level band (varies by firm Tier & location)' },
+      { level: 'Data Scientist (1–3 years)', range: 'Indicative ₹8–18 LPA', source: 'Indicative industry band (analytics vs product companies)' },
+      { level: 'ML Engineer (3–6 years)', range: 'Indicative ₹16–38 LPA', source: 'Indicative industry band (production ML & MLOps roles)' },
+      { level: 'Senior Data Scientist (5–8 years)', range: 'Indicative ₹28–60 LPA', source: 'Indicative industry band including variable pay/equity' },
+      { level: 'Principal / Head of AI (8+ years)', range: 'Varies by firm scale & equity', source: 'Highly variable across GCCs, product firms, and research labs' }
     ],
 
     skillsRequired: [
@@ -709,17 +709,17 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       {
         title: 'Super-Specialist (DM/MCh)',
         yearsExperience: '12+ years post-MBBS',
-        salaryRange: '₹5–15+ L/month',
-        description: 'Highest-earning clinical specialist tier. DM Cardiologists, Neurologists, and Nephrology consultants at tier-1 private hospitals. Some reach ₹2–5 Cr annual income through hospital revenue-share and private practice.'
+        salaryRange: 'Practice- & hospital-tier dependent',
+        description: 'Highest-earning clinical specialist tier. DM Cardiologists, Neurologists, and Nephrology consultants at tier-1 private hospitals negotiate consulting retainers or revenue-share compensation depending on specialty, city tier, and patient caseload.'
       }
     ],
 
     salaryBenchmarks: [
-      { level: 'Government MBBS Doctor (Medical Officer)', range: '₹8–15 LPA', source: '7th Pay Commission + NHM salary schedules' },
-      { level: 'Private Hospital MBBS Doctor', range: '₹6–15 LPA', source: 'IMA Survey on Doctor Remuneration 2023' },
-      { level: 'MD/MS Specialist (Private)', range: '₹25–80 LPA', source: 'Apollo, Fortis disclosed salary ranges 2023–24' },
-      { level: 'Super-Specialist (DM/MCh)', range: '₹60 LPA–2 Cr+', source: 'IMA earnings data; hospital revenue-share models' },
-      { level: 'Government Specialist (CHS Grade)', range: '₹18–28 LPA all-inclusive', source: '7th Pay Commission Pay Matrix Level 11–12' }
+      { level: 'Government MBBS Doctor (Medical Officer)', range: '₹56,100 basic (Level 10) + allowances', source: '7th Pay Commission Pay Matrix Level 10 + NPA/NHM schedules' },
+      { level: 'Private Hospital MBBS Doctor', range: 'Varies widely by city & hospital tier', source: 'Unstandardized private sector; junior/state remuneration varies significantly' },
+      { level: 'MD/MS Specialist (Private)', range: 'Indicative fixed + fee-for-service range', source: 'Highly variable by specialty, city tier, and hospital contract' },
+      { level: 'Super-Specialist (DM/MCh)', range: 'Practice- & consultation-dependent', source: 'Depends heavily on clinical volume, hospital tier, and specialty' },
+      { level: 'Government Specialist (CHS Grade)', range: 'Level 11–12+ statutory pay', source: '7th Pay Commission Pay Matrix Level 11–12 + NPA & allowances' }
     ],
 
     skillsRequired: [
@@ -793,11 +793,11 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     faqs: [
       {
         question: 'What NEET score is needed for a government MBBS seat?',
-        answer: 'Based on NEET-UG 2024 cutoffs, a score of approximately 600–620 is required for government MBBS seats at tier-2 state medical colleges for the general category. AIIMS New Delhi typically requires 700–710+. OBC candidates get a 10-mark advantage, and SC/ST candidates have further relaxation under reservation policies. Exact cutoffs vary by state counselling and are released by MCC (Medical Counselling Committee) and state DMEs.'
+        answer: 'Qualifying and admission cutoff scores shift sharply each year depending on exam difficulty and seat expansion (as seen between the 2024 and 2025 cycles). Rather than targeting a fixed mark in isolation, check official closing All India Ranks published by MCC for 15% All India Quota seats and by your state DME for 85% state quota seats.'
       },
       {
         question: 'What is the NExT exam and how does it affect MBBS students?',
-        answer: 'NExT (National Exit Test) is a unified licensure and postgraduate admissions exam introduced by the NMC under the National Medical Commission Act 2019. It replaces the current MBBS final-year exams (Part 1 and Part 2) and the NEET-PG exam. NExT Step 1 is a written qualifying exam (must score ≥50th percentile to practice); NExT Step 2 is a clinical and practical skills assessment. All MBBS students from the 2019 batch onward are governed by NExT. The first NExT exam is expected from 2025.'
+        answer: 'NExT (National Exit Test) is a unified licensure and postgraduate admissions exam introduced by the NMC under the National Medical Commission Act 2019. It is designed to replace final-year MBBS university exams and NEET-PG for licensure and PG screening, subject to formal NMC implementation timelines and gazette schedules.'
       },
       {
         question: 'What is the difference between MBBS and BAMS/BHMS/BDS?',
@@ -805,11 +805,11 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       },
       {
         question: 'How much do doctors earn in India — private vs government?',
-        answer: 'According to IMA Survey on Doctor Remuneration 2023 and 7th Pay Commission data: Government Medical Officers earn ₹8–15 LPA (all-inclusive). Government Specialists (CHS) earn ₹18–28 LPA. Private hospital consultants (MD/MS) earn ₹25–80 LPA depending on specialty and location. Super-specialists at tier-1 hospitals (DM Cardiologist, MCh Neurosurgeon) can earn ₹60 LPA–2 Cr+ through revenue-share models. Income in private practice varies greatly with patient volume and geography.'
+        answer: 'In government service, Medical Officers start under 7th Pay Commission Pay Matrix Level 10 (₹56,100 basic pay plus Non-Practising Allowance, DA, and HRA), progressing to Level 11–12+ for specialists. In the private sector, pay has no uniform national statutory schedule: junior MBBS doctors in smaller private hospitals or clinics may earn modest monthly retainers (state medical surveys frequently report entry monthly pay well below corporate specialist brackets), while established MD/MS consultants and DM/MCh super-specialists depend heavily on specialty, city tier, and patient caseload.'
       },
       {
         question: 'Can I do MBBS abroad (Russia, China, Bangladesh) and practice in India?',
-        answer: 'Yes, but with an important condition: foreign MBBS graduates must clear the Foreign Medical Graduate Examination (FMGE), a 300-question screening test administered by the National Board of Examinations (NBE) under the NMC. The FMGE pass rate has historically been 15–25% (NBE statistics 2022–23). From 2025, NExT replaces FMGE for foreign graduates. Countries popular for MBBS abroad include Russia, Ukraine (disrupted by conflict), Bangladesh, Philippines, Georgia, and Kyrgyzstan.'
+        answer: 'Yes, but foreign medical graduates must meet NMC Foreign Medical Graduate Licentiate Regulations (54 months coursework + 12 months internship + local license eligibility) and clear the screening test conducted by NBEMS (FMGE, where recent 2023–2024 session pass rates ranged roughly between 10% and 29% across June and December cycles), or NExT upon implementation.'
       }
     ],
 
@@ -852,15 +852,15 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     overview: {
       description: [
         'The Indian Administrative Service (IAS), Indian Police Service (IPS), and Indian Foreign Service (IFS) — collectively the All India Services — are the pinnacle of government employment in India. These and 21 other Central Services (IRS, IDAS, IRTS, IRPS, etc.) are filled annually through the Civil Services Examination (CSE) conducted by the Union Public Service Commission (UPSC).',
-        'UPSC CSE is widely regarded as India\'s most demanding competitive examination. In 2024, approximately 10.4 lakh candidates applied for the Preliminary examination; of these, roughly 14,624 cleared Prelims, 2,845 qualified in Mains, and 1,016 were finally recommended (UPSC Annual Report 2023–24). The selection ratio for final recommendation is approximately 0.098% of applicants — making it statistically among the most competitive exams globally.',
+        'UPSC CSE is widely regarded as India\'s most demanding competitive examination. Over 10 lakh candidates apply across typical annual CSE cycles (though roughly half appear on Prelims day). In the CSE 2023 cycle (final main list released by UPSC on 16 April 2024), 14,624 candidates qualified Prelims and 1,016 candidates were recommended for appointment against 1,143 vacancies (excluding the later reserve list); for CSE 2024, UPSC notified approximately 1,056 vacancies. Overall selection remains well under 0.2% of Prelims appearances.',
         'The civil services career offers unparalleled job security, constitutional authority, and social responsibility. IAS officers serve as District Collectors, Divisional Commissioners, Principal Secretaries to State Governments, and Joint Secretaries to the Government of India. IPS officers lead the police administration from SHO to Director General of Police. IFS officers serve as ambassadors, high commissioners, and in MEA headquarters.'
       ],
       keyStats: [
         { label: 'Vacancies (2024)', value: '1,056 (UPSC 2024 notification)' },
-        { label: 'Prelims Applicants', value: '10.4 lakh (2024)' },
-        { label: 'Final Recommended', value: '1,016 (UPSC 2023–24)' },
-        { label: 'Success Rate', value: '~0.1% of applicants' },
-        { label: 'IAS Starting Pay', value: '₹56,100 basic + allowances' },
+        { label: 'Annual Applicants', value: '10+ lakh across typical CSE cycles' },
+        { label: 'CSE 2023 Recommended', value: '1,016 (UPSC 16 Apr 2024 result)' },
+        { label: 'Selection Rate', value: '<0.2% of Prelims applicants/appearances' },
+        { label: 'IAS Starting Pay', value: '₹56,100 basic + applicable DA/HRA' },
         { label: 'Cabinet Secretary Pay', value: '₹2,50,000/month (Apex Scale)' }
       ],
       jobOutlook: 'Stable. UPSC vacancies fluctuate 900–1,100 annually based on government cadre requirements. The career offers lifelong job security under Article 311 of the Constitution, 7th Pay Commission pay scales, government accommodation (Type VI–VII bungalows for senior officers), and a Defined Benefit Pension under NPS or old pension scheme (OPS) depending on year of joining.',
@@ -1036,7 +1036,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       },
       {
         question: 'What is the UPSC CSE salary and perks beyond pay?',
-        answer: 'Starting pay (Junior Time Scale, Level 10): ₹56,100 basic + 46% DA + HRA (8–24% based on city) + TA. Effective monthly income is approximately ₹1–1.2 lakh for new IAS/IPS officers. Beyond pay, officers receive: government-allotted Type-V to Type-VII accommodation, official vehicle with driver, security personnel (IPS/senior IAS), orderly staff, and preferential access to government hospitality facilities. Pension under NPS (National Pension System for 2004-batch onward) or OPS (for earlier batches). These non-monetary perks are substantial in real value.'
+        answer: 'Starting pay (Junior Time Scale, Level 10 under the 7th CPC): ₹56,100 basic pay plus applicable Dearness Allowance (DA, revised semi-annually), HRA (city category dependent), and Travel Allowance. Beyond pay, officers receive government accommodation as available, official transport, security personnel where applicable, and statutory retirement benefits under NPS or Unified Pension norms. Actual gross monthly take-home adjusts whenever DA revises.'
       }
     ],
 
@@ -1086,9 +1086,9 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         { label: 'Total ICAI Members', value: '4.23+ lakh (ICAI 2024–25)' },
         { label: 'CA Final Pass Rate', value: '11–17% per attempt (ICAI)' },
         { label: 'Articleship Duration', value: '2 years (ICAI New Scheme)' },
-        { label: 'Big 4 Fresher CTC', value: '₹7–12 LPA (India offices)' },
-        { label: 'CFO at Large Corp', value: '₹1–5 Cr+ (ESOPs included)' },
-        { label: 'Independent Practice Income', value: '₹5–50 LPA (highly variable)' }
+        { label: 'Campus Placement Avg', value: '₹12.49–13.12 LPA (ICAI 59th/60th drives 2024)' },
+        { label: 'Senior Leadership Roles', value: 'Senior Controller / CFO / Practice Partner tracks' },
+        { label: 'Independent Practice', value: 'Fee- & client-volume dependent' }
       ],
       jobOutlook: 'Stable and growing. India\'s expanding corporate tax base, mandatory statutory audit regime, GST compliance complexity, and cross-border transaction advisory have sustained consistent demand for CAs. IndAS (Indian Accounting Standards) adoption and SEBI-mandated disclosures have expanded scope. ICAI membership globally is recognised for quality; Indian CAs are sought by GCC finance teams (EY, Deloitte, KPMG GCC India centres) and Middle East/UK finance roles.',
       topRecruiters: ['Deloitte India', 'PricewaterhouseCoopers (PwC)', 'Ernst & Young (EY)', 'KPMG India', 'BDO India', 'Grant Thornton India', 'Reliance Industries', 'Tata Group', 'Infosys (Finance)', 'HDFC Bank', 'ICICI Bank', 'Kotak Mahindra', 'JSW Steel', 'Mahindra Group']
@@ -1178,18 +1178,18 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       {
         title: 'CFO / Partner at CA Firm',
         yearsExperience: '15–25 years',
-        salaryRange: '₹80 LPA–5 Cr+ (ESOPs, profit share)',
-        description: 'CFO at a listed Indian company or Partner at Big 4 / top CA firm. Compensation at listed company CFO level includes fixed pay (₹1–2 Cr), performance bonus, and ESOPs. Big 4 India Partners earn profit-share in the range of ₹1–3 Cr.'
+        salaryRange: 'Variable executive / equity compensation',
+        description: 'CFO at a listed or mid-to-large company, or Partner at an audit/advisory firm. Total compensation varies substantially with company scale, fixed pay, performance bonus, ESOPs, or firm equity.'
       }
     ],
 
     salaryBenchmarks: [
-      { level: 'CA Fresher (Big 4)', range: '₹7–12 LPA', source: 'ICAI Campus Placement 2023; CA Club India survey' },
-      { level: 'CA Fresher (Industry)', range: '₹10–15 LPA', source: 'ICAI Campus Placement 2023; AmbitionBox India 2024' },
-      { level: 'Senior Associate (3–5 years)', range: '₹18–32 LPA', source: 'Big 4 India compensation data 2024' },
-      { level: 'Finance Manager / Controller (8–12 years)', range: '₹35–70 LPA', source: 'LinkedIn India Salary 2024; Naukri salary reports' },
-      { level: 'CFO (Listed Indian Company)', range: '₹80 LPA–3 Cr (incl. ESOPs)', source: 'NSE-listed company annual reports; BSE disclosure data' },
-      { level: 'Big 4 Partner (20+ years)', range: '₹1–3 Cr profit share', source: 'CA Club India Partner Income Survey 2023' }
+      { level: 'CA Fresher (Big 4)', range: 'Indicative ₹8–13 LPA', source: 'ICAI CMI&B Campus Placement avg ₹12.49–13.12 LPA (2024); firm tier varies' },
+      { level: 'CA Fresher (Industry)', range: 'Indicative ₹9–15 LPA', source: 'ICAI CMI&B 59th & 60th Campus Placement drives (2024 average ₹12.49–13.12 LPA)' },
+      { level: 'Senior Associate / Manager (3–5 years)', range: 'Indicative ₹16–30 LPA', source: 'Indicative industry range (varies by audit, tax, or advisory practice)' },
+      { level: 'Finance Manager / Controller (8–12 years)', range: 'Indicative ₹30–65 LPA', source: 'Indicative corporate range (company size & city dependent)' },
+      { level: 'CFO (Listed Indian Company)', range: 'Disclosed individually by company', source: 'Annual remuneration disclosures on BSE/NSE vary widely by market cap' },
+      { level: 'CA Firm / Audit Partner', range: 'Profit-share & client-fee dependent', source: 'Partner compensation depends on practice size, equity stake & fee income' }
     ],
 
     skillsRequired: [
@@ -1269,7 +1269,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       },
       {
         question: 'Is Big 4 articleship necessary to get a good CA placement?',
-        answer: 'Big 4 articleship (Deloitte, EY, KPMG, PwC India) significantly improves early career outcomes — both in salary (₹7–12 LPA vs ₹5–8 LPA) and in brand recognition for future roles. However, it is NOT mandatory. CAs from mid-tier firms (Grant Thornton, BDO, RSM, Mazars) with strong domain knowledge in specific sectors (infrastructure, healthcare, manufacturing) are valued by industry CFO offices. In independent practice, the articleship firm matters less than your client base and expertise.'
+        answer: 'Big 4 articleship (Deloitte, EY, KPMG, PwC India) provides strong brand exposure and metro audit/tax experience, which can help early-career shortlisting. However, it is NOT mandatory. Newly qualified CAs from mid-tier firms (Grant Thornton, BDO, RSM, Mazars) regularly enter corporate finance and industry roles (overall ICAI 2024 campus placement averages stood around ₹12.49–13.12 LPA), while independent practice depends on client relationships and domain depth.'
       },
       {
         question: 'Can I do CA while pursuing a B.Com degree simultaneously?',
@@ -1320,16 +1320,16 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     overview: {
       description: [
         'Commercial law in India centers on advising corporations and financial institutions on mergers and acquisitions (M&A), capital markets, private equity, project finance, and dispute resolution. Commercial lawyers practice across specialized corporate law firms and in-house legal departments under Bar Council of India regulation.',
-        'The Indian legal services market was valued at approximately $1.3 billion in 2023 (Legal500 / Chambers India data) and continues expanding alongside corporate and infrastructure transactions. The legal profession in India is regulated by the Bar Council of India (BCI) under the Advocates Act 1961. Only enrolled advocates who clear the All India Bar Examination (AIBE) hold a Certificate of Practice before Indian courts. The two entry pathways are: (1) 5-year integrated B.A. LL.B. / B.B.A. LL.B. / B.Com LL.B. (after Class 12 via CLAT or AILET), and (2) 3-year LL.B. (after graduation via CUET-PG Law, MH-CET Law, NLSAT, or university entrances; CLAT PG is for LL.M.).',
-        'Indian commercial lawyers practice across two primary tracks: (1) law firm practice (Magic Circle India offices, AZB & Partners, Cyril Amarchand Mangaldas, Khaitan & Co, Shardul Amarchand Mangaldas, JSA) handling large commercial transactions, and (2) in-house counsel at corporates (Reliance, Infosys, HDFC, Flipkart). Both tracks offer strong career trajectories with different work-life profiles.'
+        'Corporate and commercial law in India has expanded steadily alongside domestic M&A, insolvency resolution, and infrastructure financing. The legal profession in India is regulated by the Bar Council of India (BCI) under the Advocates Act 1961. Only enrolled advocates who clear the All India Bar Examination (AIBE) hold a Certificate of Practice before Indian courts. The two entry pathways are: (1) 5-year integrated B.A. LL.B. / B.B.A. LL.B. / B.Com LL.B. (after Class 12 via CLAT or AILET), and (2) 3-year LL.B. (after graduation via CUET-PG Law, MH-CET Law, NLSAT, or university entrances; CLAT PG is for LL.M.).',
+        'Indian commercial lawyers practice across two primary tracks: (1) law firm practice (major domestic corporate firms and international India desks) handling large commercial transactions, and (2) in-house counsel at corporates (Reliance, Infosys, HDFC, Flipkart). Both tracks offer strong career trajectories with different work-life profiles.'
       ],
       keyStats: [
         { label: 'India Legal Market', value: 'Expanding corporate & IBC practice' },
         { label: 'Enrolled Advocates (India)', value: '~20 lakh (Ministry of Law / BCI rolls)' },
         { label: 'NLU CLAT UG Seats', value: '3,700+ across 24+ NLUs (CLAT)' },
-        { label: 'Top Firm Fresher', value: '₹12–16 LPA (Tier-1 law firms)' },
-        { label: 'Senior Associate', value: '₹35–70 LPA' },
-        { label: 'Partner Earnings', value: '₹1–5 Cr (equity partner)' }
+        { label: 'Major Firm Fresher Band', value: 'Indicative ₹15–22+ LPA (Bar & Bench RecTracker 2024–25)' },
+        { label: 'Senior Associate Band', value: 'Indicative range (firm & practice dependent)' },
+        { label: 'Partner Compensation', value: 'Varies by firm equity, city & mandate volume' }
       ],
       jobOutlook: 'Strong, particularly in M&A, insolvency (IBC), regulatory law, and technology/privacy law (DPDP Act 2023). The Insolvency and Bankruptcy Code (IBC) has created an entirely new practice area. Cross-border arbitration (SIAC, ICC, London arbitration) involving Indian parties has grown. India-specific international arbitration is developing with India International Arbitration Centre (IIAC). Data privacy law under the DPDP Act 2023 is creating demand for technology and privacy lawyers.',
       topRecruiters: ['AZB & Partners', 'Cyril Amarchand Mangaldas', 'Khaitan & Co.', 'Shardul Amarchand Mangaldas & Co.', 'JSA (Jyoti Sagar Associates)', 'Trilegal', 'IndusLaw', 'Luthra and Luthra', 'Lakshmikumaran & Sridharan', 'Economic Laws Practice (ELP)', 'Reliance Industries Legal', 'Infosys Legal', 'HDFC Legal', 'Flipkart Legal']
@@ -1358,7 +1358,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         stage: 'Bar Council of India (BCI) Enrolment',
         duration: 'Post-LL.B.',
         streams: ['State Bar Council enrolment'],
-        details: 'After completing LL.B., enrol with the respective State Bar Council. BCI enrollment allows practice as an Advocate before all Indian courts and regulatory forums. The All India Bar Examination (AIBE) — a qualifying exam — must be cleared (pass rate approximately 45–60%). Failure to clear AIBE allows re-attempts every 6 months.'
+        details: 'After completing LL.B., enrol with the respective State Bar Council. BCI enrollment allows practice as an Advocate before all Indian courts and regulatory forums. The All India Bar Examination (AIBE) — a qualifying exam (approx. 48.36% pass rate in AIBE XVIII per BCI RTI data) — must be cleared, with repeat attempts permitted.'
       },
       {
         stage: 'LL.M. / International LLM (Optional Specialization)',
@@ -1395,41 +1395,41 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       {
         title: 'Associate (Junior)',
         yearsExperience: '0–2 years (post-LL.B.)',
-        salaryRange: '₹8–16 LPA',
-        description: 'Entry-level lawyer at a law firm. Conducts due diligence, drafts agreements, prepares legal memos, and assists senior lawyers on transactions. Top NLU graduates joining AZB, Cyril Amarchand, or Khaitan receive ₹12–16 LPA.'
+        salaryRange: 'Indicative ₹12–23 LPA at major firms',
+        description: 'Entry-level lawyer at a law firm. Conducts due diligence, drafts agreements, prepares legal memos, and assists senior lawyers on transactions. Major corporate firms report starting Day-Zero associate packages broadly around ₹15.7–23 LPA in recent 2024–25 recruitment cycles, while boutique firms pay lower retainers.'
       },
       {
         title: 'Senior Associate',
         yearsExperience: '3–6 years',
-        salaryRange: '₹28–60 LPA',
+        salaryRange: 'Indicative ₹25–60 LPA',
         description: 'Takes ownership of discrete parts of transactions. Leads due diligence, drafts and negotiates contracts independently, manages client communication for sub-matters, and supervises juniors.'
       },
       {
         title: 'Principal Associate / Of Counsel',
         yearsExperience: '6–10 years',
-        salaryRange: '₹55–1 Cr LPA',
+        salaryRange: 'Indicative senior-associate/counsel band',
         description: 'Manages entire practice area matters independently. Leads deal teams on major M&A, PE, or arbitration mandates. Responsible for client relationship management and business development.'
       },
       {
         title: 'Partner (Law Firm)',
         yearsExperience: '10–15 years',
-        salaryRange: '₹1–5 Cr+ (equity share + fixed)',
-        description: 'Full equity or salaried partner at a top-tier Indian law firm. Responsible for originating and managing major mandates, firm governance, and practice area leadership. Compensation via profit share and fixed drawings.'
+        salaryRange: 'Equity / salaried profit-share dependent',
+        description: 'Full equity or salaried partner at a top-tier Indian law firm. Responsible for originating and managing major mandates, firm governance, and practice area leadership. Compensation depends heavily on firm profitability and origination.'
       },
       {
         title: 'General Counsel / Chief Legal Officer',
         yearsExperience: '12–20 years',
-        salaryRange: '₹80 LPA–3 Cr+ (incl. ESOPs)',
-        description: 'Head of in-house legal at a major corporate. Reports to Board/CEO. Oversees all legal, compliance, regulatory, and government affairs functions. Compensation includes fixed salary, performance bonus, and significant equity (ESOPs at tech and startup companies).'
+        salaryRange: 'Fixed + bonus + ESOPs (company-dependent)',
+        description: 'Head of in-house legal at a major corporate. Reports to Board/CEO. Oversees all legal, compliance, regulatory, and government affairs functions. Compensation varies with company size, sector, and equity grants.'
       }
     ],
 
     salaryBenchmarks: [
-      { level: 'Junior Associate (NLU fresher, top firm)', range: '₹12–16 LPA', source: 'Bar & Bench India Salary Survey 2024; law firm HR data' },
-      { level: 'Senior Associate (4–6 years)', range: '₹35–70 LPA', source: 'Bar & Bench India 2024; LinkedIn India Salary' },
-      { level: 'Principal Associate (7–10 years)', range: '₹60 LPA–1.1 Cr', source: 'Legal industry compensation surveys 2024' },
-      { level: 'Partner Equity (12–20 years)', range: '₹1–5 Cr profit share', source: 'Chambers India Partner interview disclosures 2023' },
-      { level: 'In-House GC (listed company)', range: '₹80 LPA–2.5 Cr (incl. ESOPs)', source: 'NSE company disclosures; LinkedIn India 2024' }
+      { level: 'Junior Associate (NLU fresher, major corporate firm)', range: 'Indicative ₹15–23 LPA', source: 'Bar & Bench RecTracker 2024–25 (varies across JSA, AZB, CAM, Trilegal, Khaitan)' },
+      { level: 'Mid-to-Senior Associate (4–6 years)', range: 'Indicative ₹28–65 LPA', source: 'Indicative corporate law firm progression (retainer + lockstep bonus)' },
+      { level: 'Principal Associate / Counsel (7–10 years)', range: 'Varies by firm tier & billings', source: 'Indicative range; depends on practice area, city & firm structure' },
+      { level: 'Partner Equity (12–20 years)', range: 'Equity & origination dependent', source: 'Lockstep or eat-what-you-kill equity sharing (private firm partnerships)' },
+      { level: 'In-House General Counsel', range: 'Varies by company scale & ESOPs', source: 'Corporate legal pay depends on company revenue, sector & listed equity' }
     ],
 
     skillsRequired: [
@@ -1503,15 +1503,15 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     faqs: [
       {
         question: 'Is CLAT rank the most important factor for a law career?',
-        answer: 'CLAT rank determines which NLU you attend, and NLU tier significantly affects law firm placement outcomes. NLSIU, NALSAR, NLU Delhi, WBNUJS, and NLU Jodhpur are considered Tier-1; their graduates command ₹12–16 LPA joining packages at top firms. However, beyond NLU tier, what matters most for career progression is: moot court performance, quality of internships, and subject matter expertise. Several successful commercial lawyers have come from non-NLU colleges through merit, internship discipline, and networking.'
+        answer: 'CLAT rank determines which NLU you attend, and NLU tier significantly affects early law firm recruitment access. NLSIU, NALSAR, NLU Delhi, WBNUJS, and NLU Jodhpur are major recruitment campuses tracked across Bar & Bench RecTracker cycles, where Tier-1 corporate firm packages generally range between ~₹15.7 and ₹23 LPA indicative CTC. Beyond NLU tier, moot court performance, internships, and domain skill matter decisively.'
       },
       {
         question: 'What is the difference between litigation and corporate law in India?',
-        answer: 'Litigation lawyers appear before courts (District Courts, High Courts, Supreme Court) on behalf of clients. Senior litigators at the Supreme Court can earn ₹5–50 Cr+ annually (designated Senior Advocates). Corporate / commercial lawyers primarily do transactional work: M&A, PE/VC investments, capital markets, project finance — behind the scenes, out of court. Corporate law offers faster early career salary growth; litigation takes longer to build a client base but can be more lucrative at the top. Many commercial lawyers practice both, especially on arbitration matters.'
+        answer: 'Litigation lawyers appear before courts (District Courts, High Courts, Supreme Court) on behalf of clients; counsel earnings span modest early-career chamber stipends to highly variable senior counsel fees based on reputation and appearances. Corporate / commercial lawyers primarily handle transactional work (M&A, PE/VC, capital markets, project finance) outside court, offering more structured early-career firm salaries.'
       },
       {
         question: 'What are the top law firms in India for commercial law?',
-        answer: 'Tier-1 Indian law firms (by deal value and revenue, as recognised by Chambers India and IFLR1000 2024): AZB & Partners, Cyril Amarchand Mangaldas, Khaitan & Co., Shardul Amarchand Mangaldas & Co., and JSA (Jyoti Sagar Associates). Tier-2 firms include Trilegal, IndusLaw, Economic Laws Practice, Lakshmikumaran & Sridharan, and Luthra and Luthra. For cross-border matters, Magic Circle firms (Linklaters, Clifford Chance, Freshfields) with India desks in London/Singapore are relevant after securing an international LL.M.'
+        answer: 'Major Indian full-service corporate law firms by deal activity and campus hiring include AZB & Partners, Cyril Amarchand Mangaldas, Khaitan & Co., Shardul Amarchand Mangaldas & Co., JSA (Jyoti Sagar Associates), Trilegal, IndusLaw, Economic Laws Practice, Lakshmikumaran & Sridharan, and Luthra and Luthra. International firms with India desks in London/Singapore also hire Indian-qualified or dual-qualified lawyers.'
       },
       {
         question: 'How does in-house legal counsel compare to law firm practice?',
@@ -1519,7 +1519,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       },
       {
         question: 'Is foreign-qualified law (LL.M. from UK/US) valued in Indian commercial practice?',
-        answer: 'An LL.M. from Oxford, Harvard, Yale, LSE, or NUS is highly valued for: (1) international arbitration mandates where foreign law knowledge is required, (2) cross-border M&A and finance transactions, and (3) in-house roles at MNCs. It is not a strict requirement for domestic Indian commercial practice — many equity partners at AZB, CAM, and Khaitan do not hold foreign LL.Ms. The return on investment depends on whether your practice area has significant cross-border exposure. The LL.M. cost (₹60–1.5 Cr total including living expenses) must be weighed against career value-add.'
+        answer: 'An LL.M. from Oxford, Harvard, Yale, LSE, or NUS is highly valued for: (1) international arbitration mandates where foreign law knowledge is required, (2) cross-border M&A and finance transactions, and (3) in-house roles at MNCs. It is not a strict requirement for domestic Indian commercial practice — many equity partners at AZB, CAM, and Khaitan do not hold foreign LL.Ms. Weigh the substantial international tuition and living expenses against whether your target practice involves cross-border work.'
       }
     ],
 

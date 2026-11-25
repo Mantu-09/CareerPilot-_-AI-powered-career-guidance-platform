@@ -466,7 +466,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       {
         subject: 'Biology (Botany & Zoology)',
         weightage: 'Highest (360 Marks — 50% of total score; absolute NCERT line-by-line fidelity)',
-        summary: 'Biology is the foundation of every high NEET score. Over 95% of questions are drawn directly from NCERT textbook lines, diagrams, summary paragraphs, and scientist biographies.',
+        summary: 'Biology is the foundation of every high NEET score. The majority of NEET Biology questions align closely with Class 11 and 12 NCERT textbook lines, diagrams, summary paragraphs, and scientist biographies.',
         chapters: [
           { name: 'Human Physiology', focusAreas: 'Neural control and coordination, endocrine chemical integration, digestion and absorption, breathing and exchange of gases, excretory products' },
           { name: 'Genetics & Evolution', focusAreas: 'Mendelian inheritance principles, molecular basis of inheritance (DNA replication, transcription, translation, lac operon), origin of life theories' },
@@ -522,7 +522,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         timeline: 'Months 5 to 7 (3 to 5 months before examination)',
         milestones: [
           'Solve 15 years of authentic NEET UG previous year question papers.',
-          'Achieve a speed benchmark in Biology: 90 questions answered in 40 to 45 minutes with over 90% accuracy.',
+          'Achieve a speed benchmark in Biology: 90 questions answered in 40 to 45 minutes with high accuracy.',
           'Establish a detailed Error Log notebook categorizing errors into "Concept Gaps", "Misread Questions", and "Calculation Blunders".',
           'Practice mental arithmetic and numerical approximations to eliminate calculator dependence.'
         ],
@@ -579,11 +579,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       },
       {
         question: 'What is the safe score in NEET UG to secure a government MBBS seat?',
-        answer: 'Cutoffs fluctuate annually based on paper difficulty and applicant volume. However, for unreserved (General) category candidates competing through the 15% All India Quota (AIQ), a score of 650+ out of 720 is generally required to secure an MBBS seat in top government medical colleges. For state quota seats (85%), cutoffs typically range between 580 and 640 depending on your home state.'
+        answer: 'Cutoffs fluctuate significantly every year based on paper difficulty, candidate volume, and seat additions (as seen in score shifts between NEET UG 2024 and 2025). Rather than relying on a fixed mark target, verify recent All India Quota (15%) closing ranks on MCC (mcc.nic.in) and your State DME counselling portal.'
       },
       {
         question: 'Is NCERT sufficient to score 340+ marks in NEET Biology?',
-        answer: 'Yes. Analysis of NEET UG question papers over the past five years demonstrates that 90 to 95 percent of Biology questions are derived verbatim or near-verbatim from NCERT Class 11 and 12 Biology textbooks. Reading NCERT line-by-line, mastering all diagram labels, summary paragraphs, and tables, and pairing it with extensive PYQ practice is the most effective path to 340+ marks in Biology.'
+        answer: 'Yes. Recent NEET UG papers show that the overwhelming share of Biology questions map closely to NCERT Class 11 and 12 textbooks. Reading NCERT line-by-line, mastering all diagram labels, summary paragraphs, and tables, and pairing it with extensive PYQ practice is the most effective path to high Biology scores.'
       }
     ],
 
@@ -1004,8 +1004,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       },
       {
         subject: 'Quantitative Ability (QA)',
-        weightage: 'High (66 Marks — 33% of total score; Arithmetic and Algebra dominate 70%)',
-        summary: 'Covers secondary school mathematics evaluated at high analytical depth. Arithmetic and Algebra consistently account for 15 to 17 of the 22 total questions.',
+        weightage: 'High (66 Marks — 33% of total score; Arithmetic and Algebra carry the largest share)',
+        summary: 'Covers secondary school mathematics evaluated at high analytical depth. Arithmetic and Algebra have historically accounted for the majority of the 22 total questions.',
         chapters: [
           { name: 'Arithmetic (The Foundation)', focusAreas: 'Percentages, Profit and Loss, Simple and Compound Interest, Ratios and Proportions, Mixtures and Alligations, Time-Speed-Distance (relative speed, races), Time and Work (pipes and cisterns)' },
           { name: 'Algebra', focusAreas: 'Linear and quadratic equations, inequalities and modulus, functions and graphs, logarithms and exponents, arithmetic and geometric progressions' },
@@ -1025,7 +1025,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           'Solve basic DILR puzzle types (seating arrangements, simple tables, 3-set Venn diagrams).',
           'Avoid using physical or mobile calculators; practice mental percentage and fraction conversions.'
         ],
-        recommendedStrategy: 'Focus on comprehension speed over skim-reading. In VARC, understanding the author\'s underlying thesis is 90% of solving inference questions.'
+        recommendedStrategy: 'Focus on comprehension speed over skim-reading. In VARC, understanding the author\'s underlying thesis is central to solving inference questions.'
       },
       {
         phase: 'Phase 2: DILR Caselet Drills & Advanced Algebra',
@@ -1250,7 +1250,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       },
       {
         subject: 'General Studies Paper I & III (Heritage, Geography & Economy)',
-        weightage: 'Core Discipline (500 Marks in Mains + 70% of Prelims GS-I)',
+        weightage: 'Core Discipline (500 Marks in Mains + major share of Prelims GS-I)',
         summary: 'Encompasses the foundational knowledge base across Indian history, physical geography, economic policy, science and technology, and national security.',
         chapters: [
           { name: 'Modern Indian History & Culture (GS-I)', focusAreas: 'Freedom struggle phases (1857 to 1947), contributions of social reformers, Gandhian movements, temple architecture, classical arts and literature' },
@@ -1482,7 +1482,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       detailedNotes: [
         'Class 12 Passing Year: A candidate must have appeared for the Class 12 (or equivalent) examination for the first time in either the examination year or the immediately preceding year.',
         'Earlier Admission at IITs: A candidate who had previously been admitted to an IIT (accepted a seat by reporting at an institute or whose admission was cancelled) is NOT eligible to appear for JEE Advanced.',
-        'Top 2,50,000 Category Breakdown: Approximately 96,187 for Open category, 67,500 for OBC-NCL, 37,500 for SC, 18,750 for ST, and 25,000 for General-EWS (with 5% PwD horizontal reservation across each).'
+        'Top 2,50,000 Category Breakdown: Category totals (including 5% PwD horizontal reservation) comprise 1,01,250 OPEN (96,187 non-PwD + 5,063 OPEN-PwD), 67,500 OBC-NCL, 37,500 SC, 18,750 ST, and 25,000 GEN-EWS per the JEE Advanced Information Brochure.'
       ]
     },
 
