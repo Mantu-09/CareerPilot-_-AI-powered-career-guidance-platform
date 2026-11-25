@@ -380,5 +380,58 @@ describe('Prompt 11 Features & Trust Systems', () => {
         expect(refusalBox.textContent).toContain('WBJEE');
       });
     });
+
+    it('shows the "Cutoff data is being verified" banner on mount when cf_cutoffs is empty', async () => {
+      vi.spyOn(collegeApi, 'getPredictorExams').mockResolvedValue({
+        exams: [],
+        total_exams: 0,
+      });
+
+      render(
+        <HelmetProvider>
+          <MemoryRouter initialEntries={['/colleges/predictor']}>
+            <Routes>
+              <Route path="/colleges/predictor" element={<CollegePredictorPage />} />
+            </Routes>
+          </MemoryRouter>
+        </HelmetProvider>
+      );
+
+      await waitFor(() => {
+        const banner = screen.getByTestId('predictor-no-cutoff-data-banner');
+        expect(banner.textContent).toContain('Cutoff data is being verified');
+      });
+    });
+
+    it('shows the "Cutoff data is being verified" banner when backend returns 503 on load and on submit', async () => {
+      vi.spyOn(collegeApi, 'getPredictorExams').mockRejectedValue(
+        new Error('Failed to fetch predictor exams: Service Unavailable')
+      );
+      vi.spyOn(collegeApi, 'predictAdmission').mockRejectedValue(
+        new Error('Failed to run admission prediction (HTTP 503)')
+      );
+
+      render(
+        <HelmetProvider>
+          <MemoryRouter initialEntries={['/colleges/predictor']}>
+            <Routes>
+              <Route path="/colleges/predictor" element={<CollegePredictorPage />} />
+            </Routes>
+          </MemoryRouter>
+        </HelmetProvider>
+      );
+
+      await waitFor(() => {
+        const banner = screen.getByTestId('predictor-no-cutoff-data-banner');
+        expect(banner.textContent).toContain('Cutoff data is being verified');
+      });
+
+      fireEvent.click(screen.getByRole('button', { name: /predict my admission probabilities/i }));
+
+      await waitFor(() => {
+        const bannerAfterSubmit = screen.getByTestId('predictor-no-cutoff-data-banner');
+        expect(bannerAfterSubmit.textContent).toContain('Cutoff data is being verified');
+      });
+    });
   });
 });

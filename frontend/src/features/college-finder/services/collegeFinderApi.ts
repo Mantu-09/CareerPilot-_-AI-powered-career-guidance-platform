@@ -223,9 +223,14 @@ export async function predictAdmission(input: PredictorInput): Promise<Predictor
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   });
-  const json = await res.json();
-  if (!res.ok || !json.success) {
-    throw new Error(json.message || 'Failed to run admission prediction');
+  let json: any = null;
+  try {
+    json = await res.json();
+  } catch {
+    // Handle non-JSON 503/HTML gateway responses without throwing a JSON SyntaxError
+  }
+  if (!res.ok || !json?.success) {
+    throw new Error(json?.message || `Failed to run admission prediction (HTTP ${res.status})`);
   }
   return json.data;
 }

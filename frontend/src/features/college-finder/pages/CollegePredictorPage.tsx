@@ -103,13 +103,21 @@ export const CollegePredictorPage: React.FC = () => {
   const [activeBandFilter, setActiveBandFilter] = useState<'all' | ProbabilityBand>('all');
   const [selectedDrawerItem, setSelectedDrawerItem] = useState<PredictorV2ResultItem | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [cutoffDataUnavailable, setCutoffDataUnavailable] = useState(false);
 
   // Load available exams
   useEffect(() => {
+    let active = true;
     getPredictorExams()
       .then((data) => {
-        if (data.exams && data.exams.length > 0) {
-          const examNames = data.exams.map((e: any) => (typeof e === 'string' ? e : e.exam));
+        if (!active) return;
+        const examRows = Array.isArray(data?.exams) ? data.exams : [];
+        const hasPopulatedExam =
+          examRows.length > 0 &&
+          examRows.some((e: any) => typeof e === 'string' || typeof e?.total_records !== 'number' || e.total_records > 0);
+        if (hasPopulatedExam) {
+          setCutoffDataUnavailable(false);
+          const examNames = examRows.map((e: any) => (typeof e === 'string' ? e : e.exam));
           setExams(examNames);
           const p = searchParams.get('exam');
           if (p) {
@@ -122,16 +130,25 @@ export const CollegePredictorPage: React.FC = () => {
           if (!examNames.includes(exam)) {
             setExam(examNames[0]);
           }
+        } else {
+          setCutoffDataUnavailable(true);
         }
-        if (data.josaa_metadata) {
+        if (data?.josaa_metadata) {
           setJosaaMeta({
             years: data.josaa_metadata.years,
             retrievalDate: data.josaa_metadata.retrieval_date,
           });
         }
       })
-      .catch(() => {})
-      .finally(() => setLoadingExams(false));
+      .catch(() => {
+        if (active) setCutoffDataUnavailable(true);
+      })
+      .finally(() => {
+        if (active) setLoadingExams(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [searchParams]);
 
   // Sync exam param if URL changes
@@ -181,9 +198,14 @@ export const CollegePredictorPage: React.FC = () => {
     try {
       const res = await predictAdmission(input);
       setPredictionData(res);
+      if ((res.items_v2?.length ?? 0) > 0) {
+        setCutoffDataUnavailable(false);
+      }
       window.scrollTo({ top: 400, behavior: 'smooth' });
     } catch (err: any) {
-      setError(err.message || 'Admission prediction failed');
+      setPredictionData(null);
+      setError(err?.message || 'Admission prediction failed');
+      setCutoffDataUnavailable(true);
     } finally {
       setLoading(false);
     }
@@ -365,6 +387,24 @@ export const CollegePredictorPage: React.FC = () => {
     if (activeBandFilter === 'all') return true;
     return it.probability.band === activeBandFilter;
   });
+
+  const isRefusalResponse = Boolean(
+    predictionData &&
+      (predictionData.status === 'insufficient_data' ||
+        predictionData.refused ||
+        predictionData.status === 'profile_fit_only' ||
+        predictionData.status === 'not_available')
+  );
+  const hasEmptyPredictionResults = Boolean(
+    predictionData &&
+      !isRefusalResponse &&
+      (predictionData.items_v2?.length === 0 ||
+        (predictionData.summary?.total_eligible === 0 && predictionData.summary?.total_viable === 0))
+  );
+  const showNoCutoffBanner =
+    (!loadingExams && cutoffDataUnavailable && !isRefusalResponse) ||
+    Boolean(error && !isRefusalResponse) ||
+    hasEmptyPredictionResults;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
@@ -709,8 +749,8 @@ export const CollegePredictorPage: React.FC = () => {
         )}
 
 
-        {/* A3: Honest empty-data state — shown when backend returns no cutoff rows */}
-        {predictionData && (predictionData.items_v2?.length === 0 || (predictionData.summary?.total_eligible === 0 && predictionData.summary?.total_viable === 0)) && predictionData.status !== 'insufficient_data' && !predictionData.refused && predictionData.status !== 'profile_fit_only' && predictionData.status !== 'not_available' && (
+        {/* Honest empty / unavailable cutoff state — shown whenever cf_cutoffs is empty or backend is unavailable */}
+        {showNoCutoffBanner && (
           <section className="space-y-4 animate-fadeIn">
             <div
               data-testid="predictor-no-cutoff-data-banner"
