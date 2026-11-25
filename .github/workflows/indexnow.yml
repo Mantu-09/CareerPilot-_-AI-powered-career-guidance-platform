@@ -37,6 +37,38 @@ jobs:
           CF_INDEX_COLLEGES: ${{ vars.CF_INDEX_COLLEGES || 'false' }}
           CF_COLLEGE_TOOLS_READY: ${{ vars.CF_COLLEGE_TOOLS_READY || 'false' }}
 
+      - name: Wait for live Vercel deployment before IndexNow ping
+        run: |
+          node -e '
+            const target = "${{ github.sha }}";
+            const url = "https://careerpilot.software/build-info.json";
+            const maxAttempts = 40; // 10 minutes at 15s intervals
+            const delayMs = 15000;
+            (async () => {
+              for (let i = 1; i <= maxAttempts; i++) {
+                try {
+                  const res = await fetch(url, { cache: "no-store" });
+                  if (res.ok) {
+                    const data = await res.json();
+                    const liveSha = (data.commitSha || "").trim();
+                    console.log(`Attempt ${i}/${maxAttempts}: live commitSha=${liveSha}`);
+                    if (liveSha && (liveSha === target || target.startsWith(liveSha) || liveSha.startsWith(target))) {
+                      console.log("Verified Vercel live deployment matches target SHA:", target);
+                      process.exit(0);
+                    }
+                  } else {
+                    console.log(`Attempt ${i}/${maxAttempts}: HTTP ${res.status}`);
+                  }
+                } catch (err) {
+                  console.log(`Attempt ${i}/${maxAttempts}: ${err.message}`);
+                }
+                if (i < maxAttempts) await new Promise((r) => setTimeout(r, delayMs));
+              }
+              console.error("Timed out waiting for Vercel /build-info.json to match commit", target);
+              process.exit(1);
+            })();
+          '
+
       - name: Verify IndexNow candidate URLs & submit changed indexable pages
         run: |
           if [ "${{ github.event.inputs.submit_all }}" = "true" ]; then
