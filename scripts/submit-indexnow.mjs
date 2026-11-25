@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
  * IndexNow Submission Script for CareerPilot
- * Submits ONLY canonical indexable URLs verified from frontend/build/sitemap.xml
- * (never noindex URLs like /colleges/predictor or gated tools).
+ * Fetches live sitemap.xml (plus any child sitemaps), verifies every candidate URL
+ * live via HTTP (status 200, no noindex, canonical === self), and submits only verified URLs.
  *
  * Usage:
  *   node scripts/submit-indexnow.mjs --dry-run
+ *   node scripts/submit-indexnow.mjs --all --dry-run
+ *   node scripts/submit-indexnow.mjs --all --dry-run --base-url http://127.0.0.1:4173
  *   node scripts/submit-indexnow.mjs --since-ref HEAD~1 --dry-run
- *   node scripts/submit-indexnow.mjs --since-ref HEAD~1
- *   node scripts/submit-indexnow.mjs --all
+ *   node scripts/submit-indexnow.mjs --urls /,/exams/jee-main --dry-run
  */
 
 import fs from 'node:fs';
@@ -19,76 +20,209 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
-const FRONTEND_DIR = path.join(ROOT, 'frontend');
-const BUILD_DIR = path.join(FRONTEND_DIR, 'build');
-const PUBLIC_DIR = path.join(FRONTEND_DIR, 'public');
+const PUBLIC_DIR = path.join(ROOT, 'frontend', 'public');
 
 const INDEXNOW_HOST = 'careerpilot.software';
+const PRODUCTION_ORIGIN = `https://${INDEXNOW_HOST}`;
 const KEY_FILENAME = 'e7b9a528c41f4a98b1e2d7c0f3a65b8e.txt';
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+const FETCH_CONCURRENCY = 8;
 
 function parseArgs(argv) {
-  const opts = { dryRun: false, all: false, sinceRef: null, explicitUrls: [] };
+  const opts = {
+    dryRun: false,
+    all: false,
+    sinceRef: null,
+    explicitUrls: [],
+    baseUrl: process.env.INDEXNOW_BASE_URL || PRODUCTION_ORIGIN,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--all') opts.all = true;
     else if (a === '--since-ref' && argv[i + 1]) opts.sinceRef = argv[++i];
+    else if (a === '--base-url' && argv[i + 1]) opts.baseUrl = argv[++i];
     else if (a === '--urls' && argv[i + 1]) {
-      opts.explicitUrls = argv[++i].split(',').map(s => s.trim()).filter(Boolean);
+      opts.explicitUrls = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     }
   }
+  opts.baseUrl = opts.baseUrl.replace(/\/+$/, '');
   return opts;
 }
 
-function readIndexNowKey() {
-  const buildKeyPath = path.join(BUILD_DIR, KEY_FILENAME);
-  const pubKeyPath = path.join(PUBLIC_DIR, KEY_FILENAME);
-  const filePath = fs.existsSync(buildKeyPath) ? buildKeyPath : pubKeyPath;
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`IndexNow key verification file not found at ${filePath}`);
-  }
-  return fs.readFileSync(filePath, 'utf8').trim();
+function normalizeUrlForCompare(rawUrl) {
+  const u = new URL(rawUrl, PRODUCTION_ORIGIN);
+  const cleanPath = u.pathname === '/' ? '/' : u.pathname.replace(/\/+$/, '');
+  return `${u.origin.toLowerCase()}${cleanPath}`;
 }
 
-function parseSitemapXml(xmlText) {
+function mapToBaseUrl(loc, baseUrl) {
+  if (baseUrl === PRODUCTION_ORIGIN) return loc;
+  if (loc.startsWith(PRODUCTION_ORIGIN)) {
+    return `${baseUrl}${loc.slice(PRODUCTION_ORIGIN.length)}`;
+  }
+  const u = new URL(loc);
+  return `${baseUrl}${u.pathname}${u.search}`;
+}
+
+function extractAttrValue(tag, attrName) {
+  const re = new RegExp(`\\b${attrName}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i');
+  const m = tag.match(re);
+  return m ? (m[1] ?? m[2] ?? '').trim() : '';
+}
+
+function checkNoNoindexInMeta(html) {
+  const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of metaTags) {
+    const name = extractAttrValue(tag, 'name').toLowerCase();
+    if (name === 'robots' || name === 'googlebot') {
+      const content = extractAttrValue(tag, 'content');
+      if (/\bnoindex\b/i.test(content)) {
+        return content;
+      }
+    }
+  }
+  return null;
+}
+
+function extractCanonicalHref(html) {
+  const linkTags = html.match(/<link\b[^>]*>/gi) || [];
+  for (const tag of linkTags) {
+    const rel = extractAttrValue(tag, 'rel').toLowerCase().split(/\s+/);
+    if (rel.includes('canonical')) {
+      return extractAttrValue(tag, 'href');
+    }
+  }
+  return '';
+}
+
+async function fetchAndVerifyKey(baseUrl) {
+  const pubKeyPath = path.join(PUBLIC_DIR, KEY_FILENAME);
+  const localKey = fs.existsSync(pubKeyPath) ? fs.readFileSync(pubKeyPath, 'utf8').trim() : null;
+
+  const keyUrl = `${baseUrl}/${KEY_FILENAME}`;
+  const res = await fetch(keyUrl, { redirect: 'manual', cache: 'no-store' });
+  if (res.status !== 200) {
+    throw new Error(`Live IndexNow key file returned HTTP ${res.status} at ${keyUrl}`);
+  }
+  const liveKey = (await res.text()).trim();
+  if (!liveKey) {
+    throw new Error(`Live IndexNow key file is empty at ${keyUrl}`);
+  }
+  if (localKey && liveKey !== localKey) {
+    throw new Error(`IndexNow key mismatch between ${pubKeyPath} and ${keyUrl}`);
+  }
+  return liveKey;
+}
+
+function parseSitemapUrls(xmlText) {
   const entries = new Map();
-  const re = /<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]*)<\/lastmod>)?\s*<\/url>/gi;
-  for (const m of xmlText.matchAll(re)) {
-    entries.set(m[1].trim(), (m[2] || '').trim());
+  const blockRe = /<url>\s*([\s\S]*?)\s*<\/url>/gi;
+  for (const b of xmlText.matchAll(blockRe)) {
+    const inner = b[1];
+    const locMatch = inner.match(/<loc>\s*([^<\s]+)\s*<\/loc>/i);
+    if (!locMatch) continue;
+    const modMatch = inner.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i);
+    entries.set(locMatch[1].trim(), modMatch ? modMatch[1].trim() : '');
   }
   return entries;
 }
 
-function loadIndexableSitemapUrls() {
-  const sitemapPath = path.join(BUILD_DIR, 'sitemap.xml');
-  if (!fs.existsSync(sitemapPath)) {
-    throw new Error(`Missing ${sitemapPath}. Run frontend build before IndexNow submission.`);
+function parseSitemapIndexChildren(xmlText) {
+  const children = [];
+  const blockRe = /<sitemap>\s*([\s\S]*?)\s*<\/sitemap>/gi;
+  for (const b of xmlText.matchAll(blockRe)) {
+    const locMatch = b[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/i);
+    if (locMatch) children.push(locMatch[1].trim());
   }
-  const primary = parseSitemapXml(fs.readFileSync(sitemapPath, 'utf8'));
+  return children;
+}
 
-  const collegeChild = path.join(BUILD_DIR, 'sitemaps', 'colleges-1.xml');
-  if (fs.existsSync(collegeChild)) {
-    for (const [loc, lastmod] of parseSitemapXml(fs.readFileSync(collegeChild, 'utf8'))) {
-      primary.set(loc, lastmod);
+async function fetchLiveSitemapEntries(baseUrl) {
+  const entries = new Map();
+  const visitedSitemaps = new Set();
+  const queue = [`${baseUrl}/sitemap.xml`];
+  let fetchedSitemapsCount = 0;
+
+  while (queue.length > 0) {
+    const sitemapUrl = queue.shift();
+    if (visitedSitemaps.has(sitemapUrl)) continue;
+    visitedSitemaps.add(sitemapUrl);
+
+    const res = await fetch(sitemapUrl, { redirect: 'manual', cache: 'no-store' });
+    if (res.status !== 200) {
+      throw new Error(`Failed to fetch sitemap ${sitemapUrl}: HTTP ${res.status}`);
+    }
+    const xmlText = await res.text();
+    fetchedSitemapsCount += 1;
+
+    for (const childLoc of parseSitemapIndexChildren(xmlText)) {
+      queue.push(mapToBaseUrl(childLoc, baseUrl));
+    }
+    for (const [loc, lastmod] of parseSitemapUrls(xmlText)) {
+      entries.set(loc, lastmod);
     }
   }
 
-  // Strictly enforce NO noindex URL ever leaves this script
-  const verified = new Map();
-  for (const [loc, lastmod] of primary.entries()) {
-    const pathname = new URL(loc).pathname;
-    const htmlPath = path.join(BUILD_DIR, pathname === '/' ? 'index.html' : path.join(pathname.slice(1), 'index.html'));
-    if (!fs.existsSync(htmlPath)) {
-      throw new Error(`Skipping/aborting: built HTML missing for sitemap URL ${loc}`);
-    }
-    const html = fs.readFileSync(htmlPath, 'utf8');
-    if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) {
-      throw new Error(`Blocked noindex URL detected in candidate IndexNow list: ${loc}`);
-    }
-    verified.set(loc, lastmod);
+  return { entries, fetchedSitemapsCount };
+}
+
+async function verifyCandidateLive(loc, baseUrl) {
+  const fetchUrl = mapToBaseUrl(loc, baseUrl);
+  const res = await fetch(fetchUrl, { redirect: 'manual', cache: 'no-store' });
+  if (res.status !== 200) {
+    throw new Error(`Candidate URL returned HTTP ${res.status} (expected 200): ${fetchUrl}`);
   }
-  return verified;
+
+  const xRobots = (res.headers.get('x-robots-tag') || '').trim();
+  const isVercelPreviewHost =
+    baseUrl !== PRODUCTION_ORIGIN && /\.vercel\.app$/i.test(new URL(baseUrl).hostname);
+  if (/\bnoindex\b/i.test(xRobots) && !isVercelPreviewHost) {
+    throw new Error(`Blocked X-Robots-Tag "${xRobots}" on ${fetchUrl}`);
+  }
+
+  const html = await res.text();
+  const metaNoindex = checkNoNoindexInMeta(html);
+  if (metaNoindex) {
+    throw new Error(`Blocked <meta name="robots" content="${metaNoindex}"> on ${fetchUrl}`);
+  }
+
+  const canonical = extractCanonicalHref(html);
+  if (!canonical) {
+    throw new Error(`Missing <link rel="canonical"> on ${fetchUrl}`);
+  }
+  const normalizedCanonical = normalizeUrlForCompare(canonical);
+  const normalizedSelf = normalizeUrlForCompare(loc);
+  if (normalizedCanonical !== normalizedSelf) {
+    throw new Error(
+      `Canonical mismatch on ${fetchUrl}: got "${normalizedCanonical}", expected "${normalizedSelf}"`
+    );
+  }
+
+  return {
+    loc,
+    fetchUrl,
+    status: res.status,
+    xRobotsTag: xRobots || 'none',
+    canonical,
+  };
+}
+
+async function verifyAllCandidatesLive(locs, baseUrl) {
+  const results = new Array(locs.length);
+  let cursor = 0;
+
+  async function worker() {
+    while (true) {
+      const idx = cursor++;
+      if (idx >= locs.length) return;
+      results[idx] = await verifyCandidateLive(locs[idx], baseUrl);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(FETCH_CONCURRENCY, Math.max(1, locs.length)) }, worker);
+  await Promise.all(workers);
+  return results;
 }
 
 function loadRefSitemapEntries(gitRef) {
@@ -98,7 +232,7 @@ function loadRefSitemapEntries(gitRef) {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     });
-    return parseSitemapXml(content);
+    return parseSitemapUrls(content);
   } catch {
     return new Map();
   }
@@ -106,48 +240,59 @@ function loadRefSitemapEntries(gitRef) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const key = readIndexNowKey();
-  const keyLocation = `https://${INDEXNOW_HOST}/${KEY_FILENAME}`;
-  const currentEntries = loadIndexableSitemapUrls();
+  const key = await fetchAndVerifyKey(opts.baseUrl);
+  const keyLocation = `${PRODUCTION_ORIGIN}/${KEY_FILENAME}`;
 
-  let targetUrls = [];
+  const { entries: sitemapEntries, fetchedSitemapsCount } = await fetchLiveSitemapEntries(opts.baseUrl);
+  if (sitemapEntries.size === 0) {
+    throw new Error(`Zero URLs parsed from live sitemap at ${opts.baseUrl}/sitemap.xml`);
+  }
+
+  let candidateUrls = [];
   let mode = 'all';
 
   if (opts.explicitUrls.length > 0) {
     mode = 'explicit';
     for (const u of opts.explicitUrls) {
-      const full = u.startsWith('http') ? u : `https://${INDEXNOW_HOST}${u.startsWith('/') ? u : '/' + u}`;
-      if (!currentEntries.has(full)) {
+      const full = u.startsWith('http') ? u : `${PRODUCTION_ORIGIN}${u.startsWith('/') ? u : '/' + u}`;
+      if (!sitemapEntries.has(full)) {
         throw new Error(`Refusing non-sitemap / potentially noindex URL: ${full}`);
       }
-      targetUrls.push(full);
+      candidateUrls.push(full);
     }
   } else if (opts.sinceRef && !opts.all) {
     mode = `changed-since(${opts.sinceRef})`;
     const prior = loadRefSitemapEntries(opts.sinceRef);
-    for (const [loc, lastmod] of currentEntries.entries()) {
+    for (const [loc, lastmod] of sitemapEntries.entries()) {
       if (!prior.has(loc) || prior.get(loc) !== lastmod) {
-        targetUrls.push(loc);
+        candidateUrls.push(loc);
       }
     }
   } else {
-    targetUrls = [...currentEntries.keys()];
+    candidateUrls = [...sitemapEntries.keys()];
   }
 
-  targetUrls = [...new Set(targetUrls)].sort();
+  candidateUrls = [...new Set(candidateUrls)].sort();
+
+  const verifiedChecks =
+    candidateUrls.length > 0 ? await verifyAllCandidatesLive(candidateUrls, opts.baseUrl) : [];
 
   const summary = {
     mode,
     dryRun: opts.dryRun,
+    baseUrl: opts.baseUrl,
+    fetchedSitemapsCount,
     endpoint: INDEXNOW_ENDPOINT,
     host: INDEXNOW_HOST,
     keyLocation,
-    totalIndexableSitemapUrls: currentEntries.size,
-    urlCount: targetUrls.length,
-    urlList: targetUrls,
+    totalSitemapUrls: sitemapEntries.size,
+    verifiedLiveCount: verifiedChecks.length,
+    urlCount: candidateUrls.length,
+    urlList: candidateUrls,
+    sampleVerification: verifiedChecks.slice(0, 5),
   };
 
-  if (targetUrls.length === 0) {
+  if (candidateUrls.length === 0) {
     console.log(JSON.stringify({ ...summary, status: 'NO_CHANGED_URLS' }, null, 2));
     return;
   }
@@ -158,8 +303,8 @@ async function main() {
   }
 
   const chunkSize = 10000;
-  for (let i = 0; i < targetUrls.length; i += chunkSize) {
-    const batch = targetUrls.slice(i, i + chunkSize);
+  for (let i = 0; i < candidateUrls.length; i += chunkSize) {
+    const batch = candidateUrls.slice(i, i + chunkSize);
     const res = await fetch(INDEXNOW_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
