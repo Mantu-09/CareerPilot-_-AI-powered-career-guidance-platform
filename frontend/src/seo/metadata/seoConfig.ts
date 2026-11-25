@@ -114,7 +114,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/colleges/predictor': {
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
-    robots: process.env.CF_INDEX_COLLEGES === 'true' ? 'index, follow' : 'noindex, follow',
+    robots: process.env.CF_PREDICTOR_DATA_READY === 'true' ? 'index, follow' : 'noindex, follow',
     keywords: [
       'college predictor 2026',
       'jee main college predictor',
@@ -1829,6 +1829,12 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       description: 'Find institutional facts, admissions resources and verification details in the CareerPilot college directory.',
       keywords: ['college directory'], ogImage: DEFAULT_OG_IMAGE, ogType: 'website',
       canonicalUrl: BASE_URL + pathForLookup, robots: reviewed ? 'index, follow' : 'noindex, follow'
+    };
+  }
+  if (pathForLookup === '/colleges/predictor') {
+    return {
+      ...SEO_CONFIG['/colleges/predictor'],
+      robots: process.env.CF_PREDICTOR_DATA_READY === 'true' ? 'index, follow' : 'noindex, follow',
     };
   }
   return SEO_CONFIG[pathForLookup] || {

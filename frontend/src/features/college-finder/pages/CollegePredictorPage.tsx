@@ -374,6 +374,10 @@ export const CollegePredictorPage: React.FC = () => {
           name="description"
           content="Calibrated admission probability predictor based on 5 years of official JoSAA and MCC counselling data with Bayesian shrinkage."
         />
+        <meta
+          name="robots"
+          content={process.env.CF_PREDICTOR_DATA_READY === 'true' ? 'index, follow' : 'noindex, follow'}
+        />
         <link rel="canonical" href="https://careerpilot.software/colleges/predictor" />
       </Helmet>
 

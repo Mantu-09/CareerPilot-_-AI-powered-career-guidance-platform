@@ -109,6 +109,8 @@ console.log('\n?? Post-build: Generating static SEO files for each public route.
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 // Pre-launch default is FALSE. Set to 'true' in Vercel production environment only at Phase 14B Stage 5.
 const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
+// Separate gate for /colleges/predictor so cutoff indexing stays off until verified cutoff data is loaded.
+const CF_PREDICTOR_DATA_READY = process.env.CF_PREDICTOR_DATA_READY === 'true';
 
 /**
  * All public indexable routes with their SEO metadata.
@@ -229,12 +231,13 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/predictor',
-    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
+    robots: CF_PREDICTOR_DATA_READY ? 'index, follow' : 'noindex, follow',
+    renderPublicBody: true,
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'College Admission Chance Predictor',
-    bodyContent: CF_INDEX_COLLEGES
+    bodyContent: CF_PREDICTOR_DATA_READY
       ? `<p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on archived government cutoffs and allotment records.</p>`
       : `<div data-testid="predictor-no-cutoff-data-banner"><p>Cutoff data is being verified; predictions are unavailable until verified data is loaded. Historical cutoffs and admission matrices are undergoing editorial audit. No speculative admission probabilities or predictive ranks are shown.</p></div>`,
     schema: {
