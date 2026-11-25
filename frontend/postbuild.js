@@ -214,22 +214,7 @@ const PUBLIC_ROUTES = [
         "@type": "CollectionPage",
         "name": "College Finder India",
         "url": `${BASE_URL}/colleges`,
-        "description": "Search and compare 71,000+ Colleges in India by course, fees, location, placements, and admissions."
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": "India College Admissions and Cutoff Dataset",
-        "description": "Aggregated admissions, NIRF rankings, and closing cutoff ranks for Indian higher educational institutions.",
-        "url": `${BASE_URL}/colleges`,
-        "creator": {
-          "@type": "Organization",
-          "name": "CareerPilot",
-          "url": BASE_URL
-        },
-        "license": "https://careerpilot.software/colleges/data-and-methods",
-        "temporalCoverage": "2022/2026",
-        "spatialCoverage": "India"
+        "description": "Search and compare 71,000+ AISHE-cataloged colleges and institutions in India."
       }
     ]
   },
