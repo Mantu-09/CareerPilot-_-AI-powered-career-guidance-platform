@@ -108,8 +108,13 @@ To transition CareerPilot into an officially recognized educational startup in I
 Carry-over security actions from the initial security audit:
 - [ ] **Action A (Git Filter-Repo):** Execute history secret purge on a dedicated fresh clone before any public marketing push (follow `docs/seo/DEPLOY-RUNBOOK.md` Section 0).
 - [ ] **Action A2 (SUPABASE_SERVICE_KEY Rotation & RLS Rollout Order):** `college-profile.mjs` previously read `SUPABASE_SERVICE_KEY`. It now uses `SUPABASE_ANON_KEY` exclusively.
-  **Exact Rollout Order:**
-  1. **Run RLS SQL in Supabase:** Open Supabase SQL Editor and execute `docs/sql/cf_colleges_anon_readonly.sql` (enables RLS on `cf_colleges`, creates SELECT-only policy for `anon`, and revokes all write permissions).
+  **Applied Operator Actions (Supabase PostgreSQL):**
+  - [x] **Run RLS SQL in Supabase (`docs/sql/cf_colleges_anon_readonly.sql`) — _already applied by operator_:** Enabled RLS on `public.cf_colleges` and created SELECT-only policy for `anon`.
+  - [x] **Column-Level Grants (`cf_colleges`) — _already applied by operator_:** Applied column-level `GRANT SELECT (id, slug, aishe_code) ON public.cf_colleges TO anon` and revoked write/DDL privileges (`INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER`) from `anon`.
+  - [x] **`student_profile_completion` View Revoke — _already applied by operator_:** Revoked `anon` privileges on the `student_profile_completion` view so unauthenticated callers cannot read it via PostgREST.
+
+  **Remaining Rollout Order (Vercel / Key Rotation):**
+  1. ~~Run RLS SQL in Supabase~~ *(already applied by operator — see above)*.
   2. **Copy Anon Public Key:** In Supabase Dashboard → **Project Settings** → **API**, copy the `anon` / `public` API key.
   3. **Configure Vercel Environment Variables:** In Vercel Project Settings → **Environment Variables**:
      - Add `SUPABASE_ANON_KEY` = `<anon_public_key>` (Production, Preview, Development).
