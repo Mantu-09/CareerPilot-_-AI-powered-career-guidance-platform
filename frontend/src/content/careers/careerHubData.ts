@@ -365,16 +365,16 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
 
     overview: {
       description: [
-        'Data science has become one of the fastest-growing career domains in India, driven by rapid adoption of AI and analytics across fintech, healthcare, e-commerce, and manufacturing. India\'s AI market is projected to reach $6 billion by 2025 (NASSCOM AI Adoption Report 2024), creating significant demand for professionals who can build predictive models, interpret large datasets, and translate statistical insights into business decisions.',
+        'Data science has become one of the fastest-growing career domains in India, driven by rapid enterprise adoption of AI, cloud data platforms, and analytics across fintech, healthcare, e-commerce, and manufacturing (NASSCOM Strategic Review & GenAI reports), creating sustained demand for professionals who can build predictive models, engineer pipelines, and translate statistical insights into business decisions.',
         'The role of a data scientist blends statistical modelling, machine learning engineering, and domain knowledge. In India, the field spans roles from data analysts at large BFSI firms (HDFC, ICICI, SBI) to ML engineers at deep-tech startups (SigTuple, NeuralGarage) and global MNCs running GCCs (Google AI India, Walmart Global Tech, Samsung Research). Specializations include NLP, Computer Vision, Reinforcement Learning, and time-series forecasting.',
         'Entry paths include B.Tech CSE/Math/Statistics → direct placement, B.Sc Statistics → postgraduate M.Sc/M.Tech (Data Science/AI) via GATE or institution entrance, and MBA (Analytics) at ISB, IIM, and XLRI. Many professionals also transition from software engineering roles after 2–3 years by acquiring ML skills through Coursera, fast.ai, and Kaggle competitions.'
       ],
       keyStats: [
-        { label: 'India AI Market', value: '$6B by 2025 (NASSCOM)' },
-        { label: 'Open DS Roles (2024)', value: '1.1L+ (LinkedIn India Jobs)' },
+        { label: 'Industry Footprint', value: 'Core AI/GenAI Growth Pillar (NASSCOM)' },
+        { label: 'Demand Drivers', value: 'GCCs, Fintech & SaaS Adoption' },
         { label: 'Median Fresher CTC', value: '₹6–12 LPA' },
         { label: 'Senior DS Median', value: '₹25–60 LPA' },
-        { label: 'Skill Gap', value: 'AI/ML among top-3 shortage skills (NASSCOM)' },
+        { label: 'Skill Gap', value: 'AI/ML among priority shortage skills (NASSCOM)' },
         { label: 'Top Hiring Sectors', value: 'Fintech, E-com, Healthcare, SaaS' }
       ],
       jobOutlook: 'Very high demand. Generative AI has created new specializations: LLM fine-tuning, RAG system design, and prompt engineering. Traditional ML roles (recommendation systems, fraud detection, demand forecasting) remain stable. Data scientists who also code production-grade pipelines (MLOps, Spark, Airflow) command higher salaries than pure modellers.',
@@ -608,17 +608,17 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
 
     overview: {
       description: [
-        'Medicine is India\'s most sought-after and socially prestigious professional career, with over 2.4 million NEET-UG registrations in 2024 for approximately 1,08,940 MBBS seats across government and private medical colleges (NMC Annual Report 2024). The National Medical Commission (NMC) governs undergraduate (MBBS) and postgraduate (MD/MS) medical education in India.',
+        'Medicine is India\'s most sought-after and socially prestigious professional career, with over 2.4 million NEET-UG registrations in 2024 competing for over 1,15,000 MBBS seats nationwide across government and private medical colleges (per NMC / PIB 2024–25 data; up from 1,08,940 seats in 2023–24). The National Medical Commission (NMC) governs undergraduate (MBBS) and postgraduate (MD/MS) medical education in India.',
         'The MBBS degree spans 5.5 years (4.5 years of academic training + 1 year compulsory rotating internship). After MBBS, doctors must register with the National Medical Register (NMR) operated by the NMC. Postgraduate medical education (MD/MS specializations) requires clearing the National Exit Test (NExT), which will replace both the MBBS licensure exam and the postgraduate entrance exam from 2025 onward.',
         'Clinical career pathways in India span government service (Central Health Services, state civil surgeon posts), private hospital practice (Apollo, Fortis, Manipal Hospitals), and academic medicine (faculty at medical colleges). Super-specialization (DM/MCh) adds another 2–3 years after MD/MS. Indian-trained doctors also qualify for USMLE (US), PLAB (UK), or AMC (Australia) for international practice.'
       ],
       keyStats: [
-        { label: 'MBBS Seats (2024)', value: '1,08,940 (NMC 2024)' },
+        { label: 'MBBS Seats (2024–25)', value: '1,15,800+ (NMC / PIB)' },
         { label: 'NEET Registrations', value: '24L+ (2024)' },
-        { label: 'Govt MBBS Seats', value: '~57,000 (NMC)' },
+        { label: 'Govt MBBS Seats', value: '~57,000 (Approx.)' },
         { label: 'Min MBBS Duration', value: '5.5 years (4.5 + 1 internship)' },
         { label: 'Median Govt Doctor Salary', value: '₹75,000–1.2L/month (7th Pay)' },
-        { label: 'Private Specialist Salary', value: '₹2–15 L/month (IMA data)' }
+        { label: 'Private Specialist Salary', value: '₹2–15 L/month (Indicative range)' }
       ],
       jobOutlook: 'Strongly positive, particularly in Tier 2/3 cities and rural India where doctor-to-population ratios remain below WHO benchmarks. India targets 1 doctor per 1,000 population by 2030 (NHP 2017). Super-specialists in oncology, neurosurgery, cardiology, and reproductive medicine command the highest private practice incomes.',
       topRecruiters: ['AIIMS New Delhi', 'Apollo Hospitals', 'Fortis Healthcare', 'Manipal Hospitals', 'Medanta', 'Narayana Health', 'Max Healthcare', 'Government Civil Hospitals', 'ESI Hospitals', 'CGHS']
@@ -1078,14 +1078,14 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
 
     overview: {
       description: [
-        'Chartered Accountancy (CA) is India\'s most prestigious finance credential, regulated exclusively by the Institute of Chartered Accountants of India (ICAI). With approximately 3.75 lakh practising CAs and 7.9 lakh total members as of 2024 (ICAI Annual Report 2023–24), the profession underpins corporate taxation, statutory audits, financial reporting, and advisory services across all sectors of the Indian economy.',
-        'The CA qualification is a 3-stage examination pathway (Foundation → Intermediate → Final) combined with a mandatory 3-year articleship (practical training). Unlike engineering or medicine, CA does not require a specific Class 12 stream — both PCM (Science) and Commerce students can pursue it, though Commerce with Math at Class 12 provides a natural advantage for quantitative finance modules.',
+        'Chartered Accountancy (CA) is India\'s most prestigious finance credential, regulated exclusively by the Institute of Chartered Accountants of India (ICAI). With over 4.23 lakh members (~1.55 lakh in full-time practice per ICAI\'s 76th Annual Report 2024–25) alongside ~9–10 lakh enrolled students, the profession underpins corporate taxation, statutory audits, financial reporting, and advisory services across all sectors of the Indian economy.',
+        'Under the ICAI New Scheme of Education and Training (effective July 2023), the CA qualification follows a 3-stage examination pathway (Foundation → Intermediate → Final) combined with a mandatory 2-year articleship (practical training; reduced from 3 years under the legacy scheme). Unlike engineering or medicine, CA does not require a specific Class 12 stream — Science, Commerce, and Humanities students can all pursue it.',
         'CAs are legally mandated as statutory auditors for companies under the Companies Act 2013, making the credential structurally indispensable to India\'s corporate sector. Career paths span Big 4 audit firms (Deloitte, EY, KPMG, PwC India), finance functions in top corporates (CFO track), government (IRS, C&AG), and independent practice.'
       ],
       keyStats: [
-        { label: 'Total ICAI Members', value: '7.9 lakh (ICAI 2023–24)' },
+        { label: 'Total ICAI Members', value: '4.23+ lakh (ICAI 2024–25)' },
         { label: 'CA Final Pass Rate', value: '11–17% per attempt (ICAI)' },
-        { label: 'Articleship Duration', value: '3 years (mandatory)' },
+        { label: 'Articleship Duration', value: '2 years (ICAI New Scheme)' },
         { label: 'Big 4 Fresher CTC', value: '₹7–12 LPA (India offices)' },
         { label: 'CFO at Large Corp', value: '₹1–5 Cr+ (ESOPs included)' },
         { label: 'Independent Practice Income', value: '₹5–50 LPA (highly variable)' }
@@ -1114,16 +1114,16 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         details: '8 papers in 2 groups. Group 1: Accounting, Corporate & Other Laws, Cost & Management Accounting, Taxation. Group 2: Advanced Accounting, Auditing & Code of Ethics, Financial Management & Economics for Finance, Information Systems. After clearing Group 1 OR both groups, candidates can register for Articleship. Approx group pass rates: 12–20% (ICAI).'
       },
       {
-        stage: '3-Year Articleship (Practical Training)',
-        duration: '3 years',
-        streams: ['Mandatory — concurrent with CA Final preparation'],
-        details: 'Practical training under a practising Chartered Accountant. Covers audit, taxation, accounts, management consulting, and advisory work. Must complete minimum 2.5 years of articleship before appearing for CA Final. Big 4 articleships (Deloitte, EY, KPMG, PwC India) offer the highest exposure and are the most competitive — typically require CA Intermediate merit.'
+        stage: '2-Year Articleship (Practical Training)',
+        duration: '2 years',
+        streams: ['Mandatory — after passing both CA Intermediate groups & ICITSS'],
+        details: 'Practical training of 24 months under a practising Chartered Accountant under ICAI\'s New Scheme (with an optional 9–12 months of Industrial Training in the final leg). Covers audit, taxation, accounts, management consulting, and advisory work. After completing articleship + Self-Paced Online Modules and the 6-month study period, candidates appear for CA Final. Big 4 articleships (Deloitte, EY, KPMG, PwC India) are competitive.'
       },
       {
         stage: 'CA Final (Highest level)',
-        duration: '12–18 months preparation',
-        streams: ['After completing 2.5 years of articleship'],
-        details: '8 papers in 2 groups. Group 1: Financial Reporting, Advanced Financial Management, Advanced Auditing, Direct Tax Laws & International Taxation. Group 2: Indirect Tax Laws, Integrated Business Solutions (new from 2024 Revised Scheme), Strategic Management (Business Strategy), and Financial Risk Management. Approx pass rate: 11–17% per attempt — the most challenging professional qualification exam in India by pass rate.'
+        duration: '6 months post-articleship + exam preparation',
+        streams: ['After completing 2-year articleship & Self-Paced Modules'],
+        details: '6 core papers in 2 groups under ICAI New Scheme: Financial Reporting, Advanced Financial Management, Advanced Auditing, Direct Tax Laws, Indirect Tax Laws, and Integrated Business Solutions (multi-disciplinary case studies). Historical pass rates across groups typically fall around 11–18% per attempt.'
       }
     ],
 
@@ -1153,9 +1153,9 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     careerRoles: [
       {
         title: 'Article Assistant (during Articleship)',
-        yearsExperience: '0–3 years',
-        salaryRange: '₹2,000–20,000/month stipend',
-        description: 'Mandatory 3-year training period under a practising CA. Big 4 articleship stipends: ₹18,000–22,000/month in metro cities. Small firms may pay ₹2,000–5,000/month. The learning exposure, not the stipend, is the primary value.'
+        yearsExperience: '0–2 years',
+        salaryRange: 'Indicative ₹4,000–20,000/month stipend',
+        description: 'Mandatory 2-year practical training period under a practising CA (ICAI New Scheme). Big 4 metro offices generally pay higher stipends while smaller firms follow minimum statutory ICAI slabs. Learning exposure is the primary value.'
       },
       {
         title: 'CA Fresher (Qualified)',
@@ -1236,14 +1236,14 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         ]
       },
       {
-        phase: 'Articleship (3 years)',
-        timeline: '3 years',
+        phase: 'Articleship (2 years)',
+        timeline: '2 years',
         actions: [
-          'Treat articleship as professional apprenticeship — learn financial statements, audit processes, and tax compliance',
-          'Begin CA Final study from Year 2 of articleship',
-          'Take the CA Final exam after completing 2.5 years of training',
-          'Attempt CA Final in self-study mode; consider coaching for SFM and IDT papers',
-          'Network with CA seniors, Big 4 managers, and alumni for placement opportunities'
+          'Complete both groups of CA Intermediate and ICITSS before starting 2-year Practical Training',
+          'Master financial statements, statutory audit workflows, and direct/indirect tax compliance',
+          'Complete Self-Paced Online Modules (SPOM) concurrently during articleship',
+          'Begin focused CA Final preparation during Year 2 and complete the 6-month post-articleship gap before exams',
+          'Network with CA seniors, Big 4 managers, and alumni for post-qualification placement'
         ]
       },
       {
@@ -1261,7 +1261,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     faqs: [
       {
         question: 'How long does it take to become a CA in India?',
-        answer: 'The minimum time is approximately 4.5–5 years from Class 12: CA Foundation (4 months study + exam), CA Intermediate (8 months study + exam), 3-year articleship (concurrent with CA Final preparation), and CA Final (exam after 2.5 years of articleship). Most candidates take 5–6 years due to multiple attempts at CA Intermediate and CA Final (which have 11–17% first-attempt pass rates). The ICAI Revised Scheme (2024) restructures some modules but the overall timeline remains similar.'
+        answer: 'Under the ICAI New Scheme of Education and Training, the minimum path from Class 12 is approximately 4 to 4.5 years: CA Foundation (4+ months), CA Intermediate (8+ months), 2-year practical training (articleship) after clearing both Inter groups, and a 6-month study window before appearing in CA Final. Most candidates take 4.5–5.5 years depending on exam attempts.'
       },
       {
         question: 'What is the pass rate for CA exams and how difficult are they?',
@@ -1320,14 +1320,14 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     overview: {
       description: [
         'Commercial law is one of the most intellectually demanding and financially rewarding professional careers in India. Commercial lawyers advise on mergers and acquisitions (M&A), capital markets (IPOs, QIPs), private equity, banking and finance, project finance, arbitration, and cross-border transactions. The Indian legal services market was valued at approximately $1.3 billion in 2023 (Legal500 / Chambers India data) and is growing with India\'s expanding corporate and infrastructure sectors.',
-        'The legal profession in India is regulated by the Bar Council of India (BCI) under the Advocates Act 1961. Only BCI-enrolled advocates can practise before Indian courts. The two entry pathways are: (1) 5-year integrated B.A. LL.B. or B.Com LL.B. or B.B.A. LL.B. (after Class 12 via CLAT), and (2) 3-year LL.B. (after a graduation degree, via CLAT PG or institutional entrance). National Law Universities (NLUs) produce the most sought-after lawyers for top-tier law firms.',
+        'The legal profession in India is regulated by the Bar Council of India (BCI) under the Advocates Act 1961. Only enrolled advocates who clear the All India Bar Examination (AIBE) hold a Certificate of Practice before Indian courts. The two entry pathways are: (1) 5-year integrated B.A. LL.B. / B.B.A. LL.B. / B.Com LL.B. (after Class 12 via CLAT or AILET), and (2) 3-year LL.B. (after graduation via CUET-PG Law, MH-CET Law, NLSAT, or university entrances; CLAT PG is for LL.M.).',
         'Indian commercial lawyers practice across two primary tracks: (1) law firm practice (Magic Circle India offices, AZB & Partners, Cyril Amarchand Mangaldas, Khaitan & Co, Shardul Amarchand Mangaldas, JSA) handling large commercial transactions, and (2) in-house counsel at corporates (Reliance, Infosys, HDFC, Flipkart). Both tracks offer strong career trajectories with different work-life profiles.'
       ],
       keyStats: [
-        { label: 'India Legal Market', value: '$1.3B (2023, Legal500)' },
-        { label: 'BCI Enrolled Advocates', value: '5 lakh+ (BCI 2023)' },
-        { label: 'NLU CLAT Seats', value: '~2,500 (NLU consortium)' },
-        { label: 'Top Firm Fresher', value: '₹12–16 LPA (NLU/Tier-1)' },
+        { label: 'India Legal Market', value: 'Expanding corporate & IBC practice' },
+        { label: 'Enrolled Advocates (India)', value: '~20 lakh (Ministry of Law / BCI rolls)' },
+        { label: 'NLU CLAT UG Seats', value: '3,700+ across 24+ NLUs (CLAT)' },
+        { label: 'Top Firm Fresher', value: '₹12–16 LPA (Tier-1 law firms)' },
         { label: 'Senior Associate', value: '₹35–70 LPA' },
         { label: 'Partner Earnings', value: '₹1–5 Cr (equity partner)' }
       ],
@@ -1352,7 +1352,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         stage: '3-Year LL.B. Program (Alternative Route)',
         duration: '3 years',
         streams: ['LL.B. — after any graduation degree'],
-        details: 'Graduates from any discipline (B.Com, B.A., B.Tech, B.Sc) can pursue a 3-year LL.B. from law colleges admitted through CLAT PG, DU LLB entrance, or institutional tests. Historically, 3-year LL.B. from DU Faculty of Law (Campus Law Centre) has been highly regarded. Post-graduation law route is common for people switching to law after engineering (B.Tech + LL.B = tech lawyer specialist).'
+        details: 'Graduates from any discipline (B.Com, B.A., B.Tech, B.Sc) can pursue a 3-year LL.B. via CUET-PG Law (DU Faculty of Law, BHU), NLSAT (NLSIU), MH-CET Law (GLC Mumbai, ILS Pune), or institutional tests. Post-graduation law is common for engineers transitioning into tech or IP law.'
       },
       {
         stage: 'Bar Council of India (BCI) Enrolment',

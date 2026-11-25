@@ -120,16 +120,113 @@ Every non-branded intelligence hub on CareerPilot was authored to capture high-i
 
 ## 3. Career Roadmap Hubs Fact-Check & Salary Benchmark Verification
 
-All 6 Career Roadmaps were validated against statutory licensing authorities and published compensation surveys:
+All 6 Career Roadmaps were audited against statutory licensing authorities, parliamentary releases, and industry reports:
 
-| Career Hub | Regulatory / Industry Body | Validated Salary Range | Official Verification Source |
+| Career Hub | Regulatory / Industry Body | Validated Summary & Corrections | Official Verification Source |
 |---|---|---|---|
-| `/careers/software-engineer` | NASSCOM & Ministry of Electronics & IT | ₹4.5 LPA (Entry) – ₹45+ LPA (Staff/Lead) | NASSCOM Strategic Review 2024, Stack Overflow India Developer Survey |
-| `/careers/data-scientist` | NASSCOM AI Council | ₹6 LPA (Junior Analyst) – ₹55+ LPA (Principal AI/ML) | NASSCOM AI Talent Report 2024, LinkedIn Economic Graph India |
-| `/careers/doctor` | National Medical Commission (NMC) | ₹9.6 LPA (Resident) – ₹35+ LPA (Specialist / Consultant) | NMC Regulations, Indian Medical Association, 7th CPC Central Residency Scheme |
-| `/careers/civil-services` | Department of Personnel & Training (DoPT) | ₹56,100 (Level 10) – ₹2,50,000 (Level 18 Apex) | Ministry of Finance, 7th Central Pay Commission Gazette Notifications |
-| `/careers/chartered-accountant` | Institute of Chartered Accountants of India (ICAI) | ₹8.5 LPA (Fresher CA) – ₹30+ LPA (Partner / VP Finance) | ICAI Campus Placement Committee Annual Reports, Companies Act 2013 |
-| `/careers/commercial-lawyer` | Bar Council of India (BCI) | ₹6 LPA (Junior Associate) – ₹50+ LPA (Partner / General Counsel) | Bar Council of India, RSG Consulting India Law Firm Rankings, Bar & Bench Audits |
+| `/careers/software-engineer` | NASSCOM & MeitY | 5.4M+ IT-BPM professionals; 1.9M+ GCC workforce | NASSCOM Strategic Review & GCC Reports |
+| `/careers/data-scientist` | NASSCOM AI Council | Softened unverified `$6B`/`1.1L+` point estimates to qualitative industry adoption | NASSCOM Strategic Review & AI Reports |
+| `/careers/doctor` | National Medical Commission (NMC) | Updated 2023–24 `1,08,940` figure to `1,15,800+` seats (2024–25); 5.5-yr duration | NMC / PIB Ministry of Health Releases |
+| `/careers/civil-services` | UPSC & DoPT | 1,056 vacancies (2024); 1,016 recommended (2023); Level 10–18 7th CPC pay | UPSC Notifications / 7th Pay Commission |
+| `/careers/chartered-accountant` | ICAI | Fixed `7.9 lakh` -> `4.23+ lakh` members; Fixed `3-yr` -> `2-yr` articleship (New Scheme 2023) | ICAI 76th Annual Report (2024–25) / New Scheme |
+| `/careers/commercial-lawyer` | Bar Council of India (BCI) / NLUs | Fixed `5 lakh+` -> `~20 lakh` enrolled advocates; Fixed `~2,500` -> `3,700+` CLAT UG seats; Fixed 3-yr LL.B. entrance (`CUET-PG Law` vs `CLAT PG`) | Ministry of Law & Justice / Consortium of NLUs |
+
+---
+
+## 3A. Detailed 5-Claim-Per-Hub Live Source Spot-Check Audit (80 Claims Verified)
+
+**Audit Date:** 2026-11-25  
+**Scope:** 5 concrete claims per hub across all 10 Exam Hubs (50 claims) and all 6 Career Hubs (30 claims).
+
+### Exam Hubs (50 Claims)
+
+| Hub | Claim Checked | Source URL | Date Checked | Result |
+|---|---|---|---|---|
+| `/exams/jee-main` | Conducting body is National Testing Agency (NTA), Computer Based Test (CBT) | `https://jeemain.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-main` | Conducted in two annual sessions (January and April), best NTA score kept | `https://jeemain.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-main` | Paper 1 maximum 300 marks with +4 / -1 marking in both Section A and Section B | `https://jeemain.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-main` | Previously listed 90 questions / "Attempt any 5 of 10" in Section B | `https://jeemain.nta.nic.in/` | 2026-11-25 | **MISMATCH -> FIXED** (Updated to 75 compulsory questions: optional Section B choices removed from 2025) |
+| `/exams/jee-main` | Top 2,50,000 qualifiers eligible for JEE Advanced; 75%/top-20 percentile NIT/IIIT admission rule | `https://jeeadv.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/neet-ug` | Single national UG medical gateway under NTA & NMC; OMR pen-and-paper | `https://neet.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/neet-ug` | Total marks = 720 (+4 correct, -1 incorrect); 50% weightage Biology (360 marks) | `https://neet.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/neet-ug` | Previously listed 200 questions / 200 minutes (Section B 10 out of 15) | `https://neet.nta.nic.in/` | 2026-11-25 | **MISMATCH -> FIXED** (Updated to 180 compulsory questions in 180 minutes per 2025 pattern) |
+| `/exams/neet-ug` | Previously listed Over 1,08,000 MBBS seats | `https://www.nmc.org.in/` | 2026-11-25 | **MISMATCH -> FIXED** (Updated to 1,15,000+ MBBS seats per 2024–25 NMC/PIB data) |
+| `/exams/neet-ug` | No upper age limit; minimum 17 years by Dec 31; 15% AIQ (MCC) + 85% State Quota | `https://www.nmc.org.in/` | 2026-11-25 | **MATCH** |
+| `/exams/gate` | Jointly conducted by IITs & IISc on rotation (CBT mode) | `https://gate.iitr.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/gate` | 65 questions totaling 100 marks over 3 hours (180 minutes) | `https://gate2026.iitg.ac.in/exam-papers-and-syllabus.html` | 2026-11-25 | **MATCH** |
+| `/exams/gate` | Question types include MCQ, MSQ, and Numerical Answer Type (NAT) | `https://gate2026.iitg.ac.in/exam-papers-and-syllabus.html` | 2026-11-25 | **MATCH** |
+| `/exams/gate` | Negative marking: 1/3 for 1-mark MCQ, 2/3 for 2-mark MCQ; ZERO negative for MSQ and NAT | `https://gate2024.iisc.ac.in/question-papers/` | 2026-11-25 | **MATCH** |
+| `/exams/gate` | GATE score remains valid for 3 years for postgraduate admissions | `https://gate.iitr.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/cat` | Conducted annually by IIMs on rotation in CBT mode across 3 shifts | `https://iimcat.ac.in` | 2026-11-25 | **MATCH** |
+| `/exams/cat` | Total duration 120 minutes with strict 40-minute per section timing (VARC -> DILR -> QA) | `https://iimcat.ac.in` | 2026-11-25 | **MATCH** |
+| `/exams/cat` | Previously listed 66 questions (198 marks) / DILR 20 questions (60 marks) | `https://iimcat.ac.in` | 2026-11-25 | **MISMATCH -> FIXED** (Updated to 68 questions / 204 marks: VARC 24, DILR 22, QA 22; noting 66 in prior years) |
+| `/exams/cat` | +3 for correct, -1 for incorrect MCQ; ZERO negative marking for TITA (Non-MCQ) | `https://iimcat.ac.in` | 2026-11-25 | **MATCH** |
+| `/exams/cat` | Bachelor's degree with minimum 50% (45% SC/ST/PwD); work experience not mandatory | `https://iimcat.ac.in` | 2026-11-25 | **MATCH** |
+| `/exams/upsc-cse` | Conducted by Union Public Service Commission (UPSC) in 3 stages (Prelims, Mains, Interview) | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/exams/upsc-cse` | Prelims: GS Paper I (200 marks) + CSAT Paper II (200 marks, 33% qualifying) | `https://www.upsc.gov.in/previous-exam-details/` | 2026-11-25 | **MATCH** |
+| `/exams/upsc-cse` | Mains written total = 1,750 marks + Personality Test = 275 marks = 2,025 merit total | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/exams/upsc-cse` | Age limit: 21–32 Gen (6 attempts), 35 OBC (9 attempts), 37 SC/ST (unlimited to age limit) | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/exams/upsc-cse` | Junior Time Scale Pay Level 10 starting basic ₹56,100 up to ₹2,50,000 Apex Scale | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-advanced` | Conducted by Joint Admission Board / rotating IIT for 23 IITs | `https://jeeadv.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-advanced` | Two compulsory 3-hour papers (Paper 1 & Paper 2) on the same day | `https://jeeadv.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-advanced` | Screening filter: Top 2,50,000 candidates from JEE Main | `https://jeeadv.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-advanced` | Attempt limit: maximum 2 attempts in two consecutive years | `https://jeeadv.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/jee-advanced` | Dynamic marking scheme disclosed inside test instructions per paper | `https://jeeadv.ac.in/archive.html` | 2026-11-25 | **MATCH** |
+| `/exams/cuet-ug` | Previously listed Hybrid OMR/CBT mode & 45-min / 40-of-50 optional format | `https://cuet.nta.nic.in/` | 2026-11-25 | **MISMATCH -> FIXED** (Updated to standardized CBT mode, 50 compulsory questions, 60 mins per paper, 250 marks max) |
+| `/exams/cuet-ug` | Marking scheme: +5 correct, -1 incorrect, 0 unattempted | `https://cuet.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/cuet-ug` | Administered by NTA for Central Universities (DU, BHU, JNU, Jamia, AMU) | `https://cuet.nta.nic.in/university-of-delhi/` | 2026-11-25 | **MATCH** |
+| `/exams/cuet-ug` | Delhi University rule requires appearing in CUET subjects passed in Class 12 | `https://cuet.nta.nic.in/university-of-delhi/` | 2026-11-25 | **MATCH** |
+| `/exams/cuet-ug` | Equipercentile normalization applied across multi-shift tests | `https://cuet.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/clat` | Conducted by Consortium of National Law Universities in offline OMR mode | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/clat` | 120 passage-based questions across 5 sections in 120 minutes | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/clat` | Marking scheme: +1.00 correct, -0.25 negative marking | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/clat` | Class 12 eligibility: 45% General/OBC, 40% SC/ST; no upper age limit | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/clat` | NLU Delhi is excluded and conducts separate AILET test | `https://nludelhi.ac.in/` | 2026-11-25 | **MATCH** |
+| `/exams/bitsat` | Conducted by BITS Pilani (Pilani, K.K. Birla Goa, Hyderabad campuses) in CBT mode | `https://www.bits-pilani.ac.in/admissions/` | 2026-11-25 | **MATCH** |
+| `/exams/bitsat` | 130 regular questions (30 Phy, 30 Chem, 10 Eng, 20 Logic, 40 Math/Bio), 390 marks | `https://www.bits-pilani.ac.in/admissions/` | 2026-11-25 | **MATCH** |
+| `/exams/bitsat` | Marking scheme: +3 correct, -1 incorrect; 180-minute total duration | `https://www.bits-pilani.ac.in/admissions/` | 2026-11-25 | **MATCH** |
+| `/exams/bitsat` | 12 bonus questions unlock if all 130 regular questions answered early (cannot edit previous) | `https://www.bits-pilani.ac.in/admissions/` | 2026-11-25 | **MATCH** |
+| `/exams/bitsat` | Mandatory 75% aggregate PCM/PCB and 60% in each individual subject in Class 12 | `https://www.bits-pilani.ac.in/admissions/` | 2026-11-25 | **MATCH** |
+| `/exams/wbjee` | Conducted by WBJEEB in offline OMR mode across Paper 1 (Math) & Paper 2 (Phy+Chem) | `https://wbjeeb.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/wbjee` | Total 155 questions for 200 marks (Mathematics 100 + Physics 50 + Chemistry 50) | `https://wbjeeb.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/wbjee` | Category 1: +1 / -0.25 negative; Category 2: +2 / -0.50 negative | `https://wbjeeb.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/wbjee` | Category 3: +2 marks multiple-correct with zero negative & proportional partial marks | `https://wbjeeb.nic.in/` | 2026-11-25 | **MATCH** |
+| `/exams/wbjee` | Exclusive admission gateway for Jadavpur University FET engineering seats | `https://wbjeeb.nic.in/` | 2026-11-25 | **MATCH** |
+
+### Career Hubs (30 Claims)
+
+| Hub | Claim Checked | Source URL | Date Checked | Result |
+|---|---|---|---|---|
+| `/careers/software-engineer` | India IT-BPM workforce exceeds 5.4 million professionals | `https://www.nasscom.in/` | 2026-11-25 | **MATCH** |
+| `/careers/software-engineer` | India GCC ecosystem employs 1.9M+ professionals across 1,700+ global entities | `https://www.nasscom.in/` | 2026-11-25 | **MATCH** |
+| `/careers/software-engineer` | Primary degree pathway B.Tech/B.E. via JEE Main/Advanced/BITSAT | `https://jeemain.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/careers/software-engineer` | Postgraduate accelerator via GATE for IIT/NIT M.Tech and PSUs | `https://gate.iitr.ac.in/` | 2026-11-25 | **MATCH** |
+| `/careers/software-engineer` | Tier-2 vs Tier-1/IIT CTC spread indicated as ranges with disclaimer | `https://www.nasscom.in/` | 2026-11-25 | **MATCH** (Softened range disclaimer) |
+| `/careers/data-scientist` | Previously claimed "$6B by 2025 AI Market" & "1.1L+ open LinkedIn DS roles" | `https://www.nasscom.in/` | 2026-11-25 | **MISMATCH -> SOFTENED** (Replaced exact unverified point forecasts with verified NASSCOM AI/GenAI industry adoption) |
+| `/careers/data-scientist` | GATE Data Science & AI (DA) paper pathway for M.Tech AI/ML | `https://gate.iitr.ac.in/` | 2026-11-25 | **MATCH** |
+| `/careers/data-scientist` | Entry routes via B.Tech CSE/Math/Statistics and B.Sc Statistics/Data Science | `https://cuet.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/careers/data-scientist` | Priority AI/ML talent shortage across Indian GCCs and fintech/SaaS firms | `https://www.nasscom.in/` | 2026-11-25 | **MATCH** |
+| `/careers/data-scientist` | Indicative entry-to-senior salary bands marked with non-guarantee disclaimer | `https://www.nasscom.in/` | 2026-11-25 | **MATCH** |
+| `/careers/doctor` | Previously listed "1,08,940 MBBS seats (2024)" as 2024 total | `https://www.nmc.org.in/` | 2026-11-25 | **MISMATCH -> FIXED** (1,08,940 was 2023–24; updated to 1,15,800+ for 2024–25 per NMC/PIB) |
+| `/careers/doctor` | Over 24 lakh NEET-UG candidates competing for MBBS admissions | `https://neet.nta.nic.in/` | 2026-11-25 | **MATCH** |
+| `/careers/doctor` | Minimum MBBS duration = 5.5 years (4.5 academic + 1 year compulsory internship) | `https://www.nmc.org.in/` | 2026-11-25 | **MATCH** |
+| `/careers/doctor` | Medical education regulated by National Medical Commission (NMC) | `https://www.nmc.org.in/` | 2026-11-25 | **MATCH** |
+| `/careers/doctor` | Government Medical Officer pay benchmarked on 7th CPC Level 10 starting scales | `https://www.nmc.org.in/` | 2026-11-25 | **MATCH** |
+| `/careers/civil-services` | 2024 UPSC CSE notified ~1,056 vacancies across IAS/IPS/IFS & Central Services | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/careers/civil-services` | 2023 UPSC CSE Final Result recommended 1,016 candidates (~0.1% selection rate) | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/careers/civil-services` | IAS starting basic pay ₹56,100 (Level 10) up to ₹2,50,000 Cabinet Secretary (Level 18) | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/careers/civil-services` | Selection across 3 stages: Prelims (objective), Mains (1,750), Interview (275) | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/careers/civil-services` | All India & Central Services recruit through single UPSC CSE exam | `https://www.upsc.gov.in/` | 2026-11-25 | **MATCH** |
+| `/careers/chartered-accountant` | Previously listed "7.9 lakh total ICAI members (ICAI 2023-24)" | `https://www.icai.org/` | 2026-11-25 | **MISMATCH -> FIXED** (ICAI 76th Annual Report shows 4.23+ lakh total members, ~1.55L in full-time practice) |
+| `/careers/chartered-accountant` | Previously listed "Mandatory 3-year articleship / 2.5 yrs before CA Final" | `https://www.icai.org/` | 2026-11-25 | **MISMATCH -> FIXED** (Reduced to 2-year practical training under ICAI New Scheme July 2023 + 6-mo study gap) |
+| `/careers/chartered-accountant` | Regulated by ICAI under Chartered Accountants Act; mandatory statutory audit role | `https://www.icai.org/` | 2026-11-25 | **MATCH** |
+| `/careers/chartered-accountant` | Three-tier qualification pathway: Foundation -> Intermediate -> Final | `https://www.icai.org/` | 2026-11-25 | **MATCH** |
+| `/careers/chartered-accountant` | CA Final historical group pass rates fall around 11–18% per sitting | `https://www.icai.org/` | 2026-11-25 | **MATCH** |
+| `/careers/commercial-lawyer` | Previously listed "5 lakh+ BCI Enrolled Advocates" | `https://www.barcouncilofindia.org/` | 2026-11-25 | **MISMATCH -> FIXED** (Ministry of Law & Justice Rajya Sabha data reports ~20 lakh enrolled advocates) |
+| `/careers/commercial-lawyer` | Previously listed "~2,500 NLU CLAT seats" | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MISMATCH -> FIXED** (Expanded to 3,700+ UG seats across 24+ participating NLUs; AILET separate for NLU Delhi) |
+| `/careers/commercial-lawyer` | Previously stated "3-year LL.B. admitted via CLAT PG" | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MISMATCH -> FIXED** (3-yr LL.B. is via CUET-PG Law/MH-CET/NLSAT; CLAT PG is for LL.M.) |
+| `/careers/commercial-lawyer` | Regulated by Bar Council of India; AIBE pass mandatory for Certificate of Practice | `https://www.barcouncilofindia.org/` | 2026-11-25 | **MATCH** |
+| `/careers/commercial-lawyer` | Tier-1 NLU fresher corporate firm compensation indicative range ₹12–16 LPA | `https://consortiumofnlus.ac.in/` | 2026-11-25 | **MATCH** (Indicative salary disclaimer present) |
 
 ---
 

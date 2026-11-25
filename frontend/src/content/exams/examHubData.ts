@@ -136,7 +136,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       mode: 'Computer Based Test (CBT) across designated NTA test centers nationwide',
       duration: '3 Hours (180 Minutes). PwD candidates receive an extra compensatory duration of 60 minutes.',
       totalMarks: 300,
-      totalQuestions: '90 Questions presented (75 to be answered: 25 per subject)',
+      totalQuestions: '75 Compulsory Questions (25 per subject: 20 MCQs + 5 Numerical Value Questions)',
       markingScheme: {
         correct: '+4 marks awarded for each correct answer',
         incorrect: '-1 mark deducted for each incorrect answer in both Section A and Section B',
@@ -147,26 +147,26 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         {
           subject: 'Mathematics',
           sectionA: '20 MCQs (Single Correct, Mandatory)',
-          sectionB: '10 Numerical Value Questions (Attempt any 5)',
+          sectionB: '5 Numerical Value Questions (All Compulsory from JEE Main 2025 onwards)',
           totalMarks: 100
         },
         {
           subject: 'Physics',
           sectionA: '20 MCQs (Single Correct, Mandatory)',
-          sectionB: '10 Numerical Value Questions (Attempt any 5)',
+          sectionB: '5 Numerical Value Questions (All Compulsory from JEE Main 2025 onwards)',
           totalMarks: 100
         },
         {
           subject: 'Chemistry',
           sectionA: '20 MCQs (Single Correct, Mandatory)',
-          sectionB: '10 Numerical Value Questions (Attempt any 5)',
+          sectionB: '5 Numerical Value Questions (All Compulsory from JEE Main 2025 onwards)',
           totalMarks: 100
         }
       ],
       patternHighlights: [
         'Paper 1 is strictly for B.E. / B.Tech aspirants. Candidates seeking B.Arch or B.Planning appear for Paper 2A and Paper 2B respectively.',
         'Section A comprises 20 standard Multiple Choice Questions per subject. Every question has four options with exactly one correct answer.',
-        'Section B presents 10 Numerical Value Questions per subject, out of which candidates are permitted to attempt only 5. If more than 5 are attempted, only the first 5 answered are evaluated.',
+        'Section B presents 5 Numerical Value Questions per subject, and all 5 are compulsory (NTA discontinued the COVID-era optional selection of 5 out of 10 starting JEE Main 2025).',
         'Negative marking of -1 is strictly applicable to both Section A and Section B. Accuracy in numerical computation is essential.',
         'NTA calculates percentile scores using multi-session normalization to ensure equitable scoring across morning and evening test shifts.'
       ]
@@ -375,7 +375,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     overview: {
       purpose: 'The National Eligibility cum Entrance Test (Undergraduate), known nationwide as NEET UG, is India’s sole and mandatory entrance examination for admission to undergraduate medical and dental programs across all recognized institutions. Conducted annually by the National Testing Agency (NTA), it standardizes medical admissions nationwide under the regulatory oversight of the National Medical Commission (NMC).',
       admissionScope: [
-        'Over 1,08,000 MBBS seats across 700+ government, municipal, and private medical colleges',
+        'Over 1,15,000 MBBS seats across government, municipal, deemed, and private medical colleges (per NMC / PIB 2024–25 data)',
         '28,000+ Bachelor of Dental Surgery (BDS) seats nationwide',
         'All India Institute of Medical Sciences (AIIMS) MBBS seats across all AIIMS campuses',
         'JIPMER Puducherry and Karaikal MBBS programs',
@@ -387,20 +387,20 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Exam Mode', value: 'Pen & Paper (OMR Sheet)' },
         { label: 'Annual Registrations', value: '24+ Lakh Candidates' },
         { label: 'Total Marks', value: '720 Marks' },
-        { label: 'Duration', value: '3 Hours 20 Minutes (200 Mins)' },
+        { label: 'Duration', value: '3 Hours (180 Mins)' },
         { label: 'Marking Rule', value: '+4 / -1' }
       ],
       detailedDescription: [
         'NEET UG is conducted once every academic year as a nationwide offline pen-and-paper examination using optical mark recognition (OMR) answer sheets. Under the National Medical Commission Act, NEET UG is the single gateway replacing all individual university and state-level medical entrance tests, ensuring complete merit-based allocation through Medical Counselling Committee (MCC) All India Quota (15%) and state authority State Quota (85%) counseling rounds.',
-        'With over 24 lakh registered aspirants competing for high-demand government medical college seats, the competition is intense. Securing an unreserved government MBBS seat typically demands a score of 650+ out of 720 marks. To achieve this high performance, students require absolute fidelity to NCERT curriculum, razor-sharp speed across 200 questions, and rigorous negative marking discipline.'
+        'With over 24 lakh registered aspirants competing for high-demand government medical college seats, the competition is intense. Securing an unreserved government MBBS seat typically demands high accuracy across NCERT topics. Starting from the NEET UG 2025 cycle, NTA discontinued optional Section B choices and restored the 180-question, 180-minute compulsory test format.'
       ]
     },
 
     pattern: {
       mode: 'Offline Pen-and-Paper Test (OMR Sheet with blue/black ballpoint pen)',
-      duration: '3 Hours 20 Minutes (200 Minutes) conducted from 2:00 PM to 5:20 PM IST',
+      duration: '3 Hours (180 Minutes) conducted from 2:00 PM to 5:00 PM IST',
       totalMarks: 720,
-      totalQuestions: '200 Questions presented (180 to be attempted: 45 per subject / 90 in Biology)',
+      totalQuestions: '180 Compulsory Questions (45 Physics + 45 Chemistry + 90 Biology)',
       markingScheme: {
         correct: '+4 marks awarded for each correct answer',
         incorrect: '-1 mark deducted for each incorrect answer marked on the OMR sheet',
@@ -410,34 +410,34 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       sections: [
         {
           subject: 'Physics',
-          sectionA: '35 Questions (Mandatory)',
-          sectionB: '15 Questions (Attempt any 10)',
+          sectionA: '45 Compulsory Questions',
+          sectionB: 'Optional Section B removed (2025 onwards)',
           totalMarks: 180
         },
         {
           subject: 'Chemistry',
-          sectionA: '35 Questions (Mandatory)',
-          sectionB: '15 Questions (Attempt any 10)',
+          sectionA: '45 Compulsory Questions',
+          sectionB: 'Optional Section B removed (2025 onwards)',
           totalMarks: 180
         },
         {
-          subject: 'Botany (Biology Part 1)',
-          sectionA: '35 Questions (Mandatory)',
-          sectionB: '15 Questions (Attempt any 10)',
+          subject: 'Biology (Botany)',
+          sectionA: '45 Compulsory Questions',
+          sectionB: 'Optional Section B removed (2025 onwards)',
           totalMarks: 180
         },
         {
-          subject: 'Zoology (Biology Part 2)',
-          sectionA: '35 Questions (Mandatory)',
-          sectionB: '15 Questions (Attempt any 10)',
+          subject: 'Biology (Zoology)',
+          sectionA: '45 Compulsory Questions',
+          sectionB: 'Optional Section B removed (2025 onwards)',
           totalMarks: 180
         }
       ],
       patternHighlights: [
-        'Biology accounts for exactly 50% of the entire examination score (360 marks out of 720), split equally between Botany and Zoology.',
-        'Each subject is structured into two sections: Section A contains 35 mandatory questions, while Section B provides internal choice with 15 questions, out of which candidates choose any 10.',
-        'If a candidate attempts more than 10 questions in Section B, only the first 10 attempted questions are considered for evaluation.',
-        'Negative marking (-1) applies to all questions across both Section A and Section B. Marking multiple bubbles for a single question is treated as incorrect (-1).',
+        'Biology accounts for exactly 50% of the entire examination score (360 marks out of 720 across 90 compulsory questions).',
+        'Starting NEET UG 2025, NTA removed the COVID-era Section B optional questions and extra 20 minutes, restoring 180 compulsory questions in 180 minutes.',
+        'All 180 questions are compulsory with no internal choices.',
+        'Negative marking (-1) applies to all questions. Marking multiple bubbles for a single question is treated as incorrect (-1).',
         'OMR answer sheets must be filled using only the official ballpoint pen provided inside the test center.'
       ]
     },
@@ -574,8 +574,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         answer: 'For every correct response, +4 marks are awarded. For every incorrect response marked on the OMR sheet, -1 mark is deducted from the total score. Unattempted questions carry zero penalty. If more than one bubble is darkened for a single question, it is treated as an incorrect response with a -1 mark penalty.'
       },
       {
-        question: 'Can candidates attempt more than 10 questions in Section B?',
-        answer: 'Candidates can see 15 questions in Section B of each subject, but they are evaluated on only a maximum of 10 questions. If a candidate marks more than 10 questions in Section B, only the first 10 attempted questions in sequential order will be evaluated by the optical mark scoring software, while any subsequent answers are ignored.'
+        question: 'Are all 180 questions compulsory in NEET UG 2025 onwards?',
+        answer: 'Yes. Starting with NEET UG 2025, NTA removed the optional Section B questions and restored the pre-pandemic format: 180 compulsory questions (45 Physics, 45 Chemistry, 90 Biology) to be answered in 180 minutes (3 hours).'
       },
       {
         question: 'What is the safe score in NEET UG to secure a government MBBS seat?',
@@ -614,7 +614,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           },
           {
                 "title": "Previous Year Papers & Answer Keys",
-                "description": "Review previous year NEET UG question paper structures, 200-question distributions, and sectional difficulty benchmarks.",
+                "description": "Review previous year NEET UG question paper structures and sectional difficulty benchmarks.",
                 "href": "/papers/neet",
                 "ctaText": "Access Papers"
           },
@@ -892,7 +892,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     officialPortal: 'https://iimcat.ac.in',
     category: 'Management',
     tagline: 'Complete breakdown of CAT pattern, 3-section structure, IIM composite score criteria, and percentile strategy.',
-    metaDescription: 'Complete CAT guide: 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility, and preparation roadmap.',
+    metaDescription: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
     primaryTargetKeyword: 'cat exam pattern and syllabus',
     lastUpdated: '2026-11-20',
     datePublished: '2026-11-20',
@@ -910,7 +910,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Conducting Body', value: 'IIMs (Rotational)' },
         { label: 'Exam Mode', value: 'Computer Based Test (CBT)' },
         { label: 'Annual Aspirants', value: '3.3+ Lakh Candidates' },
-        { label: 'Total Marks', value: '198 Marks (66 Questions)' },
+        { label: 'Total Marks', value: '204 Marks (68 Questions)' },
         { label: 'Duration', value: '2 Hours (Strict 40m/sec)' },
         { label: 'Marking Rule', value: '+3 / -1 (MCQs)' }
       ],
@@ -923,8 +923,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     pattern: {
       mode: 'Computer Based Test (CBT) across designated testing centers in 150+ Indian cities',
       duration: '2 Hours (120 Minutes) with strict 40-minute non-negotiable sectional time limits. PwD candidates receive 160 minutes total (53 minutes 20 seconds per section).',
-      totalMarks: 198,
-      totalQuestions: '66 Questions (~24 in VARC, ~20 in DILR, ~22 in QA)',
+      totalMarks: 204,
+      totalQuestions: '68 Questions (24 in VARC, 22 in DILR, 22 in QA; prior cycles had 66)',
       markingScheme: {
         correct: '+3 marks awarded for each correct answer',
         incorrect: '-1 mark deducted for each incorrect answer in Multiple Choice Questions (MCQs). Zero penalty for Non-MCQ (TITA - Type In The Answer) questions.',
@@ -940,9 +940,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         },
         {
           subject: 'Data Interpretation & Logical Reasoning (DILR)',
-          sectionA: 'Typically 4 to 5 problem sets/caselets of 4 or 5 questions each',
+          sectionA: 'Typically 4 to 5 problem sets/caselets (22 questions total in 2024–25)',
           sectionB: 'Comprises both MCQs and TITA format puzzle sets',
-          totalMarks: 60
+          totalMarks: 66
         },
         {
           subject: 'Quantitative Ability (QA)',
@@ -1667,7 +1667,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
     keyStats: [
       { label: 'Conducting Body', value: 'National Testing Agency (NTA)' },
-      { label: 'Exam Mode', value: 'Hybrid (Pen & Paper / CBT)' },
+      { label: 'Exam Mode', value: 'Computer Based Test (CBT)' },
       { label: 'Annual Aspirants', value: '13.5+ Lakh Registered Students' },
       { label: 'Sections Available', value: 'Languages, Domains & General Test' },
       { label: 'Marking Rule', value: '+5 for Correct, -1 for Incorrect' },
@@ -1680,10 +1680,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   },
 
   pattern: {
-    mode: 'Hybrid Mode: Pen-and-Paper (OMR Sheet) for High-Registration Subjects, CBT for Specialized Tests',
-    duration: '45 Minutes for most subjects (60 Minutes for Mathematics, Physics, Chemistry, Accountancy, Economics, Computer Science, and General Test)',
-    totalMarks: 800,
-    totalQuestions: 'Varies by subject selection: Typically 50 questions (attempt 40) per Domain/Language, 60 questions (attempt 50) for General Test',
+    mode: 'Computer Based Test (CBT) across NTA test centers (standardized CBT mode from CUET-UG 2025 onwards)',
+    duration: '60 Minutes uniformly per test paper across Languages, Domains, and General Aptitude Test',
+    totalMarks: 250,
+    totalQuestions: '50 Compulsory Questions per test paper (all compulsory; optional choices removed from 2025)',
     markingScheme: {
       correct: '+5 marks awarded for each correct answer',
       incorrect: '-1 mark deducted for each incorrect answer (Negative Marking)',
@@ -1692,30 +1692,29 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     mediumOfPaper: '13 Languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu',
     sections: [
       {
-        subject: 'Section IA & IB: Languages (13 Indian + 20 Foreign/Classical)',
+        subject: 'Section IA & IB: Languages',
         sectionA: 'Reading Comprehension (Factual, Narrative, Literary)',
-        sectionB: 'Vocabulary, Synonyms, Antonyms, Literary Aptitude',
-        totalMarks: 200
+        sectionB: 'Vocabulary, Synonyms, Antonyms, Literary Aptitude (50 MCQs, 60 Mins)',
+        totalMarks: 250
       },
       {
-        subject: 'Section II: Domain-Specific Subjects (27 Subjects)',
+        subject: 'Section II: Domain-Specific Subjects',
         sectionA: 'Class 12 NCERT Core Concepts & Applied MCQs',
-        sectionB: 'Case-Based, Assertion-Reason & Computational Problems',
-        totalMarks: 200
+        sectionB: 'Case-Based, Assertion-Reason & Computational Problems (50 MCQs, 60 Mins)',
+        totalMarks: 250
       },
       {
-        subject: 'Section III: General Test (General Awareness & Aptitude)',
+        subject: 'Section III: General Aptitude Test',
         sectionA: 'General Knowledge, Current Affairs & Mental Ability',
-        sectionB: 'Numerical Ability, Quantitative & Logical Reasoning',
+        sectionB: 'Numerical Ability, Quantitative & Logical Reasoning (50 MCQs, 60 Mins)',
         totalMarks: 250
       }
     ],
     patternHighlights: [
-      'Candidates can choose a maximum of 6 test papers across Languages, Domain Subjects, and the General Test.',
-      'Computational subjects (Math, Applied Math, Physics, Chemistry, Accountancy, Economics, CS) receive a full 60 minutes.',
-      'Section IA/IB and Section II give internal choice: candidates attempt 40 out of 50 questions (or 35 out of 45).',
-      'The General Test features 60 questions with 50 to attempt within 60 minutes.',
-      'Raw marks are normalized using the equipercentile method for papers administered across multiple shifts.'
+      'From CUET-UG 2025 onwards, candidates can choose up to 5 subjects across Languages, Domain Subjects, and General Aptitude Test.',
+      'All test papers are standardized to 60 minutes duration in CBT mode.',
+      'Every paper features 50 compulsory questions with no internal choices (max 250 marks per test paper).',
+      'Raw marks are normalized using the equipercentile method when papers run across multiple shifts.'
     ]
   },
 
@@ -1851,7 +1850,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     },
     {
       question: 'What is the marking scheme and time limit for CUET-UG domain papers?',
-      answer: 'In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. Most domain and language tests have a duration of 45 minutes for 40 questions. However, computational subjects (Mathematics, Applied Mathematics, Physics, Chemistry, Accountancy, Economics, and Computer Science) and the General Test are granted 60 minutes.'
+      answer: 'In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. Under the standardized CUET-UG 2025 pattern, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper).'
     },
     {
       question: 'Is the General Test (Section III) compulsory for all undergraduate courses?',
@@ -1859,15 +1858,15 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     },
     {
       question: 'How does the University of Delhi (DU) calculate merit scores from CUET percentiles/normalized marks?',
-      answer: 'Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (out of a total of 800 marks). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts.'
+      answer: 'Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (out of a total of 1000 marks under 50-question 250-mark papers, or 800 marks under legacy cycles). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts.'
     },
     {
       question: 'How many subjects can a candidate select in CUET-UG?',
-      answer: 'As per updated NTA regulations, candidates can choose a maximum of 6 test papers from across Section IA/IB (Languages), Section II (Domain Subjects), and Section III (General Test). The recommended combination for maximum university eligibility is 1 or 2 Languages, 3 or 4 Domain Subjects, and the General Test.'
+      answer: 'Candidates can choose up to 5 test papers across Languages, Domain Subjects, and the General Aptitude Test under recent NTA rules. Always verify exact subject limits and course combinations directly on cuet.nta.nic.in before submitting applications.'
     },
     {
       question: 'Is NCERT sufficient for scoring 100 percentile in CUET domain subjects?',
-      answer: 'Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is entirely sufficient to score full marks (200/200). Practicing high-speed MCQ questions and previous year question papers is essential to master the 45-minute time constraint.'
+      answer: 'Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is the foundation for top marks. Practicing high-speed MCQ sets and previous year question papers is essential to master the 60-minute pace across 50 compulsory questions.'
     }
   ],
 

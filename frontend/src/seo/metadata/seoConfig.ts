@@ -943,7 +943,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // CAT EXAM HUB
   '/exams/cat': {
     title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
-    description: 'Complete CAT guide: 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility, and preparation roadmap.',
+    description: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
     keywords: [
       'cat exam pattern and syllabus',
       'cat exam pattern',
@@ -976,7 +976,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       ]),
       getArticleSchema({
         headline: 'CAT: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
-        description: 'Complete breakdown of CAT 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, and roadmap.',
+        description: 'Complete breakdown of CAT 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, and IIM scoring.',
         url: `${BASE_URL}/exams/cat`,
         datePublished: '2026-11-20',
         dateModified: '2026-11-20'

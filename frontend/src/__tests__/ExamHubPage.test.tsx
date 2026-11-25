@@ -107,7 +107,7 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByText(/Frequently Asked Questions \(GATE\)/i)).toBeInTheDocument();
   });
 
-  it('renders CAT hub with 198 marks, 66 questions and IIM citation', () => {
+  it('renders CAT hub with 204 marks, 68 questions and IIM citation', () => {
     renderExamHub('cat');
 
     // Title and Conducting Body
@@ -115,7 +115,7 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByText(/Conducted by Indian Institutes of Management \(IIMs\)/i)).toBeInTheDocument();
 
     // Key Stats
-    expect(screen.getByText(/198 Marks \(66 Questions\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/204 Marks \(68 Questions\)/i)).toBeInTheDocument();
     expect(screen.getByText(/\+3 \/ -1 \(MCQs\)/i)).toBeInTheDocument();
 
     // Official portal link
