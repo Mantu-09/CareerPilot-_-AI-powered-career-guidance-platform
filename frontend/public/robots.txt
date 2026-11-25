@@ -1,9 +1,59 @@
 # CareerPilot robots.txt
-# Updated 2026-10-05
+# Updated 2026-11-25
 
 # Account and private HTML pages expose their noindex directive to crawlers.
 # Authentication is enforced by the application and API.
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# Search & AI Search / Answer Crawlers (explicit Allow, preserving /api/ disallow)
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+# Other legitimate search engines
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+
+User-agent: YandexBot
 Allow: /
 Disallow: /api/
 
@@ -20,12 +70,13 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-# Allow other legitimate search engines
-User-agent: Baiduspider
-Allow: /
-
-User-agent: YandexBot
-Allow: /
+# Training-Only Bots (COMMENTED OUT — pending founder policy decision)
+# See docs/seo/AI-CRAWLERS.md for vendor documentation and pros/cons.
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: Google-Extended
+# User-agent: CCBot
+# User-agent: Applebot-Extended
 
 # Sitemaps
 Sitemap: https://careerpilot.software/sitemap.xml

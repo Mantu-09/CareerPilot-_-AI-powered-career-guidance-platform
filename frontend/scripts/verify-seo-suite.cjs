@@ -160,21 +160,62 @@ const testUrls = [
   { path: '/admin/dashboard', type: 'Admin Portal (crawlable for noindex visibility)', expected: 'ALLOW' },
 ];
 
-function testRobotsAllowed(pathname) {
-  // Disallow: /api/
-  if (pathname.startsWith('/api/')) return false;
-  return true;
+const robotGroups = new Map();
+let activeAgent = null;
+for (const rawLine of robotsTxt.split(/\r?\n/)) {
+  const line = rawLine.replace(/#.*$/, '').trim();
+  if (!line) continue;
+  const m = line.match(/^(User-agent|Allow|Disallow):\s*(\S+)/i);
+  if (!m) continue;
+  const key = m[1].toLowerCase();
+  const val = m[2];
+  if (key === 'user-agent') {
+    activeAgent = val.toLowerCase();
+    if (!robotGroups.has(activeAgent)) robotGroups.set(activeAgent, []);
+  } else if (activeAgent) {
+    robotGroups.get(activeAgent).push({ allow: key === 'allow', prefix: val });
+  }
 }
 
+function testRobotsAllowed(pathname, agent = '*') {
+  const rules = (robotGroups.get(agent.toLowerCase()) || robotGroups.get('*') || [])
+    .filter(r => pathname.startsWith(r.prefix));
+  rules.sort((a, b) => b.prefix.length - a.prefix.length || Number(b.allow) - Number(a.allow));
+  return rules[0]?.allow !== false;
+}
+
+const verifiedSearchBots = [
+  '*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user',
+  'perplexitybot', 'perplexity-user', 'claude-searchbot', 'claude-user',
+  'applebot', 'duckduckbot'
+];
+
 let robotsPass = true;
+for (const agent of verifiedSearchBots) {
+  if (!robotGroups.has(agent)) {
+    console.error(`❌ Missing explicit robots.txt group for: ${agent}`);
+    robotsPass = false;
+  }
+}
+
 for (const u of testUrls) {
-  const allowed = testRobotsAllowed(u.path);
-  const result = allowed ? 'ALLOW' : 'DISALLOW';
+  let allowedAll = true;
+  let disallowedAll = true;
+  for (const agent of verifiedSearchBots) {
+    const ok = testRobotsAllowed(u.path, agent);
+    if (!ok) allowedAll = false;
+    else disallowedAll = false;
+  }
+  const result = u.expected === 'ALLOW' ? (allowedAll ? 'ALLOW' : 'MIXED/DISALLOW') : (disallowedAll ? 'DISALLOW' : 'MIXED/ALLOW');
   const matches = result === u.expected;
   if (!matches) robotsPass = false;
   console.log(`  ${u.path.padEnd(35)} [${u.type.padEnd(48)}] -> ${result} (${matches ? 'CORRECT' : 'FAILED'})`);
 }
-console.log(robotsPass ? '✅ Check 4 Passed: All 15 representative URLs match intended crawl policy\n' : '❌ Check 4 Failed\n');
+if (!robotsPass) {
+  console.error('❌ Check 4 Failed\n');
+  process.exit(1);
+}
+console.log(`✅ Check 4 Passed: All 15 representative URLs match intended crawl policy across ${verifiedSearchBots.length} user-agents\n`);
 
 // ─── CHECK 5: REDIRECT MAP SINGLE-HOP VALIDATION ────────────────
 console.log('--- CHECK 5: REDIRECT MAP SINGLE-HOP VALIDATION (VERCEL.JSON) ---');

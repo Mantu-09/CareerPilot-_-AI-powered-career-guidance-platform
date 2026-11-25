@@ -53,7 +53,11 @@ function verifySitemaps(dir) {
         checked.add(loc);
         const htmlFile = path.join(dir, url.pathname, 'index.html');
         if (redirects.includes(url.pathname) || !fs.existsSync(htmlFile)) throw new Error('Missing direct HTML for ' + loc);
-        for (const agent of ['*', 'googlebot', 'bingbot']) {
+        for (const agent of [
+          '*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user',
+          'perplexitybot', 'perplexity-user', 'claude-searchbot', 'claude-user',
+          'applebot', 'duckduckbot'
+        ]) {
           const rules = (groups.get(agent) || groups.get('*') || []).filter(r => url.pathname.startsWith(r.prefix));
           rules.sort((a, b) => b.prefix.length - a.prefix.length || Number(b.allow) - Number(a.allow));
           if (rules[0]?.allow === false) throw new Error(agent + ' is blocked from ' + loc);
