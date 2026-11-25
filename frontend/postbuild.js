@@ -780,7 +780,7 @@ bodyContent: `
         "description": "Complete breakdown of JEE Main pattern, 300-mark distribution, 75% eligibility rule, subject weightage, and roadmap.",
         "url": `${BASE_URL}/exams/jee-main`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -917,7 +917,7 @@ bodyContent: `
         "description": "Complete breakdown of NEET UG 720-mark pattern, negative marking, eligibility criteria, and NCERT-centric roadmap.",
         "url": `${BASE_URL}/exams/neet-ug`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -1057,7 +1057,7 @@ bodyContent: `
         "description": "Complete breakdown of GATE 100-mark CBT pattern, negative marking rules, PSU cutoffs, and 4-phase roadmap.",
         "url": `${BASE_URL}/exams/gate`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -1196,7 +1196,7 @@ bodyContent: `
         "description": "Complete breakdown of CAT 198-mark CBT pattern, strict 40-minute sectional limits, IIM composite scoring, and roadmap.",
         "url": `${BASE_URL}/exams/cat`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -1332,7 +1332,7 @@ bodyContent: `
         "description": "Complete breakdown of UPSC CSE 3-stage pattern, Prelims CSAT rules, Mains 1750-mark syllabus, and roadmap.",
         "url": `${BASE_URL}/exams/upsc-cse`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -1469,7 +1469,7 @@ bodyContent: `
         "description": "Complete breakdown of JEE Advanced dual-paper pattern, partial marking rules, IIT eligibility, and roadmap.",
         "url": `${BASE_URL}/exams/jee-advanced`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -1568,7 +1568,7 @@ bodyContent: `
         "description": "Complete breakdown of CUET-UG multi-section pattern, NTA marking (+5/-1), Central University cutoffs, and strategy.",
         "image": `${BASE_URL}/og-image-papers.png`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": {
           "@type": "Organization",
           "name": "CareerPilot Editorial Team",
@@ -1683,7 +1683,7 @@ bodyContent: `
         "description": "Complete breakdown of CLAT 120-question comprehension pattern, Consortium of NLUs marking (+1/-0.25), and 4-phase strategy.",
         "image": `${BASE_URL}/og-image-papers.png`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": {
           "@type": "Organization",
           "name": "CareerPilot Editorial Team",
@@ -1798,7 +1798,7 @@ bodyContent: `
         "description": "Complete breakdown of BITSAT 130-question CBT pattern, +3/-1 marking, 12 bonus questions, and BITS cutoffs.",
         "image": `${BASE_URL}/og-image-papers.png`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": {
           "@type": "Organization",
           "name": "CareerPilot Editorial Team",
@@ -1913,7 +1913,7 @@ bodyContent: `
         "description": "Complete breakdown of WBJEE 200-mark pattern, Category 1, 2, 3 marking rules, Jadavpur University cutoffs, and roadmap.",
         "image": `${BASE_URL}/og-image-papers.png`,
         "datePublished": "2026-11-20",
-        "dateModified": "2026-11-20",
+        "dateModified": "2026-11-25",
         "author": {
           "@type": "Organization",
           "name": "CareerPilot Editorial Team",
@@ -2803,7 +2803,7 @@ if (fs.existsSync(studyResourcesFile)) {
       h1: item.title,
       bodyContent: `
         <p style="font-size:18px;margin-bottom:20px">${item.description}</p>
-        <p style="color:#64748b;margin-bottom:24px">Official Data Verified &amp; Updated: ${item.updated}</p>
+        <p style="color:#64748b;margin-bottom:24px">Last updated: ${item.updated}</p>
         ${sectionsHtml}
         ${sourcesHtml}
         ${crossLinksHtml}
@@ -2997,7 +2997,7 @@ const CAREER_HUBS_ROUTES = [
         "description": "Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.",
         "url": `${BASE_URL}/careers/software-engineer`,
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -3168,7 +3168,7 @@ const CAREER_HUBS_ROUTES = [
         "description": "Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.",
         "url": `${BASE_URL}/careers/data-scientist`,
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -3337,7 +3337,7 @@ const CAREER_HUBS_ROUTES = [
         "description": "MBBS doctor career roadmap for Indian students: NEET UG eligibility, medical colleges, residency, specialization, and salary benchmarks.",
         "url": `${BASE_URL}/careers/doctor`,
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -3503,7 +3503,7 @@ const CAREER_HUBS_ROUTES = [
         "description": "UPSC Civil Services roadmap for Indian students: eligibility, 3-stage exam structure, IAS/IPS pathways, and 7th Pay Commission salary.",
         "url": `${BASE_URL}/careers/civil-services`,
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -3673,7 +3673,7 @@ const CAREER_HUBS_ROUTES = [
         "description": "Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.",
         "url": `${BASE_URL}/careers/chartered-accountant`,
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -3842,7 +3842,7 @@ const CAREER_HUBS_ROUTES = [
         "description": "Commercial lawyer career roadmap for Indian students: CLAT, 5-year law programs, NLU rankings, Bar enrolment, and law firm careers.",
         "url": `${BASE_URL}/careers/commercial-lawyer`,
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-25",
         "author": { "@type": "Organization", "name": "CareerPilot Editorial Team", "url": BASE_URL },
         "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL, "logo": { "@type": "ImageObject", "url": `${BASE_URL}/logo512.png` } }
       },
@@ -4834,6 +4834,7 @@ function extractArticleTs(filepath) {
     description:   getStr('description'),
     datePublished: getStr('datePublished'),
     dateModified:  getStr('dateModified'),
+    verifiedOn:    getStr('verifiedOn'),
     author:        getStr('author'),
     status,
     content,
@@ -4998,7 +4999,7 @@ function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
           title: artTitle,
           description: artDesc,
           datePublished: data.datePublished,
-          dateModified: data.dateModified,
+          dateModified: data.verifiedOn || data.dateModified,
           author: data.author,
           category: data.category,
           bodyHtml: ssrArtBody,
@@ -5170,7 +5171,7 @@ function runMarkdownFallback(baseHtml) {
     <p style="font-size:12px;color:#94a3b8">
       By ${art.author || 'CareerPilot Editorial Team'} &bull;
       Published: ${art.datePublished || ''} &bull;
-      Updated: ${art.dateModified || art.datePublished || ''}
+      ${art.verifiedOn ? `Last verified: ${art.verifiedOn}` : `Last updated: ${art.dateModified || art.datePublished || ''}`}
     </p>
   </header>
   <div class="article-content">
@@ -5200,7 +5201,7 @@ function runMarkdownFallback(baseHtml) {
       title: artTitle,
       description: artDesc,
       datePublished: art.datePublished,
-      dateModified: art.dateModified,
+      dateModified: art.verifiedOn || art.dateModified,
       author: art.author,
       category: art.category,
       bodyHtml: articleBody,

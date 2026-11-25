@@ -6,23 +6,24 @@ export const article: GuideArticle = {
     metaTitle: "JoSAA Cutoff Trends & Analysis",
     slug: "josaa-round-wise-cutoff-trends",
     category: "College Selection",
-    description: "5-year empirical analysis of JoSAA opening and closing ranks: cutoff shifts across Rounds 1–6, Home State vs Other State quota impacts, and CSAB rounds.",
+    description: "Structural guide to JoSAA opening and closing ranks: multi-round cutoff behavior, Home State vs Other State quotas at NITs, and CSAB Special Rounds.",
     status: 'published',
     datePublished: "2026-11-20",
     dateModified: "2026-11-25",
+    verifiedOn: "2026-11-25",
     author: "Mantu Kumar & CareerPilot Research",
     tags: ["josaa", "jee main", "jee advanced", "iit cutoffs", "nit cutoffs"],
     relatedSlugs: ["how-to-choose-college-india", "understanding-nirf-rankings", "college-placement-statistics-reality"],
     keyFacts: [
       { label: "Counselling Authorities", value: "JoSAA (josaa.nic.in) & CSAB (csab.nic.in)" },
-      { label: "Institutes Governed", value: "23 IITs, 31 NITs, 26 IIITs, and GFTIs across India" },
-      { label: "Standard Round Structure", value: "Mock rounds, Rounds 1–6 (IIT/NIT/IIIT/GFTI), plus CSAB Special Rounds for NITs/IIITs/GFTIs" },
+      { label: "Institutes Governed", value: "23 IITs, 31 NITs, IIEST Shibpur, 26 IIITs, and Other-GFTIs across India" },
+      { label: "Standard Round Structure", value: "Mock rounds, Rounds 1–5 in recent cycles (historically 5–6 rounds), plus CSAB Special Rounds for NIT+ system seats" },
       { label: "Seat Quotas & Cycle Dates", value: "50% Home State / 50% Other State at NITs; check josaa.nic.in for exact cycle dates (unverified dates omitted)" }
     ],
     faqs: [
       {
         question: "Do IIT seats appear in CSAB Special Rounds?",
-        answer: "No. JoSAA Round 6 is the final round for all 23 IITs; CSAB Special Rounds fill only vacant seats at NITs, IIITs, and GFTIs."
+        answer: "No. The final regular JoSAA round concludes seat allocation for all 23 IITs; CSAB Special Rounds fill only vacant seats in the NIT+ system (NITs, IIEST Shibpur, IIITs, and Other-GFTIs)."
       },
       {
         question: "What is the difference between Float, Slide, and Freeze in JoSAA?",
@@ -36,7 +37,7 @@ export const article: GuideArticle = {
   },
   content: `# JoSAA Cutoff Trends: Opening vs. Closing Ranks Analysis Across IITs & NITs
 
-Every year after JEE Advanced results are announced, over 2.5 lakh qualified aspirants enter the Joint Seat Allocation Authority (JoSAA) counselling process. For students and parents navigating the choice-filling portal, the single most critical and misunderstood metric is the historical **Opening Rank (OR)** and **Closing Rank (CR)**.
+Every year after JEE Advanced results are announced, qualified engineering aspirants across India enter the Joint Seat Allocation Authority (JoSAA) counselling process. For students and parents navigating the choice-filling portal, the single most critical and misunderstood metric is the historical **Opening Rank (OR)** and **Closing Rank (CR)**.
 
 Many candidates mistakenly assume that cutoffs remain static throughout the six allocation rounds, or that a closing rank in Round 1 dictates their final admission chances. In reality, seat acceptance fees, dual-counselling withdrawals (such as state engineering CETs and medical rounds), and category seat conversions cause pronounced, measurable shifts in closing ranks between Round 1 and Round 6.
 
@@ -46,70 +47,64 @@ This comprehensive guide analyzes official JoSAA allocation trends across Indian
 
 ## How Do JoSAA and CSAB Allocation Rounds Operate?
 
-JoSAA conducts **six mandatory online counselling rounds** followed by two special vacancy rounds administered by the Central Seat Allocation Board (CSAB) for NITs, IIITs, and other GFTIs.
+JoSAA conducts **five main online counselling rounds in recent official cycles (historically 5–6 rounds)** followed by two special vacancy rounds administered by the Central Seat Allocation Board (CSAB) for NITs, IIITs, and other GFTIs.
 
 ### Allocation Phases Overview
-1. **Mock Allocation Rounds 1 & 2:** Indicative allocations based on preliminary choice lists. These carry zero binding commitment and serve exclusively to help candidates identify unrealistic choices or omission errors.
-2. **Round 1 Allocation:** The baseline round. Closing ranks in Round 1 are invariably the strictest and highest of the entire season because zero candidates have withdrawn yet.
-3. **Rounds 2 through 5 (The Float & Slide Transition):** As candidates opt for 'Float' (accept seat but remain open to higher preferences) or 'Slide' (accept seat but remain open to higher preferences within the same institute), vacancies open up in lower-ranked preferences.
-4. **Round 6 (Final IIT Round):** The terminal round for all 23 IITs. Due to strict institutional guidelines preventing seat wastage, no spot rounds or CSAB rounds exist for IIT seats. Once Round 6 concludes, all IIT admissions freeze.
-5. **CSAB Special Rounds 1 & 2:** Conducted exclusively for non-IIT institutions to fill vacant seats left by candidates who surrendered their NIT/IIIT seats to join IITs or state government institutions.
+1. **Mock Allocation Rounds 1 & 2:** Indicative allocations based on preliminary choice lists. These carry zero binding commitment and help candidates identify unrealistic choices or ordering omissions before locking choices.
+2. **Round 1 Allocation:** The initial official allotment round. Closing ranks in Round 1 are typically strictest because withdrawals and upgrades have not yet taken effect.
+3. **Intermediate Rounds (Float, Slide & Withdrawal Windows):** As candidates opt for 'Float' (accept seat while remaining open to higher preferences across institutes) or 'Slide' (remain open to higher branches within the same institute), vacancies open up in subsequent rounds.
+4. **Final Regular JoSAA Round (Round 5 in recent cycles; historically Round 6):** The terminal JoSAA round for all 23 IITs. Under JoSAA business rules, IIT seats are not offered in CSAB Special Rounds.
+5. **CSAB Special Rounds 1 & 2:** Conducted exclusively for vacant seats in the NIT+ system (31 NITs, IIEST Shibpur, 26 IIITs, and Other-GFTIs) once regular JoSAA rounds finish.
 
 ---
 
-## How Do Opening and Closing Ranks Shift Between Round 1 and Round 6?
+## How Do Opening and Closing Ranks Shift Between Early and Later Rounds?
 
-Analyzing five years of JoSAA allocation archives reveals stark differences in rank mobility depending on the tier of the institute and the specific engineering discipline.
+Comparing JoSAA Opening and Closing Rank (OR-CR) archives published on josaa.nic.in shows consistent structural differences in rank mobility by institute tier and branch demand:
 
-### Top-Tier IITs (IIT Bombay, IIT Delhi, IIT Madras)
-In the top 5 IITs, closing ranks for flagship branches like Computer Science and Engineering (CSE) and Electrical Engineering experience **virtually zero mobility** between Round 1 and Round 6.
-- For IIT Bombay CSE (Gender-Neutral Open), the Round 1 closing rank consistently hovers between Rank 60 and Rank 67, and changes by no more than 1 or 2 ranks by Round 6.
-- The reason is simple: virtually no student offered a top-choice seat at an elite IIT surrenders their seat.
+### Flagship IIT Programs
+In flagship Computer Science and Electrical programs at established IITs, closing ranks typically show **minimal movement** between Round 1 and the final JoSAA round because very few allotted candidates surrender top-preference seats.
 
-### Second-Generation IITs & Core Engineering Branches
-In newer IITs (such as IIT Ropar, IIT Mandi, IIT Patna, IIT Jodhpur) and core engineering branches (Civil, Chemical, Metallurgy), closing ranks expand substantially:
-- **Civil & Metallurgy Branches:** Closing ranks typically relax by **12% to 22%** between Round 1 and Round 6 as candidates migrate into newer tech branches or accept preferred branches at top NITs.
-- **Interdisciplinary Branches:** Programs like Data Science & Artificial Intelligence or Engineering Physics often see significant rank movement as candidate preference order varies widely.
+### Newer IITs & Core Branches
+In second- and third-generation IITs as well as core or interdisciplinary branches (Civil, Chemical, Metallurgy, Materials), closing ranks often relax across intermediate rounds as applicants slide upward or move into preferred branches at leading NITs and IIITs.
 
-### NIT Flagship vs Other State Movement
-Across National Institutes of Technology (NITs), closing rank shifts are even more dramatic due to the interplay between **Home State (HS)** and **Other State (OS)** quotas.
+### NIT+ Flagship vs Home State / Other State Movement
+Across the NIT+ system, rank movement reflects the combined effect of **Home State (HS)** and **Other State (OS)** quotas, dual-exam withdrawals, and final CSAB vacancy rounds:
 
-| Institute & Branch | Quota | Typical Round 1 Closing | Typical Round 6 Closing | Typical CSAB Closing | Net Expansion |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| NIT Trichy (CSE) | OS | ~1,100 | ~1,450 | ~1,700 | +54.5% |
-| NIT Trichy (ECE) | OS | ~3,200 | ~4,100 | ~4,900 | +53.1% |
-| NIT Warangal (Mech) | OS | ~12,500 | ~16,200 | ~19,800 | +58.4% |
-| NIT Surathkal (Civil) | HS | ~18,000 | ~23,500 | ~28,000 | +55.5% |
-| NIT Rourkela (Chem) | OS | ~21,000 | ~26,800 | ~32,500 | +54.7% |
+| Allocation Stage | Typical Closing Rank Behavior | Primary Driver | Official Check |
+| :--- | :--- | :--- | :--- |
+| **JoSAA Round 1** | Tightest closing ranks across all institute types | Full initial applicant pool locked before withdrawals | josaa.nic.in OR-CR |
+| **Intermediate Rounds (2–4)** | Gradual downward rank relaxation in mid-tier & core branches | Float/Slide upgrades and Seat Acceptance exits | josaa.nic.in OR-CR |
+| **Final JoSAA Round (Round 5 / terminal)** | IIT allocations freeze completely; withdrawal closes for IITs | Final pre-CSAB lock across IIT & NIT+ pools | JoSAA Business Rules |
+| **CSAB Special Rounds (1–2)** | Notable further relaxation on residual NIT/IIIT/GFTI vacancies | Forfeited seats re-pooled outside IITs | csab.nic.in |
 
-*Data compiled from historical JoSAA and CSAB closing rank gazettes.*
+*Exact round-by-round opening and closing rank numbers for any college, branch, quota, and category must be checked directly in the official archive at josaa.nic.in/or-cr/.*
 
 ---
 
 ## How Does the Home State vs. Other State Quota Affect NIT Cutoffs?
 
-Under the NIT allocation framework, **50% of seats are reserved for students who completed their Class 12 within the state where the NIT is located (Home State Quota)**, while the remaining 50% are allocated to students across the rest of the country (Other State Quota).
+Under the NIT allocation framework, **50% of seats are reserved for students who passed Class 12 within the state where the NIT is located (Home State Quota)**, while the remaining 50% are allocated across all other states (Other State Quota).
 
 ### The Home State Advantage Asymmetry
-The extent of the Home State advantage varies drastically depending on the population of engineering aspirants in that particular state:
-- **High-Aspirant States (Andhra Pradesh, Telangana, Rajasthan, Uttar Pradesh):** In institutes like NIT Warangal, NIT Surathkal, and MNNIT Allahabad, the Home State closing ranks are often nearly as competitive as the Other State ranks. In some categories, Home State ranks can even be marginally tougher due to intense local demand for CSE.
-- **Northeast & Remote State NITs (NIT Agartala, NIT Mizoram, NIT Nagaland, NIT Sikkim):** In these institutions, the Home State closing ranks for General candidates frequently extend into the 1,50,000 to 3,00,000 AIR range, compared to 35,000 to 50,000 for Other State candidates.
+The gap between Home State and Other State closing ranks varies strongly across states:
+- **High-Aspirant States (Andhra Pradesh, Telangana, Rajasthan, Uttar Pradesh):** In high-demand institutes such as NIT Warangal, NIT Surathkal, and MNNIT Allahabad, Home State closing ranks can be nearly as competitive as Other State ranks — and occasionally tighter for high-demand branches.
+- **Lower-Density & Northeast State NITs:** Where local qualified candidate density is lower relative to reserved Home State seats, HS closing ranks often relax markedly relative to OS closing ranks (exact yearly figures are published on josaa.nic.in).
 
-Understanding this disparity is crucial for candidates from states with lower candidate densities, as their state quota represents a massive competitive advantage.
+Understanding this asymmetry helps candidates avoid misreading Other State cutoffs as representative of their Home State pool.
 
 ---
 
 ## Why Do Closing Ranks Relax During CSAB Special Rounds?
 
-Many students panic when they do not secure an allocation in JoSAA Round 6 and prematurely enroll in expensive private universities. However, **CSAB Special Rounds** represent an enormous second chance for NIT, IIIT, and GFTI seats.
+Candidates who miss an allotment in regular JoSAA rounds still have a second official pathway for NIT+, IIIT, and GFTI seats through **CSAB Special Rounds** (csab.nic.in).
 
 ### What Creates CSAB Vacancies?
-1. **IIT Migration:** Candidates who had secured a seat at a top NIT in Round 5 surrender that seat in Round 6 after receiving an upgraded offer at a 2nd or 3rd generation IIT.
-2. **Medical Admissions (NEET Overlap):** A subset of PCMB students who appeared for both JEE Main and NEET UG surrender their engineering seats once state medical counselling begins.
-3. **BITS Pilani & IIIT Hyderabad Direct Admissions:** As BITS Pilani and IIIT Hyderabad complete their independent multi-iteration counselling rounds, high-ranking candidates who prefer BITS Pilani CSE forfeit their JoSAA seats.
-4. **Seat Acceptance Fee Default:** Candidates who fail to pay the partial admission fee or fail document verification create immediate vacancies.
+1. **Late Withdrawals & Non-Reporting:** Candidates leaving NIT+ seats after accepting offers at IITs, IISERs, state counselling bodies, or private universities such as BITS Pilani (bitsadmission.com).
+2. **Dual Exam Overlaps (JEE + NEET):** Candidates qualifying both JEE Main and NEET UG who vacate engineering seats when medical counselling begins.
+3. **Document / Fee Verification Drops:** Candidates whose seats cancel due to missing eligibility criteria or non-payment of required admission fees return directly to the CSAB vacancy matrix.
 
-In CSAB Special Round 2, closing ranks for core branches at mid-tier NITs routinely expand by **5,000 to 15,000 ranks** beyond the JoSAA Round 6 cutoffs.
+*Verify the active round count, seat matrix, and CSAB schedule each academic cycle on josaa.nic.in and csab.nic.in.*
 
 ---
 
@@ -132,7 +127,7 @@ Structure your list into three distinct tiers:
 - **Float:** You accept the seat (and pay the acceptance fee) but wish to be considered for higher preferences across any institute in subsequent rounds.
 - **Slide:** You accept the seat but wish to be considered only for higher-preference branches within the *same* institute.
 
-In 95% of cases between Rounds 1 and 5, **'Float' is the mathematically superior choice**, as it preserves your current allocation while allowing you to benefit from any upward vacancy chain.
+In most typical non-outlier branches between Rounds 1 and 5, **'Float' is the mathematically superior choice**, as it preserves your current allocation while allowing you to benefit from any upward vacancy chain.
 
 ---
 

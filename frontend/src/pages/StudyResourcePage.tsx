@@ -55,7 +55,7 @@ export default function StudyResourcePage() {
   return <article className="mx-auto max-w-3xl px-5 py-10 space-y-6 text-slate-900 dark:text-slate-100">
     <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / {paper && <><Link to="/papers">Papers</Link> / </>}{page.title}</nav>
     <h1 className="text-3xl font-bold">{page.title}</h1><p>{page.description}</p>
-    <p><time dateTime={page.updated}>Updated 24 November 2026</time></p>
+    <p><time dateTime={page.updated}>Last updated: {page.updated}</time></p>
     {page.path === '/tools/rank-predictor' && <RankEstimate />}
     {page.path === '/tools/stream-selector' && <StreamChoices />}
     {page.sections.map(section => <section key={section.heading}><h2 className="font-semibold text-xl">{section.heading}</h2><p>{section.text}</p></section>)}

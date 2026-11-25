@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { getSEOMetadata, useSEO } from '../seo';
 import TrustAuthorBox from '../components/TrustAuthorBox';
 
-const LAST_VERIFIED = '2026-11-25';
+const LAST_UPDATED = '2026-11-25';
 
 const MethodologyPage: React.FC = () => {
   const seo = getSEOMetadata('/methodology');
@@ -30,7 +30,7 @@ const MethodologyPage: React.FC = () => {
 
         <header className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-gray-700">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">
-            Verification &amp; Data Architecture &bull; Last verified: {LAST_VERIFIED}
+            Verification &amp; Data Architecture &bull; Last updated: {LAST_UPDATED}
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
             Methodology: How CareerPilot Sources and Verifies Educational Data

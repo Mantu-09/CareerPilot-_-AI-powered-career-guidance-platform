@@ -5,7 +5,7 @@ import { getSEOMetadata, useSEO } from '../seo';
 import { SITE_CONFIG } from '../config/siteConfig';
 import TrustAuthorBox from '../components/TrustAuthorBox';
 
-const LAST_VERIFIED = '2026-11-25';
+const LAST_UPDATED = '2026-11-25';
 
 const CorrectionsPage: React.FC = () => {
   const seo = getSEOMetadata('/corrections');
@@ -31,7 +31,7 @@ const CorrectionsPage: React.FC = () => {
 
         <header className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-gray-700">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">
-            Public Accountability &bull; Last verified: {LAST_VERIFIED}
+            Public Accountability &bull; Last updated: {LAST_UPDATED}
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
             Corrections Policy &amp; How to Report Errors
@@ -90,7 +90,7 @@ const CorrectionsPage: React.FC = () => {
           </h2>
           <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
             <li>We cross-check every submitted claim against the primary conducting body or statutory regulator bulletin.</li>
-            <li>Confirmed fixes update the live source data, visible &ldquo;Last verified&rdquo; date, and JSON-LD `dateModified` together.</li>
+            <li>Confirmed fixes update the live source data, visible &ldquo;Last verified&rdquo; / &ldquo;Last updated&rdquo; timestamp, and JSON-LD <code>dateModified</code> together.</li>
             <li>Significant regulatory corrections are also recorded in <Link to="/colleges/transparency" className="text-primary-600 underline">Public Transparency Logs</Link> and <Link to="/changelog" className="text-primary-600 underline">/changelog</Link>.</li>
           </ol>
         </section>

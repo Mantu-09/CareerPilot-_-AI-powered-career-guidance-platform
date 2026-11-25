@@ -19,6 +19,7 @@ export interface GuideFrontmatter {
   status: GuideStatus;
   datePublished: string;
   dateModified: string;
+  verifiedOn?: string;
   author: string;
   tags: string[];
   relatedSlugs: string[];

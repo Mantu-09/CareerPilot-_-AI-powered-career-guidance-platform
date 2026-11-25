@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { getSEOMetadata, useSEO } from '../seo';
 import TrustAuthorBox from '../components/TrustAuthorBox';
 
-const LAST_VERIFIED = '2026-11-25';
+const LAST_UPDATED = '2026-11-25';
 
 const EditorialPolicyPage: React.FC = () => {
   const seo = getSEOMetadata('/editorial-policy');
@@ -30,7 +30,7 @@ const EditorialPolicyPage: React.FC = () => {
 
         <header className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-100 dark:border-gray-700">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-2">
-            Editorial Governance &bull; Last verified: {LAST_VERIFIED}
+            Editorial Governance &bull; Last updated: {LAST_UPDATED}
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
             Editorial Policy &amp; Fact-Verification Standards
@@ -66,7 +66,7 @@ const EditorialPolicyPage: React.FC = () => {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Visible Verification Timestamps</td>
-                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Each hub and guide carries a visible &ldquo;Last verified&rdquo; date synchronized with structured <code>dateModified</code> metadata.</td>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">Statutory hubs and fact-checked guides display a &ldquo;Last verified&rdquo; date, while strategy guides and policy charters display &ldquo;Last updated&rdquo;, synchronized with structured <code>dateModified</code> metadata.</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Zero Sponsored Bias</td>

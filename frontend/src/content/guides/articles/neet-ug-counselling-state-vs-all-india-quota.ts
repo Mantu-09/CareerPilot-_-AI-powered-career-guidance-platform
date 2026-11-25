@@ -10,6 +10,7 @@ export const article: GuideArticle = {
     status: 'published',
     datePublished: "2026-11-22",
     dateModified: "2026-11-25",
+    verifiedOn: "2026-11-25",
     author: "CareerPilot Medical Admissions Desk",
     tags: ["neet ug", "mbbs counselling", "mcc", "aiq cutoff", "state quota"],
     relatedSlugs: ["how-to-choose-college-india", "pcm-vs-pcb-vs-pcmb", "college-placement-statistics-reality"],
@@ -55,15 +56,14 @@ In every government medical college across India (with the historic exception of
 - **Institutes Fully Covered by MCC:**
   - 100% of seats in All India Institutes of Medical Sciences (AIIMS) nationwide.
   - 100% of seats in Jawaharlal Institute of Postgraduate Medical Education and Research (JIPMER Puducherry & Karaikal).
-  - 100% of seats in Central Universities: Banaras Hindu University (BHU), Aligarh Muslim University (AMU), and Jamia Millia Islamia.
+  - 100% of seats in Central Universities participating in MCC UG counselling: Banaras Hindu University (BHU) and Aligarh Muslim University (AMU) for MBBS/BDS, Delhi University medical seats for MBBS/BDS alongside DU institutional quota, and Jamia Millia Islamia for BDS.
   - 100% of seats in Deemed Universities.
   - 15% of seats in all State Government Medical Colleges.
 
 ### Cutoff Competitiveness in AIQ
-Because AIQ pools top candidates across the entire nation, its closing cutoffs for Government Medical Colleges (GMCs) are exceptionally demanding:
-- For General (Unreserved) candidates, the final AIQ closing rank for the last government medical seat typically hovers around **AIR 22,000 to 24,000**, which historically corresponds to marks between **650 and 658 out of 720** (depending on paper difficulty and score inflation).
-- For OBC and EWS categories, closing ranks closely parallel General cutoffs, usually differing by fewer than 500 to 1,000 ranks.
-- For SC and ST candidates, AIQ government cutoffs extend to approximately AIR 1,20,000 and AIR 1,50,000 respectively.
+Because AIQ pools top candidates across the entire nation, its closing cutoffs for Government Medical Colleges (GMCs) are steep and depend on annual exam difficulty, total seat additions, and normalization rather than fixed raw scores:
+- **General / EWS / OBC:** Closing AIQ ranks remain highly competitive nationwide across General, EWS, and OBC-NCL categories — check official MCC round-wise closing rank PDFs on mcc.nic.in rather than relying on static score conversions across years.
+- **SC / ST Categories:** Closing AIQ ranks extend considerably further under statutory central reservation norms (15% SC, 7.5% ST), while specific closing scores shift every admission cycle.
 
 ---
 
@@ -80,18 +80,16 @@ Domicile rules are formulated independently by each state government and cannot 
 ### The Cutoff Asymmetry Across States
 The medical admission threshold varies dramatically based on your home state:
 
-| State | Government MBBS Seats | Applicant Density | Typical Unreserved State Cutoff | State Advantage vs AIQ |
-| :--- | :---: | :---: | :---: | :---: |
-| **Rajasthan** | High | Very High | ~AIR 14,000 (Score ~665) | Harder than AIQ |
-| **Uttar Pradesh** | Very High | Extremely High | ~AIR 20,000 (Score ~655) | Marginal |
-| **Delhi (DU/IPU)** | Moderate | Exceptionally High | ~AIR 8,500 (Score ~675) | Much Harder than AIQ |
-| **Tamil Nadu** | Very High | Moderate | ~AIR 35,000 (Score ~635) | Significant Advantage |
-| **West Bengal** | High | Moderate | ~AIR 38,000 (Score ~630) | Significant Advantage |
-| **Assam / Northeast** | Moderate | Low | ~AIR 65,000+ (Score ~580) | Massive Advantage |
+| State | Seat Pool Context | Candidate Density | State Quota vs AIQ Dynamics | Official Source |
+| :--- | :--- | :---: | :--- | :--- |
+| **Rajasthan / Delhi (DU, IPU)** | High applicant-to-seat ratio | Very High | State closing ranks are frequently tighter than general AIQ | mcc.nic.in & State DME |
+| **Uttar Pradesh / Bihar** | Large college base paired with huge cohort | Very High | State and AIQ cutoffs closely converge in top colleges | updgme.in / State Portal |
+| **Tamil Nadu / Karnataka / West Bengal** | Substantial government & state intake | Moderate to High | State domicile cutoffs typically close meaningfully wider than AIQ | Respective State DMEs |
+| **Northeast / Lower-Density States** | Protected state domicile pool | Lower | Eligible state-domicile students often gain wider cutoff relief | Respective State DMEs |
 
-*Source: Compiled from historical MCC and respective State Directorate of Medical Education counselling bulletins.*
+*Note: Official closing ranks and raw score equivalents vary significantly every year with paper difficulty and seat approvals; consult official MCC and respective State Directorate of Medical Education (DME) allotment lists.*
 
-As the data illustrates, for candidates from high-competition states like Rajasthan and Delhi, state cutoffs are actually **higher and more cutthroat than the All India Quota**. Conversely, candidates with domicile in Tamil Nadu, West Bengal, Madhya Pradesh, or Assam enjoy an immense advantage through their 85% state quota.
+As the structural comparison illustrates, for candidates from high-density applicant states such as Rajasthan and Delhi, 85% state quota cutoffs can match or even exceed the competitiveness of the All India Quota, whereas domicile holders in states with favourable seat-to-applicant ratios often see lower closing ranks in state counselling.
 
 ---
 
@@ -100,17 +98,9 @@ As the data illustrates, for candidates from high-competition states like Rajast
 A factor frequently overlooked by medical aspirants in their rush to secure a GMC seat is the **compulsory service bond**. Every state mandates distinct bond durations and monetary penalties for students completing MBBS from government colleges:
 
 ### State Bond Disparities
-1. **Zero / Minimal Bond States:**
-   - **Delhi (MAMC, UCMS, VMMC):** Zero mandatory rural bond after MBBS.
-   - **Bihar:** Zero rural service bond for MBBS graduates.
-2. **Moderate Bond States (1 to 2 Years):**
-   - **Karnataka:** 1 year mandatory rural service (or ₹10 lakh to ₹15 lakh penalty).
-   - **Uttar Pradesh:** 2 years rural posting (or ₹10 lakh penalty).
-   - **Rajasthan:** 2 years service bond (or ₹5 lakh penalty).
-3. **Severe Bond States (3 to 5 Years):**
-   - **Assam:** 5 years rural service (or ₹30 lakh penalty).
-   - **Chhattisgarh:** 2 years rural service (or ₹25 lakh penalty).
-   - **Maharashtra:** 1 year rural bond (or ₹10 lakh penalty; non-compliance blocks postgraduate entrance clearance).
+1. **Minimal / Zero Service Bond Jurisdictions:** Certain central institutions and state seats carry no mandatory rural bond requirement.
+2. **Time-Bound State Service Bonds:** Many state health departments require MBBS graduates from government colleges to serve 1 to 5 years in rural or public health postings (or pay the notified bond forfeiture amount before obtaining no-objection clearances for PG seats).
+3. **Why Verification Before Choice Filling Matters:** State governments revise bond tenures and penalty schedules periodically via Gazette notifications. Always inspect the official bond annexure inside the Participating Institute section on mcc.nic.in and your respective State DME information bulletin before locking preferences.
 
 Before placing out-of-state colleges on your AIQ preference list, investigate whether you are prepared to fulfill that state's rural bond requirements or pay the forfeiture amount before pursuing your post-graduate (MD/MS) degree.
 
@@ -118,11 +108,11 @@ Before placing out-of-state colleges on your AIQ preference list, investigate wh
 
 ## What Are the 4 MCC Counselling Rounds and Security Forfeiture Rules?
 
-The Medical Counselling Committee operates a structured **4-round online process**:
-1. **Round 1:** Free exit available. If you are allocated a seat, you may choose not to report without forfeiting your security deposit.
-2. **Round 2:** Exit with forfeiture. If you are allocated a seat in Round 2 and choose not to join, your refundable security deposit (₹10,000 for GMCs, ₹2,00,000 for Deemed Universities) is forfeited. If you join Round 2, you cannot participate in state rounds.
-3. **Round 3 (Mop-Up):** Once allocated a seat in Round 3, you **cannot resign**. Failure to join results in a 2-year debarment from NEET UG counselling.
-4. **Stray Vacancy Round:** Conducted exclusively online to fill remaining vacant seats. No fresh choice registration is permitted; choices submitted in Round 3 are locked. If allocated a seat in Stray Vacancy and you do not join, you are barred from NEET UG for 1 year and forfeit your entire deposit.
+The Medical Counselling Committee operates a structured **4-round online process** (mcc.nic.in):
+1. **Round 1 (Free Exit):** If you are allocated a seat, you may decline/not report without forfeiting your refundable security deposit.
+2. **Round 2 (Exit with Forfeiture):** Non-joining after a Round 2 allotment forfeits your security deposit (₹10,000 for UR / ₹5,000 for SC/ST/OBC/PwD in AIQ & Central Universities; ₹2,00,000 for Deemed Universities per MCC Information Bulletin rules). Strict resignation timelines apply if you join and opt to upgrade or withdraw.
+3. **Round 3 (Mop-Up Round — Locked After Joining):** Candidates allotted a fresh seat who do not join forfeit their security deposit. Once joined in Round 3, resignation is not permitted and candidates cannot participate in further counselling rounds.
+4. **Stray Vacancy Round:** Conducted online for residual vacancies. Failing to join an allotted Stray Vacancy seat triggers forfeiture of the security deposit and debarment penalties per the active MCC Information Bulletin.
 
 ---
 
@@ -130,8 +120,8 @@ The Medical Counselling Committee operates a structured **4-round online process
 
 To navigate NEET counselling without catastrophic missteps:
 - **Simultaneous Tracking:** Register for both MCC AIQ and your home state counselling simultaneously. Never depend solely on state quota if your rank is near the boundary.
-- **Deemed University Warning:** Do not add Deemed Universities to your MCC choice list unless your family is prepared to pay the full annual tuition (typically ₹18 lakh to ₹25 lakh per year). An accidental allocation can lock your application.
-- **Verify MCI / NMC Recognition:** Ensure every newly established college on your list possesses official National Medical Commission (NMC) Letters of Permission (LoP) for the current academic session.
+- **Deemed University Caution:** Only include Deemed Universities in your MCC preference list after verifying their official annual tuition structure and hostel fees directly in MCC's participating institute profile, as accidental allotment in later rounds triggers forfeiture/lock-in rules.
+- **Verify NMC Recognition:** Confirm that every medical college on your preference list holds valid National Medical Commission (NMC) permission (nmc.org.in) for the active MBBS intake cycle.
 
 For further exploration of medical career roadmaps, college selection parameters, and NIRF medical rankings, explore our [Medical (MBBS) Career Roadmap](/careers/doctor) and our [NEET UG Exam Intelligence Hub](/exams/neet-ug).
 `

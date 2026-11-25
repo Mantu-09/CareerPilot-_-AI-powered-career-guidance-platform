@@ -848,7 +848,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of JEE Main pattern, 300-mark distribution, 75% eligibility rule, subject weightage, and roadmap.',
         url: `${BASE_URL}/exams/jee-main`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['jee-main'].faqs)
     ]
@@ -893,7 +893,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of NEET UG 720-mark pattern, negative marking, eligibility criteria, and NCERT-centric roadmap.',
         url: `${BASE_URL}/exams/neet-ug`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['neet-ug'].faqs)
     ]
@@ -938,7 +938,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of GATE 100-mark CBT pattern, negative marking rules, PSU cutoffs, and 4-phase roadmap.',
         url: `${BASE_URL}/exams/gate`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['gate'].faqs)
     ]
@@ -983,7 +983,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of CAT 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, and IIM scoring.',
         url: `${BASE_URL}/exams/cat`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['cat'].faqs)
     ]
@@ -1028,7 +1028,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of UPSC CSE 3-stage pattern, Prelims CSAT rules, Mains 1750-mark syllabus, and roadmap.',
         url: `${BASE_URL}/exams/upsc-cse`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['upsc-cse'].faqs)
     ]
@@ -1073,7 +1073,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of JEE Advanced dual-paper pattern, partial marking rules, IIT eligibility, and roadmap.',
         url: `${BASE_URL}/exams/jee-advanced`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['jee-advanced'].faqs)
     ]
@@ -1117,7 +1117,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of CUET-UG multi-section pattern, NTA marking (+5/-1), Central University cutoffs, and strategy.',
         url: `${BASE_URL}/exams/cuet-ug`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['cuet-ug'].faqs)
     ]
@@ -1161,7 +1161,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of CLAT 120-question comprehension pattern, Consortium of NLUs marking (+1/-0.25), and 4-phase strategy.',
         url: `${BASE_URL}/exams/clat`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['clat'].faqs)
     ]
@@ -1205,7 +1205,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of BITSAT 130-question CBT pattern, +3/-1 marking, 12 bonus questions, and BITS cutoffs.',
         url: `${BASE_URL}/exams/bitsat`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['bitsat'].faqs)
     ]
@@ -1249,7 +1249,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Complete breakdown of WBJEE 200-mark pattern, Category 1, 2, 3 marking rules, Jadavpur University cutoffs, and roadmap.',
         url: `${BASE_URL}/exams/wbjee`,
         datePublished: '2026-11-20',
-        dateModified: '2026-11-20'
+        dateModified: '2026-11-25'
       }),
       getFAQSchema(EXAM_HUBS['wbjee'].faqs)
     ]
@@ -1602,7 +1602,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Open the official English Paper 1 and Paper 2 PDFs with master keys from IIT Madras.',
         url: `${BASE_URL}/papers/jee-advanced-2024`,
         datePublished: '2026-11-24',
-        dateModified: '2026-11-24',
+        dateModified: '2026-11-25',
         authorName: 'CareerPilot Editorial Team'
       })
     ]
@@ -1626,7 +1626,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         description: 'Master question papers and final answer keys for CS-1 and CS-2 sessions from IIT Roorkee.',
         url: `${BASE_URL}/papers/gate-cs-2025`,
         datePublished: '2026-11-24',
-        dateModified: '2026-11-24',
+        dateModified: '2026-11-25',
         authorName: 'CareerPilot Editorial Team'
       })
     ]
@@ -1854,7 +1854,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
           description: fm.description.slice(0, 155),
           url: canonicalUrl,
           datePublished: fm.datePublished,
-          dateModified: fm.dateModified,
+          dateModified: fm.verifiedOn || fm.dateModified,
           authorName: 'Mantu Kumar',
           authorType: 'Person',
           authorUrl: `${BASE_URL}/about`,

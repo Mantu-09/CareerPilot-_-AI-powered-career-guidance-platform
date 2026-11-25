@@ -68,7 +68,7 @@ const GuideArticlePage: React.FC = () => {
           <div className="flex flex-wrap items-center text-gray-500 dark:text-gray-400 text-sm gap-x-3 gap-y-1">
             <span>By {fm.author.includes('Mantu Kumar') ? fm.author : `Mantu Kumar (${fm.author})`}</span>
             <span>&bull;</span>
-            <span>Last verified: {fm.dateModified}</span>
+            <span>{fm.verifiedOn ? `Last verified: ${fm.verifiedOn}` : `Last updated: ${fm.dateModified}`}</span>
           </div>
         </header>
 
@@ -81,14 +81,14 @@ const GuideArticlePage: React.FC = () => {
         {fm.keyFacts && fm.keyFacts.length > 0 && (
           <section className="my-8 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-5">
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-              What Are the Key Verified Facts in This Guide?
+              {fm.verifiedOn ? 'What Are the Key Verified Facts in This Guide?' : 'What Are the Key Takeaways in This Guide?'}
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-gray-200 dark:border-gray-700 text-xs uppercase text-gray-600 dark:text-gray-300">
                   <tr>
                     <th scope="col" className="py-2 pr-4 font-semibold">Topic</th>
-                    <th scope="col" className="py-2 font-semibold">Verified Summary</th>
+                    <th scope="col" className="py-2 font-semibold">{fm.verifiedOn ? 'Verified Summary' : 'Recommendation'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
