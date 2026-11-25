@@ -403,19 +403,18 @@ const PUBLIC_ROUTES = [
     robots: 'index, follow',
     renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
-    description: 'Open provenance documentation for CareerPilot College Finder: official sources, licenses, attribution, SHA-256 digests, and update pipelines.',
+    description: 'Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Data Sources, Provenance & Neutrality Charter',
     bodyContent: `
-      <p>CareerPilot College Finder indexes 71,024 active Indian higher education institutions sourced directly from government statutory registries and open educational datasets, with zero AI-generated or fabricated institutional numbers.</p>
-      <h2>Statutory Authority Datasets</h2>
+      <p>CareerPilot College Finder indexes 71,023 active Indian higher education institutions (71,024 AISHE-cataloged records) alongside 543 NIRF 2025 ranking entries across 326 institutions. Fee structures, placement disclosures, program seat matrices, and entrance cutoffs currently hold zero promoted production rows and are never fabricated in static HTML snapshots.</p>
+      <h2>Live Statutory Datasets in Production</h2>
       <ul>
-        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-XXXX</code> and <code>C-XXXX</code>), districts, states, institution categories, and year of establishment.</li>
-        <li><strong>NIRF (<a href="https://www.nirfindia.org/">nirfindia.org</a>):</strong> National Institutional Ranking Framework ranks, ranking cycle years, and public Data Capturing System (DCS) median salary disclosures.</li>
-        <li><strong>JoSAA (<a href="https://josaa.nic.in/">josaa.nic.in</a>) &amp; MCC NEET (<a href="https://neet.nta.nic.in/">neet.nta.nic.in</a>):</strong> Archived seat allotment closing ranks tagged with source URL, round number, and SHA-256 snapshot checksums.</li>
+        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-XXXX</code> and <code>C-XXXX</code>), districts, states, institution categories, and years of establishment across 63,588 cataloged records.</li>
+        <li><strong>NIRF (<a href="https://www.nirfindia.org/">nirfindia.org</a>):</strong> National Institutional Ranking Framework 2025 rank entries (543 rows covering 326 institutions).</li>
       </ul>
-      <h2>Mathematical Foundations &amp; Exclusions</h2>
-      <p>Entrance rank movements follow log-normal residuals (<code>ln(R) ~ N(&mu;, &sigma;&sup2;)</code>) with hierarchical Bayesian variance shrinkage for short series and strict monotonicity (a better rank never produces a lower probability). Unresolved raw JoSAA institution rows (3,075 rows across 6 institution names) are quarantined cleanly to prevent off-campus or cross-state data contamination. Fee structures, placement packages, and faculty counts are never fabricated in static HTML snapshots.</p>`,
+      <h2>Planned Cutoff Pipeline &amp; Modeling Charter</h2>
+      <p>The college admission predictor stays disabled and excluded from indexing until verified cutoff datasets are loaded into production. When verified <a href="https://josaa.nic.in/">JoSAA</a> and <a href="https://mcc.nic.in/">MCC</a> cutoff data is loaded, the ingestion pipeline will tag records with source URLs, counselling round metadata, and SHA-256 snapshot checksums, quarantine unmapped raw institution aliases to prevent cross-campus contamination, and model entrance rank movements using log-normal residuals (<code>ln(R) ~ N(&mu;, &sigma;&sup2;)</code>) with hierarchical Bayesian variance shrinkage and strict monotonicity guarantees.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "TechArticle",
@@ -2696,7 +2695,7 @@ bodyContent: `
 
       <section style="margin-bottom:32px">
         <h2>Platform Boilerplate</h2>
-        <p>CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 comprehensive national entrance exam hubs, 6 authoritative career roadmaps, calibrated college admission predictors based on official JoSAA/MCC archives, and community question paper archives — all without paywalls or sponsored ranking distortion.</p>
+        <p>CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 national entrance exam hubs, 6 career roadmaps, 12 practical student guides, an AISHE-backed directory of over 71,000 Indian higher education institutions, and community question paper archives without paywalls or sponsored ranking distortion. The college admission predictor stays disabled until verified JoSAA/MCC cutoff data is loaded.</p>
       </section>
 
       <section style="margin-bottom:32px">

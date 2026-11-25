@@ -112,7 +112,7 @@ export const PressPage: React.FC = () => {
             </h2>
             <button
               onClick={() => handleCopy(
-                "CareerPilot (careerpilot.software) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 comprehensive national entrance exam hubs, 6 authoritative career roadmaps, calibrated college admission predictors based on official JoSAA/MCC archives, and community question paper archives — all without paywalls or sponsored ranking distortion.",
+                "CareerPilot (careerpilot.software) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 national entrance exam hubs, 6 career roadmaps, 12 practical student guides, an AISHE-backed directory of over 71,000 Indian higher education institutions, and community question paper archives without paywalls or sponsored ranking distortion. The college admission predictor stays disabled until verified JoSAA/MCC cutoff data is loaded.",
                 'boilerplate'
               )}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
@@ -123,7 +123,7 @@ export const PressPage: React.FC = () => {
           </div>
 
           <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-sm text-gray-700 dark:text-gray-300 leading-relaxed border border-gray-200 dark:border-gray-700">
-            CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 comprehensive national entrance exam hubs, 6 authoritative career roadmaps, calibrated college admission predictors based on official JoSAA/MCC archives, and community question paper archives — all without paywalls or sponsored ranking distortion.
+            CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 national entrance exam hubs, 6 career roadmaps, 12 practical student guides, an AISHE-backed directory of over 71,000 Indian higher education institutions, and community question paper archives without paywalls or sponsored ranking distortion. The college admission predictor stays disabled until verified JoSAA/MCC cutoff data is loaded.
           </div>
         </section>
 

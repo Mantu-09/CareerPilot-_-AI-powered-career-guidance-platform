@@ -112,7 +112,7 @@ export const TransparencyPage: React.FC = () => {
                 Data Sources, Methods & Neutrality Charter
               </h1>
               <p className="mt-2 text-base text-slate-600 max-w-3xl">
-                CareerPilot operates on an uncompromising policy of statutory data provenance, open statistical models, and zero student lead monetization. Inspect how every cutoff, fee, placement salary, and prediction is sourced and audited.
+                CareerPilot operates on an uncompromising policy of statutory data provenance and zero student lead monetization. Production today serves 71,023 active AISHE-indexed institutions (71,024 records) and 543 NIRF 2025 ranking rows across 326 institutions, while the cutoff-based admission predictor remains disabled until verified cutoff data is loaded.
               </p>
             </div>
             <div className="shrink-0 bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
@@ -223,10 +223,10 @@ export const TransparencyPage: React.FC = () => {
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">Zero Sponsored Placement</h3>
                   <p className="text-sm text-slate-600 mb-3">
-                    Choice-list order and round-wise counselling copilot recommendations follow deterministic mathematical expected-utility logic based purely on student preferences and historical cutoffs.
+                    Choice-list order and counselling copilot recommendations will follow deterministic mathematical expected-utility logic based purely on student preferences and verified historical cutoffs once cutoff datasets are loaded into production.
                   </p>
                   <p className="text-xs text-slate-500 font-mono bg-white p-2 rounded border border-slate-200">
-                    Enforcement: The choice-list builder code is open to student inspection; every choice explains why it was selected.
+                    Enforcement: The choice-list builder code is open to student inspection; when active, every choice explains why it was selected.
                   </p>
                 </div>
 
@@ -236,10 +236,10 @@ export const TransparencyPage: React.FC = () => {
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">Audited Primary Sources with Provenance</h3>
                   <p className="text-sm text-slate-600 mb-3">
-                    Every cutoff, seat matrix, fee, and salary fact links to its statutory primary source, academic year, and SHA-256 snapshot digest (checksums guarantee file transfer integrity).
+                    Live production data covers AISHE (71,023 active colleges) and NIRF 2025 (543 rank entries). When verified JoSAA/MCC cutoff, seat matrix, fee, and placement datasets are loaded, each record will link to its statutory source, cycle year, and SHA-256 snapshot digest.
                   </p>
                   <p className="text-xs text-slate-500 font-mono bg-white p-2 rounded border border-slate-200">
-                    Enforcement: Cryptographic trust receipts are accessible per college at /colleges/:id/receipt.
+                    Enforcement: Cutoff, fee, and placement tables remain at 0 promoted production rows until verified imports complete.
                   </p>
                 </div>
               </div>
@@ -319,11 +319,11 @@ export const TransparencyPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Known Coverage Gaps (Quarantined Unresolved JoSAA Rows) */}
+            {/* Known Coverage Gaps (Quarantine Policy for Future JoSAA Imports) */}
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8 overflow-hidden">
-              <h2 className="text-xl font-bold text-slate-900 mb-2">Known Coverage Gaps &amp; Excluded JoSAA Institutions (3,075 Rows)</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-2">Cutoff Import Quarantine Policy (Planned Pipeline Rules)</h2>
               <p className="text-sm text-slate-600 mb-4">
-                To prevent off-campus or cross-state data contamination, 6 unresolved raw JoSAA names (3,075 rows out of 316,061 parsed across 28 snapshots) are intentionally excluded from production cutoffs until exact statutory AISHE identities are matched or approved:
+                Production currently holds zero promoted cutoff rows (<code>cf_cutoffs = 0</code>) while official cutoff ingestion remains staged. When verified JoSAA cutoff datasets are loaded, unresolved off-campus or unmapped institution names identified in prior offline reconciliation tests will remain quarantined until exact statutory AISHE identities are matched or approved:
               </p>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
@@ -357,9 +357,9 @@ export const TransparencyPage: React.FC = () => {
         {activeTab === 'methodology' && (
           <div className="space-y-6">
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8">
-              <h2 className="text-xl font-bold text-slate-900 mb-2">Predictor v2 Walk-Forward Backtest Accuracy</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-2">Planned Predictor v2 Model &amp; Offline Validation Notes</h2>
               <p className="text-sm text-slate-600 mb-6">
-                Evaluated against official closing ranks via temporal holdout validation (trained strictly on data prior to holdout year).
+                The live admission predictor stays disabled until verified cutoff data is loaded into production. When verified cutoff data is loaded, predictions will use the statistical methodology validated offline below against historical closing-rank benchmarks.
               </p>
 
               {/* Accuracy Key Metrics (Honest Out-of-Sample LOYO & Clean Untouched 2026) */}
@@ -390,24 +390,24 @@ export const TransparencyPage: React.FC = () => {
               </p>
 
               {/* Mathematical Foundations */}
-              <h3 className="text-lg font-bold text-slate-900 mb-3">Mathematical Foundations</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-3">Planned Mathematical Foundations</h3>
               <div className="space-y-4 text-sm text-slate-700 leading-relaxed">
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
                   <h4 className="font-bold text-slate-900 mb-1">1. Log-Normal Distribution Model</h4>
                   <p>
-                    Closing rank movements in entrance exams operate on multiplicative ratios rather than additive rank increments. We formulate residuals as Gaussian in log-space: <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">ln(R) ~ N(&mu;, &sigma;&sup2;)</code>.
+                    Closing rank movements in entrance exams operate on multiplicative ratios rather than additive rank increments. When verified cutoff data is loaded, residuals will be modeled as Gaussian in log-space: <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">ln(R) ~ N(&mu;, &sigma;&sup2;)</code>.
                   </p>
                 </div>
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
                   <h4 className="font-bold text-slate-900 mb-1">2. Hierarchical Bayesian Variance Shrinkage</h4>
                   <p>
-                    For programs with fewer than 3 years of counselling history, sample variance is shrunk towards branch group and institutional tier empirical priors to prevent variance collapse on short series.
+                    For programs with fewer than 3 years of counselling history once cutoffs are loaded, sample variance will be shrunk towards branch group and institutional tier empirical priors to prevent variance collapse on short series.
                   </p>
                 </div>
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
                   <h4 className="font-bold text-slate-900 mb-1">3. Strict Monotonicity Guarantee</h4>
                   <p>
-                    The cumulative distribution function ensures that for candidate rank <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">R1 &lt; R2</code> (a better rank), <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">P(Admission | R1) &ge; P(Admission | R2)</code> across every college and seat category.
+                    When active, the cumulative distribution function will ensure that for candidate rank <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">R1 &lt; R2</code> (a better rank), <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">P(Admission | R1) &ge; P(Admission | R2)</code> across every college and seat category.
                   </p>
                 </div>
               </div>

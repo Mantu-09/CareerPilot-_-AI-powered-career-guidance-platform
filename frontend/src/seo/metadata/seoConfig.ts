@@ -209,7 +209,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // TRANSPARENCY & DATA SOURCES
   '/colleges/data-and-methods': {
     title: 'Data Sources & Methodology | CareerPilot College Finder',
-    description: 'Open provenance documentation for CareerPilot College Finder: official sources, licenses, attribution, SHA-256 digests, and update pipelines.',
+    description: 'Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification.',
     keywords: [
       'college data sources',
       'nirf data methodology',
