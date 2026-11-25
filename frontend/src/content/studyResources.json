@@ -46,19 +46,15 @@
     "sources": [
       [
         "NTA Official JEE Main Portal",
-        "https://jeemain.nta.ac.in/"
+        "https://jeemain.nta.nic.in/"
       ],
       [
-        "NTA Session 1 Final Answer Key (check NTA Notice Board for official PDF)",
-        "https://www.nta.ac.in/NoticeBoardArchive"
+        "NTA JEE Main Public Notices Archive",
+        "https://jeemain.nta.nic.in/public-notices/"
       ],
       [
-        "NTA Notice Board & Public Archive",
-        "https://www.nta.ac.in/NoticeBoardArchive"
-      ],
-      [
-        "National Testing Agency (NTA) Official Homepage",
-        "https://www.nta.ac.in/"
+        "JEE Main Question Papers Archive",
+        "https://jeemain.nta.nic.in/question-papers-2025/"
       ]
     ],
     "exams": [
@@ -69,15 +65,15 @@
   {
     "path": "/papers/jee-advanced-2024",
     "title": "JEE Advanced 2024 question papers",
-    "description": "Open the official English Paper 1 and Paper 2 PDFs, then use the version with keys to review the first paper.",
+    "description": "Open the official English Paper 1 and Paper 2 PDFs and review solutions via the JEE Advanced past papers archive.",
     "sections": [
       {
         "heading": "Take the papers in order",
-        "text": "Download both papers from the organising institute. Attempt one section before looking at the answer key. Record the options you selected and the time spent. Read each section’s own marking instructions before scoring a multiple-correct response."
+        "text": "Download both papers from the organising institute. Attempt one section before checking solutions. Record the options you selected and the time spent. Read each section’s own marking instructions before scoring a multiple-correct response."
       },
       {
         "heading": "Review an attempt",
-        "text": "Compare your workings with the official paper that includes keys. A correct option obtained by guessing is worth revisiting. For each missed problem, write down the decision that sent you in the wrong direction and repeat the problem without the key the next day."
+        "text": "Compare your workings with the official archive materials. A correct option obtained by guessing is worth revisiting. For each missed problem, write down the decision that sent you in the wrong direction and repeat the problem the next day."
       }
     ],
     "sources": [
@@ -88,10 +84,6 @@
       [
         "Paper 2 in English",
         "https://jeeadv.ac.in/past_qps/2024_2_English.pdf"
-      ],
-      [
-        "Paper 1 with official keys",
-        "https://jeeadv.ac.in/documents/Paper1_English_2024_With_Keys.pdf"
       ],
       [
         "Hindi papers and past years",
@@ -106,29 +98,29 @@
   {
     "path": "/papers/gate-cs-2025",
     "title": "GATE 2025 Computer Science papers",
-    "description": "Choose CS-1 or CS-2 and use IIT Roorkee’s matching master paper and final key.",
+    "description": "Compare CS-1 and CS-2 paper structures and consult official IIT GATE portals and past paper archives.",
     "sections": [
       {
         "heading": "Match the session",
-        "text": "The official table separates the CS-1 forenoon and CS-2 afternoon papers. Download the question paper and key from the same row. A candidate’s console may have shown questions in a different order, so use the master paper when looking up an official key."
+        "text": "Official GATE archives separate the CS-1 forenoon and CS-2 afternoon papers. Use the matching question paper and final key for your session, as a candidate’s console shows questions in a randomized order."
       },
       {
         "heading": "Score numerical answers",
-        "text": "A numerical-answer entry can accept a range. Read both ends of the range in the key before marking your response. Keep a separate count of mistakes in one-mark and two-mark questions so that accuracy and marks tell you different things about the attempt."
+        "text": "A numerical-answer entry can accept a range. Read both ends of the range in the final key before marking your response. Keep a separate count of mistakes in one-mark and two-mark questions so that accuracy and marks tell you different things about the attempt."
       }
     ],
     "sources": [
       [
-        "IIT Roorkee master papers and keys",
-        "https://gate2025.iitr.ac.in/question-papers.html"
+        "IIT Roorkee GATE-JAM Official Portal",
+        "https://gate.iitr.ac.in/"
       ],
       [
-        "CS-1 key",
-        "https://gate2025.iitr.ac.in/doc/2025/2025_Key/CS1_Keys.pdf"
+        "GATE Official Question Papers Archive (IISc)",
+        "https://gate2024.iisc.ac.in/question-papers/"
       ],
       [
-        "CS-2 key",
-        "https://gate2025.iitr.ac.in/doc/2025/2025_Key/CS2_Keys.pdf"
+        "GATE Exam Papers & Syllabus (IIT Guwahati)",
+        "https://gate2026.iitg.ac.in/exam-papers-and-syllabus.html"
       ]
     ],
     "exams": [
@@ -139,7 +131,7 @@
   {
     "path": "/papers/upsc-prelims-2025",
     "title": "UPSC Civil Services Prelims 2025 papers",
-    "description": "Find General Studies Paper I and Paper II in the UPSC archive and plan separate practice sessions.",
+    "description": "Open General Studies Paper I PDF and explore the UPSC previous examination details archive.",
     "sections": [
       {
         "heading": "Find the correct examination",
@@ -156,8 +148,12 @@
         "https://upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf"
       ],
       [
-        "UPSC archive with Paper II",
-        "https://www.upsc.gov.in/examinations/previous-question-papers"
+        "UPSC Previous Exam Details Archive",
+        "https://www.upsc.gov.in/previous-exam-details/"
+      ],
+      [
+        "Union Public Service Commission Portal",
+        "https://www.upsc.gov.in/"
       ]
     ],
     "exams": [

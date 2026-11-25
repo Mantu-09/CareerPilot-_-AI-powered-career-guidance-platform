@@ -78,7 +78,7 @@ export const EXAM_DATA: Exam[] = [
     shortName: 'BITSAT',
     category: 'engineering',
     conductingBody: 'Birla Institute of Technology and Science (BITS Pilani)',
-    website: 'https://www.bitsadmission.com',
+    website: 'https://www.bits-pilani.ac.in/admissions/',
     color: 'blue',
     guideSlug: 'bitsat',
   },
@@ -210,7 +210,7 @@ export const EXAM_DATA: Exam[] = [
     shortName: 'NID DAT',
     category: 'design',
     conductingBody: 'National Institute of Design (NID)',
-    website: 'https://admissions.nid.edu',
+    website: 'https://www.nid.edu/home.html',
     color: 'pink',
   },
   {
@@ -271,7 +271,7 @@ export const EXAM_DATA: Exam[] = [
     shortName: 'SBI PO',
     category: 'banking',
     conductingBody: 'State Bank of India (SBI)',
-    website: 'https://bank.sbi/careers',
+    website: 'https://sbi.bank.in/web/careers',
     color: 'teal',
   },
   {

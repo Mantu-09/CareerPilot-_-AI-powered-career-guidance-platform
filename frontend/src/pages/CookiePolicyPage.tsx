@@ -230,7 +230,7 @@ const CookiePolicyPage: React.FC = () => {
                       Google Ad Settings
                     </a>
                     {' '}or{' '}
-                    <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-purple-600 dark:text-purple-400 hover:underline">
+                    <a href="https://thenai.org/how-to-opt-out/" target="_blank" rel="noopener noreferrer" className="text-purple-600 dark:text-purple-400 hover:underline">
                       NAI Opt-Out
                     </a>.
                     Non-personalised ads will still be shown to support free access to our platform.

@@ -180,7 +180,7 @@ describe('ExamHubPage Component', () => {
 
     // Official portal link
     const officialLink = screen.getByRole('link', { name: /Official CUET-UG Portal/i });
-    expect(officialLink).toHaveAttribute('href', 'https://cuetug.ntaonline.in');
+    expect(officialLink).toHaveAttribute('href', 'https://cuet.nta.nic.in');
 
     // Sections
     expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();
@@ -220,7 +220,7 @@ describe('ExamHubPage Component', () => {
 
     // Official portal link
     const officialLink = screen.getByRole('link', { name: /Official BITSAT Portal/i });
-    expect(officialLink).toHaveAttribute('href', 'https://www.bitsadmission.com');
+    expect(officialLink).toHaveAttribute('href', 'https://www.bits-pilani.ac.in/admissions/');
 
     // Sections
     expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();

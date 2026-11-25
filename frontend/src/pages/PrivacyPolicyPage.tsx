@@ -137,7 +137,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </div>
               <p className="mt-4 text-sm">
                 You can control cookies through your browser settings. Note that disabling certain cookies may affect the functionality of our service.
-                Learn more at <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">allaboutcookies.org</a>.
+                Learn more in the <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Google Chrome cookie guide</a>.
               </p>
             </section>
 
@@ -154,13 +154,13 @@ const PrivacyPolicyPage: React.FC = () => {
               <ul className="list-disc list-inside space-y-2 text-sm">
                 <li>Google uses the DoubleClick cookie to serve ads based on your interests across the web</li>
                 <li>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Google Ad Settings</a></li>
-                <li>You can also opt out via <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">aboutads.info</a></li>
+                <li>You can also opt out via <a href="https://www.youronlinechoices.com" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Your Online Choices</a></li>
                 <li>Google's use of advertising cookies is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline">Google's Privacy Policy</a></li>
                 <li>We do not have access to or control over cookies placed by Google AdSense</li>
               </ul>
               <p className="mt-4 text-sm">
                 For more information about interest-based advertising and how to opt out, visit the
-                <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline ml-1">Network Advertising Initiative opt-out page</a>.
+                <a href="https://thenai.org/how-to-opt-out/" target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 hover:underline ml-1">Network Advertising Initiative opt-out page</a>.
               </p>
             </section>
 
