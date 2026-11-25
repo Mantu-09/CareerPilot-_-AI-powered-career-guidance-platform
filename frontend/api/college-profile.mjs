@@ -73,13 +73,16 @@ export default async function collegeProfile(req, res) {
   const slug = req.query?.slug;
   let status = 404;
   let lookupSource = 'notfound'; // 'supabase' | 'fallback' | 'notfound'
+  let lookupReason = 'not-found'; // 'no-anon-key' | 'supabase-http-<status>' | 'supabase-network-error' | 'upstream-error' | 'ok' | 'not-found'
 
   if (typeof slug === 'string' && slug.length <= 300 && !/[/\\\x00-\x1f]/.test(slug) && slug.trim()) {
     let resolved = false;
+    let primaryFailureReason = '';
     const anonKey = getAnonKey();
 
     // 1. Supabase REST lookup with ANON key (RLS policy allows id/slug/aishe_code read)
     if (anonKey) {
+      let sbRes;
       try {
         const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
         let filter = `or=(slug.eq.${encodeURIComponent(slug)},aishe_code.eq.${encodeURIComponent(slug)})`;
@@ -88,28 +91,43 @@ export default async function collegeProfile(req, res) {
         }
         // Select only the columns granted to anon role
         const endpoint = `${SUPABASE_URL}/rest/v1/cf_colleges?select=id,slug&${filter}&limit=1`;
-        const sbRes = await fetch(endpoint, {
+        sbRes = await fetch(endpoint, {
           headers: {
             'apikey': anonKey,
             'Authorization': `Bearer ${anonKey}`
           },
           signal: AbortSignal.timeout(5000)
         });
-        if (sbRes.ok) {
-          const rows = await sbRes.json();
-          if (Array.isArray(rows) && rows.length > 0) {
-            status = 200; // College exists in DB
-            lookupSource = 'supabase';
-          } else {
-            status = 404; // Supabase positively confirmed: slug not found
-            lookupSource = 'notfound';
-          }
-          resolved = true;
-        }
-        // If sbRes is not ok (e.g. 401, 403, 5xx) fall through to upstream
       } catch {
         // Network error — fall through to upstream
+        primaryFailureReason = 'supabase-network-error';
       }
+
+      if (sbRes) {
+        if (sbRes.ok) {
+          try {
+            const rows = await sbRes.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              status = 200; // College exists in DB
+              lookupSource = 'supabase';
+              lookupReason = 'ok';
+              resolved = true;
+            } else if (Array.isArray(rows)) {
+              status = 404; // Supabase positively confirmed: slug not found
+              lookupSource = 'notfound';
+              lookupReason = 'not-found';
+              resolved = true;
+            }
+          } catch {
+            // Unexpected non-JSON 200 response from proxy — fall through to upstream
+          }
+        } else {
+          // HTTP error (e.g. 401, 403, 5xx) — fall through to upstream and preserve status code
+          primaryFailureReason = `supabase-http-${sbRes.status}`;
+        }
+      }
+    } else {
+      primaryFailureReason = 'no-anon-key';
     }
 
     // 2. Upstream Render backend fallback (secondary source when Supabase is unavailable)
@@ -121,35 +139,42 @@ export default async function collegeProfile(req, res) {
         if (upstream.status === 404) {
           status = 404; // Upstream confirms not found
           lookupSource = 'notfound';
+          lookupReason = 'not-found';
         } else if (upstream.ok) {
           const body = await upstream.json();
           if (body.success && body.data?.id) {
             status = 200;
             lookupSource = 'fallback';
+            lookupReason = 'ok';
           } else {
             status = 503;
             lookupSource = 'fallback';
+            lookupReason = primaryFailureReason || 'upstream-error';
           }
         } else {
           // Upstream returned an error — do NOT 404; we don't know if college exists
           status = 503;
           lookupSource = 'fallback';
+          lookupReason = primaryFailureReason || 'upstream-error';
         }
       } catch {
         // Both Supabase and Render are unavailable.
         // Return 503 (SPA shell with noindex) — never 404 on uncertainty.
         status = 503;
         lookupSource = 'fallback';
+        lookupReason = primaryFailureReason || 'upstream-error';
       }
     }
   } else {
     status = 404;
     lookupSource = 'notfound';
+    lookupReason = 'not-found';
   }
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'noindex, follow');
   res.setHeader('X-College-Lookup', lookupSource);
+  res.setHeader('X-College-Lookup-Reason', lookupReason);
   res.setHeader('Cache-Control', status === 503 ? 'no-store' : 'public, max-age=0, s-maxage=60');
   if (status === 503) res.setHeader('Retry-After', '60');
 
