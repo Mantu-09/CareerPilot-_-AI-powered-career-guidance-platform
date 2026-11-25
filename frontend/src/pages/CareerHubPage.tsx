@@ -144,7 +144,7 @@ const CareerHubPage: React.FC = () => {
               Verified Career Data
             </span>
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
-              Last verified: {career.lastUpdated}
+              By CareerPilot Editorial Team &bull; Last verified: {career.lastUpdated}
             </span>
           </div>
 

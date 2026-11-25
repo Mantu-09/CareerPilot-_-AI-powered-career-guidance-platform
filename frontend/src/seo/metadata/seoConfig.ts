@@ -1814,7 +1814,10 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
           url: canonicalUrl,
           datePublished: fm.datePublished,
           dateModified: fm.dateModified,
-          authorName: fm.author || 'CareerPilot Editorial Team'
+          authorName: 'Mantu Kumar',
+          authorType: 'Person',
+          authorUrl: `${BASE_URL}/about`,
+          authorSameAs: ['https://github.com/Mantu-09']
         })
       ];
       if (fm.faqs && fm.faqs.length > 0) {

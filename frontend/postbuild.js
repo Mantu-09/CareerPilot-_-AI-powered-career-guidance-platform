@@ -172,12 +172,14 @@ const PUBLIC_ROUTES = [
         "founder": {
           "@type": "Person",
           "name": "Mantu Kumar",
-          "url": "https://www.linkedin.com/in/mantu-kumar2004/"
+          "url": `${BASE_URL}/about`,
+          "sameAs": [
+            "https://github.com/Mantu-09"
+          ]
         },
         "areaServed": "IN",
         "sameAs": [
-          "https://www.linkedin.com/in/mantu-kumar2004/",
-          "https://www.instagram.com/careerpilot_in"
+          "https://github.com/Mantu-09"
         ],
         "contactPoint": {
           "@type": "ContactPoint",
@@ -4347,8 +4349,8 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
       }
     }
     // Truthful Structured Data policy:
-    // Omit CollegeOrUniversity or EducationalOrganization markup when data is unpromoted/missing
-    if (!CF_INDEX_COLLEGES && !route.renderPublicBody) {
+    // Omit CollegeOrUniversity or EducationalOrganization markup when unverified/noindex or unpromoted
+    if (effectiveNoindex || (!CF_INDEX_COLLEGES && !route.renderPublicBody)) {
       schemas = schemas.filter(s => {
         if (!s) return false;
         const type = s['@type'];

@@ -130,7 +130,7 @@ const ExamHubPage: React.FC = () => {
               Conducted by {exam.conductingAuthority}
             </span>
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
-              Last verified: {exam.lastUpdated}
+              By CareerPilot Editorial Team &bull; Last verified: {exam.lastUpdated}
             </span>
           </div>
 

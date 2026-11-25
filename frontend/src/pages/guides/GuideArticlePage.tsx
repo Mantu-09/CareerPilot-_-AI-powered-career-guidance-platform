@@ -66,7 +66,7 @@ const GuideArticlePage: React.FC = () => {
         <header className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">{fm.title}</h1>
           <div className="flex flex-wrap items-center text-gray-500 dark:text-gray-400 text-sm gap-x-3 gap-y-1">
-            <span>By {fm.author}</span>
+            <span>By {fm.author.includes('Mantu Kumar') ? fm.author : `Mantu Kumar (${fm.author})`}</span>
             <span>&bull;</span>
             <span>Last verified: {fm.dateModified}</span>
           </div>

@@ -23,7 +23,10 @@ export function getOrganizationSchema() {
     'founder': {
       '@type': 'Person',
       'name': 'Mantu Kumar',
-      'url': 'https://www.linkedin.com/in/mantu-kumar2004/'
+      'url': `${SITE_CONFIG.baseUrl}/about`,
+      'sameAs': [
+        'https://github.com/Mantu-09'
+      ]
     },
     'areaServed': 'IN',
     'address': {
@@ -35,8 +38,7 @@ export function getOrganizationSchema() {
       'addressCountry': 'IN'
     },
     'sameAs': [
-      'https://www.linkedin.com/in/mantu-kumar2004/',
-      'https://www.instagram.com/careerpilot_in'
+      'https://github.com/Mantu-09'
     ],
     'contactPoint': {
       '@type': 'ContactPoint',
@@ -216,8 +218,7 @@ export function getEducationalOrganizationSchema() {
       'Graduate'
     ],
     'sameAs': [
-      'https://www.linkedin.com/in/mantu-kumar2004/',
-      'https://www.instagram.com/careerpilot_in'
+      'https://github.com/Mantu-09'
     ]
   };
 }
@@ -606,9 +607,22 @@ export function getArticleSchema(articleData: {
   datePublished: string;
   dateModified: string;
   authorName?: string;
+  authorType?: 'Person' | 'Organization';
+  authorUrl?: string;
+  authorSameAs?: string[];
   publisherName?: string;
   image?: string;
 }) {
+  const authorType = articleData.authorType || 'Organization';
+  const authorObj: Record<string, any> = {
+    '@type': authorType,
+    'name': articleData.authorName || (authorType === 'Person' ? 'Mantu Kumar' : 'CareerPilot Editorial Team'),
+    'url': articleData.authorUrl || (authorType === 'Person' ? 'https://careerpilot.software/about' : 'https://careerpilot.software')
+  };
+  if (Array.isArray(articleData.authorSameAs) && articleData.authorSameAs.length > 0) {
+    authorObj.sameAs = articleData.authorSameAs;
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -621,11 +635,7 @@ export function getArticleSchema(articleData: {
       '@type': 'WebPage',
       '@id': articleData.url
     },
-    'author': {
-      '@type': 'Organization',
-      'name': articleData.authorName || 'CareerPilot Editorial Team',
-      'url': 'https://careerpilot.software'
-    },
+    'author': authorObj,
     'publisher': {
       '@type': 'Organization',
       'name': articleData.publisherName || 'CareerPilot',
