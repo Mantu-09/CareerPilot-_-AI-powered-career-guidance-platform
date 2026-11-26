@@ -30,6 +30,21 @@ export interface ExamFAQ {
   answer: string;
 }
 
+export interface ExamImportantDateRow {
+  event: string;
+  date: string;
+  officialUrl: string;
+  status: 'confirmed' | 'not yet announced' | 'conflicting';
+}
+
+export interface ExamImportantDates {
+  cycle: string;
+  checkedDate: string;
+  officialUrl: string;
+  sourceNote: string;
+  events: ExamImportantDateRow[];
+}
+
 export interface ExamHubDetail {
   slug: string;
   name: string;
@@ -81,6 +96,8 @@ export interface ExamHubDetail {
   preparationRoadmap: StudyRoadmapPhase[];
 
   examDayGuidelines: string[];
+
+  importantDates: ExamImportantDates;
 
   faqs: ExamFAQ[];
 
@@ -187,7 +204,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       ],
       detailedNotes: [
         'The 75% board aggregate criterion applies specifically at the time of admission through JoSAA/CSAB counseling to NITs, IIITs, and CFTIs. Candidates who score below 75% but rank within the top 20 percentile cutoff of their specific state or central education board are also deemed eligible.',
-        'Candidates who passed Class 12 in 2024 or 2025, or are appearing in 2026, are eligible for JEE Main 2026. Those who passed prior to 2024 cannot appear.',
+        'Candidates who passed Class 12 in 2025 or 2026, or are appearing in 2027, are eligible for JEE Main 2027. Those who passed prior to 2025 cannot appear.',
         'Valid category certificates (EWS, OBC-NCL, SC, ST) must be issued on or after April 1 of the admission academic year as prescribed by the counseling authority.'
       ]
     },
@@ -354,6 +371,75 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Browse Guides"
           }
     ],
+
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://jeemain.nta.nic.in/",
+        sourceNote: "Verified on 2026-11-26 against NTA Public Notice dated 24 October 2026 and the JEE (Main) 2027 Information Bulletin (p. 5 and Chapter 11). The public notice marks Session 2 April 2027 dates as tentative while the Information Bulletin lists specific Session 2 dates.",
+        events: [
+            {
+                event: "Session 1 Registration Open",
+                date: "24 October 2026",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 1 Registration Close",
+                date: "22 November 2026 (up to 11:50 PM); late fee window 23–26 November 2026 (up to 11:50 PM); correction 27–29 November 2026",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 1 Admit Card",
+                date: "13 January 2027 (City Intimation Slip: 30 December 2026)",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 1 Exam Date",
+                date: "20, 21, 22, 23, 24 and 28 January 2027",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 1 Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://jeemain.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Session 2 Registration Open",
+                date: "05 January 2027 (Information Bulletin p. 5; public notice marks Session 2 tentative)",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 2 Registration Close",
+                date: "03 February 2027 (late fee 04–07 February 2027; correction 08–10 February 2027)",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 2 Admit Card",
+                date: "25 March 2027 (City Intimation Slip: 12 March 2027)",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 2 Exam Date",
+                date: "2, 3, 4, 5, 6 and 7 April 2027",
+                officialUrl: "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Session 2 Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://jeemain.nta.nic.in/",
+                status: "not yet announced"
+            }
+        ]
+    },
 
     relatedExamSlugs: ['jee-advanced', 'bitsat', 'wbjee', 'gate']
   },
@@ -626,6 +712,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           }
     ],
 
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://neet.nta.nic.in/",
+        sourceNote: "Verified on neet.nta.nic.in and neet.nta.nic.in/public-notices/ on 2026-11-26. Only NEET (UG) 2026 cycle notices are published so far and no NEET (UG) 2027 dates have been announced.",
+        events: [
+            {
+                event: "Registration Open",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://neet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Registration Close",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://neet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Admit Card",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://neet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://neet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://neet.nta.nic.in/",
+                status: "not yet announced"
+            }
+        ]
+    },
+
     relatedExamSlugs: ['jee-main', 'cuet-ug']
   },
 
@@ -879,6 +1004,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Read Guides"
           }
     ],
+
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://gate2027.iitm.ac.in/important_dates",
+        sourceNote: "Verified on 2026-11-26 via IIT Madras GATE 2027 Important Dates (linked from gate.iitr.ac.in). The official table lists Admit Card as TBA and schedules City Allotment notification for 4 January 2027.",
+        events: [
+            {
+                event: "Registration Open (GOAPS)",
+                date: "2 September 2026 (revised from 14 August and 27 August 2026)",
+                officialUrl: "https://gate2027.iitm.ac.in/important_dates",
+                status: "confirmed"
+            },
+            {
+                event: "Registration Close",
+                date: "5 October 2026 (regular); 12 October 2026 (extended with late fee); 15–16 October 2026 (special window); defect rectification until 30 November 2026",
+                officialUrl: "https://gate2027.iitm.ac.in/important_dates",
+                status: "confirmed"
+            },
+            {
+                event: "Admit Card",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://gate2027.iitm.ac.in/important_dates",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date",
+                date: "6, 7, 13, 14, 20 and 21 February 2027",
+                officialUrl: "https://gate2027.iitm.ac.in/important_dates",
+                status: "confirmed"
+            },
+            {
+                event: "Result",
+                date: "19 March 2027",
+                officialUrl: "https://gate2027.iitm.ac.in/important_dates",
+                status: "confirmed"
+            }
+        ]
+    },
 
     relatedExamSlugs: ['jee-main', 'cat']
   },
@@ -1136,6 +1300,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           }
     ],
 
+    importantDates: {
+        cycle: "2026 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://iimcat.ac.in/",
+        sourceNote: "Verified on 2026-11-26 against iimcat.ac.in and IIM Indore CAT 2026 media releases. The 26 July 2026 Information Bulletin V2 initially listed 4 November 2026 for admit cards before the 4 November 2026 Media Release set 6–29 November 2026, and describes results as likely by the first week of January 2027 without an exact date.",
+        events: [
+            {
+                event: "Registration Open",
+                date: "3 August 2026 (10:00 AM IST)",
+                officialUrl: "https://iimcat.ac.in/",
+                status: "confirmed"
+            },
+            {
+                event: "Registration Close",
+                date: "22 September 2026 (5:00 PM IST); fee payment extended to 24 September 2026 (extended from initial 15 September 2026 deadline)",
+                officialUrl: "https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/CAT_2026_Media_Release_22-09-2026.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Admit Card",
+                date: "6 November 2026 to 29 November 2026",
+                officialUrl: "https://g03.tcsion.com/per/g03/pub/726/EForms/image/ImageDocUpload/71161/7/9901914301.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Exam Date",
+                date: "29 November 2026 (Sunday, 3 sessions)",
+                officialUrl: "https://iimcat.ac.in/",
+                status: "confirmed"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://iimcat.ac.in/",
+                status: "not yet announced"
+            }
+        ]
+    },
+
     relatedExamSlugs: ['gate', 'cuet-ug']
   },
 
@@ -1385,6 +1588,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           }
     ],
 
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://www.upsc.gov.in/examination-calendar/",
+        sourceNote: "Verified on 2026-11-26 from upsc.gov.in/examination-calendar/ and the official UPSC Annual Calendar 2027 PDF dated 20 May 2026.",
+        events: [
+            {
+                event: "Prelims Registration Open (Notification)",
+                date: "13 January 2027",
+                officialUrl: "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Prelims Registration Close",
+                date: "2 February 2027",
+                officialUrl: "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Admit Card (Prelims & Mains)",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.upsc.gov.in/examination-calendar/",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date (Prelims & Mains)",
+                date: "Prelims: 23 May 2027 (Sunday); Mains: 20 August 2027 (Friday, 5 days)",
+                officialUrl: "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.upsc.gov.in/examination-calendar/",
+                status: "not yet announced"
+            }
+        ]
+    },
+
     relatedExamSlugs: ['gate', 'cat', 'clat']
   },
 
@@ -1466,7 +1708,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     },
 
     eligibility: {
-      ageLimit: 'Candidates should have been born on or after October 1, 2001 (for JEE Advanced 2026). Five years relaxation is granted to SC, ST, and PwD candidates (born on or after October 1, 1996).',
+      ageLimit: 'Candidates should have been born on or after October 1, 2002 (for JEE Advanced 2027). Five years relaxation is granted to SC, ST, and PwD candidates (born on or after October 1, 1997).',
       qualifyingExam: 'Must be within the top 2,50,000 successful candidates (across all categories) in B.E./B.Tech Paper of JEE Main of the examination year.',
       compulsorySubjects: ['Physics', 'Chemistry', 'Mathematics in Class 12 board examination'],
       minimumMarks: 'Must secure at least 75% aggregate marks in Class 12 (65% for SC/ST/PwD) OR rank within the top 20 percentile cutoff of their respective education board.',
@@ -1636,6 +1878,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Browse Guides"
           }
     ],
+
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://jeeadv.ac.in/",
+        sourceNote: "Verified on 2026-11-26 on jeeadv.ac.in (IIT Delhi), which published the 23 May 2027 exam date notice on 13 November 2026 (17:00 IST). Application, admit card, and result dates are not yet announced.",
+        events: [
+            {
+                event: "Registration Open",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://jeeadv.ac.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Registration Close",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://jeeadv.ac.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Admit Card",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://jeeadv.ac.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date",
+                date: "23 May 2027 (Sunday)",
+                officialUrl: "https://jeeadv.ac.in/",
+                status: "confirmed"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://jeeadv.ac.in/",
+                status: "not yet announced"
+            }
+        ]
+    },
 
     relatedExamSlugs: ['jee-main', 'bitsat', 'wbjee']
   }
@@ -1896,6 +2177,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Browse Guides"
           }
     ],
+
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://cuet.nta.nic.in/",
+        sourceNote: "Verified on cuet.nta.nic.in on 2026-11-26. Only CUET (UG) 2026 notices appear on the official portal and no CUET (UG) 2027 dates have been announced.",
+        events: [
+            {
+                event: "Registration Open",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://cuet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Registration Close",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://cuet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Admit Card",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://cuet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://cuet.nta.nic.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://cuet.nta.nic.in/",
+                status: "not yet announced"
+            }
+        ]
+    },
 
     relatedExamSlugs: ['clat', 'jee-main', 'neet-ug']
 },
@@ -2165,6 +2485,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           }
     ],
 
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
+        sourceNote: "Verified on 2026-11-26 on consortiumofnlus.ac.in/clat-2027/ and official Consortium of NLUs CLAT 2027 notification PDFs (extension notice dated 31 October 2026; admit card notice dated 21 November 2026).",
+        events: [
+            {
+                event: "Registration Open",
+                date: "3 August 2026",
+                officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
+                status: "confirmed"
+            },
+            {
+                event: "Registration Close",
+                date: "7 November 2026 (11:59 PM; extended from 31 October 2026)",
+                officialUrl: "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_5c49ad36f90646cea16f1538fc7359d0_29301.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Admit Card",
+                date: "21 November 2026 (10:00 AM) to 6 December 2026 (1:30 PM)",
+                officialUrl: "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_c257b3f8ebd4418cb494aac198f3ef42_54157.pdf",
+                status: "confirmed"
+            },
+            {
+                event: "Exam Date",
+                date: "6 December 2026 (Sunday, 2:00 PM to 4:00 PM)",
+                officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
+                status: "confirmed"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
+                status: "not yet announced"
+            }
+        ]
+    },
+
     relatedExamSlugs: ['cuet-ug', 'upsc-cse']
 },
 
@@ -2245,7 +2604,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       'No sectional timers: candidates can navigate between all parts freely.',
       'Unlocking the 12 Bonus Questions requires answering all 130 regular questions first.',
       'Score card with raw marks is displayed on the screen immediately after submitting the test.',
-      'Conducted in two distinct sessions (May and June); higher score is utilized for counseling.',
+      'Conducted in two distinct sessions (see Important dates below for current cycle status); higher score is utilized for counseling.',
       'Admission to flagship Pilani CSE typically requires 325+ marks out of 390.'
     ]
   },
@@ -2387,7 +2746,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     },
     {
       question: 'Can a candidate appear in both Session 1 and Session 2 of BITSAT?',
-      answer: 'Yes. BITS Pilani conducts BITSAT in two separate iterations (Session 1 usually in May and Session 2 in June). Candidates may choose to appear in Session 1, Session 2, or both sessions. If a candidate appears in both sessions, their higher (best) score of the two sessions will be considered for the compilation of the final merit list and admission counseling.'
+      answer: 'Yes. BITS Pilani conducts BITSAT in two separate sessions. Official BITSAT 2027 session dates have not yet been announced (the official BITS Pilani First Degree admissions portal states AY 2027-2028 admissions will open tentatively in December 2026). Candidates may choose to appear in Session 1, Session 2, or both sessions, with the higher score considered for merit and admission counseling.'
     },
     {
       question: 'What is the historical BITS Pilani Computer Science cutoff score?',
@@ -2421,6 +2780,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Browse Guides"
           }
     ],
+
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://www.bits-pilani.ac.in/admissions/",
+        sourceNote: "Verified on 2026-11-26 via bits-pilani.ac.in/admissions/ and admissions.bits-pilani.ac.in/FD/FD.html. The official First Degree notice states AY 2027-2028 admissions will open in December 2026 (tentatively); exact application, admit card, exam, and result dates are not yet published.",
+        events: [
+            {
+                event: "Registration Open",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.bits-pilani.ac.in/admissions/",
+                status: "not yet announced"
+            },
+            {
+                event: "Registration Close",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.bits-pilani.ac.in/admissions/",
+                status: "not yet announced"
+            },
+            {
+                event: "Admit Card",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.bits-pilani.ac.in/admissions/",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.bits-pilani.ac.in/admissions/",
+                status: "not yet announced"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://www.bits-pilani.ac.in/admissions/",
+                status: "not yet announced"
+            }
+        ]
+    },
 
     relatedExamSlugs: ['jee-main', 'jee-advanced', 'wbjee']
 },
@@ -2664,6 +3062,45 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Browse Guides"
           }
     ],
+
+    importantDates: {
+        cycle: "2027 Cycle",
+        checkedDate: "2026-11-26",
+        officialUrl: "https://wbjeeb.nic.in/wbjee/",
+        sourceNote: "Verified on wbjeeb.nic.in and wbjeeb.nic.in/wbjee/ on 2026-11-26. Only 2026 session notices appear on the official portal and no WBJEE 2027 schedule has been announced.",
+        events: [
+            {
+                event: "Registration Open",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://wbjeeb.nic.in/wbjee/",
+                status: "not yet announced"
+            },
+            {
+                event: "Registration Close",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://wbjeeb.nic.in/wbjee/",
+                status: "not yet announced"
+            },
+            {
+                event: "Admit Card",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://wbjeeb.nic.in/wbjee/",
+                status: "not yet announced"
+            },
+            {
+                event: "Exam Date",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://wbjeeb.nic.in/wbjee/",
+                status: "not yet announced"
+            },
+            {
+                event: "Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://wbjeeb.nic.in/wbjee/",
+                status: "not yet announced"
+            }
+        ]
+    },
 
     relatedExamSlugs: ['jee-main', 'jee-advanced', 'bitsat']
 }

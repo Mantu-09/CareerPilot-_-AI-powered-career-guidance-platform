@@ -277,4 +277,43 @@ describe('ExamHubPage Component', () => {
       expect(wordCount).toBeGreaterThanOrEqual(800);
     });
   });
+
+  it('renders an Important dates section checked on 2026-11-26 separately from Last verified for all 10 exam hubs', () => {
+    const allHubs = getAllExamHubs();
+    expect(allHubs.length).toBe(10);
+
+    allHubs.forEach(hub => {
+      const { unmount } = render(
+        <HelmetProvider>
+          <MemoryRouter initialEntries={[`/exams/${hub.slug}`]}>
+            <Routes>
+              <Route path="/exams/:slug" element={<ExamHubPage />} />
+            </Routes>
+          </MemoryRouter>
+        </HelmetProvider>
+      );
+
+      const datesSection = document.getElementById('important-dates');
+      expect(datesSection).not.toBeNull();
+      expect(screen.getByRole('heading', { name: new RegExp(`Important dates \\(${hub.importantDates.cycle}\\)`, 'i') })).toBeInTheDocument();
+      expect(screen.getByText(/Dates checked on 2026-11-26/i)).toBeInTheDocument();
+      expect(screen.getByText(new RegExp(`Last verified: ${hub.lastUpdated}`))).toBeInTheDocument();
+      const matchingPortalLinks = screen
+        .getAllByRole('link', { name: new RegExp(hub.importantDates.officialUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })
+        .filter(link => datesSection?.contains(link));
+      expect(matchingPortalLinks.length).toBeGreaterThanOrEqual(1);
+
+      hub.importantDates.events.forEach(ev => {
+        if (ev.status === 'not yet announced') {
+          expect(ev.date).toBe('Not yet announced; check the official portal');
+        }
+      });
+
+      const purposeWords = hub.overview.purpose.trim().split(/\s+/).length;
+      expect(purposeWords).toBeGreaterThanOrEqual(40);
+      expect(purposeWords).toBeLessThanOrEqual(60);
+
+      unmount();
+    });
+  });
 });

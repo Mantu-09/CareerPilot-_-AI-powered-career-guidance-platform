@@ -207,7 +207,11 @@ const ExamHubPage: React.FC = () => {
                   <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Official Portal &amp; Cycle Dates</td>
                   <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
                     <a href={exam.officialPortal} target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline font-medium">{exam.officialPortal}</a>
-                    {' '} (specific upcoming registration/exam dates are notified only on the official portal)
+                    {' '}(
+                    <a href="#important-dates" className="text-primary-600 dark:text-primary-400 underline font-medium">
+                      see Important dates ({exam.importantDates.cycle}) below
+                    </a>
+                    )
                   </td>
                 </tr>
               </tbody>
@@ -233,6 +237,91 @@ const ExamHubPage: React.FC = () => {
 
       {/* Main Content Layout */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* Important Dates Schedule (Checked Against Official Notices Only) */}
+        <section id="important-dates" className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+                <Calendar className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">
+                  Important dates ({exam.importantDates.cycle})
+                </h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Official portal:{' '}
+                  <a
+                    href={exam.importantDates.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary-600 dark:text-primary-400 underline font-medium inline-flex items-center gap-1"
+                  >
+                    {exam.importantDates.officialUrl}
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-600">
+              <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              Dates checked on {exam.importantDates.checkedDate}
+            </span>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-700">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-900/60 text-xs uppercase text-gray-600 dark:text-gray-300">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Event</th>
+                  <th className="px-4 py-3 font-semibold">Date as published</th>
+                  <th className="px-4 py-3 font-semibold">Official source</th>
+                  <th className="px-4 py-3 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800">
+                {exam.importantDates.events.map((row, idx) => (
+                  <tr key={idx}>
+                    <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+                      {row.event}
+                    </td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
+                      {row.date}
+                    </td>
+                    <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
+                      <a
+                        href={row.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary-600 dark:text-primary-400 underline font-medium inline-flex items-center gap-1"
+                      >
+                        {row.status === 'confirmed' ? 'Official notice / portal' : 'Check official portal'}
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
+                          row.status === 'confirmed'
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+                            : row.status === 'conflicting'
+                            ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300'
+                            : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="mt-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <strong>Official notice note:</strong> {exam.importantDates.sourceNote}
+          </p>
+        </section>
+
         {/* Section 1: Overview & Admission Scope */}
         <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center gap-3 mb-6">
