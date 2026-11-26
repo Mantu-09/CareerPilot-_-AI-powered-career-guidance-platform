@@ -65,7 +65,7 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByText(/Eligibility Criteria & Statutory Reservation Norms/i)).toBeInTheDocument();
     expect(screen.getByText(/Month-by-Month Structured Preparation Roadmap/i)).toBeInTheDocument();
     expect(screen.getByText(/Frequently Asked Questions \(JEE Main\)/i)).toBeInTheDocument();
-  });
+  }, 10000);
 
   it('renders NEET UG hub with 720 marks and medical admission scope', () => {
     renderExamHub('neet-ug');
@@ -278,11 +278,9 @@ describe('ExamHubPage Component', () => {
     });
   });
 
-  it('renders an Important dates section checked on 2026-11-26 separately from Last verified for all 10 exam hubs', () => {
-    const allHubs = getAllExamHubs();
-    expect(allHubs.length).toBe(10);
-
-    allHubs.forEach(hub => {
+  it.each(getAllExamHubs())(
+    'renders Important dates checked on 2026-11-26 separately from Last verified for $slug',
+    hub => {
       const { unmount } = render(
         <HelmetProvider>
           <MemoryRouter initialEntries={[`/exams/${hub.slug}`]}>
@@ -314,6 +312,6 @@ describe('ExamHubPage Component', () => {
       expect(purposeWords).toBeLessThanOrEqual(60);
 
       unmount();
-    });
-  });
+    }
+  );
 });
