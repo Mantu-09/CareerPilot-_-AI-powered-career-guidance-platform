@@ -1,11 +1,19 @@
-import allowListCjs from './adAllowList.cjs';
+import {
+  ADSENSE_CLIENT as C_ADSENSE_CLIENT,
+  EEA_UK_CH_REGIONS as C_EEA_UK_CH_REGIONS,
+  AD_ALLOWED_EXACT as C_AD_ALLOWED_EXACT,
+  AD_ALLOWED_EXAMS as C_AD_ALLOWED_EXAMS,
+  AD_ALLOWED_CAREERS as C_AD_ALLOWED_CAREERS,
+  AD_ALLOWED_GUIDES as C_AD_ALLOWED_GUIDES,
+  isAdAllowedPath as checkAdAllowedPath,
+} from './adAllowList.shared.mjs';
 
-export const ADSENSE_CLIENT: string = allowListCjs.ADSENSE_CLIENT;
-export const EEA_UK_CH_REGIONS: string[] = allowListCjs.EEA_UK_CH_REGIONS;
-export const AD_ALLOWED_EXACT: Set<string> = allowListCjs.AD_ALLOWED_EXACT;
-export const AD_ALLOWED_EXAMS: Set<string> = allowListCjs.AD_ALLOWED_EXAMS;
-export const AD_ALLOWED_CAREERS: Set<string> = allowListCjs.AD_ALLOWED_CAREERS;
-export const AD_ALLOWED_GUIDES: Set<string> = allowListCjs.AD_ALLOWED_GUIDES;
+export const ADSENSE_CLIENT: string = C_ADSENSE_CLIENT;
+export const EEA_UK_CH_REGIONS: string[] = C_EEA_UK_CH_REGIONS;
+export const AD_ALLOWED_EXACT: Set<string> = C_AD_ALLOWED_EXACT;
+export const AD_ALLOWED_EXAMS: Set<string> = C_AD_ALLOWED_EXAMS;
+export const AD_ALLOWED_CAREERS: Set<string> = C_AD_ALLOWED_CAREERS;
+export const AD_ALLOWED_GUIDES: Set<string> = C_AD_ALLOWED_GUIDES;
 
 export interface AdAllowOptions {
   noindex?: boolean;
@@ -27,5 +35,5 @@ export const ADS_ENABLED: boolean =
  * non-empty / non-503 feed, non-auth, non-noindex, non-error).
  */
 export function isAdAllowedPath(inputUrl: string, options: AdAllowOptions = {}): boolean {
-  return allowListCjs.isAdAllowedPath(inputUrl, options);
+  return checkAdAllowedPath(inputUrl, options);
 }

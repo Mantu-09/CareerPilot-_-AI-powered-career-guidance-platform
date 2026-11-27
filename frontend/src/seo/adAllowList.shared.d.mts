@@ -11,16 +11,6 @@ export interface AdAllowOptions {
   isErrorPage?: boolean;
 }
 
+export declare function normalizePath(inputUrl: string): string;
 export declare function isAdAllowedPath(inputUrl: string, options?: AdAllowOptions): boolean;
-
-declare const allowList: {
-  ADSENSE_CLIENT: string;
-  EEA_UK_CH_REGIONS: string[];
-  AD_ALLOWED_EXACT: Set<string>;
-  AD_ALLOWED_EXAMS: Set<string>;
-  AD_ALLOWED_CAREERS: Set<string>;
-  AD_ALLOWED_GUIDES: Set<string>;
-  isAdAllowedPath: typeof isAdAllowedPath;
-};
-
-export default allowList;
+export declare function isAdsEnabledFromEnv(envObj?: Record<string, unknown>): boolean;

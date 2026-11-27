@@ -1,12 +1,7 @@
-import overrides from './noindexOverrides.cjs';
+import {
+  REVERSIBLE_NOINDEX_FLAGS,
+  isReversibleNoindex,
+  getReversibleRobotsDirective,
+} from './noindexOverrides.shared.mjs';
 
-export const REVERSIBLE_NOINDEX_FLAGS: Record<string, boolean> =
-  overrides.REVERSIBLE_NOINDEX_FLAGS;
-
-export function isReversibleNoindex(pathname: string): boolean {
-  return overrides.isReversibleNoindex(pathname);
-}
-
-export function getReversibleRobotsDirective(pathname: string): 'noindex, follow' | 'index, follow' {
-  return overrides.getReversibleRobotsDirective(pathname);
-}
+export { REVERSIBLE_NOINDEX_FLAGS, isReversibleNoindex, getReversibleRobotsDirective };

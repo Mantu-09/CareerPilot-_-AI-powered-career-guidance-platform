@@ -3,7 +3,7 @@
 Non-destructive compliance guarantee:
 - `git diff --diff-filter=D --name-status main...adsense/eligibility-2026-11`: **EMPTY (`0` files deleted)**.
 - All `116` React `<Route>` paths from `main` remain present and working (`10` alias/helpful routes added = `126` routes in `App.tsx`). All legacy `vercel.json` redirects/rewrites remain intact (`8` single-hop 301s and `18` static rewrites added).
-- Every change below is either an accuracy/honesty text replacement, a technical fix, an explicit Amendment-A ad-slot removal (`flagged`), or an indexation gate (`noindexOverrides.cjs`).
+- Every change below is either an accuracy/honesty text replacement, a technical fix, an explicit Amendment-A ad-slot removal (`flagged`), or an indexation gate (`noindexOverrides.shared.mjs`).
 
 ---
 
@@ -11,7 +11,7 @@ Non-destructive compliance guarantee:
 
 | File | Removed Element | Category / Status | Reason & Non-Destructive Status |
 | --- | --- | --- | --- |
-| `frontend/index.html`, `frontend/public/index.html` | `.ad-sticky-placeholder`, `.ad-top-placeholder`, `.ad-sidebar-placeholder`, `.ad-infeed-placeholder` CSS classes + unconditional `loadAdSense()` call & Google Fonts/Unsplash external ad preconnects; legacy `adsbygoogle.js` tag in `public/index.html` | **Flagged Removal (Amendment A)** | Replaced unconditional global script loading with per-route build-time allow-list injection (`postbuild.js` + `adAllowList.cjs`) gated to allow-listed content routes (`>=364` unique words). |
+| `frontend/index.html`, `frontend/public/index.html` | `.ad-sticky-placeholder`, `.ad-top-placeholder`, `.ad-sidebar-placeholder`, `.ad-infeed-placeholder` CSS classes + unconditional `loadAdSense()` call & Google Fonts/Unsplash external ad preconnects; legacy `adsbygoogle.js` tag in `public/index.html` | **Flagged Removal (Amendment A)** | Replaced unconditional global script loading with per-route build-time allow-list injection (`postbuild.js` + `adAllowList.shared.mjs`) gated to allow-listed content routes (`>=364` unique words). |
 | `frontend/src/components/ads/AdBanner.tsx` | Unverified promo card linking Unsplash / `ui-avatars.com` placeholder avatar and `<ins class="adsbygoogle">` markup | **Flagged Removal (Amendment A)** | Component file & named exports retained (`AdBanner.tsx` still compiles & exports cleanly, returning `null` while `ADS_ENABLED=false` or outside `isAdAllowedPath`). |
 | `frontend/src/components/ads/AdUnit.tsx` | Un-gated `<ins class="adsbygoogle">` rendering on public pages | **Gated (Amendment A)** | Wrapped in `ADS_ENABLED && isAdAllowedPath(location.pathname)` check; `AdUnit`, `AdBannerHorizontal`, `AdBannerRectangle`, `AdBannerAuto`, `AdBannerFluid` preserved cleanly. |
 | `frontend/src/pages/HomePage.tsx`, `PapersPage.tsx`, `JobsPage.tsx`, `TeacherSearchPage.tsx`, `CounselorSearchPage.tsx` | Inline `<AdBanner />`, `<AdBannerHorizontal />`, and `<AdBannerAuto />` slot JSX calls inside empty/API-dependent feeds | **Flagged Removal (Amendment A)** | Per Amendment A ("REMOVE every `<ins class='adsbygoogle'>` including `/papers`, `/jobs`, `/teachers`, `/counselors`"), manual ad tags stripped from feed templates; `AdUnit.tsx` also returns `null` when `ADS_ENABLED=false`. |
@@ -48,9 +48,9 @@ Non-destructive compliance guarantee:
 
 ## 3. Exact 7 URLs Dropped from `sitemap.xml` & Single-Toggle Reversible `noindex` (`Item 1d`)
 
-Every URL below stays **100% live (`HTTP 200`, interactive UI intact, never deleted)** and is controlled by a single boolean flag per path inside `frontend/src/seo/noindexOverrides.cjs` (`REVERSIBLE_NOINDEX_FLAGS`), consumed uniformly by `postbuild.js`, `seoConfig.ts`, `StudyResourcePage.tsx`, and `TransparencyPage.tsx`.
+Every URL below stays **100% live (`HTTP 200`, interactive UI intact, never deleted)** and is controlled by a single boolean flag per path inside `frontend/src/seo/noindexOverrides.shared.mjs` (`REVERSIBLE_NOINDEX_FLAGS`), consumed uniformly by `postbuild.js`, `seoConfig.ts`, `StudyResourcePage.tsx`, and `TransparencyPage.tsx`.
 
-| URL Path | Current Flag (`noindexOverrides.cjs`) | User Access (`HTTP`) | Reason Excluded From Sitemap / Indexed | Condition to Flip Flag `true -> false` |
+| URL Path | Current Flag (`noindexOverrides.shared.mjs`) | User Access (`HTTP`) | Reason Excluded From Sitemap / Indexed | Condition to Flip Flag `true -> false` |
 | --- | --- | --- | --- | --- |
 | `/paper-requests` | `true` | `200 OK` (interactive request board works) | Dynamic UGC/crowdsourced upvote board; currently empty while Render API is suspended | Flip once live UGC requests are moderated & moderated seed/production traffic has >=300 indexable words |
 | `/feedback` | `true` | `200 OK` (interactive reviews/ratings UI works) | Thin UGC feedback feed (`75` words when backend down) | Flip once live reviews load cleanly with moderation queue / schema compliance |

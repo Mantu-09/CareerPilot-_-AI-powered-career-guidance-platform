@@ -1,12 +1,12 @@
 /**
  * Shared AdSense allow-list & Consent Mode region policy.
- * Used identically by TypeScript UI components, Vite SSR/build postbuild.js, and Vitest.
+ * Used identically by TypeScript UI components (Vite dev & build), SSR/postbuild.js, and Vitest.
  */
 
-const ADSENSE_CLIENT = 'ca-pub-4743582274674079';
+export const ADSENSE_CLIENT = 'ca-pub-4743582274674079';
 
 // Strict EEA + UK + Switzerland ISO 3166-1 alpha-2 country codes for Google Consent Mode v2 default-denied.
-const EEA_UK_CH_REGIONS = [
+export const EEA_UK_CH_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
   'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU',
   'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
@@ -15,7 +15,7 @@ const EEA_UK_CH_REGIONS = [
 
 // Public content pages verified to have >= 300 unique main words, indexable status,
 // full chrome, and zero dependency on suspended/503 API feeds.
-const AD_ALLOWED_EXACT = new Set([
+export const AD_ALLOWED_EXACT = new Set([
   '/',
   '/guides',
   '/career-roadmaps',
@@ -27,7 +27,7 @@ const AD_ALLOWED_EXACT = new Set([
   '/colleges/predictor/methodology',
 ]);
 
-const AD_ALLOWED_EXAMS = new Set([
+export const AD_ALLOWED_EXAMS = new Set([
   'jee-main',
   'neet-ug',
   'gate',
@@ -40,7 +40,7 @@ const AD_ALLOWED_EXAMS = new Set([
   'wbjee',
 ]);
 
-const AD_ALLOWED_CAREERS = new Set([
+export const AD_ALLOWED_CAREERS = new Set([
   'software-engineer',
   'data-scientist',
   'doctor',
@@ -49,7 +49,7 @@ const AD_ALLOWED_CAREERS = new Set([
   'commercial-lawyer',
 ]);
 
-const AD_ALLOWED_GUIDES = new Set([
+export const AD_ALLOWED_GUIDES = new Set([
   'choose-stream-after-class-10',
   'pcm-vs-pcb-vs-pcmb',
   'commerce-careers-after-12th',
@@ -66,7 +66,7 @@ const AD_ALLOWED_GUIDES = new Set([
 
 const DENIED_QUERY_PARAMS = ['category=', 'stream=', 'state=', 'city=', 'q=', 'page=', 'sort=', 'redirectTo='];
 
-function normalizePath(inputUrl) {
+export function normalizePath(inputUrl) {
   if (!inputUrl || typeof inputUrl !== 'string') return '';
   let str = inputUrl.trim();
   const hashIdx = str.indexOf('#');
@@ -93,7 +93,7 @@ function hasDeniedQuery(inputUrl) {
   return DENIED_QUERY_PARAMS.some((k) => query.includes(k));
 }
 
-function isAdAllowedPath(inputUrl, options = {}) {
+export function isAdAllowedPath(inputUrl, options = {}) {
   if (options && (options.noindex || options.apiUnavailable || options.isErrorPage)) {
     return false;
   }
@@ -126,19 +126,7 @@ function isAdAllowedPath(inputUrl, options = {}) {
   return false;
 }
 
-function isAdsEnabledFromEnv(envObj) {
+export function isAdsEnabledFromEnv(envObj) {
   const e = envObj || (typeof process !== 'undefined' ? process.env : {});
   return String(e?.ADS_ENABLED || e?.VITE_ADS_ENABLED || 'false').toLowerCase() === 'true';
 }
-
-module.exports = {
-  ADSENSE_CLIENT,
-  EEA_UK_CH_REGIONS,
-  AD_ALLOWED_EXACT,
-  AD_ALLOWED_EXAMS,
-  AD_ALLOWED_CAREERS,
-  AD_ALLOWED_GUIDES,
-  normalizePath,
-  isAdAllowedPath,
-  isAdsEnabledFromEnv,
-};

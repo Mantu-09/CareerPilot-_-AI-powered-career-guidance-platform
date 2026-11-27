@@ -13,7 +13,7 @@ Until site approval and post-Dec-1 production verification (`API up`) are comple
 - `frontend/index.html` no longer loads `adsbygoogle.js` or `loadAdSense()` globally.
 - During `frontend/postbuild.js` (`buildRouteHtml` and `buildGuideHtml`), `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4743582274674079" crossorigin="anonymous"></script>` is injected **strictly** when:
   1. The route is **NOT** `noindex` (`!effectiveNoindex`), **AND**
-  2. `isAdAllowedPath(route.path)` returns `true` (`frontend/src/seo/adAllowList.cjs`).
+  2. `isAdAllowedPath(route.path)` returns `true` (`frontend/src/seo/adAllowList.shared.mjs`).
 - **Allow-listed content templates** (`>= 300` unique main words, original editorial/reference content):
   - Home (`/`) & Exam Hub directory (`/exam-calendar`)
   - All 10 editorial Exam Hubs (`/exams/{jee-main,neet-ug,gate,cat,upsc-cse,jee-advanced,cuet-ug,clat,bitsat,wbjee}`)

@@ -11,7 +11,10 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { isReversibleNoindex, getReversibleRobotsDirective } = require('./src/seo/noindexOverrides.cjs');
+let ADSENSE_CLIENT = '';
+let isAdAllowedPath = () => false;
+let isReversibleNoindex = () => false;
+let getReversibleRobotsDirective = () => 'index, follow';
 
 function loadSiteConfig() {
   const configPath = path.join(__dirname, 'src', 'config', 'siteConfig.ts');
@@ -107,7 +110,6 @@ console.log('? Post-build optimization complete!');
 
 console.log('\n?? Post-build: Generating static SEO files for each public route...');
 
-const { ADSENSE_CLIENT, isAdAllowedPath } = require('./src/seo/adAllowList.cjs');
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 // Pre-launch default is FALSE. Set to 'true' in Vercel production environment only at Phase 14B Stage 5.
 const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
@@ -4451,6 +4453,20 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
 // Load SSR pages if bundle exists
 async function prerenderAll() {
+  const [allowMod, noindexMod] = await Promise.all([
+    import('./src/seo/adAllowList.shared.mjs'),
+    import('./src/seo/noindexOverrides.shared.mjs'),
+  ]);
+  ADSENSE_CLIENT = allowMod.ADSENSE_CLIENT;
+  isAdAllowedPath = allowMod.isAdAllowedPath;
+  isReversibleNoindex = noindexMod.isReversibleNoindex;
+  getReversibleRobotsDirective = noindexMod.getReversibleRobotsDirective;
+  for (const route of PUBLIC_ROUTES) {
+    if (Object.prototype.hasOwnProperty.call(noindexMod.REVERSIBLE_NOINDEX_FLAGS, route.path)) {
+      route.noindex = isReversibleNoindex(route.path);
+      route.robots = getReversibleRobotsDirective(route.path);
+    }
+  }
   let baseHtml = fs.readFileSync(indexPath, 'utf8');
   // Ensure baseHtml has a clean <div id="root"></div> in case postbuild is executed multiple times
   const rootIdx = baseHtml.indexOf('<div id="root">');
