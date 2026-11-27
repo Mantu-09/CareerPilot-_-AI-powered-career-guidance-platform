@@ -4262,7 +4262,7 @@ ${items}
 function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   // F4: honour noindex flag from PUBLIC_ROUTES (e.g. empty listing pages)
   const effectiveNoindex = noindex || (route.noindex === true) || Boolean(route.robots && route.robots.includes('noindex'));
-  const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
+  const canonical = route.canonicalUrl || (route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path);
   const candidateOgRel = route.ogImage ? route.ogImage.replace(BASE_URL, '') : '';
   const ogImage = (route.ogImage && candidateOgRel && fs.existsSync(path.join(__dirname, 'public', candidateOgRel.replace(/^\/+/, ''))))
     ? route.ogImage

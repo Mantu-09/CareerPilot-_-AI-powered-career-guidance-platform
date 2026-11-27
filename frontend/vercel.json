@@ -167,6 +167,13 @@
     { "source": "/guides/category/:categorySlug", "destination": "/guides/category/:categorySlug/index.html" },
     { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
 
+    { "source": "/colleges", "has": [{ "type": "query", "key": "stream" }], "destination": "/spa-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "state" }], "destination": "/spa-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "city" }], "destination": "/spa-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "district" }], "destination": "/spa-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "q" }], "destination": "/spa-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "search" }], "destination": "/spa-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "category" }], "destination": "/spa-noindex.html" },
     { "source": "/colleges", "destination": "/colleges/index.html" },
     { "source": "/colleges/predictor", "destination": "/colleges/predictor/index.html" },
     { "source": "/colleges/predictor/methodology", "destination": "/colleges/predictor/methodology/index.html" },

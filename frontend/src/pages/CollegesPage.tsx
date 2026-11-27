@@ -334,6 +334,16 @@ export const CollegesPage: React.FC = () => {
     [stateParam, streamParam, categoryParam, managementParam, nirfRankedParam, aicteApprovedParam, naacAccreditedOnlyParam, nbaAccreditedOnlyParam, branchParam]
   );
 
+  const effectiveFilters: FilterState = hasMounted
+    ? currentFilters
+    : {
+        nirfRankedOnly: false,
+        aicteApproved: false,
+        naacAccreditedOnly: false,
+        nbaAccreditedOnly: false,
+      };
+  const effectiveSortParam = hasMounted ? sortParam : 'nirf';
+
   const activeFilterCount = Object.values(currentFilters).filter((v) => {
     if (typeof v === 'boolean') return v === true;
     return Boolean(v);
@@ -345,23 +355,31 @@ export const CollegesPage: React.FC = () => {
     nbaAccreditedOnlyParam || branchParam || pageParam > 1
   );
 
+  useEffect(() => {
+    if (!hasMounted) return;
+    const robotsValue = hasActiveQueryFilters ? 'noindex, follow' : 'index, follow';
+    document.querySelectorAll('meta[name="robots"], meta[name="googlebot"]').forEach((el) => {
+      el.setAttribute('content', robotsValue);
+    });
+  }, [hasMounted, hasActiveQueryFilters]);
+
   // ── Dynamic SEO ──────────────────────────────────────────────────────────
   const hubTitle = (() => {
     const parts: string[] = [];
-    if (streamParam) parts.push(`${streamParam} Colleges`);
-    if (stateParam) parts.push(`in ${stateParam}`);
+    if (hasMounted && streamParam) parts.push(`${streamParam} Colleges`);
+    if (hasMounted && stateParam) parts.push(`in ${stateParam}`);
     if (parts.length === 0) return 'College Finder — Search 71,000+ Colleges in India | CareerPilot';
     return `${parts.join(' ')} | Rankings, Fees & Cutoffs | CareerPilot`;
   })();
 
   const hubDesc = (() => {
-    if (streamParam && stateParam) {
+    if (hasMounted && streamParam && stateParam) {
       return `Find ${streamParam} colleges in ${stateParam}. Compare NIRF rankings, fees, cutoff trends, and placement data on CareerPilot.`;
     }
-    if (streamParam) {
+    if (hasMounted && streamParam) {
       return `Explore ${streamParam} colleges across India. Official NIRF rankings, fees, cutoffs, and placement packages — all in one place.`;
     }
-    if (stateParam) {
+    if (hasMounted && stateParam) {
       return `Browse colleges in ${stateParam}. Compare NIRF rankings, fee structures, entrance cutoffs, and placement data on CareerPilot.`;
     }
     return 'Find colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.';
@@ -655,7 +673,7 @@ export const CollegesPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <CollegeSortSelect value={sortParam} onChange={handleSortChange} />
+            <CollegeSortSelect value={effectiveSortParam} onChange={handleSortChange} />
           </div>
         </div>
 
@@ -663,7 +681,7 @@ export const CollegesPage: React.FC = () => {
         <div className="flex items-start gap-8">
           {/* Desktop Filter Panel */}
           <CollegeFilterPanel
-            filters={currentFilters}
+            filters={effectiveFilters}
             facets={facets}
             onChange={handleFilterChange}
             onReset={handleResetFilters}

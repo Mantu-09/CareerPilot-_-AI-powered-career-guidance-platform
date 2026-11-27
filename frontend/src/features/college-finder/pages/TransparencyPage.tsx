@@ -192,6 +192,9 @@ export const TransparencyPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
+    if (import.meta.env.VITE_LIVE_TRANSPARENCY_API !== 'true') {
+      return;
+    }
     const controller = new AbortController();
     fetch(`${API_BASE_URL}/api/v1/colleges/transparency`, { signal: controller.signal })
       .then(async (res) => {
