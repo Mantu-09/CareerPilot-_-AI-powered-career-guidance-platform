@@ -42,3 +42,15 @@ All 10 exam hubs previously carried `"Verified on 2026-11-26..."` stamps without
 
 4. **Remaining Quantitative Claims Needing Periodic Re-verification**:
    - `cuet-ug` (`examHubData.ts:1946`): `"Accepted by over 250 participating higher education institutions nationwide"` — should be checked against the official NTA CUET Participating Universities directory each admission cycle (`https://cuet.nta.nic.in/universities/`).
+
+## 4. `/tools/stream-selector` Eligibility Statement Verifications (2026-11-28)
+
+Checked against official conducting/university portals on `2026-11-28`:
+
+| Claim Area | Official Portal Checked | Verified Rule | Fix Applied to `studyResources.json` (`/tools/stream-selector`) |
+| --- | --- | --- | --- |
+| **JoSAA (IIT vs NIT+ System)** | `https://josaa.nic.in/` (`https://josaa.nic.in/information-bulletin/`, `200 OK`) | IITs mandate **Physics, Chemistry, and Mathematics (PCM)** in Class 12. NITs, IIITs, IIEST, and GFTIs accept **Physics + Mathematics + any one of Chemistry, Biology, Biotechnology, or Technical Vocational subject**, alongside 75% (65% SC/ST/PwD) or top-20 percentile thresholds. | Split IIT (PCM mandatory) vs NIT+ (flexible 3rd subject) accurately instead of merging JoSAA and BITSAT. |
+| **BITSAT** | `https://www.bits-pilani.ac.in/admissions/` & `https://www.bits-pilani.ac.in/bitsat` (`200 OK`) | **B.E. & Integrated M.Sc.:** Physics, Chemistry, and Mathematics mandatory (75% aggregate PCM, 60% per subject) + English proficiency. **B.Pharm.:** Physics, Chemistry, and Biology (or Mathematics). | Separated BITSAT PCM / PCB B.Pharm rule from JoSAA NIT+ vocational rule. |
+| **NEET (UG)** | `https://neet.nta.nic.in/public-notices/` & NMC GMER (`200 OK`) | Mandatory Class 12 subjects: **Physics, Chemistry, Biology/Biotechnology, and English** (including permitted additional-subject candidates under updated NMC GMER rules). | Retained accurate mandatory subject list under NMC regulations. |
+| **DU `B.Com. (Hons.)` & `B.A. (Hons.) Economics`** | `https://admission.uod.ac.in/?UG-Admissions` (DU UG BOI / CSAS) (`200 OK`) | **`B.A. (Hons.) Economics`:** strictly requires Mathematics / Applied Mathematics (List A Language + Mathematics/Applied Mathematics + 2 subjects, min 1 from List B1). **`B.Com. (Hons.)`:** accepts **either** Mathematics/Applied Mathematics **OR Accountancy/Book Keeping** (List A Language + Maths/Applied Maths OR Accountancy + 2 subjects, min 1 from List B1). | Fixed inaccurate claim that DU `B.Com. (Hons.)` mandates Mathematics. |
+

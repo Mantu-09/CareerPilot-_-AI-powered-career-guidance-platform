@@ -184,7 +184,7 @@ const DMCAPage: React.FC = () => {
                   Subject line: <code className="bg-gray-100 dark:bg-gray-700 px-1 rounded">DMCA Takedown Notice — [description of work]</code>
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  To flag a disputed study note, paper request, or review for immediate administrative review pending source verification, include the item path or ID shown on the page.
+                  To flag a disputed study note, paper request, or review for manual editorial review via email, include the item path or ID shown on the page (automated backend moderation report endpoints are staged separately in PR #14).
                 </p>
               </div>
             </section>

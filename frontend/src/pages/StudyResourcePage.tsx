@@ -3,13 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import resources from '../content/studyResources.json';
 import { CAREER_HUBS } from '../content/careers/careerHubData';
-
-const NOINDEX_RESOURCE_PATHS = new Set([
-  '/papers/jee-advanced-2024',
-  '/papers/gate-cs-2025',
-  '/papers/upsc-prelims-2025',
-  '/papers/neet-ug-2025',
-]);
+import { isReversibleNoindex } from '../seo/noindexOverrides';
 
 function RankEstimate() {
   const [percentile, setPercentile] = useState('');
@@ -61,7 +55,7 @@ export default function StudyResourcePage() {
   const page = resources.find(item => item.path === normalizedPath);
   if (!page) return null;
   const paper = page.path.startsWith('/papers/');
-  const isNoindex = NOINDEX_RESOURCE_PATHS.has(page.path);
+  const isNoindex = isReversibleNoindex(page.path);
   return <article className="mx-auto max-w-3xl px-5 py-10 space-y-6 text-slate-900 dark:text-slate-100">
     <Helmet>
       <title>{`${page.title} | CareerPilot`}</title>

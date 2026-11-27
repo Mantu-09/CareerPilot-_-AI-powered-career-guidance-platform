@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../../config/siteConfig';
 import { API_BASE_URL } from '../../../config/apiBaseUrl';
+import { isReversibleNoindex } from '../../../seo/noindexOverrides';
 
 interface TransparencyData {
   neutralityCharter: {
@@ -180,21 +181,18 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
     officer: SITE_CONFIG.grievanceOfficer.name,
     email: SITE_CONFIG.emails.grievance,
     address: SITE_CONFIG.address.full,
-    responseSla: '48 business hours acknowledgement; 7 calendar days resolution',
+    responseSla: 'Handled via grievance contact (response SLA pending owner confirmation)',
   },
 };
 
 export const TransparencyPage: React.FC = () => {
   const location = useLocation();
-  const isAliasRoute = location.pathname === '/colleges/data-and-methods';
+  const isAliasRoute = isReversibleNoindex(location.pathname);
   const [activeTab, setActiveTab] = useState<'charter' | 'sources' | 'methodology' | 'corrections' | 'dpdp'>('charter');
   const [data, setData] = useState<TransparencyData>(STATIC_TRANSPARENCY_FALLBACK);
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    if (import.meta.env.VITE_LIVE_TRANSPARENCY_API !== 'true') {
-      return;
-    }
     const controller = new AbortController();
     fetch(`${API_BASE_URL}/api/v1/colleges/transparency`, { signal: controller.signal })
       .then(async (res) => {
@@ -616,7 +614,7 @@ export const TransparencyPage: React.FC = () => {
                 <a href={`mailto:${SITE_CONFIG.emails.grievance}`}>{SITE_CONFIG.emails.grievance}</a>
               </p>
               <p className="text-xs text-slate-500">
-                SLA: 48 business hours for initial acknowledgement; 7 calendar days for resolution.
+                {data.grievanceRedressal.responseSla}
               </p>
             </div>
           </div>

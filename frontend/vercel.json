@@ -260,6 +260,21 @@
   },
   "headers": [
     {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "stream" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "state" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "city" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
       "source": "/sw.mjs",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },

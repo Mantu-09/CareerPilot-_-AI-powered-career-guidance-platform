@@ -21,6 +21,7 @@ import { publishedCollege } from '../collegePublication.mjs';
 import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
 import { getGuideBySlug } from '../../content/guides';
+import { getReversibleRobotsDirective } from '../noindexOverrides';
 
 export interface SEOMetadata {
   title: string;
@@ -219,7 +220,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ],
     ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
     canonicalUrl: `${BASE_URL}/colleges/transparency`,
     onPage: {
       h1: 'Data Sources, Provenance & Neutrality Charter',
@@ -1265,7 +1266,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/paper-requests': {
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/paper-requests'),
     keywords: [
       'request question papers',
       'paper request board',
@@ -1428,7 +1429,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/feedback`,
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/feedback'),
     schema: getBreadcrumbSchema([
       { name: 'Home', url: `${BASE_URL}/` },
       { name: 'Student Feedback', url: `${BASE_URL}/feedback` }
@@ -1597,7 +1598,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/jee-advanced-2024`,
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/papers/jee-advanced-2024'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1621,7 +1622,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/gate-cs-2025`,
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/papers/gate-cs-2025'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1645,7 +1646,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/upsc-prelims-2025`,
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/papers/upsc-prelims-2025'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1669,7 +1670,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/neet-ug-2025`,
-    robots: 'noindex, follow',
+    robots: getReversibleRobotsDirective('/papers/neet-ug-2025'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },

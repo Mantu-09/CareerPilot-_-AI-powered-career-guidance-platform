@@ -11,6 +11,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { isReversibleNoindex, getReversibleRobotsDirective } = require('./src/seo/noindexOverrides.cjs');
 
 function loadSiteConfig() {
   const configPath = path.join(__dirname, 'src', 'config', 'siteConfig.ts');
@@ -386,8 +387,8 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/data-and-methods',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: isReversibleNoindex('/colleges/data-and-methods'),
+    robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
     canonicalUrl: `${BASE_URL}/colleges/transparency`,
     renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
@@ -2022,8 +2023,8 @@ bodyContent: `
 
   {
     path: '/paper-requests',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: isReversibleNoindex('/paper-requests'),
+    robots: getReversibleRobotsDirective('/paper-requests'),
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
     ogImage: DEFAULT_OG_IMAGE,
@@ -2612,8 +2613,8 @@ bodyContent: `
   },
   {
     path: '/feedback',
-    noindex: true,
-    robots: 'noindex, follow',
+    noindex: isReversibleNoindex('/feedback'),
+    robots: getReversibleRobotsDirective('/feedback'),
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
@@ -2729,13 +2730,6 @@ bodyContent: `
   },
 ];
 
-const NOINDEX_STUDY_RESOURCE_PATHS = new Set([
-  '/papers/jee-advanced-2024',
-  '/papers/gate-cs-2025',
-  '/papers/upsc-prelims-2025',
-  '/papers/neet-ug-2025',
-]);
-
 // --- DYNAMIC STUDY RESOURCES & VERIFIED PAPERS INJECTION (Phase 5) ---
 const studyResourcesFile = path.join(__dirname, 'src', 'content', 'studyResources.json');
 if (fs.existsSync(studyResourcesFile)) {
@@ -2743,7 +2737,7 @@ if (fs.existsSync(studyResourcesFile)) {
   for (const item of studyResources) {
     const isTool = item.path.startsWith('/tools/');
     const isPaper = item.path.startsWith('/papers/');
-    const isResourceNoindex = NOINDEX_STUDY_RESOURCE_PATHS.has(item.path);
+    const isResourceNoindex = isReversibleNoindex(item.path);
     const schema = isTool
       ? {
           '@context': 'https://schema.org',

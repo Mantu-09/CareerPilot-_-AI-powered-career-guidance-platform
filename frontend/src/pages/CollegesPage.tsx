@@ -806,10 +806,10 @@ export const CollegesPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             <div>
               <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">
-                1. Statutory Registry &amp; Accreditation
+                1. Statutory Registries &amp; Approvals
               </h3>
               <p>
-                Every university, standalone institute, and affiliated college is anchored to official Ministry of Education AISHE codes alongside UGC Section 2(f)/12B status, AICTE technical approvals, NMC medical recognition, BCI law bar approvals, COA architecture council listings, and NAAC assessment cycles. Institutional profiles distinguish central universities, Institutes of National Importance, state public universities, and private/deemed institutions clearly. Before finalizing shortlists, applicants should cross-check current recognition directly via the <Link to="/colleges/verify" className="text-indigo-600 dark:text-indigo-400 underline">College Verification Check</Link>.
+                Statutory registries help applicants distinguish recognized universities and colleges before applying: AISHE (Ministry of Education) assigns institutional codes (U-XXXX, C-XXXX), UGC oversees university recognition under Sections 2(f) and 12B, AICTE regulates technical programmes, NMC oversees medical colleges, BCI governs law approvals, COA oversees architecture courses, and NAAC/NBA assess accreditation cycles. Where institutional records are populated in CareerPilot&rsquo;s directory, profiles display available identifiers alongside official links; applicants should always cross-check current approvals via the <Link to="/colleges/verify" className="text-indigo-600 dark:text-indigo-400 underline">College Verification Check</Link> or the regulator portal directly.
               </p>
             </div>
             <div>

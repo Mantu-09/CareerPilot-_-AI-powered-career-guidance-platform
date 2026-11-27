@@ -100,9 +100,9 @@ const EditorialPolicyPage: React.FC = () => {
             and contributor study notes (<code>/notes/upload</code>) &mdash; are governed by strict quality and safety rules:
           </p>
           <ul className="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-            <li><strong>Automated Screening &amp; Rate Limits:</strong> Community submissions undergo server-side validation for length, profanity, spam links, and submission frequency before acceptance.</li>
-            <li><strong>Originality &amp; Copyright Compliance:</strong> Contributors of notes or question papers must submit self-authored notes or public examination papers with declared source provenance. Commercial textbooks and pirated test series are barred.</li>
-            <li><strong>Report &amp; Takedown Workflow:</strong> Every public review, listing, note, and request surfaces a direct &ldquo;Report&rdquo; mechanism alongside our <Link to="/copyright" className="text-primary-600 underline">Copyright &amp; DMCA Policy</Link> and direct contact (<code>mantu@careerpilot.software</code>). Valid copyright or abuse notices are acknowledged within 48 business hours.</li>
+            <li><strong>Authentication &amp; Planned Screening:</strong> Community feedback and review endpoints require account authentication and server field checks on live APIs; expanded backend profanity/spam screening and rate limiters are staged in separate backend PR #14 and apply once deployed.</li>
+            <li><strong>Originality &amp; Copyright Compliance:</strong> Contributors of notes or question papers must submit self-authored notes or public examination papers with clear source provenance. Commercial textbooks and pirated test series are barred.</li>
+            <li><strong>Report &amp; Takedown Workflow:</strong> Public review, listing, note, and request cards link directly to our <Link to="/corrections" className="text-primary-600 underline">Corrections form</Link>, <Link to="/copyright" className="text-primary-600 underline">Copyright &amp; DMCA Policy</Link>, and grievance email (<code>mantu@careerpilot.software</code>) for manual review (dedicated backend moderation report API endpoints are pending deployment via PR #14, and response SLAs are subject to owner policy confirmation).</li>
           </ul>
         </section>
 
