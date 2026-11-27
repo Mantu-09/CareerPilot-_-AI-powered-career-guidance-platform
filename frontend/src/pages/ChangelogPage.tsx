@@ -48,7 +48,7 @@ const RELEASES: ReleaseItem[] = [
     description: 'Released the CareerPilot Neutrality Charter and open provenance documentation for our cutoff methodology.',
     highlights: [
       'Neutrality Charter: Formal public commitment that college recommendations are never sold or manipulated through commercial sponsorship.',
-      'Predictor Methodology: Transparent documentation of log-normal residual modeling and hierarchical variance shrinkage (live predictions remain staged until verified cutoffs load).',
+      'Predictor Methodology: Transparent documentation of log-normal residual modeling and hierarchical variance shrinkage (live predictions remain disabled until official cutoff datasets are published).',
       'Institutional Data Documentation: Open registry referencing NIRF and AISHE government records.'
     ]
   },
@@ -59,7 +59,7 @@ const RELEASES: ReleaseItem[] = [
     title: 'Student Accommodation Directory & Handwritten Notes Archive',
     description: 'Expanded campus utility features to support students relocating to major university clusters across India.',
     highlights: [
-      'Campus PG & Hostel Directory: Listings near university campuses with owner-submitted contact and student amenity details.',
+      'Campus PG & Hostel Directory: Listings near university campuses with host-submitted contact and student amenity details.',
       'Handwritten Notes Repository: Peer-shared study materials categorized by university subject, semester, and engineering stream.'
     ]
   },

@@ -41,7 +41,7 @@ const NotesUploadPage: React.FC = () => {
             Contribute Original Study Notes
           </h1>
           <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
-            CareerPilot accepts self-authored handwritten notes, formula sheets, and concept summaries created by students and educators for CBSE, JEE, NEET, GATE, and UPSC preparation. Submitted notes enter our editorial workflow as drafts and may be reviewed by administrators for source attribution and originality before publication.
+            CareerPilot accepts self-authored handwritten notes, formula sheets, and concept summaries created by students and educators for CBSE, JEE, NEET, GATE, and UPSC preparation. Submitted notes enter our editorial review queue and are checked by administrators for source attribution and originality before publication.
           </p>
         </header>
 

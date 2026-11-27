@@ -114,7 +114,7 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
     {
       name: 'JoSAA & MCC Counselling',
       authority: 'NIC / MoHFW Counselling Portals',
-      role: 'Planned historical closing-rank provenance (currently staged; 0 active production rows)',
+      role: 'Historical closing-rank provenance (0 active rows)',
       license: 'Official Public Advisories',
       url: 'https://josaa.nic.in/',
       attributionRequirement: 'Predictions remain disabled until verified cutoff datasets load',
@@ -177,11 +177,11 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
       status: 'resolved',
     },
   ],
-  grievanceRedressal: {
-    officer: SITE_CONFIG.grievanceOfficer.name,
-    email: SITE_CONFIG.emails.grievance,
-    address: SITE_CONFIG.address.full,
-    responseSla: 'Handled via grievance contact (response SLA pending owner confirmation)',
+    grievanceRedressal: {
+      officer: SITE_CONFIG.grievanceOfficer.name,
+      email: SITE_CONFIG.emails.grievance,
+      address: SITE_CONFIG.address.full,
+      responseSla: 'We aim to acknowledge reports and requests within 3 business days.',
   },
 };
 
@@ -454,7 +454,7 @@ export const TransparencyPage: React.FC = () => {
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8 overflow-hidden">
               <h2 className="text-xl font-bold text-slate-900 mb-2">Cutoff Import Quarantine Policy (Planned Pipeline Rules)</h2>
               <p className="text-sm text-slate-600 mb-4">
-                Production currently holds zero promoted cutoff rows (<code>cf_cutoffs = 0</code>) while official cutoff ingestion remains staged. When verified JoSAA cutoff datasets are loaded, unresolved off-campus or unmapped institution names identified in prior offline reconciliation tests will remain quarantined until exact statutory AISHE identities are matched or approved:
+                Zero cutoff rows are currently published (<code>cf_cutoffs = 0</code>) while official cutoff datasets are prepared against primary sources. When verified JoSAA cutoff datasets are loaded, unresolved off-campus or unmapped institution names identified in prior offline reconciliation tests will remain quarantined until exact statutory AISHE identities are matched or approved:
               </p>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200 text-left text-sm">

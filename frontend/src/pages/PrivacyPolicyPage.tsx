@@ -49,7 +49,7 @@ const PrivacyPolicyPage: React.FC = () => {
             {/* Intro */}
             <div>
               <p className="text-base leading-relaxed">
-                CareerPilot ("we", "us", or "our") operates <strong className="text-gray-900 dark:text-white">careerpilot.software</strong> (the "Service"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform. Please read this policy carefully. If you disagree with its terms, please discontinue use of the Service.
+                {SITE_CONFIG.entityName} ("we", "us", or "our") operates <strong className="text-gray-900 dark:text-white">careerpilot.software</strong> (the "Service"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform. Please read this policy carefully. If you disagree with its terms, please discontinue use of the Service.
               </p>
             </div>
 
@@ -353,7 +353,7 @@ const PrivacyPolicyPage: React.FC = () => {
                     {SITE_CONFIG.grievanceOfficer.email}
                   </a>
                   <p className="text-gray-500 dark:text-gray-400 text-xs mt-2">
-                    We acknowledge grievances within 48 hours and aim to resolve them within 30 days.
+                    We aim to acknowledge reports and requests within 3 business days.
                   </p>
                 </div>
               </div>
@@ -409,7 +409,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">We aim to respond to all privacy-related inquiries within 30 days.</p>
+              <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">We aim to acknowledge reports and requests within 3 business days.</p>
             </section>
           </div>
         </div>

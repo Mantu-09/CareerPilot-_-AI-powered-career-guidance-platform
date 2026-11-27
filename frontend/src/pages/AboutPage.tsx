@@ -373,7 +373,7 @@ const AboutPage: React.FC = () => {
                 Neutrality &amp; Methodology Documentation
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                Published data provenance rules covering active AISHE institutional records, NIRF 2025 entries, and documented predictor calibration methodology while live cutoff predictions remain staged.
+                Published data provenance rules covering active AISHE institutional records, NIRF 2025 entries, and documented predictor calibration methodology while live cutoff predictions are disabled until official cutoff datasets are published.
               </p>
               <Link to="/colleges/transparency" className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
                 Read Neutrality Charter →

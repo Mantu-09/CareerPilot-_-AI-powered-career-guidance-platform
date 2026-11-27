@@ -534,7 +534,7 @@ const CareerHubPage: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
                 What Preparation Roadmap Should Aspirants Follow Step by Step?
               </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Phase-wise action plan from student to professional</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Stage-by-stage action plan from student to professional</p>
             </div>
           </div>
           <div className="space-y-3">

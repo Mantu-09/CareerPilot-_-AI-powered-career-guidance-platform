@@ -49,7 +49,7 @@ export const PredictorMethodologyPage: React.FC = () => {
             How Our Admission Predictor Works
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Students often encounter rule-of-thumb rank tools that quote artificial certainty or use rigid &plusmn;15% cutoffs. Here is the statistical methodology documented for CareerPilot&rsquo;s rank-to-cutoff model (live interactive predictor results remain staged until verified cutoff tables load).
+            Students often encounter rule-of-thumb rank tools that quote artificial certainty or use rigid &plusmn;15% cutoffs. Here is the statistical methodology documented for CareerPilot&rsquo;s rank-to-cutoff model (live interactive predictor results remain unavailable until official cutoff tables are published).
           </p>
         </header>
 

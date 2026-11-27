@@ -49,7 +49,7 @@ This comprehensive guide analyzes official JoSAA allocation trends across Indian
 
 JoSAA conducts **five main online counselling rounds in recent official cycles (historically 5–6 rounds)** followed by two special vacancy rounds administered by the Central Seat Allocation Board (CSAB) for NITs, IIITs, and other GFTIs.
 
-### Allocation Phases Overview
+### Allocation Stages Overview
 1. **Mock Allocation Rounds 1 & 2:** Indicative allocations based on preliminary choice lists. These carry zero binding commitment and help candidates identify unrealistic choices or ordering omissions before locking choices.
 2. **Round 1 Allocation:** The initial official allotment round. Closing ranks in Round 1 are typically strictest because withdrawals and upgrades have not yet taken effect.
 3. **Intermediate Rounds (Float, Slide & Withdrawal Windows):** As candidates opt for 'Float' (accept seat while remaining open to higher preferences across institutes) or 'Slide' (remain open to higher branches within the same institute), vacancies open up in subsequent rounds.

@@ -100,8 +100,8 @@ const ContactPage: React.FC = () => {
       answer: `CareerPilot is an educational guidance resource operated by ${SITE_CONFIG.entityName} as an independent sole proprietorship.`
     },
     {
-      question: 'What are CareerPilot support hours and average response times?',
-      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We strive to review and reply to all student questions, counseling requests, and academic inquiries within 24 to 48 business hours via ${SITE_CONFIG.emails.primary}.`
+      question: 'What are CareerPilot support hours and response times?',
+      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We aim to acknowledge reports and requests within 3 business days via ${SITE_CONFIG.emails.primary}.`
     },
     {
       question: 'How do I submit personal data access or correction requests?',

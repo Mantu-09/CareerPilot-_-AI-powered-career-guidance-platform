@@ -761,7 +761,7 @@ export const CollegePredictorPage: React.FC = () => {
                 <div className="space-y-1.5">
                   <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Cutoff Dataset Currently Unavailable</h3>
                   <p className="text-sm leading-relaxed">
-                    Official round-wise cutoff records are currently unavailable while counselling datasets are staged for publication.
+                    Official round-wise cutoff records are currently unavailable while counselling datasets are compiled from official releases.
                     We only publish calibrated probabilities once official counselling records are loaded.
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">

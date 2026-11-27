@@ -817,7 +817,7 @@ export const CollegesPage: React.FC = () => {
                 2. NIRF Benchmarks Without Paid Bias
               </h3>
               <p>
-                Sponsored college directories often blur advertisements with institutional quality. CareerPilot strictly separates institutional references from paid placements and publishes official NIRF category bands without promotional ordering. Read how rank modeling is calibrated on our <Link to="/colleges/predictor/methodology" className="text-indigo-600 dark:text-indigo-400 underline">Predictor Methodology</Link> specification.
+                Sponsored college directories often blur advertisements with institutional quality. CareerPilot keeps institutional references separate from paid placements; where NIRF data is available, it is shown as published, without promotional ordering. Read how rank modeling is calibrated on our <Link to="/colleges/predictor/methodology" className="text-indigo-600 dark:text-indigo-400 underline">Predictor Methodology</Link> specification.
               </p>
             </div>
             <div>
