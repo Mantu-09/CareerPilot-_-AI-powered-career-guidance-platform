@@ -2,8 +2,9 @@
  * Lightweight UGC spam/profanity guard & report payload validator for accommodation reviews.
  */
 
+// Conservative hard-profanity and obvious spam phrases only (avoids false positives on law/economics terms).
 const BLOCKED_TERMS_RE =
-  /\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|dickhead\w*|porn\w*|xxx|casino|betting|escort|viagra|cialis|crypto\s*giveaway|whatsapp\s*loan|free\s*followers|buy\s*backlinks)\b/i;
+  /\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|dickhead\w*|porn\w*|xxx|casino|viagra|cialis|crypto\s*giveaway|whatsapp\s*loan|free\s*followers|buy\s*backlinks)\b/i;
 
 const REPEATED_CHAR_RE = /(.)\1{9,}/;
 const URL_RE = /https?:\/\/\S+|www\.\S+/gi;

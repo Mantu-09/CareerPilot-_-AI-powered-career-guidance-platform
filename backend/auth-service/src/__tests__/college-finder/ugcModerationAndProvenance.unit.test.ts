@@ -10,6 +10,11 @@ describe('Amendment G: Backend UGC Moderation & Nullable Provenance Fields', () 
       validateUgcText('Helpful physics revision summary for JoSAA aspirants.', 'Review').ok,
       true
     );
+    // Conservative guard must NOT block legitimate academic/law/economics discussions
+    assert.equal(
+      validateUgcText('Laws regulating betting and gaming in India are complex.', 'Review').ok,
+      true
+    );
 
     const profanity = validateUgcText('This stupid fucking spam site is trash', 'Review');
     assert.equal(profanity.ok, false);

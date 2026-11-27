@@ -14,3 +14,17 @@ ALTER TABLE IF EXISTS papers
   ADD COLUMN IF NOT EXISTS license VARCHAR(120),
   ADD COLUMN IF NOT EXISTS copyright_holder VARCHAR(200),
   ADD COLUMN IF NOT EXISTS uploader_attestation BOOLEAN;
+
+-- ROLLBACK SQL (manual emergency revert only; do NOT run routinely):
+-- ALTER TABLE IF EXISTS notes
+--   DROP COLUMN IF EXISTS source,
+--   DROP COLUMN IF EXISTS source_url,
+--   DROP COLUMN IF EXISTS license,
+--   DROP COLUMN IF EXISTS copyright_holder,
+--   DROP COLUMN IF EXISTS uploader_attestation;
+-- ALTER TABLE IF EXISTS papers
+--   DROP COLUMN IF EXISTS source,
+--   DROP COLUMN IF EXISTS source_url,
+--   DROP COLUMN IF EXISTS license,
+--   DROP COLUMN IF EXISTS copyright_holder,
+--   DROP COLUMN IF EXISTS uploader_attestation;
