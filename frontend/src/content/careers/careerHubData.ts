@@ -344,7 +344,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
       },
       {
         title: 'Placement Preparation Guide',
-        description: 'Phase-wise campus placement strategy from resume to PPO.',
+        description: 'Stage-by-stage campus placement strategy from resume to PPO.',
         href: '/guides/campus-placement-preparation-plan',
         ctaText: 'Read Placement Guide'
       }
@@ -972,7 +972,7 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Foundation Phase (1–1.5 years before first attempt)',
+        phase: 'Foundation Stage (1–1.5 years before first attempt)',
         timeline: '12–18 months',
         actions: [
           'Complete all NCERT Class 6–12 books (History, Polity, Geography, Science, Economy)',
@@ -1396,13 +1396,13 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
         title: 'Associate (Junior)',
         yearsExperience: '0–2 years (post-LL.B.)',
         salaryRange: 'Indicative ₹12–23 LPA at major firms',
-        description: 'Entry-level lawyer at a law firm. Conducts due diligence, drafts agreements, prepares legal memos, and assists senior lawyers on transactions. Major corporate firms report starting Day-Zero associate packages broadly around ₹15.7–23 LPA in recent 2024–25 recruitment cycles, while boutique firms pay lower retainers.'
+        description: 'Entry-level lawyer at a law firm. Conducts due diligence, prepares agreements, prepares legal memos, and assists senior lawyers on transactions. Major corporate firms report starting Day-Zero associate packages broadly around ₹15.7–23 LPA in recent 2024–25 recruitment cycles, while boutique firms pay lower retainers.'
       },
       {
         title: 'Senior Associate',
         yearsExperience: '3–6 years',
         salaryRange: 'Indicative ₹25–60 LPA',
-        description: 'Takes ownership of discrete parts of transactions. Leads due diligence, drafts and negotiates contracts independently, manages client communication for sub-matters, and supervises juniors.'
+        description: 'Takes ownership of discrete parts of transactions. Leads due diligence, writes and negotiates contracts independently, manages client communication for sub-matters, and supervises juniors.'
       },
       {
         title: 'Principal Associate / Of Counsel',

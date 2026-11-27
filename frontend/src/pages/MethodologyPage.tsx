@@ -82,7 +82,7 @@ const MethodologyPage: React.FC = () => {
             How Does CareerPilot Handle Incomplete or Unverified Data?
           </h2>
           <ul className="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-            <li><strong>Fail-Closed College Predictor Banner:</strong> When cutoff datasets are empty or offline, <Link to="/colleges/predictor" className="text-primary-600 underline">College Predictor</Link> displays a visible &ldquo;Cutoff data is being verified&rdquo; state and keeps search engines out via <code>noindex, follow</code>.</li>
+            <li><strong>Fail-Closed College Predictor Banner:</strong> When cutoff datasets are empty or offline, <Link to="/colleges/predictor" className="text-primary-600 underline">College Predictor</Link> displays a visible &ldquo;Cutoff Dataset Currently Unavailable&rdquo; notice and keeps search engines out via <code>noindex, follow</code>.</li>
             <li><strong>Indicative Range Disclaimers:</strong> Career salary benchmarks and percentile-to-rank estimates always name their source dataset (for example, 7th Central Pay Commission, NASSCOM reports, or ICAI annual disclosures) and explain estimation assumptions at <Link to="/colleges/predictor/methodology" className="text-primary-600 underline">/colleges/predictor/methodology</Link> and <Link to="/tools/rank-predictor" className="text-primary-600 underline">/tools/rank-predictor</Link>.</li>
             <li><strong>Institutional Neutrality:</strong> Colleges cannot purchase ranking placement or override statutory attributes. Read full governance details at <Link to="/colleges/data-and-methods" className="text-primary-600 underline">Data Sources &amp; Methods</Link>.</li>
           </ul>

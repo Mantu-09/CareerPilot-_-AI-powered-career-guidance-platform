@@ -161,7 +161,7 @@ export const ApplicationDeadlinesCard: React.FC<ApplicationDeadlinesCardProps> =
             <div className="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/40 text-[10px] text-slate-400 dark:text-slate-500 flex justify-between">
               <span>Source: Official University Portal</span>
               <span>
-                Verified on{' '}
+                Last updated{' '}
                 {new Date(dl.sourceCheckedAt).toLocaleDateString('en-IN', {
                   day: 'numeric',
                   month: 'short',

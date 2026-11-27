@@ -82,17 +82,17 @@ const DMCAPage: React.FC = () => {
                   {
                     num: '4',
                     title: 'Statement of good faith',
-                    body: 'A statement that you have a good faith belief that the use of the material is not authorised by the copyright owner, its agent, or law.',
+                    body: 'A statement that you have a good faith belief that the use of the material is not authorised by the copyright holder, its agent, or law.',
                   },
                   {
                     num: '5',
                     title: 'Statement of accuracy',
-                    body: 'A statement, made under penalty of perjury, that the information in the notice is accurate and that you are the copyright owner or authorised to act on behalf of the copyright owner.',
+                    body: 'A statement, made under penalty of perjury, that the information in the notice is accurate and that you are the copyright holder or authorised to act on behalf of the copyright holder.',
                   },
                   {
                     num: '6',
                     title: 'Signature',
-                    body: 'A physical or electronic signature of the copyright owner or person authorised to act on their behalf.',
+                    body: 'A physical or electronic signature of the copyright holder or person authorised to act on their behalf.',
                   },
                 ].map(step => (
                   <div key={step.num} className="flex gap-4 bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
@@ -118,11 +118,11 @@ const DMCAPage: React.FC = () => {
               </div>
               <div className="space-y-3">
                 {[
-                  { label: 'Acknowledgement', desc: 'We will acknowledge receipt of your notice within 2 business days.' },
+                  { label: 'Acknowledgement', desc: 'We aim to acknowledge reports and requests within 3 business days.' },
                   { label: 'Review', desc: 'We review each notice to determine if it contains sufficient information and a valid claim.' },
-                  { label: 'Action', desc: 'If the notice is valid, we will remove or disable access to the allegedly infringing content promptly — typically within 7 business days of confirmation.' },
+                  { label: 'Action', desc: 'If the notice is valid and complete under applicable law, we remove or disable access to the disputed content upon verification.' },
                   { label: 'Counter-notice', desc: 'The uploader of the removed content may submit a counter-notice if they believe the removal was erroneous.' },
-                  { label: 'Restoration', desc: 'If a valid counter-notice is received and we do not receive notice that the complainant has filed legal action within 10 business days, we may restore the content.' },
+                  { label: 'Restoration', desc: 'If a valid counter-notice is received under applicable statutory procedure, we review it in accordance with Indian copyright law before considering restoration.' },
                 ].map((step, i) => (
                   <div key={i} className="flex gap-3">
                     <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
@@ -182,6 +182,9 @@ const DMCAPage: React.FC = () => {
                 </a>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                   Subject line: <code className="bg-gray-100 dark:bg-gray-700 px-1 rounded">DMCA Takedown Notice — [description of work]</code>
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  To flag a disputed study note, paper request, or review for manual editorial review via email, include the item path or ID shown on the page.
                 </p>
               </div>
             </section>

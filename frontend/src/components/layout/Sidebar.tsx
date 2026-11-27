@@ -48,7 +48,7 @@ const navGroups = [
     label: 'Accommodation',
     items: [
       { to: '/accommodation', icon: 'Home', label: 'PG & Rooms', badge: 'HOT', badgeColor: 'red', keywords: ['pg', 'rooms', 'accommodation', 'hostel', 'rent', 'housing'] },
-      { to: '/roommate/search', icon: 'Users2', label: 'Find Roommate', badge: 'NEW', badgeColor: 'blue', keywords: ['find', 'roommate', 'flatmate', 'match', 'secure', 'partner'] },
+      { to: '/rentmate/discover', icon: 'Users2', label: 'Find Roommate', badge: 'NEW', badgeColor: 'blue', keywords: ['find', 'roommate', 'flatmate', 'match', 'secure', 'partner'] },
     ]
   },
   {

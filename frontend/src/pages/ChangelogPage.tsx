@@ -34,22 +34,22 @@ const RELEASES: ReleaseItem[] = [
     description: 'A major platform expansion introducing 16 exhaustive knowledge hubs, rebalanced site-wide link architecture, community paper requests, and full structured data compliance.',
     highlights: [
       '10 Comprehensive Exam Hubs: JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE with syllabus breakdowns, marking schemes, and official archives.',
-      '6 Authoritative Career Roadmaps: Complete education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, Chartered Accountancy, and Corporate Law.',
-      'Rebalanced Global Architecture: Global mega-menu and 5-column footer ensuring 100% of sitemap URLs are reachable in ≤ 2 clicks from the homepage.',
+      '6 Career Roadmaps: Complete education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, Chartered Accountancy, and Corporate Law.',
+      'Rebalanced Global Architecture: Global mega-menu and 5-column footer ensuring sitemap URLs are reachable cleanly from the homepage.',
       'Community Paper Request Board: Dedicated portal for students to request previous year question papers across streams and track procurement status.',
-      'Schema.org BreadcrumbList: 100% verified structured data markup across all non-root routes to guarantee rich SERP breadcrumb display.'
+      'Schema.org BreadcrumbList: Structured breadcrumb markup across public knowledge routes.'
     ]
   },
   {
     version: 'v2.3.0',
     date: 'October 2026',
     tag: 'Feature',
-    title: 'Admission Predictor Calibration & Institutional Transparency Portal',
-    description: 'Released the CareerPilot Neutrality Charter and open provenance documentation for our Bayesian admission predictor model.',
+    title: 'Predictor Methodology & Institutional Transparency Portal',
+    description: 'Released the CareerPilot Neutrality Charter and open provenance documentation for our cutoff methodology.',
     highlights: [
-      'Neutrality Charter: Formal public commitment that college recommendations and rank predictors are never sold or manipulated through commercial sponsorship.',
-      'Predictor Methodology: Transparent documentation of Bayesian shrinkage algorithms and monotonicity guarantees on 5 years of JoSAA and MCC data.',
-      'Institutional Data Verification: Open registry cross-referencing NIRF, AISHE, and UGC government records for college authenticity.'
+      'Neutrality Charter: Formal public commitment that college recommendations are never sold or manipulated through commercial sponsorship.',
+      'Predictor Methodology: Transparent documentation of log-normal residual modeling and hierarchical variance shrinkage (live predictions remain disabled until official cutoff datasets are published).',
+      'Institutional Data Documentation: Open registry referencing NIRF and AISHE government records.'
     ]
   },
   {
@@ -59,7 +59,7 @@ const RELEASES: ReleaseItem[] = [
     title: 'Student Accommodation Directory & Handwritten Notes Archive',
     description: 'Expanded campus utility features to support students relocating to major university clusters across India.',
     highlights: [
-      'Campus PG & Hostel Directory: Curated listings near university campuses with verified landlord contacts and student amenities.',
+      'Campus PG & Hostel Directory: Listings near university campuses with host-submitted contact and student amenity details.',
       'Handwritten Notes Repository: Peer-shared study materials categorized by university subject, semester, and engineering stream.'
     ]
   },
@@ -70,7 +70,7 @@ const RELEASES: ReleaseItem[] = [
     title: 'AI Career Guidance Chatbot & Personalized Study Planner',
     description: 'Launched our conversational AI career counseling interface to guide students through Class 10/12 stream dilemmas.',
     highlights: [
-      'AI Career Guidance: Fast, context-aware chatbot trained on Indian academic streams, eligibility criteria, and job market benchmarks.',
+      'AI Career Guidance: Fast, context-aware chatbot built around Indian academic streams, eligibility criteria, and career pathways.',
       'Personalized Study Planner: Interactive exam countdown timer and milestone planner for competitive entrance tests.'
     ]
   },
@@ -81,8 +81,8 @@ const RELEASES: ReleaseItem[] = [
     title: 'React 18 SSR Architecture & National College Directory Migration',
     description: 'Complete codebase refactor to React 18, Vite static site rendering, and Supabase PostgreSQL with 71,000+ cataloged institutions.',
     highlights: [
-      'Performance Optimization: Sub-second initial page load via build-time static HTML prerendering and Vercel Edge caching.',
-      'Higher Education Registry: Scalable PostgreSQL database with 71,000+ accredited Indian colleges, NIRF ranks, and verified coordinates.'
+      'Performance Optimization: Fast initial page load via build-time static HTML prerendering and Vercel Edge caching.',
+      'Higher Education Registry: Scalable PostgreSQL database with 71,000+ AISHE-cataloged Indian colleges and NIRF 2025 rank rows.'
     ]
   },
   {

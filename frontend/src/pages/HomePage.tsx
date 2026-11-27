@@ -31,7 +31,6 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
-const AdBanner = lazy(() => import('../components/ads/AdBanner'));
 const ProfileCompletionPrompt = lazy(() => import('../components/profile/ProfileCompletionPrompt'));
 
 // ─── Initials avatar — replaces DiceBear cartoon SVGs ────────────────────────
@@ -187,9 +186,6 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-hidden">
-      {/* Sticky Top Ad Banner */}
-      
-
       {/* Profile Completion Prompt */}
       {mounted && isAuthenticated && user?.role === 'student' && (
         <Suspense fallback={null}><ProfileCompletionPrompt variant='banner' /></Suspense>
@@ -266,20 +262,12 @@ const HomePage: React.FC = () => {
                 </span>
               </div>
 
-              {/* University badge */}
-              <a
-                href="https://www.lpu.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 relative z-30 inline-flex items-center gap-3 px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-200 group self-start"
-              >
-                <img src="/images/lpu-logo.png" alt="LPU" width={32} height={32} className="w-8 h-8 rounded-full object-contain flex-shrink-0" />
-                <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
-                  <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 leading-tight group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Lovely Professional University</span>
-                </div>
-                <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0 opacity-80" />
-              </a>
+              {/* University origin note */}
+              <div className="mt-1 relative z-30 inline-flex items-center gap-2.5 px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-card self-start">
+                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 leading-tight">
+                  Founded at LPU, Phagwara
+                </span>
+              </div>
             </div>
 
             {/* ── Right column: Modern Interactive Platform Showcase ── */}
@@ -778,7 +766,7 @@ const HomePage: React.FC = () => {
                       ))}
                     </div>
                     <div className="flex justify-center gap-3 mt-6">
-                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                      <a href={SITE_CONFIG.social.linkedin} aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Linkedin className="w-4 h-4 text-white" />
                       </a>
                       <button onClick={() => window.location.href = `mailto:${SITE_CONFIG.emails.primary}`} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">

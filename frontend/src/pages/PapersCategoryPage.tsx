@@ -777,8 +777,8 @@ const PapersCategoryPage: React.FC = () => {
       setTotalPapers(result.pagination.total);
       setTotalPages(result.pagination.totalPages);
       setCurrentPage(result.pagination.page);
-    } catch (err) {
-      console.error('Failed to fetch papers:', err);
+    } catch (_err) {
+      setPapers([]);
     } finally {
       setLoading(false);
       setHasFetched(true);

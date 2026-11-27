@@ -6,8 +6,8 @@ import { registerRoute, NavigationRoute } from 'workbox-routing';
 import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategies';
 
 // ── SW Version — bump this to force all browsers to install the new SW ────────
-// Bumped: 2026-09-15 — premium UI redesign + header removal + CSS fixes
-const SW_VERSION = '2026-09-15-v1';
+// Bumped: 2026-11-27 — pass real HTTP 404/non-OK responses through cleanly
+const SW_VERSION = '2026-11-27-v1';
 console.log(`[SW] CareerPilot Service Worker ${SW_VERSION}`);
 
 // Take control immediately — no waiting for page reload
@@ -81,19 +81,19 @@ registerRoute(
   },
   async ({ request, url }) => {
     try {
-      // Try network first (fast path when online)
+      // Try network first; always pass real server responses (including HTTP 404/410/non-OK) through cleanly.
       const networkResponse = await fetch(request);
-      if (networkResponse && networkResponse.ok) {
-        // Cache the successful response for offline use
-        const cache = await caches.open('html-shell-v2');
-        cache.put(request, networkResponse.clone());
+      if (networkResponse) {
+        if (networkResponse.ok) {
+          const cache = await caches.open('html-shell-v2');
+          cache.put(request, networkResponse.clone());
+        }
         return networkResponse;
       }
     } catch (_networkError) {
-      // Network failed — try cache
+      // True network failure / offline only — fall back to cached shell or inline offline page
     }
 
-    // Network failed or returned non-OK — try cache
     try {
       const cache = await caches.open('html-shell-v2');
       const cached = await cache.match(request) || await cache.match('/');
@@ -102,7 +102,6 @@ registerRoute(
       // Cache also failed
     }
 
-    // Both failed — return offline fallback page instead of throwing no-response
     return OFFLINE_RESPONSE.clone();
   }
 );

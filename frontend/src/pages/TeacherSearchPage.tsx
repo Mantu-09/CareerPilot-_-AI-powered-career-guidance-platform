@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import axios from 'axios';
 import { EmptyState } from '../components/common';
 import { getSEOMetadata, useSEO } from '../seo';
-import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 import {
   Search,
   MapPin,
@@ -277,8 +276,7 @@ const TeacherSearchPage: React.FC = () => {
           }
         }).catch(() => {});
       });
-    } catch (error) {
-      console.error('Error fetching teachers:', error);
+    } catch (_error) {
       // No data available
       setTeachers([]);
     } finally {
@@ -304,8 +302,7 @@ const TeacherSearchPage: React.FC = () => {
         top_rankers: Array.isArray(inst.top_rankers) ? inst.top_rankers : [],
       }));
       setCoachingInstitutes(institutes);
-    } catch (error) {
-      console.error('Error fetching coaching institutes:', error);
+    } catch (_error) {
       setCoachingInstitutes([]);
     } finally {
       setCoachingLoading(false);
@@ -424,10 +421,27 @@ const TeacherSearchPage: React.FC = () => {
 
   if (!loading && teachers.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center p-4 text-center">
-        <Helmet><meta name="robots" content="noindex" /></Helmet>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">We're adding verified listings soon</h2>
-        <p className="text-gray-500 dark:text-gray-400 max-w-md">Our team is working hard to bring you the best options. Please check back later.</p>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-14 px-4 sm:px-6 lg:px-8">
+        <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
+        <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm space-y-4">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+            Subject Teachers &amp; Academic Mentors Directory
+          </h1>
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+            CareerPilot&apos;s live teacher and coaching listings service is currently offline or has no active profiles matching this query. Search filters, subject tags, and booking profiles automatically return once the directory API is connected.
+          </p>
+          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            In the meantime, students preparing for CBSE Class 10/12 boards, JEE, NEET, GATE, CAT, or UPSC can use our open-access exam blueprints, previous year paper index, and study planning resources.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a href="/exam-calendar" className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Explore Exam Portals
+            </a>
+            <a href="/guides" className="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              Read Student Guides
+            </a>
+          </div>
+        </div>
       </div>
     );
   }
@@ -596,11 +610,6 @@ const TeacherSearchPage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* ── AdSense Banner — between stats and listings ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <AdBannerHorizontal adSlot="1265536666" />
-      </div>
 
       {/* Filters & Results */}
       <section className="py-12">
@@ -777,17 +786,16 @@ const TeacherSearchPage: React.FC = () => {
                     />
                   ) : teachers.length === 0 ? (
                     <EmptyState
-                      type="coming-soon"
-                      title="Teachers Coming Soon!"
-                      description="We're onboarding verified teachers and tutors in your city. Register as a teacher or check back soon!"
-                      featureName="Teacher Finder"
-                      launchInfo="Teachers are being verified and will be available shortly"
+                      type="no-data"
+                      title="No Live Teacher Profiles Available"
+                      description="Live teacher directory profiles are currently unavailable or empty. Educators can register through teacher onboarding, or students can explore self-study exam portals and guides."
+                      featureName="Teacher Directory"
                     />
                   ) : (
                     <EmptyState
                       type="no-results"
-                      title="No Verified Teachers Yet"
-                      description="All teachers shown are verified. New applications are being processed."
+                      title="No Matching Teacher Profiles"
+                      description="No teacher profiles match the active filters. Try clearing filters to widen your search."
                       icon={<GraduationCap className="w-10 h-10 text-gray-400 dark:text-gray-500 dark:text-gray-400" />}
                     />
                   )
@@ -948,12 +956,6 @@ const TeacherSearchPage: React.FC = () => {
                         </div>
                         </div>
                       </div>
-                        {/* In-feed ad after every 8th teacher — spans both columns */}
-                        {(index + 1) % 8 === 0 && (
-                          <div className="md:col-span-2">
-                            <AdBannerAuto adSlot="1918328690" />
-                          </div>
-                        )}
                       </React.Fragment>
                     ))}
                   </div>
@@ -989,11 +991,10 @@ const TeacherSearchPage: React.FC = () => {
                     />
                   ) : (
                     <EmptyState
-                      type="coming-soon"
-                      title="Coaching Institutes Coming Soon!"
-                      description="We're partnering with top coaching institutes across India. Check back soon for verified listings!"
-                      featureName="Coaching Finder"
-                      launchInfo="We're verifying coaching institutes for quality assurance"
+                      type="no-data"
+                      title="Coaching Directory Unavailable"
+                      description="Coaching institute listings are currently unavailable from the directory service. Explore syllabus patterns and official exam portals in the Exam Directory."
+                      featureName="Coaching Directory"
                     />
                   )
                 ) : (

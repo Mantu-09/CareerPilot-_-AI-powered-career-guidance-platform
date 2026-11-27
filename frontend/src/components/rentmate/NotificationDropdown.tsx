@@ -222,7 +222,7 @@ const NotificationDropdown: React.FC = () => {
             {/* Footer */}
             {notifications.length > 0 && (
               <Link
-                to="/rentmate/notifications"
+                to="/rentmate/requests"
                 onClick={() => setIsOpen(false)}
                 className="block text-center py-3 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700/50 transition-colors border-t dark:border-gray-700 border-slate-100 dark:border-gray-700"
               >

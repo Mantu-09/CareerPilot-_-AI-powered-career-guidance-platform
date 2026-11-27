@@ -253,7 +253,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Phase 1: Foundational Syllabus Coverage & NCERT Command',
+        phase: 'Stage 1: Foundational Syllabus Coverage & NCERT Command',
         timeline: 'Months 1 to 4 (6 to 9 months before examination)',
         milestones: [
           'Complete 100% of Class 11 and 12 NCERT theory across Physics, Chemistry, and Mathematics.',
@@ -264,7 +264,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Focus on concept clarity over raw speed. Avoid solving ultra-complex problems before mastering foundational formulas and standard derivations.'
       },
       {
-        phase: 'Phase 2: Chapter-Wise PYQ Solving & Speed Optimization',
+        phase: 'Stage 2: Chapter-Wise PYQ Solving & Speed Optimization',
         timeline: 'Months 5 to 7 (3 to 5 months before examination)',
         milestones: [
           'Solve 5 to 10 years of authentic JEE Main previous year question papers sorted chapter-wise.',
@@ -275,7 +275,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Maintain a strict rule: if a problem takes longer than 3 minutes during chapter practice, review the underlying theory and note the required shortcut method.'
       },
       {
-        phase: 'Phase 3: Full-Length Timed Mocks & Negative Marking Elimination',
+        phase: 'Stage 3: Full-Length Timed Mocks & Negative Marking Elimination',
         timeline: 'Months 8 and 9 (1 to 2 months before examination)',
         milestones: [
           'Attempt 2 full-length 3-hour computer-based mock tests per week under strict exam conditions.',
@@ -286,7 +286,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Train your biological clock to peak during official NTA shift timings: Morning shift (9:00 AM to 12:00 PM) or Afternoon shift (3:00 PM to 6:00 PM).'
       },
       {
-        phase: 'Phase 4: Final Revision Sprint & Test-Day Temperament',
+        phase: 'Stage 4: Final Revision Sprint & Test-Day Temperament',
         timeline: 'Final 30 Days before examination',
         milestones: [
           'Revise short notes, organic reaction roadmaps, and mathematical formulas daily.',
@@ -376,7 +376,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://jeemain.nta.nic.in/",
-        sourceNote: "Verified on 2026-11-26 against NTA Public Notice dated 24 October 2026 and the JEE (Main) 2027 Information Bulletin (p. 5 and Chapter 11). The public notice marks Session 2 April 2027 dates as tentative while the Information Bulletin lists specific Session 2 dates.",
+        sourceNote: "Last updated: 2026-11-27. Source: jeemain.nta.nic.in (NTA Public Notice dated 24 October 2026 and JEE (Main) 2027 Information Bulletin). Session 2 April 2027 dates appear tentative in notices while the Information Bulletin lists session windows.",
         events: [
             {
                 event: "Session 1 Registration Open",
@@ -593,7 +593,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Phase 1: Line-by-Line NCERT Assimilation & Concept Foundation',
+        phase: 'Stage 1: Line-by-Line NCERT Assimilation & Concept Foundation',
         timeline: 'Months 1 to 4 (6 to 9 months before examination)',
         milestones: [
           'Read every line of NCERT Class 11 and 12 Biology at least twice, highlighting key terms and annotations.',
@@ -604,7 +604,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Treat NCERT Biology like a dictionary. Memorize diagram labels, flowcharts, footnote tables, and historical scientists introduced at the beginning of each unit.'
       },
       {
-        phase: 'Phase 2: Question Volume, Speed Drills & Error Tracking',
+        phase: 'Stage 2: Question Volume, Speed Drills & Error Tracking',
         timeline: 'Months 5 to 7 (3 to 5 months before examination)',
         milestones: [
           'Solve 15 years of authentic NEET UG previous year question papers.',
@@ -615,7 +615,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Solve questions in timed blocks rather than open-ended sessions. Use a timer set for 45 minutes for 45-question subject drills.'
       },
       {
-        phase: 'Phase 3: Full-Length OMR Simulations (2:00 PM to 5:20 PM)',
+        phase: 'Stage 3: Full-Length OMR Simulations (2:00 PM to 5:20 PM)',
         timeline: 'Months 8 and 9 (1 to 2 months before examination)',
         milestones: [
           'Take 2 full-length 200-question mock tests per week strictly using physical printed OMR sheets.',
@@ -626,7 +626,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Never mark bubbles all at once in the final 10 minutes. Fill OMR bubbles subject-by-subject (e.g., complete Biology, bubble Biology; then Chemistry, then Physics) to eliminate panic-induced misalignments.'
       },
       {
-        phase: 'Phase 4: High-Yield Revision Sprint & Biological Clock Sync',
+        phase: 'Stage 4: High-Yield Revision Sprint & Biological Clock Sync',
         timeline: 'Final 30 Days before examination',
         milestones: [
           'Execute a rapid 3-day sweep of NCERT Biology every week, focusing on morphology examples, diagrams, and genetic ratios.',
@@ -716,7 +716,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://neet.nta.nic.in/",
-        sourceNote: "Verified on neet.nta.nic.in and neet.nta.nic.in/public-notices/ on 2026-11-26. Only NEET (UG) 2026 cycle notices are published so far and no NEET (UG) 2027 dates have been announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: neet.nta.nic.in and neet.nta.nic.in/public-notices/. Only NEET (UG) 2026 cycle notices appear published on the portal and no NEET (UG) 2027 dates have been announced.",
         events: [
             {
                 event: "Registration Open",
@@ -854,7 +854,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     highYieldTopics: [
       {
         subject: 'General Aptitude & Engineering Mathematics',
-        weightage: 'High (Guaranteed 28–30 Marks across all engineering disciplines)',
+        weightage: 'High (15 Marks General Aptitude across all papers; 13 Marks Engineering Mathematics in standard engineering papers)',
         summary: 'General Aptitude (15 marks) and Engineering Mathematics (13 marks) constitute roughly 28% of the paper and offer the highest return on study investment with high scoring predictability.',
         chapters: [
           { name: 'Linear Algebra', focusAreas: 'Matrix rank, system of linear equations, eigenvalues, eigenvectors, Cayley-Hamilton theorem, basis and dimension' },
@@ -892,10 +892,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Phase 1: Conceptual Building & Mathematical Foundation',
+        phase: 'Stage 1: Conceptual Building & Mathematical Foundation',
         timeline: 'Months 1 to 4 (6 to 9 months before examination)',
         milestones: [
-          'Master Engineering Mathematics and General Aptitude thoroughly to guarantee 25+ marks.',
+          'Focus on General Aptitude and Engineering Mathematics (where applicable in your paper code) as foundational high-yield scoring sections.',
           'Cover fundamental core subjects using standard academic reference textbooks and official NPTEL video modules.',
           'Prepare comprehensive short notes containing formula derivations, assumptions, and boundary constraints.',
           'Practice basic chapter-end problems to solidify concept application.'
@@ -903,7 +903,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Never skip mathematical derivations. GATE frequently asks questions based on the boundary conditions and core assumptions behind standard engineering formulas.'
       },
       {
-        phase: 'Phase 2: Chapter-Wise PYQ Solving & Virtual Calculator Practice',
+        phase: 'Stage 2: Chapter-Wise PYQ Solving & Virtual Calculator Practice',
         timeline: 'Months 5 to 7 (3 to 5 months before examination)',
         milestones: [
           'Solve 15 to 20 years of authentic GATE previous year question papers sorted topic-wise.',
@@ -914,7 +914,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Familiarize yourself with virtual calculator functions (trigonometric radians vs degrees, logarithmic bases, inverse functions) to prevent costly interface errors during the exam.'
       },
       {
-        phase: 'Phase 3: Subject-Wise & Multi-Subject Test Series',
+        phase: 'Stage 3: Subject-Wise & Multi-Subject Test Series',
         timeline: 'Months 8 and 9 (1 to 2 months before examination)',
         milestones: [
           'Enroll in standard national-level test series and take 15 to 20 full-length 3-hour computer-based mocks.',
@@ -925,7 +925,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'In NAT questions, double check the exact rounding requirements (e.g. "rounded to two decimal places" or "an integer") before typing in your final answer.'
       },
       {
-        phase: 'Phase 4: High-Yield Revision & Formula Sweeps',
+        phase: 'Stage 4: High-Yield Revision & Formula Sweeps',
         timeline: 'Final 30 Days before examination',
         milestones: [
           'Conduct daily sweeps of short notes, formula sheets, and code/circuit snippets.',
@@ -1009,7 +1009,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://gate2027.iitm.ac.in/important_dates",
-        sourceNote: "Verified on 2026-11-26 via IIT Madras GATE 2027 Important Dates (linked from gate.iitr.ac.in). The official table lists Admit Card as TBA and schedules City Allotment notification for 4 January 2027.",
+        sourceNote: "Last updated: 2026-11-27. Source: gate2027.iitm.ac.in/important_dates (linked from gate.iitr.ac.in). The official table lists Admit Card as TBA and schedules City Allotment notification for 4 January 2027.",
         events: [
             {
                 event: "Registration Open (GOAPS)",
@@ -1068,7 +1068,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         'Top university management faculties including Faculty of Management Studies (FMS Delhi), Department of Management Studies (DoMS IITs), and Jamnalal Bajaj Institute of Management Studies (JBIMS)',
         'Premier private business schools including SPJIMR Mumbai, MDI Gurgaon, IMT Ghaziabad, and XIMB',
         'Executive postgraduate management diploma and specialized fellowship programs in management (FPM / Ph.D.)',
-        'Over 1,200 participating business programs across India recognizing verified CAT percentile scores'
+        'Participating non-IIM management institutions across India listed on the official iimcat.ac.in portal accepting CAT scores'
       ],
       keyStats: [
         { label: 'Conducting Body', value: 'IIMs (Rotational)' },
@@ -1181,7 +1181,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Phase 1: Arithmetic Mastery & Long-Form Reading Habit',
+        phase: 'Stage 1: Arithmetic Mastery & Long-Form Reading Habit',
         timeline: 'Months 1 to 3 (6 to 9 months before examination)',
         milestones: [
           'Read 2 high-level editorial essays daily (Aeon, The Atlantic, The Economist, Project Syndicate) to build reading stamina.',
@@ -1192,7 +1192,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Focus on comprehension speed over skim-reading. In VARC, understanding the author\'s underlying thesis is central to solving inference questions.'
       },
       {
-        phase: 'Phase 2: DILR Caselet Drills & Advanced Algebra',
+        phase: 'Stage 2: DILR Caselet Drills & Advanced Algebra',
         timeline: 'Months 4 to 6 (3 to 5 months before examination)',
         milestones: [
           'Solve at least 250 diverse DILR puzzle sets from past CAT papers and advanced question banks.',
@@ -1203,7 +1203,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'DILR is won or lost on set selection. Attempting the wrong set first causes time panic; learn to abandon a stubborn set after 5 minutes if no breakthrough occurs.'
       },
       {
-        phase: 'Phase 3: Full-Length 120-Minute Mocks & Fatigue Management',
+        phase: 'Stage 3: Full-Length 120-Minute Mocks & Fatigue Management',
         timeline: 'Months 7 and 8 (1 to 2 months before examination)',
         milestones: [
           'Attempt 20 to 25 full-length computer-based mock tests under realistic test conditions.',
@@ -1214,7 +1214,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Treat TITA questions as free attempts since they carry zero negative mark penalty, but budget your time strictly so they do not eat into solvable MCQs.'
       },
       {
-        phase: 'Phase 4: Percentile Preservation & Mental Conditioning',
+        phase: 'Stage 4: Percentile Preservation & Mental Conditioning',
         timeline: 'Final 30 Days before examination',
         milestones: [
           'Review formula sheets, mental arithmetic shortcuts, and recurring DILR structural patterns.',
@@ -1304,7 +1304,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2026 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://iimcat.ac.in/",
-        sourceNote: "Verified on 2026-11-26 against iimcat.ac.in and IIM Indore CAT 2026 media releases. The 26 July 2026 Information Bulletin V2 initially listed 4 November 2026 for admit cards before the 4 November 2026 Media Release set 6–29 November 2026, and describes results as likely by the first week of January 2027 without an exact date.",
+        sourceNote: "Last updated: 2026-11-27. Source: iimcat.ac.in and IIM Indore CAT 2026 media releases. The 26 July 2026 Information Bulletin V2 initially listed 4 November 2026 for admit cards before the 4 November 2026 Media Release set 6–29 November 2026.",
         events: [
             {
                 event: "Registration Open",
@@ -1475,7 +1475,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Phase 1: NCERT Foundation & Daily Newspaper Analysis',
+        phase: 'Stage 1: NCERT Foundation & Daily Newspaper Analysis',
         timeline: 'Months 1 to 4 (12 to 14 months before examination)',
         milestones: [
           'Read foundational NCERT textbooks (Class 6 to 12) across History, Geography, Polity, and Economics.',
@@ -1486,7 +1486,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Do not make extensive newspaper notes in the first 3 months. Focus on understanding the vocabulary, institutional structures, and recurring policy debates.'
       },
       {
-        phase: 'Phase 2: Standard Reference Texts & Optional Subject Completion',
+        phase: 'Stage 2: Standard Reference Texts & Optional Subject Completion',
         timeline: 'Months 5 to 8 (8 to 11 months before examination)',
         milestones: [
           'Cover standard reference texts: M. Laxmikanth (Polity), Spectrum (Modern History), Nitin Singhania (Culture), Shankar IAS (Environment).',
@@ -1497,7 +1497,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Your Optional Subject should be completely finished and summarized before entering the intensive Prelims-focused study phase.'
       },
       {
-        phase: 'Phase 3: Dedicated Prelims Test Series & Current Affairs Revision',
+        phase: 'Stage 3: Dedicated Prelims Test Series & Current Affairs Revision',
         timeline: 'Months 9 to 11 (3 to 5 months before Preliminary Examination)',
         milestones: [
           'Switch focus completely to Prelims MCQs: solve 40 to 50 full-length mock tests across GS-I and CSAT.',
@@ -1508,7 +1508,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Never take CSAT lightly. In recent cycles, many candidates with 110+ in GS-I failed Prelims solely due to falling short of the 66-mark CSAT threshold.'
       },
       {
-        phase: 'Phase 4: Mains Answer Writing & Full Simulation (Post-Prelims to Mains)',
+        phase: 'Stage 4: Mains Answer Writing & Full Simulation (Post-Prelims to Mains)',
         timeline: 'Months 12 to 15 (Between Prelims Results and Mains Examination)',
         milestones: [
           'Write full-length 3-hour Mains test papers (GS 1 to 4 + Essay + Optional) under strict time limits (7 minutes per 10-marker, 11 minutes per 15-marker).',
@@ -1592,7 +1592,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://www.upsc.gov.in/examination-calendar/",
-        sourceNote: "Verified on 2026-11-26 from upsc.gov.in/examination-calendar/ and the official UPSC Annual Calendar 2027 PDF dated 20 May 2026.",
+        sourceNote: "Last updated: 2026-11-27. Source: upsc.gov.in/examination-calendar/ and the UPSC Annual Calendar 2027 PDF dated 20 May 2026.",
         events: [
             {
                 event: "Prelims Registration Open (Notification)",
@@ -1766,7 +1766,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     preparationRoadmap: [
       {
-        phase: 'Phase 1: Deep Derivation & Multi-Concept Problem Solving',
+        phase: 'Stage 1: Deep Derivation & Multi-Concept Problem Solving',
         timeline: 'Months 1 to 3 (Post-JEE Main Session 1 or 6 months out)',
         milestones: [
           'Solve advanced problem collections (I.E. Irodov for Physics, M.S. Chouhan for Organic, Black Book / Vikas Gupta for Mathematics).',
@@ -1777,7 +1777,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Do not measure progress by the number of problems solved per hour. Spending 30 minutes deeply analyzing a single complex multi-concept problem is far more beneficial than solving 20 standard MCQs.'
       },
       {
-        phase: 'Phase 2: Previous 15 Years JEE Advanced Paper Pairs',
+        phase: 'Stage 2: Previous 15 Years JEE Advanced Paper Pairs',
         timeline: 'Months 4 and 5 (2 to 4 months before examination)',
         milestones: [
           'Solve 15 years of authentic JEE Advanced question papers strictly in Paper 1 and Paper 2 pairs.',
@@ -1788,7 +1788,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'In Multiple-Correct questions, greed is fatal. If you are 100% certain of options A and B, but unsure about C, leave C unselected to bank +2 partial marks rather than gambling for +4 and suffering -2.'
       },
       {
-        phase: 'Phase 3: Consecutive 6-Hour Stamina Simulations',
+        phase: 'Stage 3: Consecutive 6-Hour Stamina Simulations',
         timeline: 'Month 6 (1 month before examination)',
         milestones: [
           'Take full-day 6-hour test simulations once every 5 days: Paper 1 from 9:00 AM to 12:00 PM, followed by a 2.5-hour rest, then Paper 2 from 2:30 PM to 5:30 PM.',
@@ -1799,7 +1799,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         recommendedStrategy: 'Paper 2 is where the majority of ranks are decided because mental exhaustion peaks. Conditioning your brain to maintain high computational clarity during 2:30 PM to 5:30 PM is critical.'
       },
       {
-        phase: 'Phase 4: Final Consolidation Sprint & Peak Mental Focus',
+        phase: 'Stage 4: Final Consolidation Sprint & Peak Mental Focus',
         timeline: 'Final 15 Days before examination',
         milestones: [
           'Review your personalized Error Log, short notes, and inorganic reaction charts daily.',
@@ -1883,7 +1883,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://jeeadv.ac.in/",
-        sourceNote: "Verified on 2026-11-26 on jeeadv.ac.in (IIT Delhi), which published the 23 May 2027 exam date notice on 13 November 2026 (17:00 IST). Application, admit card, and result dates are not yet announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: jeeadv.ac.in (IIT Delhi), which published the 23 May 2027 exam date notice on 13 November 2026 (17:00 IST). Application, admit card, and result dates remain to be announced.",
         events: [
             {
                 event: "Registration Open",
@@ -1943,7 +1943,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       'Universal mandatory admissions gateway for all 45+ Central Universities including University of Delhi (DU), Banaras Hindu University (BHU), Jawaharlal Nehru University (JNU), Jamia Millia Islamia (JMI), Aligarh Muslim University (AMU), and University of Allahabad.',
       'Adopted by prominent State and Autonomous Universities including Guru Gobind Singh Indraprastha University (GGSIPU), Dr. B.R. Ambedkar University Delhi (AUD), and Barkatullah University.',
       'Grants admission into over 3,00,000 undergraduate degree seats across premier programs including B.A. (Hons), B.Sc. (Hons), B.Com. (Hons), BBA, BMS, Integrated B.A.-LL.B., and Bachelor of Fine Arts (BFA).',
-      'Accepted by over 250 participating higher education institutions nationwide, making it the single largest undergraduate entrance examination in India by institutional reach.',
+      'Accepted by participating Central, State, Deemed, and Private universities listed in the official NTA CUET Participating Universities directory.',
       'Governs seat allocation through the centralized Common Seat Allocation System (CSAS) at Delhi University and individual institutional portals.'
     ],
     keyStats: [
@@ -2070,7 +2070,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   preparationRoadmap: [
     {
-      phase: 'Phase 1: Board Exam Integration & Syllabus Mapping',
+      phase: 'Stage 1: Board Exam Integration & Syllabus Mapping',
       timeline: 'Months 1–3',
       milestones: [
         'Download official NTA subject-wise syllabus PDFs for each chosen domain and language paper.',
@@ -2081,7 +2081,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Integrate board preparation directly with CUET objective question practice to build dual competency.'
     },
     {
-      phase: 'Phase 2: Speed Building & MCQ Conversion',
+      phase: 'Stage 2: Speed Building & MCQ Conversion',
       timeline: 'Months 4–5',
       milestones: [
         'Practice 40-question domain sets under strict 45-minute countdown timers to adapt to time pressure.',
@@ -2092,7 +2092,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Transition from descriptive answer writing to rapid elimination of MCQ distractor options.'
     },
     {
-      phase: 'Phase 3: Full-Length Multi-Subject Simulation',
+      phase: 'Stage 3: Full-Length Multi-Subject Simulation',
       timeline: 'Month 6',
       milestones: [
         'Take full-length mock examinations simulating the actual NTA test window (Language + 2 Domains + General Test in one day).',
@@ -2103,7 +2103,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Simulate full multi-session test days with back-to-back papers and negative marking discipline.'
     },
     {
-      phase: 'Phase 4: Final Revision & Preference Planning',
+      phase: 'Stage 4: Final Revision & Preference Planning',
       timeline: 'Final Month',
       milestones: [
         'Conduct daily timed mini-drills on vocabulary, current affairs dossiers, and key formulas.',
@@ -2182,7 +2182,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://cuet.nta.nic.in/",
-        sourceNote: "Verified on cuet.nta.nic.in on 2026-11-26. Only CUET (UG) 2026 notices appear on the official portal and no CUET (UG) 2027 dates have been announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: cuet.nta.nic.in. Only CUET (UG) 2026 notices appear on the portal and no CUET (UG) 2027 schedule has been announced.",
         events: [
             {
                 event: "Registration Open",
@@ -2235,9 +2235,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   datePublished: '2026-11-20',
 
   overview: {
-    purpose: 'The Common Law Admission Test (CLAT UG) is India’s centralized national entrance examination conducted annually by the Consortium of National Law Universities for admission into five-year integrated law programs across 24 NLUs. CLAT tests passage-based comprehension, legal reasoning, and analytical thinking rather than rote legal trivia.',
+    purpose: 'The Common Law Admission Test (CLAT UG) is India’s centralized national entrance examination conducted annually by the Consortium of National Law Universities for admission into five-year integrated law programs across 26 NLUs. CLAT tests passage-based comprehension, legal reasoning, and analytical thinking rather than rote legal trivia.',
     admissionScope: [
-      'The mandatory admissions test for 24 National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar.',
+      'The mandatory admissions test for 26 National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar.',
       'Governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons).',
       'Grants admission into over 3,200 prestigious undergraduate seats, leading directly to top corporate law firms, litigation chambers, public policy think tanks, and judicial clerkships.',
       'Recognized and accepted by over 60 affiliated private law institutions, corporate recruitment boards, and public sector undertakings.'
@@ -2372,7 +2372,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   preparationRoadmap: [
     {
-      phase: 'Phase 1: Reading Stamina & Legal Frameworks',
+      phase: 'Stage 1: Reading Stamina & Legal Frameworks',
       timeline: 'Months 1–3',
       milestones: [
         'Cultivate a daily reading habit of minimum 60 minutes spanning national editorials, legal portals (LiveLaw/Bar & Bench), and non-fiction.',
@@ -2383,18 +2383,18 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Build reading speed (aim for 300+ words per minute) while developing zero-assumptions legal reasoning.'
     },
     {
-      phase: 'Phase 2: Sectional Mastery & Zero-Assumptions Application',
+      phase: 'Stage 2: Sectional Mastery & Zero-Assumptions Application',
       timeline: 'Months 4–6',
       milestones: [
         'Solve 5 passage-based Legal Reasoning sets daily, training to strictly obey stated principles even if they contradict real-world law.',
         'Practice timed 25-minute sectional drills for English Language and Logical Reasoning.',
-        'Solve 3 Caselet Data Interpretation sets weekly to guarantee full marks on the 10–12 Quantitative Techniques questions.',
+        'Solve 3 Caselet Data Interpretation sets weekly to build speed and accuracy on the 10–12 Quantitative Techniques questions.',
         'Review monthly GK roundups with reverse question formulation to retain static background facts.'
       ],
       recommendedStrategy: 'Strictly adhere to passage boundaries: never import external legal knowledge into legal reasoning questions.'
     },
     {
-      phase: 'Phase 3: Full-Length OMR Mocks & Time Strategy',
+      phase: 'Stage 3: Full-Length OMR Mocks & Time Strategy',
       timeline: 'Months 7–9',
       milestones: [
         'Take 2 full-length CLAT mocks weekly strictly between 2:00 PM and 4:00 PM to align your circadian rhythm with the official test schedule.',
@@ -2405,7 +2405,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Transition to full 120-minute pen-and-paper mock simulations with authentic OMR sheet bubbling.'
     },
     {
-      phase: 'Phase 4: Tapering, Accuracy Lockdown & Test-Day Composure',
+      phase: 'Stage 4: Tapering, Accuracy Lockdown & Test-Day Composure',
       timeline: 'Final Month',
       milestones: [
         'Cease taking new mock tests 5 days before the examination to prevent burnout and preserve confidence.',
@@ -2489,7 +2489,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
-        sourceNote: "Verified on 2026-11-26 on consortiumofnlus.ac.in/clat-2027/ and official Consortium of NLUs CLAT 2027 notification PDFs (extension notice dated 31 October 2026; admit card notice dated 21 November 2026).",
+        sourceNote: "Last updated: 2026-11-27. Source: consortiumofnlus.ac.in/clat-2027/ and Consortium of NLUs CLAT 2027 notification PDFs (extension notice dated 31 October 2026; admit card notice dated 21 November 2026).",
         events: [
             {
                 event: "Registration Open",
@@ -2621,7 +2621,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     attemptLimit: 'Maximum 2 consecutive years: only candidates appearing in Class 12 in the exam year or who passed in the immediately preceding year are eligible.',
     reservationRules: [
       'BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all programs.',
-      'Board Toppers Scheme: All-India Rank 1 holders in their respective central or state board examinations (science stream) receive guaranteed direct admission into the branch of their choice, regardless of BITSAT score.'
+      'Board Toppers Scheme: All-India Rank 1 holders in their respective central or state board examinations (science stream) qualify for direct admission consideration under the official BITS Board Toppers Scheme (subject to BITS Pilani First Degree eligibility rules).'
     ],
     detailedNotes: [
       'The 75% aggregate PCM board requirement is strictly audited during counseling document verification; no relaxations are granted for any category.',
@@ -2674,7 +2674,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   preparationRoadmap: [
     {
-      phase: 'Phase 1: Syllabus Synchronization & Speed Arithmetic',
+      phase: 'Stage 1: Syllabus Synchronization & Speed Arithmetic',
       timeline: 'Months 1–3',
       milestones: [
         'Master formula memorization across Physics, Chemistry, and Mathematics so standard formulas can be recalled instantly without derivation.',
@@ -2685,7 +2685,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Focus on rapid calculation fluency and direct formula recall without deriving results from first principles.'
     },
     {
-      phase: 'Phase 2: Question Volume & Accuracy Refinement',
+      phase: 'Stage 2: Question Volume & Accuracy Refinement',
       timeline: 'Months 4–5',
       milestones: [
         'Solve minimum 100 mixed MCQs daily, timing each question to average 60 to 75 seconds.',
@@ -2696,7 +2696,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'High-volume problem solving under strict countdown timers to adapt to the 83-seconds-per-question pace.'
     },
     {
-      phase: 'Phase 3: CBT Platform Mocks & Bonus Question Decision Trees',
+      phase: 'Stage 3: CBT Platform Mocks & Bonus Question Decision Trees',
       timeline: 'Months 6–7',
       milestones: [
         'Take 15 to 20 full-length 3-hour computer-based mock examinations on authentic simulation platforms.',
@@ -2707,12 +2707,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Simulate the exact computer-based testing interface and establish clear bonus question decision rules.'
     },
     {
-      phase: 'Phase 4: Revision Tapering & Test-Day Peak',
+      phase: 'Stage 4: Revision Tapering & Test-Day Peak',
       timeline: 'Final Month',
       milestones: [
         'Review comprehensive formula handbooks and inorganic chemistry exception tables daily.',
         'Get accustomed to solving problems on plain scratch paper with a ballpoint pen as provided in BITS test centers.',
-        'Ensure full rest and mental relaxation 48 hours prior to test day to maximize cognitive speed and concentration.',
+        'Ensure full rest and mental relaxation two days prior to test day to maximize cognitive speed and concentration.',
         'Bring the official printed BITSAT hall ticket, original government photo ID, and passport photographs to the exam center.'
       ],
       recommendedStrategy: 'Consolidate formula sheets, review error notebooks, and maintain psychological composure.'
@@ -2746,7 +2746,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     },
     {
       question: 'Can a candidate appear in both Session 1 and Session 2 of BITSAT?',
-      answer: 'Yes. BITS Pilani conducts BITSAT in two separate sessions. Official BITSAT 2027 session dates have not yet been announced (the official BITS Pilani First Degree admissions portal states AY 2027-2028 admissions will open tentatively in December 2026). Candidates may choose to appear in Session 1, Session 2, or both sessions, with the higher score considered for merit and admission counseling.'
+      answer: 'Yes. BITS Pilani conducts BITSAT in two separate sessions. Official BITSAT 2027 session dates have not yet been announced on the BITS Pilani First Degree admissions portal (AY 2026-2027 admissions have concluded). Candidates may choose to appear in Session 1, Session 2, or both sessions, with the higher score considered for merit and admission counseling.'
     },
     {
       question: 'What is the historical BITS Pilani Computer Science cutoff score?',
@@ -2785,7 +2785,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://www.bits-pilani.ac.in/admissions/",
-        sourceNote: "Verified on 2026-11-26 via bits-pilani.ac.in/admissions/ and admissions.bits-pilani.ac.in/FD/FD.html. The official First Degree notice states AY 2027-2028 admissions will open in December 2026 (tentatively); exact application, admit card, exam, and result dates are not yet published.",
+        sourceNote: "Last updated: 2026-11-28. Source: bits-pilani.ac.in/admissions/ and admissions.bits-pilani.ac.in/FD/FD.html (AY 2026-2027 First Degree cycle closed; AY 2027-2028 dates not yet published).",
         events: [
             {
                 event: "Registration Open",
@@ -2956,7 +2956,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   preparationRoadmap: [
     {
-      phase: 'Phase 1: Mathematics Foundation & Calculus Mastery',
+      phase: 'Stage 1: Mathematics Foundation & Calculus Mastery',
       timeline: 'Months 1–3',
       milestones: [
         'Dedicate 50% of daily study hours strictly to Mathematics: complete deep problem-solving in calculus, coordinate geometry, and complex numbers.',
@@ -2967,7 +2967,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Anchor preparation in Mathematics since it constitutes half of the entire examination score.'
     },
     {
-      phase: 'Phase 2: Physics Problem-Solving & Chemistry Precision',
+      phase: 'Stage 2: Physics Problem-Solving & Chemistry Precision',
       timeline: 'Months 4–5',
       milestones: [
         'Practice solving multi-step Physics numerical problems focusing on mechanics and electromagnetism without using calculators.',
@@ -2978,7 +2978,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Build high-speed problem-solving in Physics and complete NCERT memorization in Chemistry.'
     },
     {
-      phase: 'Phase 3: Category 3 Multi-Correct Precision & Full-Day Mocks',
+      phase: 'Stage 3: Category 3 Multi-Correct Precision & Full-Day Mocks',
       timeline: 'Months 6–7',
       milestones: [
         'Take 10 full-length mock examinations strictly simulating the two-session day: Paper 1 (11:00 AM–1:00 PM) followed by a 1-hour break and Paper 2 (2:00 PM–4:00 PM).',
@@ -2989,7 +2989,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       recommendedStrategy: 'Simulate the exact 4-hour two-session exam day and master the zero-negative partial marking formula.'
     },
     {
-      phase: 'Phase 4: Final Revision & Jadavpur Cutoff Alignment',
+      phase: 'Stage 4: Final Revision & Jadavpur Cutoff Alignment',
       timeline: 'Final Month',
       milestones: [
         'Review short formula notebooks for Mathematics, Physics laws, and Chemistry name reactions daily.',
@@ -3067,7 +3067,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://wbjeeb.nic.in/wbjee/",
-        sourceNote: "Verified on wbjeeb.nic.in and wbjeeb.nic.in/wbjee/ on 2026-11-26. Only 2026 session notices appear on the official portal and no WBJEE 2027 schedule has been announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: wbjeeb.nic.in and wbjeeb.nic.in/wbjee/. Only 2026 session notices appear on the official portal and no WBJEE 2027 schedule has been announced.",
         events: [
             {
                 event: "Registration Open",

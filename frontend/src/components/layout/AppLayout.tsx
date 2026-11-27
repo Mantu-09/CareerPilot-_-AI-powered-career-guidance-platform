@@ -24,11 +24,11 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
     '/reset-password',
   ];
 
-  // Portal routes have their own full-page sidebars/layouts
-  const isPortalRoute = location.pathname.startsWith('/admin') ||
-                        location.pathname.startsWith('/teacher') ||
-                        location.pathname.startsWith('/counselor') ||
-                        location.pathname.startsWith('/pg-owner') ||
+  // Portal routes have their own full-page sidebars/layouts (match exact path or sub-slash so public /teachers & /counselors keep main chrome)
+  const isPortalRoute = location.pathname === '/admin' || location.pathname.startsWith('/admin/') ||
+                        location.pathname === '/teacher' || location.pathname.startsWith('/teacher/') ||
+                        location.pathname === '/counselor' || location.pathname.startsWith('/counselor/') ||
+                        location.pathname === '/pg-owner' || location.pathname.startsWith('/pg-owner/') ||
                         location.pathname.startsWith('/plan/'); // shared roadmap — own header
 
   // Chat pages get full-screen treatment — no footer

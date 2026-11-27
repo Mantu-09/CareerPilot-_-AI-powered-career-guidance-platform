@@ -6,6 +6,7 @@ import AppLayout from './components/layout/AppLayout';
 import { HelmetProvider } from 'react-helmet-async';
 import { AuthContext } from './context/AuthContext';
 import ThemeContext from './context/ThemeContext';
+import { CompareProvider } from './features/college-finder/context/CompareContext';
 
 import { getPublishedGuides } from './content/guides';
 import GuidesIndexPage from './pages/guides/GuidesIndexPage';
@@ -21,9 +22,12 @@ import ContactPage from './pages/ContactPage';
 import MethodologyPage from './pages/MethodologyPage';
 import EditorialPolicyPage from './pages/EditorialPolicyPage';
 import CorrectionsPage from './pages/CorrectionsPage';
+import ChangelogPage from './pages/ChangelogPage';
+import PressPage from './pages/PressPage';
 import FeedbackPage from './pages/FeedbackPage';
 import ExamCalendarPage from './pages/ExamCalendarPage';
 import NotesPage from './pages/NotesPage';
+import NotesUploadPage from './pages/NotesUploadPage';
 import HomePage from './pages/HomePage';
 import PapersPage from './pages/PapersPage';
 import JobsPage from './pages/JobsPage';
@@ -39,6 +43,16 @@ import NotesStreamPage from './pages/NotesStreamPage';
 import ExamHubPage from './pages/ExamHubPage';
 import CareerHubPage from './pages/CareerHubPage';
 import StudyResourcePage from './pages/StudyResourcePage';
+import AIChatPage from './pages/AIChatPage';
+import TransparencyPage from './features/college-finder/pages/TransparencyPage';
+import PredictorMethodologyPage from './features/college-finder/pages/PredictorMethodologyPage';
+import CollegePredictorPage from './features/college-finder/pages/CollegePredictorPage';
+import ManagementProfileFitPage from './features/college-finder/pages/ManagementProfileFitPage';
+import CollegeComparePage from './features/college-finder/pages/CollegeComparePage';
+import AdvisorChatPage from './features/college-finder/pages/AdvisorChatPage';
+import CollegeVerifyPage from './features/college-finder/pages/CollegeVerifyPage';
+import CounsellingHubPage from './features/college-finder/pages/CounsellingHubPage';
+import CollegeProgrammaticListingPage from './features/college-finder/pages/CollegeProgrammaticListingPage';
 import studyResources from './content/studyResources.json';
 
 const mockThemeValue: any = {
@@ -82,14 +96,17 @@ function renderPath(urlPath: string): Promise<string> {
           AuthContext.Provider,
           { value: mockAuthValue },
           React.createElement(
-            StaticRouter,
-            { location: urlPath },
+            CompareProvider,
+            null,
             React.createElement(
-              AppLayout,
-              null,
+              StaticRouter,
+              { location: urlPath },
               React.createElement(
-                Routes,
+                AppLayout,
                 null,
+                React.createElement(
+                  Routes,
+                  null,
                   React.createElement(Route, { path: '/', element: React.createElement(HomePage) }),
                   React.createElement(Route, { path: '/guides', element: React.createElement(GuidesIndexPage) }),
                   React.createElement(Route, { path: '/guides/category/:categorySlug', element: React.createElement(GuideCategoryPage) }),
@@ -105,11 +122,16 @@ function renderPath(urlPath: string): Promise<string> {
                   React.createElement(Route, { path: '/methodology', element: React.createElement(MethodologyPage) }),
                   React.createElement(Route, { path: '/editorial-policy', element: React.createElement(EditorialPolicyPage) }),
                   React.createElement(Route, { path: '/corrections', element: React.createElement(CorrectionsPage) }),
+                  React.createElement(Route, { path: '/changelog', element: React.createElement(ChangelogPage) }),
+                  React.createElement(Route, { path: '/roadmap', element: React.createElement(ChangelogPage) }),
+                  React.createElement(Route, { path: '/press', element: React.createElement(PressPage) }),
                   React.createElement(Route, { path: '/feedback', element: React.createElement(FeedbackPage) }),
                   React.createElement(Route, { path: '/exam-calendar', element: React.createElement(ExamCalendarPage) }),
                   React.createElement(Route, { path: '/exams/:slug', element: React.createElement(ExamHubPage) }),
                   React.createElement(Route, { path: '/careers/:slug', element: React.createElement(CareerHubPage) }),
+                  React.createElement(Route, { path: '/ai-chat', element: React.createElement(AIChatPage) }),
                   React.createElement(Route, { path: '/notes', element: React.createElement(NotesPage) }),
+                  React.createElement(Route, { path: '/notes/upload', element: React.createElement(NotesUploadPage) }),
                   React.createElement(Route, { path: '/papers', element: React.createElement(PapersPage) }),
                   React.createElement(Route, { path: '/jobs', element: React.createElement(JobsPage) }),
                   React.createElement(Route, { path: '/coaching', element: React.createElement(CoachingPage) }),
@@ -117,6 +139,18 @@ function renderPath(urlPath: string): Promise<string> {
                   React.createElement(Route, { path: '/accommodation', element: React.createElement(AccommodationSearchPage) }),
                   React.createElement(Route, { path: '/paper-requests', element: React.createElement(PaperRequestBoardPage) }),
                   React.createElement(Route, { path: '/colleges', element: React.createElement(CollegesPage) }),
+                  React.createElement(Route, { path: '/colleges/data-and-methods', element: React.createElement(TransparencyPage) }),
+                  React.createElement(Route, { path: '/colleges/transparency', element: React.createElement(TransparencyPage) }),
+                  React.createElement(Route, { path: '/colleges/predictor/methodology', element: React.createElement(PredictorMethodologyPage) }),
+                  React.createElement(Route, { path: '/colleges/predictor', element: React.createElement(CollegePredictorPage) }),
+                  React.createElement(Route, { path: '/colleges/management/profile-fit', element: React.createElement(ManagementProfileFitPage) }),
+                  React.createElement(Route, { path: '/colleges/compare', element: React.createElement(CollegeComparePage) }),
+                  React.createElement(Route, { path: '/colleges/advisor', element: React.createElement(AdvisorChatPage) }),
+                  React.createElement(Route, { path: '/colleges/verify', element: React.createElement(CollegeVerifyPage) }),
+                  React.createElement(Route, { path: '/colleges/counselling', element: React.createElement(CounsellingHubPage) }),
+                  React.createElement(Route, { path: '/colleges/counselling/:system', element: React.createElement(CounsellingHubPage) }),
+                  React.createElement(Route, { path: '/colleges/state/:state', element: React.createElement(CollegeProgrammaticListingPage) }),
+                  React.createElement(Route, { path: '/colleges/state/:state/:stream', element: React.createElement(CollegeProgrammaticListingPage) }),
                   React.createElement(Route, { path: '/teachers', element: React.createElement(TeacherSearchPage) }),
                   React.createElement(Route, { path: '/counselors', element: React.createElement(CounselorSearchPage) }),
                   React.createElement(Route, { path: '/papers/:category', element: React.createElement(PapersCategoryPage) }),
@@ -134,6 +168,7 @@ function renderPath(urlPath: string): Promise<string> {
             )
           )
         )
+      )
     );
 
     const { pipe } = renderToPipeableStream(element, {
@@ -169,7 +204,10 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/methodology', bodyHtml: await renderPath('/methodology') },
     { path: '/editorial-policy', bodyHtml: await renderPath('/editorial-policy') },
     { path: '/corrections', bodyHtml: await renderPath('/corrections') },
+    { path: '/changelog', bodyHtml: await renderPath('/changelog') },
+    { path: '/press', bodyHtml: await renderPath('/press') },
     { path: '/feedback', bodyHtml: await renderPath('/feedback') },
+    { path: '/ai-chat', bodyHtml: await renderPath('/ai-chat') },
     { path: '/exam-calendar', bodyHtml: await renderPath('/exam-calendar') },
     { path: '/exams/jee-main', bodyHtml: await renderPath('/exams/jee-main') },
     { path: '/exams/neet-ug', bodyHtml: await renderPath('/exams/neet-ug') },
@@ -188,6 +226,7 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/careers/chartered-accountant', bodyHtml: await renderPath('/careers/chartered-accountant') },
     { path: '/careers/commercial-lawyer', bodyHtml: await renderPath('/careers/commercial-lawyer') },
     { path: '/notes', bodyHtml: await renderPath('/notes') },
+    { path: '/notes/upload', bodyHtml: await renderPath('/notes/upload') },
     { path: '/papers', bodyHtml: await renderPath('/papers') },
     { path: '/jobs', bodyHtml: await renderPath('/jobs') },
     { path: '/coaching', bodyHtml: await renderPath('/coaching') },
@@ -195,6 +234,18 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/accommodation', bodyHtml: await renderPath('/accommodation') },
     { path: '/paper-requests', bodyHtml: await renderPath('/paper-requests') },
     { path: '/colleges', bodyHtml: await renderPath('/colleges') },
+    { path: '/colleges/data-and-methods', bodyHtml: await renderPath('/colleges/data-and-methods') },
+    { path: '/colleges/transparency', bodyHtml: await renderPath('/colleges/transparency') },
+    { path: '/colleges/predictor/methodology', bodyHtml: await renderPath('/colleges/predictor/methodology') },
+    { path: '/colleges/predictor', bodyHtml: await renderPath('/colleges/predictor') },
+    { path: '/colleges/management/profile-fit', bodyHtml: await renderPath('/colleges/management/profile-fit') },
+    { path: '/colleges/compare', bodyHtml: await renderPath('/colleges/compare') },
+    { path: '/colleges/advisor', bodyHtml: await renderPath('/colleges/advisor') },
+    { path: '/colleges/verify', bodyHtml: await renderPath('/colleges/verify') },
+    { path: '/colleges/counselling', bodyHtml: await renderPath('/colleges/counselling') },
+    { path: '/colleges/state/maharashtra', bodyHtml: await renderPath('/colleges/state/maharashtra') },
+    { path: '/colleges/state/karnataka', bodyHtml: await renderPath('/colleges/state/karnataka') },
+    { path: '/colleges/state/delhi', bodyHtml: await renderPath('/colleges/state/delhi') },
     { path: '/teachers', bodyHtml: await renderPath('/teachers') },
     { path: '/counselors', bodyHtml: await renderPath('/counselors') },
     ...await Promise.all(
@@ -221,7 +272,7 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     });
   }
 
-  const paperCats = ['cat', 'clat', 'cuet', 'gate', 'jee', 'neet', 'ssc', 'upsc'];
+  const paperCats = ['school', 'college', 'competitive', 'cat', 'clat', 'cuet', 'gate', 'jee', 'neet', 'ssc', 'upsc'];
   for (const c of paperCats) {
     pages.push({ path: `/papers/${c}`, bodyHtml: await renderPath(`/papers/${c}`) });
   }

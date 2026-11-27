@@ -159,8 +159,8 @@ const HomeTutorSearchPage: React.FC = () => {
           totalPages: data.data.pagination.totalPages
         }));
       }
-    } catch (error) {
-      console.error('Error fetching tutors:', error);
+    } catch (_error) {
+      setTutors([]);
     } finally {
       setLoading(false);
       setHasFetched(true);
@@ -209,8 +209,8 @@ const HomeTutorSearchPage: React.FC = () => {
           }
         }
       }
-    } catch (err) {
-      console.error('Failed to fetch reviews:', err);
+    } catch (_err) {
+      setReviews([]);
     } finally {
       setReviewsLoading(false);
     }
@@ -1027,6 +1027,14 @@ const HomeTutorSearchPage: React.FC = () => {
                           {review.review_text && (
                             <p className="text-xs text-gray-600 dark:text-gray-300 mt-1.5 leading-relaxed">{review.review_text}</p>
                           )}
+                          <div className="mt-1.5 text-right">
+                            <a
+                              href={`/corrections?type=ugc-report&source=tutor-review&id=${encodeURIComponent(String(review.id))}`}
+                              className="text-[11px] text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 underline"
+                            >
+                              Report
+                            </a>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1073,7 +1081,7 @@ const HomeTutorSearchPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-8">
             <h1 className="text-3xl md:text-4xl font-bold mb-3">Find Home Tutors Near You</h1>
-            <p className="text-lg text-white/90">Verified tutors for quality home education</p>
+            <p className="text-lg text-white/90">Subject mentors for home tuition and exam preparation</p>
           </div>
 
           {/* Search Bar */}
@@ -1264,7 +1272,7 @@ const HomeTutorSearchPage: React.FC = () => {
                 <h2 data-dynamic-region="true" className="text-xl font-bold text-gray-800 dark:text-gray-100">
                   {hasFetched ? (loading ? 'Searching...' : `${pagination.total} Tutors Found`) : <span className="inline-block w-36 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
                 </h2>
-                <p className="text-gray-500 dark:text-gray-400 text-sm">Verified home tutors in your area</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm">Browse home tutor profiles by city and subject</p>
               </div>
             </div>
 
@@ -1292,14 +1300,13 @@ const HomeTutorSearchPage: React.FC = () => {
                   onRefresh={fetchTutors}
                 />
               ) : (
-                <EmptyState
-                  type="coming-soon"
-                  title="Home Tutors Coming Soon!"
-                  description="We're onboarding verified home tutors in your city. Be the first to register as a tutor or check back soon!"
-                  featureName="Home Tuition Finder"
-                  launchInfo="Tutors are being verified and will be available shortly"
-                  onRefresh={fetchTutors}
-                />
+                  <EmptyState
+                    type="no-data"
+                    title="Home Tutor Listings Unavailable"
+                    description="Live tutor profiles are currently unavailable while the directory service reconnects. Tutors can register via tutor onboarding, and students can use self-study resources."
+                    featureName="Home Tuition Finder"
+                    onRefresh={fetchTutors}
+                  />
               )
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

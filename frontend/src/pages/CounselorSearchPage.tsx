@@ -31,7 +31,6 @@ import {
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
-import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 
 interface Counselor {
   id: string;
@@ -203,8 +202,7 @@ const CounselorSearchPage: React.FC = () => {
       }));
       
       setCounselors(mappedCounselors);
-    } catch (error) {
-      console.error('Error fetching counselors:', error);
+    } catch (_error) {
       // Return empty array if API fails - no demo data
       setCounselors([]);
     } finally {
@@ -238,8 +236,7 @@ const CounselorSearchPage: React.FC = () => {
     try {
       const response = await axios.get(`${API_BASE_URL}/api/v1/counselors/${counselorId}/reviews`);
       setReviews(response.data.data || []);
-    } catch (error) {
-      console.error('Error fetching reviews:', error);
+    } catch (_error) {
       setReviews([]);
     } finally {
       setReviewsLoading(false);
@@ -360,10 +357,27 @@ const CounselorSearchPage: React.FC = () => {
 
   if (!loading && counselors.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center p-4 text-center">
-        <Helmet><meta name="robots" content="noindex" /></Helmet>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">We're adding verified listings soon</h2>
-        <p className="text-gray-500 dark:text-gray-400 max-w-md">Our team is working hard to bring you the best options. Please check back later.</p>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-14 px-4 sm:px-6 lg:px-8">
+        <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
+        <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm space-y-4">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+            Career Counseling Directory
+          </h1>
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+            Live counselor booking profiles are currently unavailable while the directory service reconnects. CareerPilot&apos;s self-guided educational tools remain open without login or charges.
+          </p>
+          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            Explore our structured Career Roadmaps after Class 10 and 12, read guides on college evaluation and placements, or ask general academic planning questions via our AI Career Guide.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a href="/career-roadmaps" className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition-colors">
+              Explore Career Roadmaps
+            </a>
+            <a href="/guides" className="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              Browse Student Guides
+            </a>
+          </div>
+        </div>
       </div>
     );
   }
@@ -445,11 +459,6 @@ const CounselorSearchPage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* ── AdSense Banner — between stats and listings ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <AdBannerHorizontal adSlot="1265536666" />
-      </div>
 
       {/* Filters & Results */}
       <section className="py-12">
@@ -653,12 +662,6 @@ const CounselorSearchPage: React.FC = () => {
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
-                      {/* In-feed ad after every 8th counselor — spans both columns */}
-                      {(index + 1) % 8 === 0 && (
-                        <div className="md:col-span-2">
-                          <AdBannerAuto adSlot="1918328690" />
-                        </div>
-                      )}
                     </React.Fragment>
                   ))}
                 </div>
@@ -1029,7 +1032,7 @@ const CounselorSearchPage: React.FC = () => {
                   ) : (
                     <div className="bg-gray-50 dark:bg-gray-900 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5 text-center">
                       <p className="text-gray-600 dark:text-gray-300">
-                        <a href="/signin" className="text-teal-600 dark:text-teal-400 font-semibold hover:underline">Sign in</a>
+                        <a href="/login" className="text-teal-600 dark:text-teal-400 font-semibold hover:underline">Sign in</a>
                         {' '}to write a review for this counselor
                       </p>
                     </div>
@@ -1064,6 +1067,12 @@ const CounselorSearchPage: React.FC = () => {
                                     {new Date(rev.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
                                   </span>
                                   {rev.isEdited && <span className="italic">(edited)</span>}
+                                  <a
+                                    href={`/corrections?type=ugc-report&source=counselor-review&id=${encodeURIComponent(String(rev.id))}`}
+                                    className="text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 underline"
+                                  >
+                                    Report
+                                  </a>
                                 </div>
                               </div>
                               {user && user.id === rev.clientId && (

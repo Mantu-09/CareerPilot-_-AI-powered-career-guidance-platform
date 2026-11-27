@@ -38,19 +38,17 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   onClearFilters,
   onRefresh,
   showNotifyButton = false,
-  featureName = 'This feature',
-  launchInfo = 'We\'re working hard to bring you the best experience'
+  featureName = 'This section',
+  launchInfo = 'Listings are currently unavailable from the directory service'
 }) => {
-  // Coming Soon State - Platform is new, no data yet
   if (type === 'coming-soon') {
     return (
       <div className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 rounded-3xl border dark:border-gray-700 border-indigo-100 dark:border-gray-700 shadow-lg dark:shadow-gray-900/30">
-        {/* Animated Icon */}
+        {/* Status Icon */}
         <div className="relative mx-auto mb-6">
           <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl dark:shadow-gray-900/40">
             <Rocket className="w-12 h-12 text-white" />
           </div>
-          {/* Sparkle decorations */}
           <div className="absolute -top-2 -right-2">
             <Sparkles className="w-6 h-6 text-yellow-400" />
           </div>
@@ -63,14 +61,14 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         <h3
           className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3"
         >
-          {title || 'Coming Soon!'}
+          {title || 'Directory Listings Unavailable'}
         </h3>
 
         {/* Description */}
         <p
           className="text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6 text-lg"
         >
-          {description || `${featureName} is launching soon. ${launchInfo}.`}
+          {description || `${featureName} listings are temporarily unavailable. ${launchInfo}.`}
         </p>
 
         {/* Info Badge */}
@@ -78,7 +76,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <Clock className="w-4 h-4 text-indigo-500" />
-          <span className="text-sm text-gray-600 dark:text-gray-300">We're collecting data to provide you the best results</span>
+          <span className="text-sm text-gray-600 dark:text-gray-300">Explore our public guides and exam resources while live feeds reconnect</span>
         </div>
 
         {/* Action Buttons */}

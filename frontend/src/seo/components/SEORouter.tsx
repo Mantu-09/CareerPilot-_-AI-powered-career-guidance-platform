@@ -7,6 +7,10 @@ const SEORouter: React.FC = () => {
   const location = useLocation();
 
   const metadata = getSEOMetadata(location.pathname);
+  const effectiveRobots =
+    location.pathname.replace(/\/+$/, '') === '/colleges' && Boolean(location.search)
+      ? 'noindex, follow'
+      : metadata.robots;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -20,7 +24,7 @@ const SEORouter: React.FC = () => {
       ogImage={metadata.ogImage}
       ogType={metadata.ogType}
       canonicalUrl={metadata.canonicalUrl}
-      robots={metadata.robots}
+      robots={effectiveRobots}
       jsonLd={metadata.schema}
     />
   );

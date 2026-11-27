@@ -222,7 +222,7 @@ export const PressPage: React.FC = () => {
                 Journalist & Editorial Inquiries
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 max-w-xl">
-                For interviews, comments on student admission trends, or partnership queries, contact Mantu Kumar directly. We respond within 24 business hours.
+                For interviews, comments on student admission trends, or partnership queries, contact Mantu Kumar directly. We aim to acknowledge reports and requests within 3 business days.
               </p>
             </div>
             <a

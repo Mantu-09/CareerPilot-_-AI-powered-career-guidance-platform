@@ -4,7 +4,7 @@
  * Dedicated verification page at /colleges/verify.
  * Allows users to search by college name or paste raw brochure text to get
  * an authoritative, 8-field verification matrix, clear plain-language verdict,
- * official portal links, and a correction submission flow with a 48h response SLA.
+ * official portal links, and a correction submission flow.
  */
 
 import React, { useState, useEffect } from 'react';
@@ -73,8 +73,8 @@ export const CollegeVerifyPage: React.FC = () => {
         const items = await getSuggestions(nameQuery);
         setSuggestions(items);
         setShowSuggestions(true);
-      } catch (err) {
-        console.error('Error fetching suggestions:', err);
+      } catch (_err) {
+        setSuggestions([]);
       }
     }, 250);
 
@@ -129,7 +129,7 @@ export const CollegeVerifyPage: React.FC = () => {
         ...correctionForm,
         collegeId: result?.college?.id || undefined,
       });
-      setCorrectionSuccess(resp.message || 'Correction submitted successfully (48-hour SLA).');
+      setCorrectionSuccess(resp.message || 'Correction submitted successfully. We aim to acknowledge reports and requests within 3 business days.');
       setTimeout(() => {
         setShowCorrectionModal(false);
         setCorrectionSuccess(null);
@@ -192,7 +192,7 @@ export const CollegeVerifyPage: React.FC = () => {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            CarrierPilot Scam Shield & Official Accreditation Registry
+            CareerPilot Scam Shield & Official Accreditation Registry
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             One-Tap College Recognition Check
@@ -447,7 +447,7 @@ export const CollegeVerifyPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-800 transition-colors shrink-0"
               >
                 <Clock className="w-3.5 h-3.5" />
-                Submit a Correction (48h SLA)
+                Submit a Correction
               </button>
             </div>
 
@@ -464,7 +464,7 @@ export const CollegeVerifyPage: React.FC = () => {
                     Submit Credential Correction
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Our compliance team reviews all reports against primary government gazettes with a 48-hour response SLA.
+                    Our compliance team reviews all reports against primary government gazettes. We aim to acknowledge reports and requests within 3 business days.
                   </p>
                 </div>
                 <button

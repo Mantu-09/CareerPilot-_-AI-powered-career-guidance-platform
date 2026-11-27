@@ -279,7 +279,7 @@ describe('ExamHubPage Component', () => {
   });
 
   it.each(getAllExamHubs())(
-    'renders Important dates checked on 2026-11-26 separately from Last verified for $slug',
+    'renders Important dates checked on 2026-11-26 separately from Last updated for $slug',
     hub => {
       const { unmount } = render(
         <HelmetProvider>
@@ -295,7 +295,7 @@ describe('ExamHubPage Component', () => {
       expect(datesSection).not.toBeNull();
       expect(screen.getByRole('heading', { name: new RegExp(`Important dates \\(${hub.importantDates.cycle}\\)`, 'i') })).toBeInTheDocument();
       expect(screen.getByText(/Dates checked on 2026-11-26/i)).toBeInTheDocument();
-      expect(screen.getByText(new RegExp(`Last verified: ${hub.lastUpdated}`))).toBeInTheDocument();
+      expect(screen.getByText(new RegExp(`Last updated: ${hub.lastUpdated}`))).toBeInTheDocument();
       const matchingPortalLinks = screen
         .getAllByRole('link', { name: new RegExp(hub.importantDates.officialUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })
         .filter(link => datesSection?.contains(link));
