@@ -4612,6 +4612,7 @@ async function prerenderAll() {
     computeRootHashFromHtml,
     resolveSitemapLastmod,
     parseSitemapLastmodMap,
+    validateSitemapDates,
     stableStringify,
   } = require('./scripts/content-hash.cjs');
   const datesPath = path.join(__dirname, 'src/seo/content-dates.json');
@@ -4657,6 +4658,7 @@ async function prerenderAll() {
     if (lastmod) nextDates[route.path] = lastmod;
     entries.push({ pathname: route.path, lastmod });
   }
+  validateSitemapDates(entries);
   if (updateManifest) {
     fs.writeFileSync(hashesPath, stableStringify(nextHashes), 'utf8');
     fs.writeFileSync(datesPath, stableStringify(nextDates), 'utf8');

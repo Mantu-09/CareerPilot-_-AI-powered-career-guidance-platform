@@ -6,6 +6,7 @@ const {
   extractRootHashSlice,
   computeRootHashFromHtml,
   resolveSitemapLastmod,
+  validateSitemapDates,
   stableStringify,
 } = require('../../scripts/content-hash.cjs');
 
@@ -122,5 +123,19 @@ describe('Content Hash & Sitemap Lastmod Determinism', () => {
     expect(outA).toBe(outB);
     expect(outA.endsWith('\n')).toBe(true);
     expect(outA.includes('\r\n')).toBe(false);
+  });
+
+  it('fails validation when a new indexable route has no recorded lastmod date', () => {
+    expect(() =>
+      validateSitemapDates([
+        { pathname: '/exams/jee-main', lastmod: '2026-11-26' },
+        { pathname: '/exams/new-exam', lastmod: null },
+        { pathname: '/guides/undated', lastmod: '' },
+      ])
+    ).toThrow(/Missing recorded lastmod date for indexable route\(s\): \/exams\/new-exam, \/guides\/undated.*UPDATE_CONTENT_HASHES=1 CONTENT_CHANGE_DATE=YYYY-MM-DD/);
+
+    expect(
+      validateSitemapDates([{ pathname: '/exams/jee-main', lastmod: '2026-11-26' }])
+    ).toHaveLength(1);
   });
 });

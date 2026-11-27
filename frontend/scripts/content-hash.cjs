@@ -76,6 +76,23 @@ function parseSitemapLastmodMap(sitemapXml) {
 }
 
 /**
+ * Validates that every indexable sitemap entry has an explicit YYYY-MM-DD lastmod
+ * date before manifests or urlsets are written (never falls back to build date).
+ */
+function validateSitemapDates(entries) {
+  const missing = (entries || [])
+    .filter(entry => !entry || !/^\d{4}-\d{2}-\d{2}$/.test(entry.lastmod || ''))
+    .map(entry => entry?.pathname || '(unknown)');
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing recorded lastmod date for indexable route(s): ${missing.join(', ')}. ` +
+        'Run with UPDATE_CONTENT_HASHES=1 CONTENT_CHANGE_DATE=YYYY-MM-DD (or add the route to src/seo/content-dates.json) and copy build/sitemap.xml to public/sitemap.xml.'
+    );
+  }
+  return entries;
+}
+
+/**
  * Serializes an object with deterministically sorted keys and LF line endings.
  */
 function stableStringify(obj) {
@@ -92,5 +109,6 @@ module.exports = {
   computeRootHashFromHtml,
   resolveSitemapLastmod,
   parseSitemapLastmodMap,
+  validateSitemapDates,
   stableStringify,
 };
