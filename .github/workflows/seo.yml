@@ -20,5 +20,6 @@ jobs:
         run: npm --prefix frontend ci --include=dev
       - run: npm run build
       - run: node scripts/verify-routes.mjs
+      - run: node scripts/check-links.cjs
       - run: diff -u public/sitemap.xml build/sitemap.xml
 

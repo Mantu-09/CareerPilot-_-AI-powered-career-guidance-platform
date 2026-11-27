@@ -39,7 +39,7 @@ export const article: GuideArticle = {
 
 Every year after JEE Advanced results are announced, qualified engineering aspirants across India enter the Joint Seat Allocation Authority (JoSAA) counselling process. For students and parents navigating the choice-filling portal, the single most critical and misunderstood metric is the historical **Opening Rank (OR)** and **Closing Rank (CR)**.
 
-Many candidates mistakenly assume that cutoffs remain static throughout the six allocation rounds, or that a closing rank in Round 1 dictates their final admission chances. In reality, seat acceptance fees, dual-counselling withdrawals (such as state engineering CETs and medical rounds), and category seat conversions cause pronounced, measurable shifts in closing ranks between Round 1 and Round 6.
+Many candidates mistakenly assume that cutoffs remain static throughout all allocation rounds, or that a closing rank in Round 1 dictates their final admission chances. In reality, seat acceptance fees, dual-counselling withdrawals (such as state engineering CETs and medical rounds), and category seat conversions cause pronounced, measurable shifts in closing ranks between Round 1 and the final JoSAA allocation round.
 
 This comprehensive guide analyzes official JoSAA allocation trends across Indian Institutes of Technology (IITs), National Institutes of Technology (NITs), and Indian Institutes of Information Technology (IIITs), providing mathematical insights to optimize your choice-filling strategy.
 
@@ -119,7 +119,7 @@ A pervasive mistake is placing realistic colleges at the top of the preference l
 ### Rule 2: Build Three Preference Tiers
 Structure your list into three distinct tiers:
 - **Tier 1 (Aspirational, 20% of choices):** Institutes and branches where last year's closing rank was 15% to 30% higher than your rank.
-- **Tier 2 (Realistic, 50% of choices):** Choices where last year's Round 6 closing rank falls within ±10% of your current rank.
+- **Tier 2 (Realistic, 50% of choices):** Choices where the previous cycle's final-round closing rank falls within ±10% of your current rank.
 - **Tier 3 (Safe / Backup, 30% of choices):** High-quality institutions where last year's closing rank was 20% to 40% lower than your rank.
 
 ### Rule 3: Understand 'Freeze', 'Float', and 'Slide'

@@ -98,7 +98,7 @@ const AboutPage: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { value: '10', label: 'National & State Exam Hubs', icon: BookOpen },
-              { value: '6', label: 'Authoritative Career Roadmaps', icon: Layers },
+              { value: '6', label: 'Career Roadmaps', icon: Layers },
               { value: '71,000+', label: 'Higher Education Records', icon: GraduationCap },
               { value: '100%', label: 'Free & Non-Sponsored Access', icon: ShieldCheck }
             ].map((stat, index) => (
@@ -113,7 +113,7 @@ const AboutPage: React.FC = () => {
           </div>
           <div className="text-center mt-6">
             <span className="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-              Verified Platform Metrics · Updated November 2026
+              Platform Scope · Updated November 2026
             </span>
           </div>
         </div>
@@ -343,7 +343,7 @@ const AboutPage: React.FC = () => {
                 10 National Exam Intelligence Hubs
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                Exhaustive, syllabus-verified portals for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE with pattern breakdowns, marking schemes, and official archives.
+                Structured exam reference guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE with pattern breakdowns, marking schemes, and official portal links.
               </p>
               <Link to="/exam-calendar" className="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">
                 Explore 2026 Exam Calendar →
@@ -355,7 +355,7 @@ const AboutPage: React.FC = () => {
                 <Compass className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                6 Authoritative Career Roadmaps
+                6 Career Roadmaps
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
                 End-to-end guidance from Class 10/12 to professional practice for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, Chartered Accountancy, and Corporate Law.
@@ -370,10 +370,10 @@ const AboutPage: React.FC = () => {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                Transparent College Predictor
+                Neutrality &amp; Methodology Documentation
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                Unbiased admission probability estimates calibrated against 5 years of JoSAA and MCC counselling records with Bayesian shrinkage, free from commercial ranking distortion.
+                Published data provenance rules covering active AISHE institutional records, NIRF 2025 entries, and documented predictor calibration methodology while live cutoff predictions remain staged.
               </p>
               <Link to="/colleges/transparency" className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
                 Read Neutrality Charter →
@@ -428,76 +428,36 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Public Product Roadmap Section */}
-      <section className="py-20 bg-white dark:bg-gray-800">
+      {/* Editorial Documentation & Release History Link */}
+      <section className="py-16 bg-white dark:bg-gray-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 rounded-full text-sm mb-4">
-              <Calendar className="w-4 h-4" />
-              What's Next
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
-              Public Roadmap & Upcoming Milestones
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
+              Editorial Governance &amp; Platform Updates
             </h2>
-            <p className="text-base text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-              Our ongoing commitment to continuous improvement, platform freshness, and student transparency.
+            <p className="text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              CareerPilot separates live statutory datasets from planned engineering features. Where a dataset (such as round-wise college cutoffs or live directory feeds during backend maintenance) is unavailable, our UI states its current status transparently.
             </p>
           </div>
-
-          <div className="space-y-6">
+          <div className="grid sm:grid-cols-2 gap-6">
             <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
-                  COMPLETED · Q4 2026
-                </span>
-                <span className="text-xs text-gray-400">Released Nov 2026</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">
-                Phase 5 & 6 Architecture: 10 Exam Hubs & 6 Career Roadmaps
+              <h3 className="text-base font-bold text-gray-900 dark:text-white mb-2">
+                Static Knowledge Base &amp; Tools
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
-                Shipped 16 exhaustive knowledge hubs, bidirectional internal graph linking, Schema.org BreadcrumbList validation across all public routes, and community paper request board.
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                Our 10 entrance exam hubs, 6 career roadmaps, 12 career &amp; admissions guides, percentile rank estimator, and Class 10 stream selector operate directly in-browser with primary statutory portal citations.
               </p>
             </div>
-
             <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold px-2.5 py-1 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
-                  IN PROGRESS · Q1 2027
-                </span>
-                <span className="text-xs text-gray-400">Target: Jan - Mar 2027</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">
-                JoSAA 2026 Round-by-Round Rank Cutoff Simulation Engine
+              <h3 className="text-base font-bold text-gray-900 dark:text-white mb-2">
+                Accountability &amp; Change Tracking
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
-                Dynamic opening and closing rank simulator allowing aspirants to model cutoff probability across all 6 JoSAA rounds based on category, gender, and state quota changes.
+              <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                Review our public <Link to="/changelog" className="text-primary-600 dark:text-primary-400 underline font-semibold">Platform Changelog</Link>,{' '}
+                <Link to="/methodology" className="text-primary-600 dark:text-primary-400 underline font-semibold">Verification Methodology</Link>, and{' '}
+                <Link to="/corrections" className="text-primary-600 dark:text-primary-400 underline font-semibold">Corrections Log</Link> to inspect what is currently shipped and how content updates are handled.
               </p>
             </div>
-
-            <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold px-2.5 py-1 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300">
-                  PLANNED · Q2 2027
-                </span>
-                <span className="text-xs text-gray-400">Target: Apr - Jun 2027</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">
-                Geo-Verified Campus Reviews & Audited Placement Metrics
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
-                Enabling verified current university students to contribute honest feedback with geo-verification and institutional email confirmation to combat sponsored PR reviews.
-              </p>
-            </div>
-          </div>
-
-          <div className="text-center mt-8">
-            <Link
-              to="/changelog"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline"
-            >
-              View Full Platform Changelog & Release Notes →
-            </Link>
           </div>
         </div>
       </section>

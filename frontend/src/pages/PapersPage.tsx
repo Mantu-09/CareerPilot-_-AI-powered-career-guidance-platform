@@ -11,7 +11,6 @@ import papersApi, {
 import { getSEOMetadata, useSEO } from '../seo';
 import ExamCalendar from '../components/ExamCalendar';
 import PaperRequestBoard from '../components/PaperRequestBoard';
-import { AdBannerHorizontal } from '../components/ads/AdUnit';
 import notesApi from '../services/notesApi';
 
 // ─── Placeholder PDF Detector (Hides test/placeholder solutions until real files uploaded) ──
@@ -88,8 +87,7 @@ const PapersPage: React.FC = () => {
       const result = await papersApi.searchPapers(searchFilters);
       setPapers(result.papers);
       setPagination(result.pagination);
-    } catch (error) {
-      console.error('Search failed:', error);
+    } catch (_error) {
       setPapers([]);
       setSearchError('Live paper catalog is temporarily unavailable. Please try again shortly.');
     }
@@ -119,8 +117,7 @@ const PapersPage: React.FC = () => {
         const total = streams.reduce((acc, s) => acc + s.notesCount, 0);
         setNotesCount(total);
       }).catch(() => {});
-    } catch (error) {
-      console.error('Failed to load data:', error);
+    } catch (_error) {
       setLoading(false);
     }
   }, []);
@@ -517,11 +514,6 @@ const PapersPage: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* ── AdSense Banner ── */}
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <AdBannerHorizontal adSlot="1918328690" />
         </div>
 
         {/* ── Entrance Exam Preparation Blueprints ── */}

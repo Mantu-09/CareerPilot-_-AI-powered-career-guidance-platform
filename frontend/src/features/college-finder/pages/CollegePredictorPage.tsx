@@ -759,10 +759,10 @@ export const CollegePredictorPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="space-y-1.5">
-                  <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Cutoff Data Under Verification</h3>
+                  <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Cutoff Dataset Currently Unavailable</h3>
                   <p className="text-sm leading-relaxed">
-                    Cutoff data is being verified; predictions are unavailable until verified data is loaded.
-                    We only publish calibrated probabilities once official counselling records are confirmed.
+                    Official round-wise cutoff records are currently unavailable while counselling datasets are staged for publication.
+                    We only publish calibrated probabilities once official counselling records are loaded.
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     In the meantime, use the official counselling portals (JoSAA, MCC, Consortium of NLUs) for authoritative closing rank data.

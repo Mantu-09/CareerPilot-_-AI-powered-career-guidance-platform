@@ -49,7 +49,7 @@ export const PredictorMethodologyPage: React.FC = () => {
             How Our Admission Predictor Works
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Every year, lakhs of families are misled by rule-of-thumb college predictors that promise &ldquo;99% certainty&rdquo; or use rigid &plusmn;15% cutoffs. Here is the exact, audited statistical methodology behind CareerPilot&rsquo;s calibrated probability model.
+            Students often encounter rule-of-thumb rank tools that quote artificial certainty or use rigid &plusmn;15% cutoffs. Here is the statistical methodology documented for CareerPilot&rsquo;s rank-to-cutoff model (live interactive predictor results remain staged until verified cutoff tables load).
           </p>
         </header>
 
@@ -87,7 +87,7 @@ export const PredictorMethodologyPage: React.FC = () => {
                 Models program-specific volatility (&sigma;) and trend (&beta;).
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                We fit historical log-normal distributions across 5 consecutive years (2022–2026), capturing the exact stability or volatility of every branch, institute tier, and reservation category.
+                The offline model design fits log-normal closing-rank distributions across consecutive counselling cycles to reflect branch, institute tier, and reservation category volatility once source tables are connected.
               </p>
             </div>
           </div>

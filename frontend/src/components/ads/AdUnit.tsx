@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ADS_ENABLED, ADSENSE_CLIENT, isAdAllowedPath } from '../../seo/adAllowList';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type AdFormat = 'auto' | 'horizontal' | 'vertical' | 'rectangle' | 'fluid';
@@ -24,17 +25,7 @@ declare global {
   }
 }
 
-const AD_CLIENT = 'ca-pub-4743582274674079';
-
-// Routes where ads should NOT show (portals, auth, dashboards)
-const NO_AD_ROUTES = [
-  '/admin', '/teacher/', '/counselor/', '/pg-owner/',
-  '/login', '/register', '/forgot-password', '/reset-password',
-  '/profile', '/settings', '/rentmate/',
-];
-
-// ─── AdUnit Component ─────────────────────────────────────────────────────────
-const AdUnit: React.FC<AdUnitProps> = ({
+const AdUnitSlot: React.FC<AdUnitProps> = ({
   adSlot,
   adFormat = 'auto',
   fullWidthResponsive = true,
@@ -43,13 +34,7 @@ const AdUnit: React.FC<AdUnitProps> = ({
   label = true,
 }) => {
   const initialized = useRef(false);
-  const location = useLocation();
 
-  // Don't render on portal/auth routes
-  const isNoAdRoute = NO_AD_ROUTES.some(r => location.pathname.startsWith(r));
-  if (isNoAdRoute) return null;
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
@@ -58,7 +43,7 @@ const AdUnit: React.FC<AdUnitProps> = ({
       if (typeof window !== 'undefined' && window.adsbygoogle) {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       }
-    } catch (e) {
+    } catch {
       // AdSense blocked by ad blocker — fail silently
     }
   }, []);
@@ -69,21 +54,23 @@ const AdUnit: React.FC<AdUnitProps> = ({
       style={{ minHeight, textAlign: 'center', overflow: 'hidden' }}
     >
       {label && (
-        <p style={{
-          fontSize: '10px',
-          color: '#9ca3af',
-          marginBottom: '4px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-          userSelect: 'none',
-        }}>
+        <p
+          style={{
+            fontSize: '10px',
+            color: '#9ca3af',
+            marginBottom: '4px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            userSelect: 'none',
+          }}
+        >
           Advertisement
         </p>
       )}
       <ins
         className="adsbygoogle"
         style={{ display: 'block' }}
-        data-ad-client={AD_CLIENT}
+        data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={adSlot}
         data-ad-format={adFormat}
         data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
@@ -92,12 +79,20 @@ const AdUnit: React.FC<AdUnitProps> = ({
   );
 };
 
+/**
+ * AdUnit renders nothing until ADS_ENABLED=true AND the current path passes
+ * the editorial allow-list (non-private, non-noindex, non-empty content).
+ */
+const AdUnit: React.FC<AdUnitProps> = (props) => {
+  const location = useLocation();
+  if (!ADS_ENABLED || !isAdAllowedPath(location.pathname)) {
+    return null;
+  }
+  return <AdUnitSlot {...props} />;
+};
+
 // ─── Preset Ad Variants ───────────────────────────────────────────────────────
 
-/**
- * Horizontal leaderboard — best for between sections (728x90 on desktop)
- * Use below the hero, between content sections, above footer.
- */
 export const AdBannerHorizontal: React.FC<{ adSlot: string; className?: string }> = ({ adSlot, className }) => (
   <AdUnit
     adSlot={adSlot}
@@ -109,10 +104,6 @@ export const AdBannerHorizontal: React.FC<{ adSlot: string; className?: string }
   />
 );
 
-/**
- * Rectangle / in-article — best for inside content (300x250)
- * Use inside college listings, paper download pages, between items.
- */
 export const AdBannerRectangle: React.FC<{ adSlot: string; className?: string }> = ({ adSlot, className }) => (
   <AdUnit
     adSlot={adSlot}
@@ -124,10 +115,6 @@ export const AdBannerRectangle: React.FC<{ adSlot: string; className?: string }>
   />
 );
 
-/**
- * Auto-responsive — lets Google pick the best format for the space.
- * Use in sidebars, card grids, or any flexible container.
- */
 export const AdBannerAuto: React.FC<{ adSlot: string; className?: string }> = ({ adSlot, className }) => (
   <AdUnit
     adSlot={adSlot}
@@ -139,10 +126,6 @@ export const AdBannerAuto: React.FC<{ adSlot: string; className?: string }> = ({
   />
 );
 
-/**
- * In-feed / fluid — for native ads that blend with content lists.
- * Use inside college cards, tutor listings, job feeds.
- */
 export const AdBannerFluid: React.FC<{ adSlot: string; className?: string }> = ({ adSlot, className }) => (
   <AdUnit
     adSlot={adSlot}

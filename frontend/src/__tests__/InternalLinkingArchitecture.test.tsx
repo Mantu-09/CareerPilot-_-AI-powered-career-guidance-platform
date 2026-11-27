@@ -56,7 +56,7 @@ describe('Phase 6: Internal Linking & Site Architecture Rebalancing', () => {
       expect(calendarLink).toHaveAttribute('href', '/exam-calendar');
 
       const careersLink = screen.getByRole('link', { name: /Explore Roadmaps/i });
-      expect(careersLink).toHaveAttribute('href', '/careers');
+      expect(careersLink).toHaveAttribute('href', '/career-roadmaps');
     });
 
     it('renders desktop navigation with Exams, Colleges, Papers, Careers, Tools, and direct links', () => {

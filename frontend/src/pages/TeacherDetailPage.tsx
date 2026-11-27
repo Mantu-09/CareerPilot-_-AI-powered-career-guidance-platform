@@ -1539,6 +1539,14 @@ const TeacherDetailPage: React.FC = () => {
                             </div>
                           </div>
                           <p className="text-gray-600 dark:text-gray-300">{review.review_text}</p>
+                          <div className="mt-2 text-right">
+                            <a
+                              href={`/corrections?type=ugc-report&source=teacher-review&id=${encodeURIComponent(String(review.id))}`}
+                              className="text-xs text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 underline"
+                            >
+                              Report
+                            </a>
+                          </div>
                           
                           {review.categories && (
                             <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">

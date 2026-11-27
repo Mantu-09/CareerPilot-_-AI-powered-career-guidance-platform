@@ -381,7 +381,7 @@ describe('Prompt 11 Features & Trust Systems', () => {
       });
     });
 
-    it('shows the "Cutoff data is being verified" banner on mount when cf_cutoffs is empty', async () => {
+    it('shows the "Cutoff Dataset Currently Unavailable" banner on mount when cf_cutoffs is empty', async () => {
       vi.spyOn(collegeApi, 'getPredictorExams').mockResolvedValue({
         exams: [],
         total_exams: 0,
@@ -399,11 +399,11 @@ describe('Prompt 11 Features & Trust Systems', () => {
 
       await waitFor(() => {
         const banner = screen.getByTestId('predictor-no-cutoff-data-banner');
-        expect(banner.textContent).toContain('Cutoff data is being verified');
+        expect(banner.textContent).toContain('Cutoff Dataset Currently Unavailable');
       });
     });
 
-    it('shows the "Cutoff data is being verified" banner when backend returns 503 on load and on submit', async () => {
+    it('shows the "Cutoff Dataset Currently Unavailable" banner when backend returns 503 on load and on submit', async () => {
       vi.spyOn(collegeApi, 'getPredictorExams').mockRejectedValue(
         new Error('Failed to fetch predictor exams: Service Unavailable')
       );
@@ -423,14 +423,14 @@ describe('Prompt 11 Features & Trust Systems', () => {
 
       await waitFor(() => {
         const banner = screen.getByTestId('predictor-no-cutoff-data-banner');
-        expect(banner.textContent).toContain('Cutoff data is being verified');
+        expect(banner.textContent).toContain('Cutoff Dataset Currently Unavailable');
       });
 
       fireEvent.click(screen.getByRole('button', { name: /predict my admission probabilities/i }));
 
       await waitFor(() => {
         const bannerAfterSubmit = screen.getByTestId('predictor-no-cutoff-data-banner');
-        expect(bannerAfterSubmit.textContent).toContain('Cutoff data is being verified');
+        expect(bannerAfterSubmit.textContent).toContain('Cutoff Dataset Currently Unavailable');
       });
     });
   });

@@ -1,0 +1,44 @@
+# Exam Hub & Source Verification Log (AdSense Audit — Nov 2026)
+
+Date logged: 2026-11-27 (UTC) / 2026-11-28 (IST)  
+Scope: `frontend/src/content/exams/examHubData.ts` & `frontend/src/content/guides/articles/josaa-round-wise-cutoff-trends.ts`
+
+## 1. Stamp Policy Applied (`Amendment B`)
+
+All 10 exam hubs previously carried `"Verified on 2026-11-26..."` stamps without a backing verification register. Per `Amendment B`:
+- Every `sourceNote` in `examHubData.ts` was updated to `"Last updated: 2026-11-27. Source: <official URL>..."` so pages cite the authoritative conducting-body URL and revision date honestly rather than asserting unlogged verification.
+
+## 2. Live HTTP Reachability Check Across Official Conducting-Body Portals (2026-11-27)
+
+| Hub Slug | Official URL Checked | HTTP Status | Observed Title / Check Summary | Notes |
+| --- | --- | --- | --- | --- |
+| `jee-main` | `https://jeemain.nta.nic.in/` | `200 OK` | `Joint Entrance Examination (Main) \| India` | Live official NTA JEE Main portal reachable. |
+| `neet-ug` | `https://neet.nta.nic.in/` | `200 OK` | `NATIONAL ELIGIBILITY CUM ENTRANCE TEST \| NEET \| India` | Live official NTA NEET portal reachable. |
+| `gate` | `https://gate2027.iitm.ac.in/important_dates` & `https://gate2027.iitm.ac.in/question_paper_pattern` | `200 OK` | `GATE 2027` (pattern page checked directly) | Official pattern table verified (see §3). |
+| `cat` | `https://iimcat.ac.in/` | `200 OK` | `CAT 2026` | Unverified `"Over 1,200 participating business programs"` claim removed (see §3). |
+| `upsc-cse` | `https://upsc.gov.in/examination-calendar/` | `200 OK` | `Examination Calendar \| UPSC` | Live official UPSC calendar portal reachable. |
+| `jee-advanced` | `https://jeeadv.ac.in/` | `200 OK` | `JEE (Advanced) 2027` | Live official IIT Delhi JEE Advanced portal reachable. |
+| `cuet-ug` | `https://cuet.nta.nic.in/` | `200 OK` | `COMMON UNIVERSITY ENTRANCE TEST (CUET-UG) 2025` (with 2026 notices) | Live official NTA CUET-UG portal reachable. |
+| `clat` | `https://consortiumofnlus.ac.in/clat-2027/` | `200 OK` | `CLAT 2027: Applications Open, Entrance Exam Date...` | Live Consortium of NLUs portal reachable. |
+| `bitsat` | `https://www.bits-pilani.ac.in/admissions/` | `200 OK` | `Admissions - BITS Pilani` | Live official BITS Pilani admissions portal reachable. |
+| `wbjee` | `https://wbjeeb.nic.in/wbjee/` | `200 OK` | `WBJEE \| WBJEE BOARD \| India` | Live official WBJEEB portal reachable. |
+
+## 3. Specific Factual Corrections & Primary Source Verifications
+
+1. **GATE (`examHubData.ts`, lines 856–899)**:
+   - **Original claim flagged**: `"Guaranteed 28–30 Marks"` (`weightage`) and `"guarantee 25+ marks"` (strategy bullet).
+   - **Official check (`https://gate2027.iitm.ac.in/question_paper_pattern`, 200 OK on 2026-11-27)**:
+     - Official page states: `"Distribution of Marks in all Papers EXCEPT AR, CY, DA, EY, GE, GG, MA, PH, RA, ST, XH, and XL: General Aptitude: 15 marks, Engineering Mathematics: 13 marks, Subject Questions: 72 marks, Total: 100 marks (**XE includes Engineering Mathematics: 15 marks)"` and `"Distribution of Marks in papers AR, CY, DA, EY, GE, GG, MA, PH, RA, ST, XH, and XL: General Aptitude: 15 marks, Subject Questions: 85 marks"`.
+   - **Action taken**: Removed `"Guaranteed 28–30 Marks"` and `"guarantee 25+ marks"` wording (nobody can guarantee an examinee's scored marks); retained accurate paper-pattern breakdown noting `15 Marks General Aptitude across all papers; 13 Marks Engineering Mathematics in standard engineering papers` and qualified `"where applicable in your paper code"`.
+
+2. **CAT (`examHubData.ts`, line 1071)**:
+   - **Original claim flagged**: `"Over 1,200 participating business programs across non-IIM management institutes also shortlist via CAT"`.
+   - **Official check**: `https://iimcat.ac.in/` does not substantiate `"Over 1,200"` on its landing page.
+   - **Action taken**: Reworded without the unverified count to note non-IIM management institutes accept CAT scores alongside the IIMs.
+
+3. **JoSAA Rounds (`frontend/src/content/guides/articles/josaa-round-wise-cutoff-trends.ts`)**:
+   - **Finding**: Mixing of recent 5-round JoSAA schedules and older 6-round terminology (`"Round 6"`).
+   - **Action taken**: Updated lines 20, 42, 56, 78, and 122 so every section consistently explains `Rounds 1–5 in recent cycles (historically 5–6 rounds)` and `"the previous cycle's final-round closing rank"`.
+
+4. **Remaining Quantitative Claims Needing Periodic Re-verification**:
+   - `cuet-ug` (`examHubData.ts:1946`): `"Accepted by over 250 participating higher education institutions nationwide"` — should be checked against the official NTA CUET Participating Universities directory each admission cycle (`https://cuet.nta.nic.in/universities/`).

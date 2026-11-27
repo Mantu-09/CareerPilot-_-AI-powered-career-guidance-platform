@@ -147,6 +147,13 @@ export const CollegesPage: React.FC = () => {
   const pageParam = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
 
   // Local state
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+  const effectiveStreamParam = hasMounted ? streamParam : '';
+  const effectiveQParam = hasMounted ? qParam : '';
+
   const [colleges, setColleges] = useState<CollegeSummaryItem[]>([]);
   const [totalCount, setTotalCount] = useState<number>(0);
   const [totalPages, setTotalPages] = useState<number>(1);
@@ -331,6 +338,12 @@ export const CollegesPage: React.FC = () => {
     if (typeof v === 'boolean') return v === true;
     return Boolean(v);
   }).length;
+  const effectiveActiveFilterCount = hasMounted ? activeFilterCount : 0;
+  const hasActiveQueryFilters = Boolean(
+    qParam || stateParam || cityParam || districtParam || streamParam || categoryParam ||
+    managementParam || nirfRankedParam || aicteApprovedParam || naacAccreditedOnlyParam ||
+    nbaAccreditedOnlyParam || branchParam || pageParam > 1
+  );
 
   // ── Dynamic SEO ──────────────────────────────────────────────────────────
   const hubTitle = (() => {
@@ -384,6 +397,7 @@ export const CollegesPage: React.FC = () => {
         <title>{hubTitle}</title>
         <meta name="description" content={hubDesc} />
         <link rel="canonical" href={hubCanonical} />
+        {hasActiveQueryFilters && <meta name="robots" content="noindex, follow" />}
         {/* Gap 3: dynamic OG for filtered URLs */}
         <meta property="og:title" content={hubTitle} />
         <meta property="og:description" content={hubDesc} />
@@ -495,11 +509,11 @@ export const CollegesPage: React.FC = () => {
         {/* Phase 10: Stream Navigation Hub */}
         <div className="mb-8 space-y-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-2">
-            <button
+              <button
               type="button"
               onClick={() => updateUrlParams({ stream: undefined })}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                !streamParam
+                !effectiveStreamParam
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
                   : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700'
               }`}
@@ -507,7 +521,7 @@ export const CollegesPage: React.FC = () => {
               All Streams
             </button>
             {Object.entries(STREAM_CONFIGS).map(([key, meta]) => {
-              const isActive = streamParam.toLowerCase() === key.toLowerCase() || (key === 'Science' && streamParam.toLowerCase() === 'arts and science');
+              const isActive = effectiveStreamParam.toLowerCase() === key.toLowerCase() || (key === 'Science' && effectiveStreamParam.toLowerCase() === 'arts and science');
               return (
                 <button
                   key={key}
@@ -526,8 +540,8 @@ export const CollegesPage: React.FC = () => {
           </div>
 
           {/* Stream Information & Supported Decision Tools */}
-          {streamParam && (STREAM_CONFIGS[streamParam] || (streamParam.toLowerCase().includes('science') ? STREAM_CONFIGS['Science'] : null)) && (() => {
-            const activeMeta = STREAM_CONFIGS[streamParam] || STREAM_CONFIGS['Science'];
+          {effectiveStreamParam && (STREAM_CONFIGS[effectiveStreamParam] || (effectiveStreamParam.toLowerCase().includes('science') ? STREAM_CONFIGS['Science'] : null)) && (() => {
+            const activeMeta = STREAM_CONFIGS[effectiveStreamParam] || STREAM_CONFIGS['Science'];
             return (
               <div className="p-6 rounded-3xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -589,9 +603,9 @@ export const CollegesPage: React.FC = () => {
             >
               <Filter className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span>Filters</span>
-              {activeFilterCount > 0 && (
+              {effectiveActiveFilterCount > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-indigo-600 text-white font-bold">
-                  {activeFilterCount}
+                  {effectiveActiveFilterCount}
                 </span>
               )}
             </button>
@@ -630,9 +644,9 @@ export const CollegesPage: React.FC = () => {
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     {loading ? 'Searching colleges...' : error ? 'College Directory Temporarily Unavailable' : `${totalCount.toLocaleString()} Colleges Found`}
                   </p>
-                  {qParam && (
+                  {effectiveQParam && (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Matches for &ldquo;<span className="font-medium text-slate-800 dark:text-slate-200">{qParam}</span>&rdquo;
+                      Matches for &ldquo;<span className="font-medium text-slate-800 dark:text-slate-200">{effectiveQParam}</span>&rdquo;
                     </p>
                   )}
                 </>
@@ -686,7 +700,7 @@ export const CollegesPage: React.FC = () => {
             {!loading && error && (
               <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-2xl p-8 text-center max-w-lg mx-auto">
                 <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Unable to Load Colleges</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Live College Feed Temporarily Unavailable</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">{error}</p>
                 <button
                   type="button"
@@ -751,6 +765,53 @@ export const CollegesPage: React.FC = () => {
             )}
           </div>
         </div>
+
+        {/* Static Reference Overview: Statutory Directories & Evaluation Framework */}
+        <section className="mt-10 bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                How CareerPilot Structures Institutional Records in India
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                Statutory public registries, accreditation checks, and state-wise admissions references
+              </p>
+            </div>
+            <Link
+              to="/colleges/transparency"
+              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+            >
+              Read Data Transparency Charter &rarr;
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">
+                1. Statutory Registry &amp; Accreditation
+              </h3>
+              <p>
+                Every university, standalone institute, and affiliated college is anchored to official Ministry of Education AISHE codes alongside UGC Section 2(f)/12B status, AICTE technical approvals, NMC medical recognition, BCI law bar approvals, COA architecture council listings, and NAAC assessment cycles. Institutional profiles distinguish central universities, Institutes of National Importance, state public universities, and private/deemed institutions clearly. Before finalizing shortlists, applicants should cross-check current recognition directly via the <Link to="/colleges/verify" className="text-indigo-600 dark:text-indigo-400 underline">College Verification Check</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">
+                2. NIRF Benchmarks Without Paid Bias
+              </h3>
+              <p>
+                Sponsored college directories often blur advertisements with institutional quality. CareerPilot strictly separates institutional references from paid placements and publishes official NIRF category bands without promotional ordering. Read how rank modeling is calibrated on our <Link to="/colleges/predictor/methodology" className="text-indigo-600 dark:text-indigo-400 underline">Predictor Methodology</Link> specification.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-white mb-1.5">
+                3. Central &amp; State Counselling Paths
+              </h3>
+              <p>
+                Seat allocation across India spans JoSAA/CSAB for IITs, NITs, IIITs, and GFTIs, MCC for medical seats, and state authorities for Maharashtra, Karnataka, and Delhi NCT. Explore state-specific pages in <Link to="/colleges/state/maharashtra" className="text-indigo-600 dark:text-indigo-400 underline">Maharashtra</Link>, <Link to="/colleges/state/karnataka" className="text-indigo-600 dark:text-indigo-400 underline">Karnataka</Link>, and <Link to="/colleges/state/delhi" className="text-indigo-600 dark:text-indigo-400 underline">Delhi NCR</Link>, or open the <Link to="/colleges/counselling" className="text-indigo-600 dark:text-indigo-400 underline">Counselling Hub</Link>.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Profile Wizard Modal */}

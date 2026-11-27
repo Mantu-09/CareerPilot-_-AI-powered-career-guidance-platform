@@ -376,7 +376,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://jeemain.nta.nic.in/",
-        sourceNote: "Verified on 2026-11-26 against NTA Public Notice dated 24 October 2026 and the JEE (Main) 2027 Information Bulletin (p. 5 and Chapter 11). The public notice marks Session 2 April 2027 dates as tentative while the Information Bulletin lists specific Session 2 dates.",
+        sourceNote: "Last updated: 2026-11-27. Source: jeemain.nta.nic.in (NTA Public Notice dated 24 October 2026 and JEE (Main) 2027 Information Bulletin). Session 2 April 2027 dates appear tentative in notices while the Information Bulletin lists session windows.",
         events: [
             {
                 event: "Session 1 Registration Open",
@@ -716,7 +716,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://neet.nta.nic.in/",
-        sourceNote: "Verified on neet.nta.nic.in and neet.nta.nic.in/public-notices/ on 2026-11-26. Only NEET (UG) 2026 cycle notices are published so far and no NEET (UG) 2027 dates have been announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: neet.nta.nic.in and neet.nta.nic.in/public-notices/. Only NEET (UG) 2026 cycle notices appear published on the portal and no NEET (UG) 2027 dates have been announced.",
         events: [
             {
                 event: "Registration Open",
@@ -854,7 +854,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     highYieldTopics: [
       {
         subject: 'General Aptitude & Engineering Mathematics',
-        weightage: 'High (Guaranteed 28–30 Marks across all engineering disciplines)',
+        weightage: 'High (15 Marks General Aptitude across all papers; 13 Marks Engineering Mathematics in standard engineering papers)',
         summary: 'General Aptitude (15 marks) and Engineering Mathematics (13 marks) constitute roughly 28% of the paper and offer the highest return on study investment with high scoring predictability.',
         chapters: [
           { name: 'Linear Algebra', focusAreas: 'Matrix rank, system of linear equations, eigenvalues, eigenvectors, Cayley-Hamilton theorem, basis and dimension' },
@@ -895,7 +895,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         phase: 'Phase 1: Conceptual Building & Mathematical Foundation',
         timeline: 'Months 1 to 4 (6 to 9 months before examination)',
         milestones: [
-          'Master Engineering Mathematics and General Aptitude thoroughly to guarantee 25+ marks.',
+          'Focus on General Aptitude and Engineering Mathematics (where applicable in your paper code) as foundational high-yield scoring sections.',
           'Cover fundamental core subjects using standard academic reference textbooks and official NPTEL video modules.',
           'Prepare comprehensive short notes containing formula derivations, assumptions, and boundary constraints.',
           'Practice basic chapter-end problems to solidify concept application.'
@@ -1009,7 +1009,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://gate2027.iitm.ac.in/important_dates",
-        sourceNote: "Verified on 2026-11-26 via IIT Madras GATE 2027 Important Dates (linked from gate.iitr.ac.in). The official table lists Admit Card as TBA and schedules City Allotment notification for 4 January 2027.",
+        sourceNote: "Last updated: 2026-11-27. Source: gate2027.iitm.ac.in/important_dates (linked from gate.iitr.ac.in). The official table lists Admit Card as TBA and schedules City Allotment notification for 4 January 2027.",
         events: [
             {
                 event: "Registration Open (GOAPS)",
@@ -1068,7 +1068,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         'Top university management faculties including Faculty of Management Studies (FMS Delhi), Department of Management Studies (DoMS IITs), and Jamnalal Bajaj Institute of Management Studies (JBIMS)',
         'Premier private business schools including SPJIMR Mumbai, MDI Gurgaon, IMT Ghaziabad, and XIMB',
         'Executive postgraduate management diploma and specialized fellowship programs in management (FPM / Ph.D.)',
-        'Over 1,200 participating business programs across India recognizing verified CAT percentile scores'
+        'Participating non-IIM management institutions across India listed on the official iimcat.ac.in portal accepting CAT scores'
       ],
       keyStats: [
         { label: 'Conducting Body', value: 'IIMs (Rotational)' },
@@ -1304,7 +1304,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2026 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://iimcat.ac.in/",
-        sourceNote: "Verified on 2026-11-26 against iimcat.ac.in and IIM Indore CAT 2026 media releases. The 26 July 2026 Information Bulletin V2 initially listed 4 November 2026 for admit cards before the 4 November 2026 Media Release set 6–29 November 2026, and describes results as likely by the first week of January 2027 without an exact date.",
+        sourceNote: "Last updated: 2026-11-27. Source: iimcat.ac.in and IIM Indore CAT 2026 media releases. The 26 July 2026 Information Bulletin V2 initially listed 4 November 2026 for admit cards before the 4 November 2026 Media Release set 6–29 November 2026.",
         events: [
             {
                 event: "Registration Open",
@@ -1592,7 +1592,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://www.upsc.gov.in/examination-calendar/",
-        sourceNote: "Verified on 2026-11-26 from upsc.gov.in/examination-calendar/ and the official UPSC Annual Calendar 2027 PDF dated 20 May 2026.",
+        sourceNote: "Last updated: 2026-11-27. Source: upsc.gov.in/examination-calendar/ and the UPSC Annual Calendar 2027 PDF dated 20 May 2026.",
         events: [
             {
                 event: "Prelims Registration Open (Notification)",
@@ -1883,7 +1883,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://jeeadv.ac.in/",
-        sourceNote: "Verified on 2026-11-26 on jeeadv.ac.in (IIT Delhi), which published the 23 May 2027 exam date notice on 13 November 2026 (17:00 IST). Application, admit card, and result dates are not yet announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: jeeadv.ac.in (IIT Delhi), which published the 23 May 2027 exam date notice on 13 November 2026 (17:00 IST). Application, admit card, and result dates remain to be announced.",
         events: [
             {
                 event: "Registration Open",
@@ -2182,7 +2182,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://cuet.nta.nic.in/",
-        sourceNote: "Verified on cuet.nta.nic.in on 2026-11-26. Only CUET (UG) 2026 notices appear on the official portal and no CUET (UG) 2027 dates have been announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: cuet.nta.nic.in. Only CUET (UG) 2026 notices appear on the portal and no CUET (UG) 2027 schedule has been announced.",
         events: [
             {
                 event: "Registration Open",
@@ -2388,7 +2388,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       milestones: [
         'Solve 5 passage-based Legal Reasoning sets daily, training to strictly obey stated principles even if they contradict real-world law.',
         'Practice timed 25-minute sectional drills for English Language and Logical Reasoning.',
-        'Solve 3 Caselet Data Interpretation sets weekly to guarantee full marks on the 10–12 Quantitative Techniques questions.',
+        'Solve 3 Caselet Data Interpretation sets weekly to build speed and accuracy on the 10–12 Quantitative Techniques questions.',
         'Review monthly GK roundups with reverse question formulation to retain static background facts.'
       ],
       recommendedStrategy: 'Strictly adhere to passage boundaries: never import external legal knowledge into legal reasoning questions.'
@@ -2489,7 +2489,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
-        sourceNote: "Verified on 2026-11-26 on consortiumofnlus.ac.in/clat-2027/ and official Consortium of NLUs CLAT 2027 notification PDFs (extension notice dated 31 October 2026; admit card notice dated 21 November 2026).",
+        sourceNote: "Last updated: 2026-11-27. Source: consortiumofnlus.ac.in/clat-2027/ and Consortium of NLUs CLAT 2027 notification PDFs (extension notice dated 31 October 2026; admit card notice dated 21 November 2026).",
         events: [
             {
                 event: "Registration Open",
@@ -2621,7 +2621,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     attemptLimit: 'Maximum 2 consecutive years: only candidates appearing in Class 12 in the exam year or who passed in the immediately preceding year are eligible.',
     reservationRules: [
       'BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all programs.',
-      'Board Toppers Scheme: All-India Rank 1 holders in their respective central or state board examinations (science stream) receive guaranteed direct admission into the branch of their choice, regardless of BITSAT score.'
+      'Board Toppers Scheme: All-India Rank 1 holders in their respective central or state board examinations (science stream) qualify for direct admission consideration under the official BITS Board Toppers Scheme (subject to BITS Pilani First Degree eligibility rules).'
     ],
     detailedNotes: [
       'The 75% aggregate PCM board requirement is strictly audited during counseling document verification; no relaxations are granted for any category.',
@@ -2785,7 +2785,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://www.bits-pilani.ac.in/admissions/",
-        sourceNote: "Verified on 2026-11-26 via bits-pilani.ac.in/admissions/ and admissions.bits-pilani.ac.in/FD/FD.html. The official First Degree notice states AY 2027-2028 admissions will open in December 2026 (tentatively); exact application, admit card, exam, and result dates are not yet published.",
+        sourceNote: "Last updated: 2026-11-27. Source: bits-pilani.ac.in/admissions/ and admissions.bits-pilani.ac.in/FD/FD.html. The First Degree notice indicates AY 2027-2028 admissions opening in December 2026 (tentatively).",
         events: [
             {
                 event: "Registration Open",
@@ -3067,7 +3067,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         cycle: "2027 Cycle",
         checkedDate: "2026-11-26",
         officialUrl: "https://wbjeeb.nic.in/wbjee/",
-        sourceNote: "Verified on wbjeeb.nic.in and wbjeeb.nic.in/wbjee/ on 2026-11-26. Only 2026 session notices appear on the official portal and no WBJEE 2027 schedule has been announced.",
+        sourceNote: "Last updated: 2026-11-27. Source: wbjeeb.nic.in and wbjeeb.nic.in/wbjee/. Only 2026 session notices appear on the official portal and no WBJEE 2027 schedule has been announced.",
         events: [
             {
                 event: "Registration Open",

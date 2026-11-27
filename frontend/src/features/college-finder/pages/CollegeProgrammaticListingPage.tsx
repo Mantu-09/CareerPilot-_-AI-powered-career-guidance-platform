@@ -378,7 +378,7 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
         {!loading && error && (
           <div className="p-8 bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-3xl text-center max-w-lg mx-auto shadow-sm">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Unable to Load Colleges</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Live State College Feed Temporarily Unavailable</h2>
             <p className="text-sm text-slate-500 mb-6">{error}</p>
             <button
               type="button"

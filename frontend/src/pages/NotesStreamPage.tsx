@@ -103,11 +103,19 @@ const NoteCard: React.FC<{ note: Note; streamSlug: string }> = ({ note, streamSl
           </button>
           <button
             disabled
-            title="Purchase to download — coming soon"
+            title="Sign in to view full notes or purchase PDF downloads"
             className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 rounded-xl text-sm font-semibold cursor-not-allowed select-none"
           >
             <Lock className="w-4 h-4" /> Download
           </button>
+        </div>
+        <div className="mt-2 text-right">
+          <Link
+            to={`/copyright?source=notes&id=${encodeURIComponent(String(note.id))}`}
+            className="text-[11px] text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 underline"
+          >
+            Report copyright / abuse
+          </Link>
         </div>
       </div>
     </div>
@@ -376,7 +384,7 @@ const NotesStreamPage: React.FC = () => {
             <BookOpen className="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600 mb-4" />
             <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">No notes found</h3>
             <p className="text-gray-400 dark:text-gray-500 mb-6">
-              {hasActiveFilters ? 'Try adjusting your filters.' : 'Notes for this stream are coming soon!'}
+              {hasActiveFilters ? 'Try adjusting your filters.' : 'No live notes are available in this directory right now. Browse our static exam guides or check back shortly.'}
             </p>
             {hasActiveFilters && (
               <button

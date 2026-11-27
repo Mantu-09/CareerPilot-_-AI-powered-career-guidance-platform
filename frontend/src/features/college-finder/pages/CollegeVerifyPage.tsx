@@ -73,8 +73,8 @@ export const CollegeVerifyPage: React.FC = () => {
         const items = await getSuggestions(nameQuery);
         setSuggestions(items);
         setShowSuggestions(true);
-      } catch (err) {
-        console.error('Error fetching suggestions:', err);
+      } catch (_err) {
+        setSuggestions([]);
       }
     }, 250);
 
@@ -192,7 +192,7 @@ export const CollegeVerifyPage: React.FC = () => {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            CarrierPilot Scam Shield & Official Accreditation Registry
+            CareerPilot Scam Shield & Official Accreditation Registry
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             One-Tap College Recognition Check

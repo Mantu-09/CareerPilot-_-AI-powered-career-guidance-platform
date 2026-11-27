@@ -177,23 +177,32 @@ const FeedbackCard: React.FC<{
           </button>
         ) : <div />}
 
-        {/* Owner actions */}
-        {isOwner && (
-          <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-            <button
-              onClick={() => onEdit(fb)}
-              className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
-            >
-              <Edit3 className="w-3.5 h-3.5" /> Edit
-            </button>
-            <button
-              onClick={handleDelete}
-              className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors"
-            >
-              <Trash2 className="w-3.5 h-3.5" /> Delete
-            </button>
-          </div>
-        )}
+        {/* Owner actions + public report link */}
+        <div className="flex items-center gap-2">
+          <Link
+            to={`/corrections?type=ugc-report&source=feedback&id=${encodeURIComponent(String(fb.id))}`}
+            className="text-xs px-2.5 py-1.5 rounded-lg text-gray-400 dark:text-gray-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors"
+            title="Report abusive or inaccurate review"
+          >
+            Report
+          </Link>
+          {isOwner && (
+            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button
+                onClick={() => onEdit(fb)}
+                className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
+              >
+                <Edit3 className="w-3.5 h-3.5" /> Edit
+              </button>
+              <button
+                onClick={handleDelete}
+                className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors"
+              >
+                <Trash2 className="w-3.5 h-3.5" /> Delete
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -389,8 +398,8 @@ const FeedbackPage: React.FC = () => {
       setFeedbackList(prev => reset ? items : [...prev, ...items]);
       setHasMore(pagination.hasMore);
       setLastPage(page);
-    } catch (err) {
-      console.error('Error loading feedback:', err);
+    } catch (_err) {
+      // Live feedback feed may be unavailable during backend maintenance
     } finally {
       setLoading(false);
       setLoadingMore(false);
@@ -401,7 +410,7 @@ const FeedbackPage: React.FC = () => {
   useEffect(() => { loadFeedback(true); }, [category, sortBy]);
 
   useEffect(() => {
-    getFeedbackStats().then(setStats).catch(console.error);
+    getFeedbackStats().then(setStats).catch(() => {});
   }, [feedbackList.length]);
 
   const handleCreate = () => {

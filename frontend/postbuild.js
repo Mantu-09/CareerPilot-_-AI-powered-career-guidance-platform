@@ -106,6 +106,7 @@ console.log('? Post-build optimization complete!');
 
 console.log('\n?? Post-build: Generating static SEO files for each public route...');
 
+const { ADSENSE_CLIENT, isAdAllowedPath } = require('./src/seo/adAllowList.cjs');
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 // Pre-launch default is FALSE. Set to 'true' in Vercel production environment only at Phase 14B Stage 5.
 const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
@@ -196,7 +197,7 @@ const PUBLIC_ROUTES = [
     robots: 'index, follow',
     title: 'College Finder India | Compare Top Colleges',
     description: 'Search and compare Top Colleges in India by course, fees, location, placements, and admissions.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find and Compare Colleges in India',
     bodyContent: `
       <p>Search from 71,000+ Colleges across India. Filter by stream (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>
@@ -224,11 +225,11 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'College Admission Chance Predictor',
     bodyContent: CF_PREDICTOR_DATA_READY
       ? `<p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on archived government cutoffs and allotment records.</p>`
-      : `<div data-testid="predictor-no-cutoff-data-banner"><p>Cutoff data is being verified; predictions are unavailable until verified data is loaded. Historical cutoffs and admission matrices are undergoing editorial audit. No speculative admission probabilities or predictive ranks are shown.</p></div>`,
+      : `<div data-testid="predictor-no-cutoff-data-banner"><p>Official round-wise cutoff records are currently unavailable while counselling datasets are staged for publication. No speculative admission probabilities or predictive ranks are shown.</p></div>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -243,7 +244,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Predictor Methodology & Calibration | CareerPilot',
     description: 'Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'How Our Admission Predictor Works',
     bodyContent: `
       <p>Every year, families are misled by rule-of-thumb college predictors that assume uniform &plusmn;15% cutoff windows. IIT Bombay CSE barely fluctuates year-to-year, whereas newer GFTIs can shift significantly. CareerPilot Predictor v2 models program-specific volatility (&sigma;) and trend (&beta;) using log-normal distributions across five consecutive counselling cycles (2022–2026).</p>
@@ -270,7 +271,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
     description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Central & State Counselling Authority Guides',
     bodyContent: `
       <p>Step-by-step counselling guides, seat matrix analysis, and choice list strategy across 9 major national and state admission systems.</p>`,
@@ -287,7 +288,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'DASA & CIWG 2026 Scheme | NRI NIT Admissions',
     description: 'Guide for DASA and CIWG admission scheme: eligibility, documents, fee structure, and JEE Main cutoffs for NRIs and foreign students.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'DASA & CIWG Admission Guide: Supernumerary Seats for NRI & International Students',
     bodyContent: `
       <p>Direct Admission of Students Abroad (DASA) and Children of Indian Workers in Gulf (CIWG) centralized admission portal for NITs, IIITs, SPAs, and CFTIs. 15% supernumerary quota details, JEE Main CRL cutoffs, Indian Embassy certification requirements, and tuition fee breakdown.</p>`,
@@ -304,7 +305,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'JoSAA Counselling 2026 | Seat Matrix & Cutoffs',
     description: 'JoSAA 2026 official guidance: business rules, opening and closing ranks across all rounds, document checklists, and seat rules.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'JoSAA Counselling Authority Guide & Business Rules',
     bodyContent: `
       <p>Centralised seat allocation for premier Indian institutions (IITs, NITs, IIITs, GFTIs). Multi-year closing ranks, category reservation rules, and freeze/float/slide choice management.</p>`,
@@ -321,7 +322,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'MCC NEET UG Counselling 2026 | AIQ Admissions',
     description: 'MCC NEET UG 2026 complete overview: 15% All India Quota, 85% state quota rules, AIIMS seat matrix, and fee structures.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'MCC NEET UG Counselling: MBBS & BDS Admission Architecture',
     bodyContent: `
       <p>Centralised allocation for 15% AIQ MBBS/BDS seats, 100% Deemed/Central Universities, AIIMS, and JIPMER. Statutory document requirements and closing cutoff trends.</p>`,
@@ -337,11 +338,11 @@ const PUBLIC_ROUTES = [
     robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
     renderPublicBody: true,
     title: 'Top Colleges in Maharashtra 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore verified colleges and universities in Maharashtra. Compare official NIRF rankings, MHT-CET/JEE cutoffs, placement packages, and fee structures.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    description: 'Explore indexed colleges and universities in Maharashtra. Review official NIRF rankings and AISHE directory records.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Colleges and Universities in Maharashtra',
     bodyContent: `
-      <p>Explore engineering, medical, management, and arts institutions across Maharashtra including Mumbai, Pune, Nagpur, and Aurangabad. AISHE-verified directory with NIRF rankings and placement records.</p>`,
+      <p>Explore engineering, medical, management, and arts institutions across Maharashtra including Mumbai, Pune, Nagpur, and Aurangabad indexed from AISHE and NIRF public directories.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -354,11 +355,11 @@ const PUBLIC_ROUTES = [
     robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
     renderPublicBody: true,
     title: 'Top Colleges in Karnataka 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore top colleges in Karnataka: official NIRF rankings, KCET/COMEDK cutoffs, median salaries, and fee structures.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    description: 'Explore indexed colleges in Karnataka alongside published NIRF rankings and AISHE institutional directories.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Colleges and Universities in Karnataka',
     bodyContent: `
-      <p>Explore premier engineering, medical, and management institutions in Bangalore, Mangalore, Mysore, and Belgaum with verified fee data and historical closing cutoffs.</p>`,
+      <p>Explore engineering, medical, and management institutions in Bangalore, Mangalore, Mysore, and Belgaum indexed from statutory AISHE and NIRF records.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -371,11 +372,11 @@ const PUBLIC_ROUTES = [
     robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
     renderPublicBody: true,
     title: 'Top Colleges in Delhi NCR 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore leading colleges and central universities in Delhi NCR. Compare NIRF rankings, CUET/JEE cutoffs, fees, and median CTC packages.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    description: 'Explore colleges and central universities in Delhi NCR with AISHE institutional identifiers and NIRF standings.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Colleges and Universities in Delhi NCR',
     bodyContent: `
-      <p>Explore IIT Delhi, DTU, NSUT, DU North & South Campus colleges, IIIT Delhi, and premier institutions across the National Capital Region with verified statutory data.</p>`,
+      <p>Explore IIT Delhi, DTU, NSUT, Delhi University colleges, IIIT Delhi, and institutions across the National Capital Region mapped to public AISHE and NIRF datasets.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -385,11 +386,13 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/data-and-methods',
-    robots: 'index, follow',
+    noindex: true,
+    robots: 'noindex, follow',
+    canonicalUrl: `${BASE_URL}/colleges/transparency`,
     renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
     description: 'Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Data Sources, Provenance & Neutrality Charter',
     bodyContent: `
       <p>CareerPilot College Finder indexes 71,023 active Indian higher education institutions (71,024 AISHE-cataloged records) alongside 543 NIRF 2025 ranking entries across 326 institutions. Fee structures, placement disclosures, program seat matrices, and entrance cutoffs currently hold zero promoted production rows and are never fabricated in static HTML snapshots.</p>
@@ -414,7 +417,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Data Transparency & Neutrality Statement | CareerPilot',
     description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Institutional Neutrality Charter & Governance',
     bodyContent: `
       <p>CareerPilot College Finder operates on an uncompromising charter of algorithmic neutrality, institutional independence, and student-first data ethics. Recommendations exist solely to help students and families evaluate verified options honestly.</p>
@@ -426,7 +429,7 @@ const PUBLIC_ROUTES = [
         <li><strong>Audited Primary Sources:</strong> Every verified fact links back to its statutory source authority, academic cycle year, and SHA-256 snapshot digest.</li>
       </ul>
       <h2>DPDP Act 2023 Rights &amp; Grievance Redressal</h2>
-      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>grievance@careerpilot.in</code> (48-business-hour initial acknowledgement; 7-calendar-day resolution SLA).</p>`,
+      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>${SITE_CONFIG.emails.grievance}</code> (48-business-hour initial acknowledgement; 7-calendar-day resolution SLA).</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -440,7 +443,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
     description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'MBA & B-School Composite Score & Profile Fit Evaluator',
     bodyContent: `
       <p>Evaluate composite scoring metrics for premier Indian management institutes based on published selection criteria.</p>`,
@@ -457,7 +460,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
     description: 'Direct side-by-side comparison of Indian colleges. Compare official NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Multi-College Side-by-Side Comparison Engine',
     bodyContent: `
       <p>Compare colleges side-by-side with statutory-sourced data on NIRF ranking, placement CTC packages, annual tuition fees, and admission cutoff ranks.</p>`,
@@ -475,7 +478,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'AI College Fit Advisor | Personalized College Recommendations',
     description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'AI College Fit & Preference Matcher',
     bodyContent: `
       <p>Personalized college shortlisting based on historical cutoff trends, budget preferences, and location criteria.</p>`,
@@ -493,7 +496,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'College Data Verification & Institutional Claims | CareerPilot',
     description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Institutional Verification & Correction Request Portal',
     bodyContent: `
       <p>Institutional claim submission and public data correction tracking for higher education data accuracy.</p>`,
@@ -509,7 +512,7 @@ const PUBLIC_ROUTES = [
     noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'Teacher Directory | Find Qualified Tutors Near You',
     description: 'Discover qualified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find Qualified Teachers and Tutors Near You',
     bodyContent: `
       <p>Browse CareerPilot's directory of qualified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read student reviews and compare fees before booking.</p>
@@ -528,7 +531,7 @@ const PUBLIC_ROUTES = [
     robots: 'noindex, follow',
     title: 'Home Tuition Finder | Home Tutors in India',
     description: 'Find dedicated home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
-    ogImage: `${BASE_URL}/og-image-home-tutors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find Home Tutors in Your City',
     bodyContent: `
       <p>Connect with home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. Explore profiles and student reviews before booking.</p>
@@ -545,7 +548,7 @@ const PUBLIC_ROUTES = [
     noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'Counselor Connect | Book Career Counselors Online',
     description: 'Book career counselors for stream selection, college planning, and long-term career strategy.',
-    ogImage: `${BASE_URL}/og-image-counselors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Book Career Counselors Online',
     bodyContent: `
       <p>CareerPilot connects students with career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy  our counselors guide you at every step.</p>
@@ -571,13 +574,13 @@ const PUBLIC_ROUTES = [
   {
     path: '/papers',
     title: 'Previous Year Papers & Exam Patterns | CareerPilot',
-    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot. Paper PDFs are currently being added.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot alongside official exam archive links.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Previous Year Question Paper Listings & Exam Patterns',
 bodyContent: `
       <section style="margin-bottom:28px">
         <h2>Previous Year Examination Papers &amp; Patterns</h2>
-        <p>Explore question paper listings and exam patterns for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Review past paper structure, question distribution, and marking schemes while digitized PDFs are being added.</p>
+        <p>Explore question paper listings, exam structures, and official board portals for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Analyze past paper format, question distribution, and official marking rules.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -602,7 +605,7 @@ bodyContent: `
     robots: 'noindex, follow',
     title: 'FindPG | Student PG and Hostel Search in India',
     description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
-    ogImage: `${BASE_URL}/og-image-accommodation.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find Student PGs and Hostels Near Your College',
     bodyContent: `
       <p>Search student PGs, hostels, and apartments near top colleges and universities. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>
@@ -619,7 +622,7 @@ bodyContent: `
     path: '/jobs',
     title: 'Internships & Jobs for Students - Entry-Level Opportunities',
     description: 'Explore internships and entry-level jobs for students and freshers. Find opportunities in tech, finance, consulting, and 50+ industries.',
-    ogImage: `${BASE_URL}/og-image-jobs.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Internships and Entry-Level Jobs for Students',
     bodyContent: `
       <p>Find internships and entry-level job opportunities for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
@@ -647,7 +650,7 @@ bodyContent: `
     robots: 'noindex, follow',
     title: 'Coaching Institutes in India - Compare Exam Prep Centers',
     description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and programs across India.',
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Compare Coaching Institutes for JEE, NEET, UPSC, CAT',
     bodyContent: `
       <p>Find and compare coaching institutes near you. Read student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>
@@ -665,7 +668,7 @@ bodyContent: `
     path: '/exam-calendar',
     title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
     description: 'Directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NDA. Official portal links and schedule tracking guidance.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Indian Entrance Exams Directory — Official Portals & Schedule Guide',
     bodyContent: `
       <p>Never rely on unverified third-party exam dates. CareerPilot's Entrance Exam Directory provides direct links to the official examination portals and conducting authorities for over 20 major Indian competitive, technical, medical, and civil services examinations.</p>
@@ -690,7 +693,7 @@ bodyContent: `
     path: '/exams/jee-main',
     title: 'JEE Main Guide: Pattern, Eligibility & Strategy | CareerPilot',
     description: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'JEE Main: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -828,7 +831,7 @@ bodyContent: `
     path: '/exams/neet-ug',
     title: 'NEET UG Guide: Pattern, Syllabus & Cutoffs | CareerPilot',
     description: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'NEET UG: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -965,7 +968,7 @@ bodyContent: `
     path: '/exams/gate',
     title: 'GATE Exam Guide: Pattern, PSUs & Strategy | CareerPilot',
     description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1105,7 +1108,7 @@ bodyContent: `
     path: '/exams/cat',
     title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
     description: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1244,7 +1247,7 @@ bodyContent: `
     path: '/exams/upsc-cse',
     title: 'UPSC CSE Guide: 3 Stages, Syllabus & Plan | CareerPilot',
     description: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'UPSC CSE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1380,7 +1383,7 @@ bodyContent: `
     path: '/exams/jee-advanced',
     title: 'JEE Advanced Guide: Pattern & IIT Admissions | CareerPilot',
     description: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'JEE Advanced: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1517,7 +1520,7 @@ bodyContent: `
     "path": "/exams/cuet-ug",
     "title": "CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot",
     "description": "Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "CUET-UG: Complete Exam Pattern, Domain Subjects, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common University Entrance Test (Undergraduate) — Statutory Mandate</h2>\n        <p>The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.</p>\n        <p>CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Marking Rules &amp; CBT Standardization</h2>\n        <p>Under the updated NTA guidelines (2025 onwards), CUET-UG is administered uniformly in Computer-Based Test (CBT) mode with 60 minutes per test paper:</p>\n        <ul>\n          <li><strong>Section IA &amp; IB (Languages):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Tests factual, narrative, and literary reading comprehension, vocabulary, and literary aptitude.</li>\n          <li><strong>Section II (Domain-Specific Subjects):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Strictly covers Class 12 NCERT curriculum across all domain subjects without optional question skipping.</li>\n          <li><strong>Section III (General Aptitude Test):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Evaluates General Knowledge, Current Affairs, Mental Ability, Quantitative Reasoning, and Logical Reasoning.</li>\n          <li><strong>Marking Scheme:</strong> +5 marks are awarded for every correct answer; -1 mark is deducted for every incorrect response; 0 marks for unattempted questions. Raw marks are normalized via the equipercentile method when examinations span multiple shifts.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Statutory Eligibility &amp; University Subject-Mapping Norms</h2>\n        <p>To register and appear for CUET-UG, candidates must have passed the Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). There is no statutory upper age limit. However, individual participating universities establish program-specific eligibility criteria:</p>\n        <ul>\n          <li><strong>Delhi University Subject-Mapping Rule:</strong> The University of Delhi strictly mandates that candidates MUST appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.</li>\n          <li><strong>B.Com (Hons) Combination at DU:</strong> Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects (evaluated out of 800 normalized marks).</li>\n          <li><strong>B.A. (Hons) Economics Combination:</strong> Any 1 Language + Mathematics + Any 2 Domain Subjects. Mathematics is strictly compulsory in Class 12 and in CUET.</li>\n          <li><strong>B.Sc. (Hons) Science Programs:</strong> Physics + Chemistry + Mathematics/Biology with a minimum 30% qualifying score in any 1 Language.</li>\n          <li><strong>Statutory Reservations:</strong> Central reservations apply strictly: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD reservation.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>High-Yield Domain Syllabi &amp; Preparation Strategy</h2>\n        <p>The CUET-UG syllabus is strictly restricted to Class 12 NCERT textbooks (unlike JEE or NEET which span both Class 11 and 12). Preparation requires systematic mastery across four structured phases:</p>\n        <ul>\n          <li><strong>Phase 1 (Board Integration &amp; Syllabus Mapping):</strong> Align Class 12 board preparations directly with NTA subject-wise syllabus guidelines. Master in-text illustrations, summary points, and NCERT exercises.</li>\n          <li><strong>Phase 2 (Speed Building &amp; MCQ Conversion):</strong> Solve 40-question domain sets under strict 45-minute timers. Build rapid quantitative calculation shortcuts for Section III.</li>\n          <li><strong>Phase 3 (Full-Length Multi-Subject Simulation):</strong> Take full mock test days simulating actual test windows (Language + 2 Domains + General Test) to build physical and mental endurance.</li>\n          <li><strong>Phase 4 (CSAS Counseling Preparation &amp; Revision):</strong> Analyze historical opening-closing percentiles across Delhi University North Campus, South Campus, and Off-Campus colleges to formulate optimal CSAS preference lists.</li>\n        </ul>\n      </section>",
     "schema": [
@@ -1550,7 +1553,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "CUET-UG: Comprehensive Guide to Exam Pattern, Domain Subjects, Eligibility & Preparation",
         "description": "Complete breakdown of CUET-UG multi-section pattern, NTA marking (+5/-1), Central University cutoffs, and strategy.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1632,7 +1635,7 @@ bodyContent: `
     "path": "/exams/clat",
     "title": "CLAT Exam Guide: Pattern & NLU Cutoffs | CareerPilot",
     "description": "Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "CLAT: Complete Exam Pattern, Legal Reasoning, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common Law Admission Test (Undergraduate) — Executive Overview</h2>\n        <p>The Common Law Admission Test (Undergraduate), universally recognized as CLAT UG, is India’s premier centralized national entrance examination for admission into five-year integrated undergraduate law degree programs. Conducted annually by the Consortium of National Law Universities (consisting of 24 apex state law universities), CLAT assesses an applicant’s aptitude for legal scholarship through comprehension, critical reasoning, and analytical evaluation rather than rote legal knowledge.</p>\n        <p>CLAT UG is the exclusive gateway to 24 participating National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar. It governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons), granting admission into over 3,200 prestigious undergraduate seats.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Passage-Based Format &amp; Marking Rules</h2>\n        <p>CLAT UG features an offline pen-and-paper format utilizing Optical Mark Recognition (OMR) sheets. The exam has a duration of 2 hours (120 minutes) typically from 2:00 PM to 4:00 PM IST across 120 passage-based objective multiple-choice questions:</p>\n        <ul>\n          <li><strong>English Language (24 Questions, ~20%):</strong> Passages of approximately 450 words testing reading comprehension, contextual vocabulary, grammatical inferences, and central arguments.</li>\n          <li><strong>Current Affairs &amp; General Knowledge (28 Questions, ~25%):</strong> Passages of up to 450 words covering national and international events, constitutional developments, judicial verdicts, and historical perspectives.</li>\n          <li><strong>Legal Reasoning (32 Questions, ~25%):</strong> Passages stating legal principles and fact scenarios. Candidates must strictly apply stated principles without importing external legal presumptions across torts, contracts, criminal law, and constitutional law.</li>\n          <li><strong>Logical Reasoning (24 Questions, ~20%):</strong> Critical reasoning passages testing premise identification, conclusions, unstated assumptions, argument strengthening/weakening, and logical fallacies.</li>\n          <li><strong>Quantitative Techniques (12 Questions, ~10%):</strong> Caselets and data sets followed by Class 10 mathematics: percentages, ratios, data interpretation, and commercial arithmetic.</li>\n          <li><strong>Marking Scheme:</strong> +1 mark for each correct answer; -0.25 mark deduction for each incorrect answer (25% Negative Marking); 0 marks for unattempted questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; Domicile Quotas</h2>\n        <p>Candidates must have passed 10+2 or equivalent examination with at least 45% aggregate marks for General/OBC/NRI categories (40% for SC/ST candidates). Candidates appearing for their 10+2 examinations in the exam year are fully eligible on a provisional basis. There is NO upper age restriction to appear for CLAT UG.</p>\n        <p>In addition to statutory all-India reservations (15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD), participating NLUs enforce significant state domicile quotas (ranging from 25% to 50% at institutions like NALSAR Hyderabad, WBNUJS Kolkata, and NLIU Bhopal) for permanent residents of their respective host states.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Reading Strategy</h2>\n        <p>Succeeding in CLAT requires developing high reading stamina to process nearly 15,000 words within 120 minutes:</p>\n        <ul>\n          <li><strong>Phase 1 (Reading Stamina &amp; Legal Frameworks):</strong> Read national editorials and legal columns (LiveLaw/Bar &amp; Bench) daily. Learn basic principles of torts, contracts, and constitutional law.</li>\n          <li><strong>Phase 2 (Sectional Mastery &amp; Zero Assumptions):</strong> Practice 5 legal reasoning sets daily. Solve timed 25-minute English and Logical Reasoning drills to achieve 300+ words per minute.</li>\n          <li><strong>Phase 3 (Full-Length OMR Mock Simulations):</strong> Take full mocks strictly from 2:00 PM to 4:00 PM with authentic OMR bubble filling. Track errors and enforce negative marking discipline.</li>\n          <li><strong>Phase 4 (Final Revision &amp; Accuracy Lockdown):</strong> Review the last 12 months of legal developments, Chief Justice tenures, and landmark constitutional judgments.</li>\n        </ul>\n      </section>",
     "schema": [
@@ -1665,7 +1668,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "CLAT: Comprehensive Guide to Exam Pattern, Legal Reasoning, NLU Cutoffs & Preparation",
         "description": "Complete breakdown of CLAT 120-question comprehension pattern, Consortium of NLUs marking (+1/-0.25), and 4-phase strategy.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1747,7 +1750,7 @@ bodyContent: `
     "path": "/exams/bitsat",
     "title": "BITSAT Guide: Exam Pattern & Cutoffs | CareerPilot",
     "description": "Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "BITSAT: Complete Exam Pattern, 12 Bonus Questions, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>BITS Admission Test (BITSAT) — Institutional Overview</h2>\n        <p>The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.</p>\n        <p>BITSAT is the exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS in Computer Science (CSE), Electrical &amp; Electronics (EEE), Electronics &amp; Communication (ECE), Mechanical, and Chemical Engineering, as well as flexible M.Sc. dual-degree programs and B.Pharm.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 130 Questions &amp; 12 Bonus Questions Mechanics</h2>\n        <p>BITSAT is conducted as a 3-hour (180 minutes) Computer Based Test without any sectional time limits across 130 objective multiple-choice questions for 390 total marks:</p>\n        <ul>\n          <li><strong>Part I (Physics):</strong> 30 questions (90 marks) testing Class 11 and 12 mechanics, electrodynamics, optics, and modern physics.</li>\n          <li><strong>Part II (Chemistry):</strong> 30 questions (90 marks) covering physical stoichiometry, organic mechanisms, and inorganic trends based on NCERT.</li>\n          <li><strong>Part III (English Proficiency &amp; Logical Reasoning):</strong> 30 questions (90 marks) divided into English Proficiency (10 questions) and Logical Reasoning (20 questions).</li>\n          <li><strong>Part IV (Mathematics / Biology for B.Pharm):</strong> 40 questions (120 marks) covering calculus, coordinate geometry, algebra, vectors, and 3D geometry.</li>\n          <li><strong>Marking Scheme:</strong> +3 marks for every correct answer; -1 mark deduction for every incorrect answer; 0 marks for unattempted questions.</li>\n          <li><strong>The 12 Bonus Questions Feature:</strong> If a candidate answers all 130 regular questions before the 3-hour timer expires, they can unlock 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Math/Bio, 3 Logic) for up to 36 extra marks. However, once unlocked, the candidate CANNOT return to edit any of the previous 130 questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; The Mandatory 75% Board Rule</h2>\n        <p>Candidates must have passed Class 12 with Physics, Chemistry, and Mathematics (or Biology for B.Pharm) with adequate English proficiency. BITS enforces two non-negotiable board percentage requirements:</p>\n        <ul>\n          <li><strong>75% PCM Aggregate:</strong> Minimum 75% aggregate marks in Physics, Chemistry, and Mathematics (or PCB for B.Pharm) in the Class 12 board examination.</li>\n          <li><strong>60% Per-Subject Minimum:</strong> Minimum 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately).</li>\n          <li><strong>Passing Year Limit:</strong> Only candidates appearing in Class 12 in the current admission year or who passed in the immediately preceding year are eligible (maximum 2 consecutive years).</li>\n          <li><strong>Zero Reservation Policy:</strong> BITS Pilani enforces zero reservation quotas for SC, ST, OBC, or EWS categories. All-India Board Toppers (Rank 1 in their respective board) receive guaranteed direct admission into their chosen branch regardless of BITSAT score.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Speed-Accuracy Strategy</h2>\n        <p>Securing Computer Science at BITS Pilani typically requires a score of 325+ out of 390 marks (averaging under 83 seconds per question):</p>\n        <ul>\n          <li><strong>Phase 1 (Syllabus Synchronization &amp; Speed Arithmetic):</strong> Master formula memorization so standard results are recalled instantly without derivation. Practice mental calculations and shortcut tables.</li>\n          <li><strong>Phase 2 (Question Volume &amp; Accuracy Refinement):</strong> Solve 100+ MCQs daily under countdown timers. Practice English and Logical Reasoning tests to aim for 25+ correct out of 30.</li>\n          <li><strong>Phase 3 (CBT Platform Mocks &amp; Bonus Decisions):</strong> Take 15–20 full-length CBT mocks. Establish a strict bonus question decision rule (only unlock if all 130 are attempted with 20+ minutes left).</li>\n          <li><strong>Phase 4 (Revision Tapering &amp; Test-Day Peak):</strong> Consolidate formula handbooks, review error logs, and ensure psychological readiness for rapid problem solving.</li>\n        </ul>\n      </section>",
     "schema": [
@@ -1780,7 +1783,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "BITSAT: Comprehensive Guide to Exam Pattern, 12 Bonus Questions, Eligibility & Preparation",
         "description": "Complete breakdown of BITSAT 130-question CBT pattern, +3/-1 marking, 12 bonus questions, and BITS cutoffs.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1862,7 +1865,7 @@ bodyContent: `
     "path": "/exams/wbjee",
     "title": "WBJEE Guide: Pattern & Jadavpur Cutoffs | CareerPilot",
     "description": "Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "WBJEE: Complete Exam Pattern, Category 1 2 3 Marking, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>West Bengal Joint Entrance Examination (WBJEE) — Overview</h2>\n        <p>The West Bengal Joint Entrance Examination (WBJEE) is India’s premier state-level engineering and technology entrance examination, conducted annually by the West Bengal Joint Entrance Examinations Board (WBJEEB). Established as a statutory state body, WBJEE governs undergraduate admissions to government engineering colleges, state universities, and private technical institutions across West Bengal. Most notably, it serves as the exclusive gateway to Jadavpur University’s Faculty of Engineering and Technology (FET)—celebrated nationally for world-class technical education, NIRF top-10 engineering standing, nominal 4-year tuition fees (~₹10,000), and premier campus placements.</p>\n        <p>WBJEE directs admissions to premier state government institutions including Calcutta University, Kalyani Government Engineering College (KGEC), Jalpaiguri Government Engineering College (JGEC), MAKAUT, and top private engineering colleges like IEM Kolkata and Heritage Institute of Technology.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 200 Marks &amp; 3-Category Marking Architecture</h2>\n        <p>WBJEE is conducted as an offline pen-and-paper test on OMR sheets across two distinct 2-hour sessions on a single day: Paper 1 (Mathematics) from 11:00 AM to 1:00 PM and Paper 2 (Physics &amp; Chemistry) from 2:00 PM to 4:00 PM:</p>\n        <ul>\n          <li><strong>Paper 1: Mathematics (75 Questions, 100 Marks):</strong> Mathematics constitutes exactly 50% of the entire examination score. Structured into Category 1 (50 questions of 1 mark, -0.25 negative), Category 2 (15 questions of 2 marks, -0.50 negative), and Category 3 (10 questions of 2 marks, multi-correct, NO negative).</li>\n          <li><strong>Paper 2: Physics &amp; Chemistry (80 Questions, 100 Marks):</strong> Physics (40 questions, 50 marks) and Chemistry (40 questions, 50 marks). Both subjects feature Category 1 (30 questions of 1 mark, -0.25 negative), Category 2 (5 questions of 2 marks, -0.50 negative), and Category 3 (5 questions of 2 marks, multi-correct, NO negative).</li>\n          <li><strong>Category 3 Partial Marking Formula:</strong> In Category 3 questions, multiple options may be correct. There is ZERO negative marking. If all correct options are marked, the candidate receives full 2 marks. If some correct options are selected without any wrong choice, marks are awarded proportionately: Marks = 2 × (correct marked) / (total correct). However, marking even ONE incorrect option results in ZERO marks.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; West Bengal Domicile Norms</h2>\n        <p>Candidates must have passed 10+2 with Physics and Mathematics alongside any one of Chemistry, Biotechnology, Biology, or Computer Science with minimum 45% aggregate marks (40% for reserved categories) and pass marks in English (minimum 30%). For Jadavpur University, minimum 60% in PCM and 60% in Mathematics separately is required.</p>\n        <p>West Bengal domicile is mandatory for 90% of general seats and 100% of reserved category seats (SC 22%, ST 6%, OBC-A 10%, OBC-B 7%, EWS 10%) in Jadavpur University and Government Engineering Colleges. Non-domicile candidates from any state in India are eligible to compete for the 10% All-India Open Quota seats in state government universities and 100% of seats in private engineering colleges across West Bengal.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Jadavpur Cutoff Alignment</h2>\n        <p>Securing Computer Science or IT at Jadavpur University requires a General Merit Rank (GMR) within the top 100–150:</p>\n        <ul>\n          <li><strong>Phase 1 (Mathematics Foundation &amp; Calculus Mastery):</strong> Dedicate 50% of daily study hours to Mathematics. Master calculus, coordinate geometry, and complex numbers with deep analytical rigor.</li>\n          <li><strong>Phase 2 (Physics Problem-Solving &amp; Chemistry Precision):</strong> Solve multi-step numericals without calculators. Complete inorganic and organic chemistry NCERT revision to finish Chemistry in under 45 minutes on test day.</li>\n          <li><strong>Phase 3 (Category 3 Multi-Correct Precision &amp; Full-Day Mocks):</strong> Simulate the exact two-session day (11 AM–1 PM and 2 PM–4 PM). Practice Category 3 partial marking strategy: never guess doubtful options.</li>\n          <li><strong>Phase 4 (Final Revision &amp; Jadavpur Target Score):</strong> Review short formula notebooks and target safe score thresholds (125+ marks for CSE/IT, 105+ for Electrical, and 90+ for core engineering).</li>\n        </ul>\n      </section>",
     "schema": [
@@ -1895,7 +1898,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "WBJEE: Comprehensive Guide to Exam Pattern, 3-Category Marking, Jadavpur Cutoffs & Strategy",
         "description": "Complete breakdown of WBJEE 200-mark pattern, Category 1, 2, 3 marking rules, Jadavpur University cutoffs, and roadmap.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1977,7 +1980,7 @@ bodyContent: `
     path: '/ai-chat',
     title: 'AI Career Guide for Indian Students | CareerPilot',
     description: 'Ask CareerPilot AI career advisor your questions on stream selection, entrance exams, college cutoffs, syllabus planning, and career roadmaps.',
-    ogImage: `${BASE_URL}/og-image-ai-chat.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'AI Career Guide for Indian Students',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -2019,11 +2022,11 @@ bodyContent: `
 
   {
     path: '/paper-requests',
-    noindex: false,
-    robots: 'index, follow',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Request Missing Question Papers  Community Vote Board',
     bodyContent: `
       <p>Can't find the question paper you need? Submit a request on CareerPilot's Paper Request Board. Our community upvoting system ensures the most-needed papers are sourced and uploaded first.</p>
@@ -2609,8 +2612,8 @@ bodyContent: `
   },
   {
     path: '/feedback',
-    noindex: false,
-    robots: 'index, follow',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
@@ -2630,23 +2633,23 @@ bodyContent: `
     bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Continuous Platform Evolution &amp; Provenance</h2>
-        <p>CareerPilot maintains an open, verifiable changelog documenting every major feature release, dataset calibration, architectural enhancement, and bug fix across our educational guidance platform.</p>
+        <p>CareerPilot maintains an open, documented changelog recording feature releases, methodology documentation updates, architectural enhancements, and corrections across our educational platform.</p>
       </section>
 
       <section style="margin-bottom:32px">
         <h2>v2.4.0 — November 2026: Entrance Exam Intelligence Hubs &amp; Comprehensive Career Roadmaps</h2>
-        <p>Major platform milestone introducing 16 exhaustive knowledge hubs, rebalanced site-wide link architecture, community paper requests, and full structured data compliance.</p>
+        <p>Major platform milestone introducing 16 knowledge hubs, site-wide navigation updates, community paper requests, and structured data markup.</p>
         <ul>
-          <li><strong>10 Comprehensive Exam Hubs:</strong> Detailed guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE.</li>
-          <li><strong>6 Authoritative Career Roadmaps:</strong> Education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, CA, and Corporate Law.</li>
-          <li><strong>Rebalanced Internal Linking Architecture:</strong> 100% of indexable pages reachable in &le; 2 clicks from root.</li>
-          <li><strong>Community Paper Requests:</strong> Public board allowing students to request past papers and monitor fulfillment status.</li>
+          <li><strong>10 National Exam Hubs:</strong> Guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE.</li>
+          <li><strong>6 Career Roadmaps:</strong> Education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, CA, and Corporate Law.</li>
+          <li><strong>Navigation Architecture:</strong> Updated global navigation menus and 5-column footer across public routes.</li>
+          <li><strong>Community Paper Requests:</strong> Portal for students to request past papers and track upload status.</li>
         </ul>
       </section>
 
       <section style="margin-bottom:32px">
-        <h2>v2.3.0 — October 2026: Admission Predictor Calibration &amp; Neutrality Charter</h2>
-        <p>Introduced our Bayesian cutoff predictor with empirical shrinkage and published our Higher Education Neutrality Charter guaranteeing non-sponsored college rankings.</p>
+        <h2>v2.3.0 — October 2026: Predictor Methodology &amp; Neutrality Charter</h2>
+        <p>Published our predictor methodology notes, offline backtest evaluation, and Higher Education Neutrality Charter documenting non-sponsored college listings.</p>
       </section>
 
       <section style="margin-bottom:32px">
@@ -2726,6 +2729,13 @@ bodyContent: `
   },
 ];
 
+const NOINDEX_STUDY_RESOURCE_PATHS = new Set([
+  '/papers/jee-advanced-2024',
+  '/papers/gate-cs-2025',
+  '/papers/upsc-prelims-2025',
+  '/papers/neet-ug-2025',
+]);
+
 // --- DYNAMIC STUDY RESOURCES & VERIFIED PAPERS INJECTION (Phase 5) ---
 const studyResourcesFile = path.join(__dirname, 'src', 'content', 'studyResources.json');
 if (fs.existsSync(studyResourcesFile)) {
@@ -2733,6 +2743,7 @@ if (fs.existsSync(studyResourcesFile)) {
   for (const item of studyResources) {
     const isTool = item.path.startsWith('/tools/');
     const isPaper = item.path.startsWith('/papers/');
+    const isResourceNoindex = NOINDEX_STUDY_RESOURCE_PATHS.has(item.path);
     const schema = isTool
       ? {
           '@context': 'https://schema.org',
@@ -2758,7 +2769,7 @@ if (fs.existsSync(studyResourcesFile)) {
 
     const sourcesHtml = (item.sources || []).length > 0 ? `
       <section style="margin-bottom:24px">
-        <h2>Official Verification Sources</h2>
+        <h2>Official Sources</h2>
         <ul>
           ${item.sources.map(([label, url]) => `<li><a href="${url}" style="color:#4f46e5">${label}</a></li>`).join('')}
         </ul>
@@ -2779,11 +2790,11 @@ if (fs.existsSync(studyResourcesFile)) {
 
     PUBLIC_ROUTES.push({
       path: item.path,
-      noindex: false,
-      robots: 'index, follow',
+      noindex: isResourceNoindex,
+      robots: isResourceNoindex ? 'noindex, follow' : 'index, follow',
       title: item.title + ' | CareerPilot',
       description: item.description,
-      ogImage: isPaper ? `${BASE_URL}/og-image-papers.png` : DEFAULT_OG_IMAGE,
+      ogImage: DEFAULT_OG_IMAGE,
       h1: item.title,
       bodyContent: `
         <p style="font-size:18px;margin-bottom:20px">${item.description}</p>
@@ -3909,6 +3920,7 @@ const NOINDEX_ROUTES = [
   { path: '/counselor/dashboard',        title: 'Counselor Portal - CareerPilot' },
   { path: '/pg-owner/dashboard',         title: 'PG Owner Portal - CareerPilot' },
   { path: '/accommodation/my-inquiries', title: 'My Accommodation Inquiries - CareerPilot' },
+  { path: '/notes/upload',               title: 'Contribute Study Notes & Guidelines - CareerPilot' },
 ];
 
 const SHOW_EMPTY_NAV = process.env.VITE_SHOW_EMPTY_NAV === 'true';
@@ -4251,9 +4263,23 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   // F4: honour noindex flag from PUBLIC_ROUTES (e.g. empty listing pages)
   const effectiveNoindex = noindex || (route.noindex === true) || Boolean(route.robots && route.robots.includes('noindex'));
   const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
-  const ogImage = route.ogImage || DEFAULT_OG_IMAGE;
+  const candidateOgRel = route.ogImage ? route.ogImage.replace(BASE_URL, '') : '';
+  const ogImage = (route.ogImage && candidateOgRel && fs.existsSync(path.join(__dirname, 'public', candidateOgRel.replace(/^\/+/, ''))))
+    ? route.ogImage
+    : DEFAULT_OG_IMAGE;
 
   let out = baseHtml;
+
+  // Strip any leftover AdSense tags and apply strict allow-list + noindex policy
+  out = out.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  if (effectiveNoindex) {
+    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  } else if (isAdAllowedPath(route.path)) {
+    out = out.replace(
+      '</head>',
+      `  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n</head>`
+    );
+  }
 
   // Replace <title>
   out = out.replace(
@@ -4491,8 +4517,15 @@ async function prerenderAll() {
       const routeDir = path.join(buildDir, rPath);
       fs.mkdirSync(routeDir, { recursive: true });
       const slugUpper = rPath.split('/').pop().toUpperCase();
-      const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
-      const routeDesc = `Explore ${slugUpper} question paper listings and exam patterns on CareerPilot. Session PDFs are currently being added.`;
+      const isUpload = rPath === '/notes/upload';
+      const routeTitle = isUpload
+        ? 'Contribute Study Notes & Guidelines | CareerPilot'
+        : rPath.startsWith('/papers/')
+          ? `${slugUpper} Previous Year Papers | CareerPilot`
+          : `${slugUpper} Handwritten Notes | CareerPilot`;
+      const routeDesc = isUpload
+        ? 'Learn how students can contribute original handwritten notes and study summaries with attribution and copyright compliance.'
+        : `Explore structured ${slugUpper} exam patterns, reference paper listings, and study resources on CareerPilot.`;
       const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc, robots: 'noindex,follow' }, true, bodyHtml);
       fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
       const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -4500,11 +4533,12 @@ async function prerenderAll() {
     }
   }
 
-  // Generate noindex HTML files for protected routes
+  // Generate noindex HTML files for protected routes (with SSR body when available to avoid hydration mismatch)
   for (const route of NOINDEX_ROUTES) {
     const routeDir = path.join(buildDir, route.path);
     fs.mkdirSync(routeDir, { recursive: true });
-    const routeHtml = buildRouteHtml(baseHtml, route, true);
+    const ssrNoindexBody = ssrPagesMap.get(route.path) || null;
+    const routeHtml = buildRouteHtml(baseHtml, route, true, ssrNoindexBody);
     fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
     console.log(`  🔒 Generated noindex: build${route.path}/index.html`);
   }
@@ -4520,6 +4554,8 @@ async function prerenderAll() {
   // Condition 1: Generate build/spa-noindex.html for non-prerendered /colleges/:slug rewrites
   const spaNoindexPath = path.join(buildDir, 'spa-noindex.html');
   let spaNoindexHtml = baseHtml;
+  spaNoindexHtml = spaNoindexHtml.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
   spaNoindexHtml = spaNoindexHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
   fs.writeFileSync(spaNoindexPath, spaNoindexHtml, 'utf8');
@@ -4854,6 +4890,16 @@ function buildGuideHtml(baseHtml, opts) {
 
   // Robots directive for guide / category pages
   const robotsDirective = robots || (routePath.startsWith('/guides/category/') ? 'noindex, follow' : null);
+  const effectiveGuideNoindex = Boolean((robotsDirective && robotsDirective.includes('noindex')) || routePath.startsWith('/guides/category/'));
+  out = out.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  if (effectiveGuideNoindex) {
+    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  } else if (isAdAllowedPath(routePath)) {
+    out = out.replace(
+      '</head>',
+      `  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n</head>`
+    );
+  }
   if (robotsDirective) {
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="${robotsDirective}" />\n</head>`);

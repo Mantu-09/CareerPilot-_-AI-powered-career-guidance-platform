@@ -141,10 +141,10 @@ const CareerHubPage: React.FC = () => {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-medium rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              Verified Career Data
+              Editorial Career Blueprint
             </span>
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
-              By CareerPilot Editorial Team &bull; Last verified: {career.lastUpdated}
+              By CareerPilot Editorial Team &bull; Last updated: {career.lastUpdated}
             </span>
           </div>
 
@@ -188,14 +188,14 @@ const CareerHubPage: React.FC = () => {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 space-y-6">
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            What Are the Key Verified Facts for a {career.shortName} Career?
+            What Are the Key Facts for a {career.shortName} Career?
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700">
             <table className="w-full text-left text-sm">
               <thead className="bg-gray-50 dark:bg-gray-750 text-xs uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Dimension</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Verified Details</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Summary Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">

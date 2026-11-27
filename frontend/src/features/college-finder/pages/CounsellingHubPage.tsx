@@ -62,37 +62,93 @@ interface HubDetail {
   };
 }
 
+const STATIC_COUNSELLING_HUBS = [
+  {
+    slug: 'josaa',
+    name: 'JoSAA Counselling (IITs, NITs, IIITs, GFTIs)',
+    authority: 'JoSAA / NIC',
+    authorityFullName: 'Joint Seat Allocation Authority (Ministry of Education)',
+    officialPortalUrl: 'https://josaa.nic.in',
+    supportedPrograms: ['B.Tech', 'B.E.', 'B.Arch', 'Dual Degree'],
+  },
+  {
+    slug: 'csab',
+    name: 'CSAB Special & NEUT Rounds',
+    authority: 'CSAB',
+    authorityFullName: 'Central Seat Allocation Board (NIT+ Vacant Seats)',
+    officialPortalUrl: 'https://csab.nic.in',
+    supportedPrograms: ['B.Tech', 'B.Arch (NITs, IIITs, GFTIs)'],
+  },
+  {
+    slug: 'neet-ug',
+    name: 'MCC NEET UG Medical & Dental Counselling',
+    authority: 'MCC / DGHS',
+    authorityFullName: 'Medical Counselling Committee, Directorate General of Health Services',
+    officialPortalUrl: 'https://mcc.nic.in',
+    supportedPrograms: ['MBBS', 'BDS', 'B.Sc Nursing (AIQ / Deemed / Central)'],
+  },
+  {
+    slug: 'mht-cet',
+    name: 'MHT-CET CAP Counselling (Maharashtra)',
+    authority: 'State CET Cell',
+    authorityFullName: 'State Common Entrance Test Cell, Government of Maharashtra',
+    officialPortalUrl: 'https://cetcell.mahacet.org',
+    supportedPrograms: ['B.E./B.Tech', 'B.Pharm', 'MBA/MMS'],
+  },
+  {
+    slug: 'kcet',
+    name: 'KCET UGCET Counselling (Karnataka)',
+    authority: 'KEA',
+    authorityFullName: 'Karnataka Examinations Authority',
+    officialPortalUrl: 'https://cetonline.karnataka.gov.in/kea/',
+    supportedPrograms: ['B.E./B.Tech', 'B.Arch', 'Agriculture & Allied'],
+  },
+  {
+    slug: 'du-csas',
+    name: 'Delhi University CSAS (UG)',
+    authority: 'University of Delhi',
+    authorityFullName: 'Common Seat Allocation System (CUET-UG Based)',
+    officialPortalUrl: 'https://admission.uod.ac.in',
+    supportedPrograms: ['B.A.', 'B.Com', 'B.Sc', 'BMS/BBA'],
+  },
+  {
+    slug: 'clat',
+    name: 'CLAT NLU Centralized Admission',
+    authority: 'Consortium of NLUs',
+    authorityFullName: 'Consortium of National Law Universities',
+    officialPortalUrl: 'https://consortiumofnlus.ac.in',
+    supportedPrograms: ['5-Year Integrated LL.B.', 'LL.M.'],
+  },
+];
+
 export const CounsellingHubPage: React.FC = () => {
   const { system } = useParams<{ system?: string }>();
   const navigate = useNavigate();
 
-  const [allHubs, setAllHubs] = useState<any[]>([]);
+  const [allHubs, setAllHubs] = useState<any[]>(STATIC_COUNSELLING_HUBS);
   const [hub, setHub] = useState<HubDetail | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(Boolean(system));
   const [error, setError] = useState<string | null>(null);
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
 
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
     setError(null);
 
     if (!system) {
-      // Load all hubs directory
+      setLoading(false);
+      // Load live hubs when API is reachable; retain static authoritative directory if unavailable
       getCounsellingHubs()
         .then((data) => {
-          if (isMounted) {
-            setAllHubs(Array.isArray(data) ? data : []);
-            setLoading(false);
+          if (isMounted && Array.isArray(data) && data.length > 0) {
+            setAllHubs(data);
           }
         })
-        .catch((err) => {
-          if (isMounted) {
-            setError(err.message || 'Failed to load counselling hubs');
-            setLoading(false);
-          }
+        .catch(() => {
+          // Keep STATIC_COUNSELLING_HUBS fallback cleanly
         });
     } else {
+      setLoading(true);
       // Load specific hub detail
       getCounsellingHubBySystem(system)
         .then((data) => {
@@ -188,19 +244,22 @@ export const CounsellingHubPage: React.FC = () => {
     );
   }
 
-  // ── ERROR VIEW ───────────────────────────────────────────────────────────────
+  // ── API-UNAVAILABLE / HUB ERROR VIEW ─────────────────────────────────────────
   if (error || !hub) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-12 px-4 sm:px-6">
-        <div className="max-w-xl mx-auto p-8 bg-white dark:bg-slate-850 rounded-2xl border border-rose-200 dark:border-rose-800 text-center space-y-4">
-          <span className="text-3xl">⚠️</span>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Counselling Hub Not Found</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{error}</p>
+        <div className="max-w-xl mx-auto p-8 bg-white dark:bg-slate-850 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-4 shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            Counselling Schedule Temporarily Unavailable
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Live round dates and checklist records for this counselling portal could not be fetched from our backend API right now. Browse the official authority links on our directory or confirm directly with the conducting portal.
+          </p>
           <button
             onClick={() => navigate('/colleges/counselling')}
             className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
           >
-            ← Back to All Hubs
+            ← View Official Counselling Portals
           </button>
         </div>
       </div>

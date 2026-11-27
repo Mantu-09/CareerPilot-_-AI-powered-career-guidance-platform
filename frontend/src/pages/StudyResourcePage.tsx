@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import resources from '../content/studyResources.json';
 import { CAREER_HUBS } from '../content/careers/careerHubData';
+
+const NOINDEX_RESOURCE_PATHS = new Set([
+  '/papers/jee-advanced-2024',
+  '/papers/gate-cs-2025',
+  '/papers/upsc-prelims-2025',
+  '/papers/neet-ug-2025',
+]);
 
 function RankEstimate() {
   const [percentile, setPercentile] = useState('');
@@ -49,10 +57,18 @@ function StreamChoices() {
 
 export default function StudyResourcePage() {
   const { pathname } = useLocation();
-  const page = resources.find(item => item.path === pathname.replace(/\/$/, ''));
+  const normalizedPath = pathname.replace(/\/$/, '');
+  const page = resources.find(item => item.path === normalizedPath);
   if (!page) return null;
   const paper = page.path.startsWith('/papers/');
+  const isNoindex = NOINDEX_RESOURCE_PATHS.has(page.path);
   return <article className="mx-auto max-w-3xl px-5 py-10 space-y-6 text-slate-900 dark:text-slate-100">
+    <Helmet>
+      <title>{`${page.title} | CareerPilot`}</title>
+      <meta name="description" content={page.description} />
+      <link rel="canonical" href={`https://careerpilot.software${page.path}`} />
+      <meta name="robots" content={isNoindex ? 'noindex, follow' : 'index, follow'} />
+    </Helmet>
     <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / {paper && <><Link to="/papers">Papers</Link> / </>}{page.title}</nav>
     <h1 className="text-3xl font-bold">{page.title}</h1><p>{page.description}</p>
     <p><time dateTime={page.updated}>Last updated: {page.updated}</time></p>

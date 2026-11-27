@@ -126,7 +126,7 @@ const Footer: React.FC = () => {
                 </span>
               </Link>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Empowering Indian students with authoritative entrance exam blueprints, verified career roadmaps, college predictor tools, and AI-powered admissions guidance.
+                Empowering Indian students with authoritative entrance exam blueprints, structured career roadmaps, college predictor tools, and AI-powered admissions guidance.
               </p>
             </div>
             
@@ -412,18 +412,9 @@ const Footer: React.FC = () => {
           </p>
 
           {/* University Trust Badge */}
-          <a
-            href="https://www.lpu.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-4 py-2 bg-gray-800 border dark:border-gray-700 border-gray-700 rounded-2xl hover:border-gray-600 transition-all duration-300 group"
-          >
-            <img src="/images/lpu-logo.png" alt="LPU" className="w-7 h-7 rounded-full object-contain flex-shrink-0" />
-            <div className="flex flex-col">
-              <span className="text-[9px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
-              <span className="text-xs font-semibold text-gray-300 leading-tight group-hover:text-white transition-colors">Lovely Professional University</span>
-            </div>
-          </a>
+          <span className="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 border border-gray-700 rounded-2xl text-xs font-semibold text-gray-300">
+            Founded at LPU, Phagwara
+          </span>
 
           {/* Social Links */}
           <div className="flex items-center gap-4">

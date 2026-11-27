@@ -95,18 +95,18 @@ const menuConfig = {
       {
         title: 'QUESTION PAPERS ARCHIVE',
         items: [
-          { to: '/papers',                          icon: FileText,     label: 'All Question Papers', description: 'Search 10-year question papers', badge: null },
-          { to: '/papers/category/engineering',     icon: Layers,       label: 'Engineering Papers',  description: 'JEE Main, Advanced, GATE & CETs', badge: null },
-          { to: '/papers/category/medical',         icon: Stethoscope,  label: 'Medical Papers',      description: 'NEET UG & AIIMS previous papers', badge: null },
-          { to: '/papers/category/upsc',            icon: Shield,       label: 'UPSC & Civil Papers', description: 'Prelims GS, CSAT & Mains papers', badge: null },
+          { to: '/papers',                          icon: FileText,     label: 'All Question Papers', description: 'Search question papers & exam patterns', badge: null },
+          { to: '/papers/jee',                      icon: Layers,       label: 'Engineering Papers',  description: 'JEE Main, Advanced, GATE & CETs', badge: null },
+          { to: '/papers/neet',                     icon: Stethoscope,  label: 'Medical Papers',      description: 'NEET UG & medical exam patterns', badge: null },
+          { to: '/papers/upsc',                     icon: Shield,       label: 'UPSC & Civil Papers', description: 'Prelims GS, CSAT & Mains patterns', badge: null },
         ],
       },
       {
         title: 'STUDY MATERIALS & BOARDS',
         items: [
-          { to: '/notes',                           icon: BookMarked,   label: 'Handwritten Notes',   description: 'Verified student & topper notes', badge: 'NEW' },
-          { to: '/papers/category/board-exams',     icon: BookOpen,     label: 'Board Exam Papers',   description: 'CBSE, ICSE & State Boards', badge: null },
-          { to: '/papers/category/commerce',        icon: TrendingUp,   label: 'Commerce & Law',      description: 'CA Foundation, CLAT & CAT papers', badge: null },
+          { to: '/notes',                           icon: BookMarked,   label: 'Handwritten Notes',   description: 'Student & topper study notes', badge: 'NEW' },
+          { to: '/papers/school',                   icon: BookOpen,     label: 'Board Exam Papers',   description: 'CBSE, ICSE & State Boards', badge: null },
+          { to: '/papers/cat',                      icon: TrendingUp,   label: 'Commerce & Management',description: 'CAT, management & commerce patterns', badge: null },
         ],
       },
       {
@@ -162,14 +162,14 @@ const menuConfig = {
         items: [
           { to: '/colleges/predictor', icon: Brain,          label: 'Cutoff Predictor',   description: 'Forecast college admission cutoffs', badge: null },
           { to: '/colleges/compare',   icon: Layers,         label: 'College Compare',    description: 'Side-by-side infra & placement compare', badge: null },
-          { to: '/colleges/profile-fit',icon: Award,         label: 'Profile Fit Finder', description: 'Match academic profile to institutions', badge: null },
+          { to: '/colleges/management/profile-fit',icon: Award,        label: 'Profile Fit Finder', description: 'Match academic profile to institutions', badge: null },
         ],
       },
       {
         title: 'STUDENT LIVING & JOBS',
         items: [
           { to: '/jobs',               icon: Briefcase,      label: 'Job Portal',         description: 'Find internships & job opportunities', badge: 'NEW' },
-          { to: '/accommodation',      icon: Building2,      label: 'PG & Hostels',       description: 'Find verified student accommodations', badge: null },
+          { to: '/accommodation',      icon: Building2,      label: 'PG & Hostels',       description: 'Browse student accommodations & hostels', badge: null },
           { to: '/rentmate/discover',  icon: Users2,         label: 'RentMate Roommates', description: 'Browse compatible student flatmates', badge: null },
           { to: '/teachers',           icon: Users,          label: 'Find Teachers',      description: 'Connect with expert tutors & coaching', badge: null },
         ],
@@ -294,7 +294,7 @@ const Navbar: React.FC = () => {
               <span className="text-slate-700">|</span>
               <Compass className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
               <span className="text-slate-300">Explore 6 Authoritative Career Roadmaps</span>
-              <Link to="/careers" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
+              <Link to="/career-roadmaps" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
                 Explore Roadmaps <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
@@ -671,7 +671,7 @@ const Navbar: React.FC = () => {
                       <Calendar className="w-4 h-4" /> Exam Calendar
                       <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-yellow-400 text-yellow-900 text-[8px] font-bold rounded-full">2026</span>
                     </Link>
-                    <Link to="/careers" onClick={closeMobileMenu}
+                    <Link to="/career-roadmaps" onClick={closeMobileMenu}
                       className="relative flex items-center gap-2 px-3.5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl text-xs font-semibold">
                       <Compass className="w-4 h-4" /> Career Hubs
                       <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-emerald-400 text-emerald-950 text-[8px] font-bold rounded-full">6 HUBS</span>

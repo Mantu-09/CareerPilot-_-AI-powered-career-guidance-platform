@@ -1127,9 +1127,9 @@ const AccommodationSearchPage: React.FC = () => {
                   />
                 ) : (
                   <EmptyState
-                    type="coming-soon"
-                    title="PG Listings Coming Soon!"
-                    description="We're onboarding PG owners and properties. Register your PG or check back soon!"
+                    type="no-data"
+                    title="Live PG Listings Unavailable"
+                    description="Student PG and hostel listings are currently unavailable while the accommodation service reconnects. PG owners can sign in to manage property details."
                     featureName="FindPG - Accommodation Finder"
                     onRefresh={fetchProperties}
                   />
