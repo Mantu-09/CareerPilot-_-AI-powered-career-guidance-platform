@@ -49,13 +49,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install dependencies
-        working-directory: frontend
-        run: npm ci --prefer-offline 2>/dev/null || npm install
+        run: npm --prefix frontend ci --prefer-offline
       - name: Audit frontend production dependencies
-        working-directory: frontend
-        run: npm audit --audit-level=high --omit=dev
+        run: npm --prefix frontend audit --audit-level=high --omit=dev
         # Only production deps matter at runtime — dev vulns don't run on the server
 
   # ─── Verify No .env Files Committed ────────────────────────────────────────
@@ -69,7 +67,8 @@ jobs:
       - name: Check for committed .env files
         run: |
           # Fail if any real .env files (not .env.example) are tracked
-          TRACKED_ENV=$(git ls-files | grep '\.env' | grep -v '\.env\.example' | grep -v '\.env\.d\.ts')
+          ALL_TRACKED=$(git ls-files)
+          TRACKED_ENV=$(printf '%s\n' "$ALL_TRACKED" | grep '\.env' | grep -vE '(\.env\.example$|\.env\.d\.ts$)' || [ $? -eq 1 ])
           if [ -n "$TRACKED_ENV" ]; then
             echo "❌ CRITICAL: The following .env files are tracked by git:"
             echo "$TRACKED_ENV"
