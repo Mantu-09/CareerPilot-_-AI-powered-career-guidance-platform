@@ -766,7 +766,7 @@ const HomePage: React.FC = () => {
                       ))}
                     </div>
                     <div className="flex justify-center gap-3 mt-6">
-                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                      <a href={SITE_CONFIG.social.linkedin} aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Linkedin className="w-4 h-4 text-white" />
                       </a>
                       <button onClick={() => window.location.href = `mailto:${SITE_CONFIG.emails.primary}`} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">

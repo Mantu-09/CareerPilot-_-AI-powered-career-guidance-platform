@@ -98,8 +98,8 @@ const Footer: React.FC = () => {
   };
 
   const socialLinks = [
-    { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
+    { icon: Instagram, href: SITE_CONFIG.social.instagram, label: 'Instagram' },
+    { icon: Linkedin, href: SITE_CONFIG.social.linkedin, label: 'LinkedIn' },
   ];
 
   return (

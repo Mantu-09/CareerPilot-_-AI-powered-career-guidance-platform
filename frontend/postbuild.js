@@ -401,7 +401,7 @@ const PUBLIC_ROUTES = [
       <p>CareerPilot College Finder indexes 71,023 active Indian higher education institutions (71,024 AISHE-cataloged records) alongside 543 NIRF 2025 ranking entries across 326 institutions. Fee structures, placement disclosures, program seat matrices, and entrance cutoffs currently hold zero promoted production rows and are never fabricated in static HTML snapshots.</p>
       <h2>Live Statutory Datasets in Production</h2>
       <ul>
-        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-XXXX</code> and <code>C-XXXX</code>), districts, states, institution categories, and years of establishment across 63,588 cataloged records.</li>
+        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-</code> prefixed university codes and <code>C-</code> prefixed college codes), districts, states, institution categories, and years of establishment across 63,588 cataloged records.</li>
         <li><strong>NIRF (<a href="https://www.nirfindia.org/">nirfindia.org</a>):</strong> National Institutional Ranking Framework 2025 rank entries (543 rows covering 326 institutions).</li>
       </ul>
       <h2>Planned Cutoff Pipeline &amp; Modeling Charter</h2>

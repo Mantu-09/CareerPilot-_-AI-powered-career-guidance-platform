@@ -44,6 +44,10 @@ export const SITE_CONFIG = {
   policyLastUpdated: '26 October 2026',
   effectiveDate: '26 October 2026',
   baseUrl: 'https://careerpilot.software',
+  social: {
+    linkedin: 'https://www.linkedin.com/in/mantu-kumar2004/',
+    instagram: 'https://www.instagram.com/careerpilot_in',
+  },
 } as const;
 
 export type SiteConfig = typeof SITE_CONFIG;

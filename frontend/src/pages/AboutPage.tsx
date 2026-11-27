@@ -296,7 +296,7 @@ const AboutPage: React.FC = () => {
                     GitHub Profile
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/mantu-kumar/"
+                    href={SITE_CONFIG.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-200 dark:hover:bg-blue-900 transition-colors"

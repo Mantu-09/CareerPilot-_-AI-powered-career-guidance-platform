@@ -110,8 +110,8 @@ const ContactPage: React.FC = () => {
   ];
 
   const socialLinks = [
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
-    { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' }
+    { icon: Linkedin, href: SITE_CONFIG.social.linkedin, label: 'LinkedIn' },
+    { icon: Instagram, href: SITE_CONFIG.social.instagram, label: 'Instagram' }
   ];
 
   return (
@@ -184,7 +184,7 @@ const ContactPage: React.FC = () => {
                           onChange={handleChange}
                           required
                           className="input-field"
-                          placeholder="John Doe"
+                          placeholder="Enter your full name"
                         />
                       </div>
                       <div>
@@ -198,7 +198,7 @@ const ContactPage: React.FC = () => {
                           onChange={handleChange}
                           required
                           className="input-field"
-                          placeholder="john@example.com"
+                          placeholder="Enter your email address"
                         />
                       </div>
                     </div>
@@ -214,7 +214,7 @@ const ContactPage: React.FC = () => {
                           value={formData.phone}
                           onChange={handleChange}
                           className="input-field"
-                          placeholder="+91 98765 43210"
+                          placeholder="Optional phone number"
                         />
                       </div>
                       <div>
