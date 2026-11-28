@@ -181,7 +181,7 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
       officer: SITE_CONFIG.grievanceOfficer.name,
       email: SITE_CONFIG.emails.grievance,
       address: SITE_CONFIG.address.full,
-      responseSla: 'We aim to acknowledge reports and requests within 3 business days.',
+      responseSla: 'We aim to acknowledge general support requests within 3 business days.',
   },
 };
 
@@ -614,7 +614,8 @@ export const TransparencyPage: React.FC = () => {
                 <a href={`mailto:${SITE_CONFIG.emails.grievance}`}>{SITE_CONFIG.emails.grievance}</a>
               </p>
               <p className="text-xs text-slate-500">
-                {data.grievanceRedressal.responseSla}
+                {data.grievanceRedressal.responseSla}{' '}
+                See <Link to="/privacy-policy#grievance-officer" className="text-blue-700 underline">Grievance Officer</Link> details under Privacy Policy for statutory IT Rules 2021 redressal.
               </p>
             </div>
           </div>

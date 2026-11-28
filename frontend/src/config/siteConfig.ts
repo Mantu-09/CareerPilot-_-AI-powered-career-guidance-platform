@@ -31,7 +31,8 @@ export const SITE_CONFIG = {
   },
   grievanceOfficer: {
     name: 'Mantu Kumar',
-    title: 'Grievance Officer (Sole Proprietor)',
+    role: 'Grievance Officer',
+    title: 'Grievance Officer',
     email: 'mantu@careerpilot.software',
     address: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
   },

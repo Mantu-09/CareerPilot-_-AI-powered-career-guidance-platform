@@ -102,7 +102,7 @@ const EditorialPolicyPage: React.FC = () => {
           <ul className="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
             <li><strong>Community Review &amp; Screening Rollout:</strong> Account sign-in is required before posting community feedback or listings. We are rolling out additional automated spam and profanity screening for community submissions. Until then, every report is reviewed manually by our editorial team.</li>
             <li><strong>Originality &amp; Copyright Compliance:</strong> Contributors of notes or question papers must submit self-authored notes or public examination papers with clear source provenance. Commercial textbooks and pirated test series are barred.</li>
-            <li><strong>Report &amp; Takedown Workflow:</strong> Use the Report links on public cards, our <Link to="/corrections" className="text-primary-600 underline">Corrections form</Link>, our <Link to="/copyright" className="text-primary-600 underline">Copyright &amp; DMCA Policy</Link>, or our grievance email (<code>mantu@careerpilot.software</code>) for manual review. We aim to acknowledge reports and requests within 3 business days.</li>
+            <li><strong>Report &amp; Takedown Workflow:</strong> Use the Report links on public cards, our <Link to="/corrections" className="text-primary-600 underline">Corrections form</Link>, our <Link to="/copyright" className="text-primary-600 underline">Copyright &amp; DMCA Policy</Link>, or our grievance email (<code>mantu@careerpilot.software</code>) for manual review. We aim to acknowledge general support requests within 3 business days.</li>
           </ul>
         </section>
 

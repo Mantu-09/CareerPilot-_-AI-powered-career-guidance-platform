@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { Scale, AlertCircle, CheckCircle, Clock, Mail, FileText, Shield } from 'lucide-react';
 
@@ -118,7 +119,7 @@ const DMCAPage: React.FC = () => {
               </div>
               <div className="space-y-3">
                 {[
-                  { label: 'Acknowledgement', desc: 'We aim to acknowledge reports and requests within 3 business days.' },
+                  { label: 'Acknowledgement', desc: 'We aim to acknowledge general support requests within 3 business days.' },
                   { label: 'Review', desc: 'We review each notice to determine if it contains sufficient information and a valid claim.' },
                   { label: 'Action', desc: 'If the notice is valid and complete under applicable law, we remove or disable access to the disputed content upon verification.' },
                   { label: 'Counter-notice', desc: 'The uploader of the removed content may submit a counter-notice if they believe the removal was erroneous.' },
@@ -185,6 +186,13 @@ const DMCAPage: React.FC = () => {
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   To flag a disputed study note, paper request, or review for manual editorial review via email, include the item path or ID shown on the page.
+                </p>
+                <p className="text-xs text-gray-600 dark:text-gray-300 mt-2">
+                  For statutory grievances under India&apos;s IT (Intermediary Guidelines) Rules 2021, see our{' '}
+                  <Link to="/privacy-policy#grievance-officer" className="text-primary-600 dark:text-primary-400 underline">
+                    Grievance Officer
+                  </Link>{' '}
+                  section on the Privacy Policy page.
                 </p>
               </div>
             </section>

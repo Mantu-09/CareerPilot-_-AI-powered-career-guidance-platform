@@ -432,7 +432,7 @@ const PUBLIC_ROUTES = [
         <li><strong>Audited Primary Sources:</strong> Every verified fact links back to its statutory source authority, academic cycle year, and SHA-256 snapshot digest.</li>
       </ul>
       <h2>DPDP Act 2023 Rights &amp; Grievance Redressal</h2>
-      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>${SITE_CONFIG.emails.grievance}</code> . We aim to acknowledge reports and requests within 3 business days.</p>`,
+      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>${SITE_CONFIG.emails.grievance}</code> or via our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> listing. We aim to acknowledge general support requests within 3 business days.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -2125,7 +2125,7 @@ bodyContent: `
     bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Get in Touch with Our Team</h2>
-        <p>We are here to assist students, parents, educators, and educational institutions with any questions regarding our career guides, platform features, examination archives, or technical services. Whether you need clarification on choosing an academic stream, evaluating university accreditation, or reporting a technical platform issue, our dedicated support team is available to assist you. We review all incoming communications carefully. We aim to acknowledge reports and requests within 3 business days.</p>
+        <p>We are here to assist students, parents, educators, and educational institutions with any questions regarding our career guides, platform features, examination archives, or technical services. Whether you need clarification on choosing an academic stream, evaluating university accreditation, or reporting a technical platform issue, our dedicated support team is available to assist you. We review all incoming communications carefully. We aim to acknowledge general support requests within 3 business days.</p>
       </section>
 
       <section style="margin-bottom:32px">
@@ -2145,7 +2145,7 @@ bodyContent: `
         <ul style="list-style-type:none;padding:0">
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
             <strong>Grievance Redressal Officer:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a><br>
-            <span style="font-size:14px;color:#64748b">Officer: Mantu Kumar. Dedicated channel for user grievances, statutory complaints, and regulatory inquiries under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. We aim to acknowledge reports and requests within 3 business days.</span>
+            <span style="font-size:14px;color:#64748b">Officer: ${SITE_CONFIG.grievanceOfficer.name} (${SITE_CONFIG.grievanceOfficer.role}). Dedicated channel for user grievances, statutory complaints, and regulatory inquiries under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. View full details and statutory timelines in our <a href="/privacy-policy#grievance-officer" style="color:#4f46e5;text-decoration:underline">Grievance Officer</a> section.</span>
           </li>
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
             <strong>Designated Copyright Agent:</strong> <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a><br>
@@ -2166,7 +2166,7 @@ bodyContent: `
         <h2>Frequently Asked Questions About Contacting Us</h2>
         <div style="margin-bottom:16px">
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">How quickly can I expect a response?</h3>
-          <p style="font-size:14px;color:#475569;margin:0">We aim to acknowledge reports and requests within 3 business days.</p>
+          <p style="font-size:14px;color:#475569;margin:0">We aim to acknowledge general support requests within 3 business days.</p>
         </div>
         <div style="margin-bottom:16px">
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Can educators and counselors partner with CareerPilot?</h3>
@@ -2254,15 +2254,17 @@ bodyContent: `
         <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
       </section>
 
-      <section style="margin-bottom:28px">
-        <h2>8. Grievance Redressal Mechanism</h2>
-        <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
-        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
-          <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
-          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a></p>
-          <p style="margin:0">We aim to acknowledge reports and requests within 3 business days.</p>
+      <section id="grievance-officer" style="margin-bottom:28px">
+        <h2>Grievance Officer</h2>
+        <p>In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)), and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints or grievances to our designated Grievance Officer:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
+          <p style="margin:0 0 6px"><strong>Name:</strong> ${SITE_CONFIG.grievanceOfficer.name}</p>
+          <p style="margin:0 0 6px"><strong>Role:</strong> ${SITE_CONFIG.grievanceOfficer.role}</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.grievanceOfficer.email}" style="color:#4f46e5">${SITE_CONFIG.grievanceOfficer.email}</a></p>
+          <p style="margin:0 0 8px"><strong>Address:</strong> ${SITE_CONFIG.grievanceOfficer.address}</p>
+          <p style="margin:0">Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.</p>
         </div>
+        <p style="margin:0;font-size:14px;color:#475569">For general privacy questions: We aim to acknowledge general support requests within 3 business days.</p>
       </section>`,
   },
   {
@@ -2341,15 +2343,17 @@ bodyContent: `
         <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
       </section>
 
-      <section style="margin-bottom:28px">
-        <h2>8. Grievance Redressal Mechanism</h2>
-        <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
-        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
-          <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
-          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a></p>
-          <p style="margin:0">We aim to acknowledge reports and requests within 3 business days.</p>
+      <section id="grievance-officer" style="margin-bottom:28px">
+        <h2>Grievance Officer</h2>
+        <p>In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)), and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints or grievances to our designated Grievance Officer:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
+          <p style="margin:0 0 6px"><strong>Name:</strong> ${SITE_CONFIG.grievanceOfficer.name}</p>
+          <p style="margin:0 0 6px"><strong>Role:</strong> ${SITE_CONFIG.grievanceOfficer.role}</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.grievanceOfficer.email}" style="color:#4f46e5">${SITE_CONFIG.grievanceOfficer.email}</a></p>
+          <p style="margin:0 0 8px"><strong>Address:</strong> ${SITE_CONFIG.grievanceOfficer.address}</p>
+          <p style="margin:0">Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.</p>
         </div>
+        <p style="margin:0;font-size:14px;color:#475569">For general privacy questions: We aim to acknowledge general support requests within 3 business days.</p>
       </section>`,
   },
   {
@@ -2547,7 +2551,8 @@ bodyContent: `
           <p style="margin:0 0 6px"><strong>Designated Agent:</strong> Mantu Kumar</p>
           <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
           <p style="margin:0 0 6px"><strong>Official Email:</strong> <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a></p>
-          <p style="margin:0"><strong>Mailing Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
+          <p style="margin:0 0 6px"><strong>Mailing Address:</strong> ${SITE_CONFIG.address.full}</p>
+          <p style="margin:0"><strong>Grievance Officer:</strong> <a href="/privacy-policy#grievance-officer" style="color:#4f46e5">View Grievance Officer details on our Privacy Policy page</a>.</p>
         </div>
       </section>
 
@@ -2555,7 +2560,7 @@ bodyContent: `
         <h2>4. Review &amp; Takedown Protocol</h2>
         <p>Upon receipt of a complete and legally valid copyright notification, CareerPilot adheres to a strict statutory workflow:</p>
         <ul>
-          <li>We aim to acknowledge reports and requests within 3 business days.</li>
+          <li>We aim to acknowledge general support requests within 3 business days.</li>
           <li>If the notice meets legal criteria, we disable access to or remove the disputed content upon verification.</li>
           <li>We notify the registered uploader of the takedown action and the legal basis cited.</li>
         </ul>
@@ -2718,7 +2723,7 @@ bodyContent: `
     description: 'CareerPilot editorial standards covering official primary sources, zero unverified dates or salary claims, independence, and verification dates.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Editorial Policy & Fact-Verification Standards',
-    bodyContent: `<p>CareerPilot publishes exam guides and career roadmaps sourced directly from Indian statutory bulletins with visible revision dates and zero sponsored rankings. We aim to acknowledge reports and requests within 3 business days.</p>`,
+    bodyContent: `<p>CareerPilot publishes exam guides and career roadmaps sourced directly from Indian statutory bulletins with visible revision dates and zero sponsored rankings. We aim to acknowledge general support requests within 3 business days.</p>`,
   },
   {
     path: '/corrections',
@@ -2728,7 +2733,7 @@ bodyContent: `
     description: 'Report inaccurate exam facts, broken official links, or institutional directory errors on CareerPilot with transparent editorial review.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Corrections Policy & How to Report Errors',
-    bodyContent: `<p>Students, educators, and institutions can report factual discrepancies or broken links via mantu@careerpilot.software or the Contact page for verification against official bulletins. We aim to acknowledge reports and requests within 3 business days.</p>`,
+    bodyContent: `<p>Students, educators, and institutions can report factual discrepancies or broken links via mantu@careerpilot.software or the Contact page for verification against official bulletins. We aim to acknowledge general support requests within 3 business days. For formal statutory complaints under IT Rules 2021, see our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> section on the Privacy Policy page.</p>`,
   },
 ];
 
@@ -3946,6 +3951,7 @@ const STATIC_LINKS = {
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact CareerPilot support' },
+    { href: '/privacy-policy#grievance-officer', text: 'Grievance Officer details and statutory complaint redressal' },
     { href: '/colleges/advisor', text: 'AI College Admissions Advisor' },
     { href: '/colleges/transparency', text: 'Institutional Neutrality Charter' },
     { href: '/colleges/verify', text: 'Institutional Verification Portal' },
@@ -4047,6 +4053,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/contact': [
+    { href: '/privacy-policy#grievance-officer', text: 'Grievance Officer details on Privacy Policy' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/papers',         text: 'Explore previous year question papers' },
