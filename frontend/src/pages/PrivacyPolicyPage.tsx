@@ -55,7 +55,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </div>
 
             {/* 1. Information We Collect */}
-            <section id="information-we-collect">
+            <section id="information-we-collect" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Eye className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 1. Information We Collect
               </h2>
@@ -93,7 +93,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 2. How We Use */}
-            <section id="how-we-use">
+            <section id="how-we-use" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <UserCheck className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 2. How We Use Your Information
               </h2>
@@ -113,7 +113,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 3. Cookies */}
-            <section id="cookies">
+            <section id="cookies" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Cookie className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 3. Cookies & Tracking Technologies
               </h2>
@@ -143,7 +143,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 4. Google AdSense */}
-            <section id="google-adsense">
+            <section id="google-adsense" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Globe className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 4. Google AdSense & Third-Party Advertising
               </h2>
@@ -166,7 +166,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 5. Information Sharing */}
-            <section id="sharing">
+            <section id="sharing" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Lock className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 5. Information Sharing & Disclosure
               </h2>
@@ -182,7 +182,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 6. Data Security */}
-            <section id="data-security">
+            <section id="data-security" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Shield className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 6. Data Security
               </h2>
@@ -202,7 +202,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 7. Your Rights */}
-            <section id="your-rights">
+            <section id="your-rights" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <UserCheck className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 7. Your Rights
               </h2>
@@ -226,7 +226,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
                         {/* 8. Children and Minors */}
-            <section id="children">
+            <section id="children" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Children's Privacy and Minors</h2>
               <p className="text-sm leading-relaxed mb-3">
                 CareerPilot is designed for students and career seekers aged 16 and above. We require all users to confirm they are at least 16 years old during registration. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe a child under 16 has registered, please contact us at <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.privacy}</a> and we will promptly delete the account and associated data.
@@ -234,7 +234,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 8A. AI Processors */}
-            <section id="ai-processors">
+            <section id="ai-processors" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8A. AI and Third-Party Processors</h2>
               <p className="text-sm leading-relaxed mb-4">
                 CareerPilot uses the following third-party services to operate the platform. Each acts as
@@ -275,7 +275,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 8B. Data Retention */}
-            <section id="retention">
+            <section id="retention" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8B. Data Retention</h2>
               <p className="text-sm leading-relaxed mb-4">
                 We retain your personal data for as long as your account is active or as needed to provide
@@ -304,7 +304,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 8C. India DPDP Act 2023 */}
-            <section id="dpdp">
+            <section id="dpdp" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8C. India Digital Personal Data Protection Act, 2023</h2>
               <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-xl p-5 mb-4">
                 <p className="text-sm text-orange-800 dark:text-orange-200 leading-relaxed">
@@ -335,8 +335,8 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* Grievance Officer */}
-            <section id="grievance-officer" className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-6">
-              <span id="grievance" className="sr-only" />
+            <section id="grievance-officer" className="scroll-mt-28 lg:scroll-mt-32 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-6">
+              <span id="grievance" className="sr-only scroll-mt-28 lg:scroll-mt-32" />
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Grievance Officer</h2>
               <p className="text-sm mb-4 leading-relaxed">
                 In accordance with the Information Technology Act, 2000, the Information Technology
@@ -372,7 +372,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 9. Changes */}
-            <section id="changes">
+            <section id="changes" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">9. Changes to This Policy</h2>
               <p className="text-sm leading-relaxed">
                 We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or service updates. We will notify you of significant changes by:
@@ -386,7 +386,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </section>
 
             {/* 10. Contact */}
-            <section id="contact" className="bg-gradient-to-br from-primary-50 to-blue-50 dark:from-primary-900/30 dark:to-blue-900/30 rounded-2xl p-6">
+            <section id="contact" className="scroll-mt-28 lg:scroll-mt-32 bg-gradient-to-br from-primary-50 to-blue-50 dark:from-primary-900/30 dark:to-blue-900/30 rounded-2xl p-6">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Mail className="w-6 h-6 text-primary-600 dark:text-primary-400" /> 10. Contact Us
               </h2>
