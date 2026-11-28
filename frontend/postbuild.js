@@ -2254,7 +2254,7 @@ bodyContent: `
         <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
       </section>
 
-      <section id="grievance-officer" style="margin-bottom:28px">
+      <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
         <h2>Grievance Officer</h2>
         <p>In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)), and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints or grievances to our designated Grievance Officer:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
@@ -2344,7 +2344,7 @@ bodyContent: `
         <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
       </section>
 
-      <section id="grievance-officer" style="margin-bottom:28px">
+      <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
         <h2>Grievance Officer</h2>
         <p>In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)), and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints or grievances to our designated Grievance Officer:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">

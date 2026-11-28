@@ -238,7 +238,7 @@ const ExamHubPage: React.FC = () => {
       {/* Main Content Layout */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Important Dates Schedule (Checked Against Official Notices Only) */}
-        <section id="important-dates" className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+        <section id="important-dates" className="scroll-mt-28 lg:scroll-mt-32 bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
