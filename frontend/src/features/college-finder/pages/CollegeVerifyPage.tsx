@@ -129,7 +129,7 @@ export const CollegeVerifyPage: React.FC = () => {
         ...correctionForm,
         collegeId: result?.college?.id || undefined,
       });
-      setCorrectionSuccess(resp.message || 'Correction submitted successfully. We aim to acknowledge reports and requests within 3 business days.');
+      setCorrectionSuccess(resp.message || 'Correction submitted successfully. We aim to acknowledge general support requests within 3 business days.');
       setTimeout(() => {
         setShowCorrectionModal(false);
         setCorrectionSuccess(null);
@@ -464,7 +464,7 @@ export const CollegeVerifyPage: React.FC = () => {
                     Submit Credential Correction
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Our compliance team reviews all reports against primary government gazettes. We aim to acknowledge reports and requests within 3 business days.
+                    Our compliance team reviews all reports against primary government gazettes. We aim to acknowledge general support requests within 3 business days.
                   </p>
                 </div>
                 <button

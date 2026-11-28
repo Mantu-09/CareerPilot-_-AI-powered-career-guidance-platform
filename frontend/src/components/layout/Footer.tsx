@@ -90,6 +90,7 @@ const Footer: React.FC = () => {
       { name: 'Press & Brand Kit', path: '/press' },
       { name: 'Student Feedback & Reviews', path: '/feedback' },
       { name: 'Privacy Policy', path: '/privacy-policy' },
+      { name: 'Grievance Officer', path: '/privacy-policy#grievance-officer' },
       { name: 'Terms of Service', path: '/terms' },
       { name: 'Disclaimer', path: '/disclaimer' },
       { name: 'Cookie Policy', path: '/cookie-policy' },

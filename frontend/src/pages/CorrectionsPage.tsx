@@ -124,9 +124,10 @@ const CorrectionsPage: React.FC = () => {
             What Happens After a Correction Request Is Received?
           </h2>
           <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-            <li>We cross-check every submitted claim against the primary conducting body or statutory regulator bulletin. We aim to acknowledge reports and requests within 3 business days.</li>
+            <li>We cross-check every submitted claim against the primary conducting body or statutory regulator bulletin. We aim to acknowledge general support requests within 3 business days.</li>
             <li>Confirmed fixes update the live source data, visible &ldquo;Last verified&rdquo; / &ldquo;Last updated&rdquo; timestamp, and JSON-LD <code>dateModified</code> together.</li>
             <li>Significant regulatory corrections are also recorded in <Link to="/colleges/transparency" className="text-primary-600 underline">Public Transparency Logs</Link> and <Link to="/changelog" className="text-primary-600 underline">/changelog</Link>.</li>
+            <li>For formal statutory complaints under India&apos;s IT (Intermediary Guidelines) Rules 2021, refer to our <Link to="/privacy-policy#grievance-officer" className="text-primary-600 underline">Grievance Officer</Link> details on the Privacy Policy page.</li>
           </ol>
         </section>
 

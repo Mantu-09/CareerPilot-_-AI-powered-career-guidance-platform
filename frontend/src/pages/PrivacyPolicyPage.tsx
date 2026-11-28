@@ -38,6 +38,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <li><a href="#sharing" className="hover:underline">Information Sharing</a></li>
               <li><a href="#data-security" className="hover:underline">Data Security</a></li>
               <li><a href="#your-rights" className="hover:underline">Your Rights</a></li>
+              <li><a href="#grievance-officer" className="hover:underline">Grievance Officer</a></li>
               <li><a href="#children" className="hover:underline">Children's Privacy</a></li>
               <li><a href="#changes" className="hover:underline">Changes to Policy</a></li>
               <li><a href="#contact" className="hover:underline">Contact Us</a></li>
@@ -333,27 +334,38 @@ const PrivacyPolicyPage: React.FC = () => {
               </div>
             </section>
 
-            {/* 8D. Grievance Officer */}
-            <section id="grievance" className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8D. Grievance Officer</h2>
+            {/* Grievance Officer */}
+            <section id="grievance-officer" className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-6">
+              <span id="grievance" className="sr-only" />
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Grievance Officer</h2>
               <p className="text-sm mb-4 leading-relaxed">
-                In accordance with the DPDP Act 2023 and the IT Act 2000, CareerPilot has designated a
-                Grievance Officer for data protection matters. You may contact the Grievance Officer to
-                raise complaints about privacy practices or data handling:
+                In accordance with the Information Technology Act, 2000, the Information Technology
+                (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)),
+                and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints
+                or grievances to our designated Grievance Officer:
               </p>
               <div className="space-y-3 text-sm">
-                {/* Grievance Officer — solo founder, CareerPilot */}
-                <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-yellow-200 dark:border-yellow-700">
-                  <p className="font-semibold text-gray-900 dark:text-white mb-2">{SITE_CONFIG.grievanceOfficer.title}</p>
-                  <p className="text-gray-700 dark:text-gray-300 text-sm mb-1">{SITE_CONFIG.grievanceOfficer.name}</p>
-                  <p className="text-gray-700 dark:text-gray-300 text-sm mb-3">
-                    {SITE_CONFIG.entityName}, {SITE_CONFIG.address.country}
+                <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-yellow-200 dark:border-yellow-700 space-y-1.5">
+                  <p className="text-gray-700 dark:text-gray-300 text-sm">
+                    <strong className="text-gray-900 dark:text-white">Name:</strong> {SITE_CONFIG.grievanceOfficer.name}
                   </p>
-                  <a href={`mailto:${SITE_CONFIG.grievanceOfficer.email}`} className="text-primary-600 dark:text-primary-400 hover:underline block">
-                    {SITE_CONFIG.grievanceOfficer.email}
-                  </a>
-                  <p className="text-gray-500 dark:text-gray-400 text-xs mt-2">
-                    We aim to acknowledge reports and requests within 3 business days.
+                  <p className="text-gray-700 dark:text-gray-300 text-sm">
+                    <strong className="text-gray-900 dark:text-white">Role:</strong> {SITE_CONFIG.grievanceOfficer.role}
+                  </p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm">
+                    <strong className="text-gray-900 dark:text-white">Entity:</strong> {SITE_CONFIG.entityName}, {SITE_CONFIG.address.country}
+                  </p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm">
+                    <strong className="text-gray-900 dark:text-white">Email:</strong>{' '}
+                    <a href={`mailto:${SITE_CONFIG.grievanceOfficer.email}`} className="text-primary-600 dark:text-primary-400 hover:underline">
+                      {SITE_CONFIG.grievanceOfficer.email}
+                    </a>
+                  </p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm">
+                    <strong className="text-gray-900 dark:text-white">Address:</strong> {SITE_CONFIG.grievanceOfficer.address}
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-300 text-xs pt-2 border-t border-yellow-100 dark:border-yellow-800/60">
+                    Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.
                   </p>
                 </div>
               </div>
@@ -409,7 +421,10 @@ const PrivacyPolicyPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">We aim to acknowledge reports and requests within 3 business days.</p>
+              <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
+                We aim to acknowledge general support requests within 3 business days. For statutory complaints, see the{' '}
+                <a href="#grievance-officer" className="text-primary-600 dark:text-primary-400 hover:underline">Grievance Officer</a> section above.
+              </p>
             </section>
           </div>
         </div>

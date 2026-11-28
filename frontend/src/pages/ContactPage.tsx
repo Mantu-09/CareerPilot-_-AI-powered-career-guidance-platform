@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -101,7 +102,7 @@ const ContactPage: React.FC = () => {
     },
     {
       question: 'What are CareerPilot support hours and response times?',
-      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We aim to acknowledge reports and requests within 3 business days via ${SITE_CONFIG.emails.primary}.`
+      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We aim to acknowledge general support requests within 3 business days via ${SITE_CONFIG.emails.primary}.`
     },
     {
       question: 'How do I submit personal data access or correction requests?',
@@ -294,6 +295,20 @@ const ContactPage: React.FC = () => {
                       </div>
                     </div>
                   ))}
+                  <div className="pt-4 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-300">
+                    <p className="font-semibold text-gray-800 dark:text-gray-100 mb-1">Grievance Officer</p>
+                    <p>
+                      Statutory grievance redressal details ({SITE_CONFIG.grievanceOfficer.name} &bull;{' '}
+                      <a href={`mailto:${SITE_CONFIG.grievanceOfficer.email}`} className="text-primary-600 dark:text-primary-400 hover:underline">
+                        {SITE_CONFIG.grievanceOfficer.email}
+                      </a>
+                      ) and complaint handling guidelines are published in our{' '}
+                      <Link to="/privacy-policy#grievance-officer" className="text-primary-600 dark:text-primary-400 underline font-medium">
+                        Grievance Officer section
+                      </Link>
+                      .
+                    </p>
+                  </div>
                 </div>
               </div>
 
