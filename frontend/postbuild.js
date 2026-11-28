@@ -2186,7 +2186,7 @@ bodyContent: `
     h1: 'Privacy Policy',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.effectiveDate} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
         <p>${SITE_CONFIG.entityName} ("we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
       </section>
 
@@ -2251,7 +2251,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Children's Privacy</h2>
-        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages can be read without an account. Creating an account asks users to confirm by self-declaration that they meet the minimum age of ${SITE_CONFIG.minAge}; CareerPilot does not currently verify dates of birth or operate a parental-consent flow. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
+        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages and guides can be read without an account. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. By using the platform, you agree to our <a href="/terms">Terms of Service</a>, which set the minimum age at ${SITE_CONFIG.minAge}. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
       </section>
 
       <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
@@ -2267,6 +2267,16 @@ bodyContent: `
         </div>
         <p style="margin:0;font-size:14px;color:#475569">For general privacy questions: We aim to acknowledge general support requests within 3 business days.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy Policy - CareerPilot",
+      "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
+      "url": `${BASE_URL}/privacy-policy`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/privacy-policy',
@@ -2276,7 +2286,7 @@ bodyContent: `
     h1: 'Privacy Policy',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.effectiveDate} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
         <p>${SITE_CONFIG.entityName} ("we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
       </section>
 
@@ -2341,7 +2351,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Children's Privacy</h2>
-        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages can be read without an account. Creating an account asks users to confirm by self-declaration that they meet the minimum age of ${SITE_CONFIG.minAge}; CareerPilot does not currently verify dates of birth or operate a parental-consent flow. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
+        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages and guides can be read without an account. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. By using the platform, you agree to our <a href="/terms">Terms of Service</a>, which set the minimum age at ${SITE_CONFIG.minAge}. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
       </section>
 
       <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
@@ -2357,6 +2367,16 @@ bodyContent: `
         </div>
         <p style="margin:0;font-size:14px;color:#475569">For general privacy questions: We aim to acknowledge general support requests within 3 business days.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy Policy - CareerPilot",
+      "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
+      "url": `${BASE_URL}/privacy-policy`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/terms',
@@ -2366,13 +2386,13 @@ bodyContent: `
     h1: 'Terms of Service',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.effectiveDate} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
         <p>These Terms of Service ("Terms") constitute a legally binding agreement between you and ${SITE_CONFIG.entityName} ("we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all associated educational services, features, and applications. By accessing or using the platform, you acknowledge that you have read, understood, and agreed to be bound by these Terms.</p>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>1. Acceptance of Terms &amp; Eligibility</h2>
-        <p>By using CareerPilot, you confirm that you are at least ${SITE_CONFIG.minAge} years of age (and, if under 18, are using the platform with a parent or legal guardian's knowledge), confirm minimum-age eligibility by self-declaration during account signup (without automated age verification or a parental-consent workflow), and have capacity or permission to enter into these Terms. Teachers, counselors, and PG owners must be 18+. Public pages remain readable without an account. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
+        <p>Public pages can be read without an account. By using the platform, you agree to these Terms, which set the minimum age at ${SITE_CONFIG.minAge}. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. Users under 18 should use the platform with a parent or guardian's knowledge. Teachers, counselors, and PG owners must be 18+. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -2434,6 +2454,16 @@ bodyContent: `
         <h2>10. Contact Information</h2>
         <p>For legal inquiries, terms interpretation, or formal notices, contact <a href="mailto:${SITE_CONFIG.emails.legal}" style="color:#4f46e5">${SITE_CONFIG.emails.legal}</a> or <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a>.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Terms of Service - CareerPilot",
+      "description": "Read CareerPilot's Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.",
+      "url": `${BASE_URL}/terms`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/disclaimer',
@@ -2442,6 +2472,7 @@ bodyContent: `
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Platform Disclaimer',
     bodyContent: `
+      <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
       <section style="margin-bottom:28px">
         <h2>1. For Informational &amp; Educational Guidance Only</h2>
         <p>All career guides, institutional profiles, examination calendars, syllabus summaries, and algorithmic recommendations published across <strong>careerpilot.software</strong> are provided strictly for general informational and educational guidance. Career guidance is inherently contextual; individual student outcomes depend upon verified personal aptitude, academic dedication, entrance examination performance, and changing institutional admission criteria.</p>
@@ -2482,6 +2513,16 @@ bodyContent: `
         <h2>7. Inquiries &amp; Clarifications</h2>
         <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a> or call our helpline at <a href="tel:${SITE_CONFIG.phoneRaw}" style="color:#4f46e5">${SITE_CONFIG.phone}</a>.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Disclaimer - CareerPilot",
+      "description": "Read CareerPilot's Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.",
+      "url": `${BASE_URL}/disclaimer`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/cookie-policy',
@@ -2490,6 +2531,7 @@ bodyContent: `
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Cookie Policy',
     bodyContent: `
+      <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
       <section style="margin-bottom:28px">
         <h2>1. What Are Cookies &amp; Local Storage?</h2>
         <p>Cookies are small text files placed on your browser or device by websites you visit. They allow websites to remember your device, preserve login sessions, store interface preferences, and analyze navigational traffic. Browser local storage functions similarly, allowing persistent data to be stored locally on your device.</p>
@@ -2520,6 +2562,16 @@ bodyContent: `
         <h2>4. Policy Updates &amp; Contact</h2>
         <p>We may periodically update this Cookie Policy to reflect technical or statutory changes. For questions about our cookie practices, please contact <a href="mailto:${SITE_CONFIG.emails.privacy}" style="color:#4f46e5">${SITE_CONFIG.emails.privacy}</a>.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Cookie Policy - CareerPilot",
+      "description": "CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.",
+      "url": `${BASE_URL}/cookie-policy`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/copyright',
@@ -2528,6 +2580,7 @@ bodyContent: `
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Copyright & DMCA Takedown Policy',
     bodyContent: `
+      <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
       <section style="margin-bottom:28px">
         <h2>1. Commitment to Intellectual Property Rights</h2>
         <p>CareerPilot operates as an educational platform and respects the intellectual property rights of authors, educators, academic publishers, and examining bodies. In compliance with the Indian Copyright Act, 1957, the Information Technology Act, 2000, and standard Digital Millennium Copyright Act (DMCA) principles, we maintain a clear procedure for receiving, evaluating, and responding to copyright infringement claims.</p>
@@ -2577,6 +2630,16 @@ bodyContent: `
         <h2>6. Repeat Infringer Policy</h2>
         <p>CareerPilot enforces a strict repeat infringer policy. Accounts found to have uploaded copyright-infringing content on multiple occasions will have their upload privileges permanently revoked and accounts terminated.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Copyright & DMCA Policy - CareerPilot",
+      "description": "CareerPilot's copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.",
+      "url": `${BASE_URL}/copyright`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/notes',

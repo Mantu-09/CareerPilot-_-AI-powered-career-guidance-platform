@@ -652,4 +652,29 @@ export function getArticleSchema(articleData: {
   };
 }
 
+/**
+ * WebPage Schema with explicit dateModified for legal & policy pages
+ */
+export function getWebPageSchema(pageData: {
+  name: string;
+  description: string;
+  url: string;
+  dateModified: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': pageData.name,
+    'description': pageData.description,
+    'url': pageData.url,
+    'dateModified': pageData.dateModified,
+    'inLanguage': 'en-IN',
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'CareerPilot',
+      'url': 'https://careerpilot.software'
+    }
+  };
+}
+
 

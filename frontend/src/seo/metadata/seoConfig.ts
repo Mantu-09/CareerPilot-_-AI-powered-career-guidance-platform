@@ -15,8 +15,10 @@ import {
   getOrganizationSchema,
   getPersonSchema,
   getSoftwareApplicationSchema,
+  getWebPageSchema,
   getWebsiteSchema
 } from '../schemas/schemaGenerators';
+import { SITE_CONFIG } from '../../config/siteConfig';
 import { publishedCollege } from '../collegePublication.mjs';
 import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
@@ -1391,10 +1393,18 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
     robots: 'index, follow',
-    schema: getBreadcrumbSchema([
-      { name: 'Home', url: `${BASE_URL}/` },
-      { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
+      ]),
+      getWebPageSchema({
+        name: 'Privacy Policy | CareerPilot',
+        description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
+        url: `${BASE_URL}/privacy-policy`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
   },
   '/privacy': {
     title: 'Privacy Policy | CareerPilot',
@@ -1403,7 +1413,19 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
-    robots: 'noindex, follow'
+    robots: 'noindex, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
+      ]),
+      getWebPageSchema({
+        name: 'Privacy Policy | CareerPilot',
+        description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
+        url: `${BASE_URL}/privacy-policy`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
   },
 
   // TERMS OF SERVICE — indexable legal trust page
@@ -1415,10 +1437,81 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/terms`,
     robots: 'index, follow',
-    schema: getBreadcrumbSchema([
-      { name: 'Home', url: `${BASE_URL}/` },
-      { name: 'Terms of Service', url: `${BASE_URL}/terms` }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Terms of Service', url: `${BASE_URL}/terms` }
+      ]),
+      getWebPageSchema({
+        name: 'Terms of Service | CareerPilot',
+        description: 'Read the terms of service for using CareerPilot\'s career guidance, college finder, and educational tools.',
+        url: `${BASE_URL}/terms`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
+  },
+  '/disclaimer': {
+    title: 'Disclaimer - CareerPilot',
+    description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
+    keywords: ['disclaimer', 'careerpilot disclaimer'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/disclaimer`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Disclaimer', url: `${BASE_URL}/disclaimer` }
+      ]),
+      getWebPageSchema({
+        name: 'Disclaimer - CareerPilot',
+        description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
+        url: `${BASE_URL}/disclaimer`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
+  },
+  '/cookie-policy': {
+    title: 'Cookie Policy - CareerPilot',
+    description: 'CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.',
+    keywords: ['cookie policy', 'careerpilot cookies'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/cookie-policy`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Cookie Policy', url: `${BASE_URL}/cookie-policy` }
+      ]),
+      getWebPageSchema({
+        name: 'Cookie Policy - CareerPilot',
+        description: 'CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.',
+        url: `${BASE_URL}/cookie-policy`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
+  },
+  '/copyright': {
+    title: 'Copyright & DMCA Policy - CareerPilot',
+    description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
+    keywords: ['copyright policy', 'dmca takedown', 'careerpilot copyright'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/copyright`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Copyright & DMCA Policy', url: `${BASE_URL}/copyright` }
+      ]),
+      getWebPageSchema({
+        name: 'Copyright & DMCA Policy - CareerPilot',
+        description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
+        url: `${BASE_URL}/copyright`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
   },
 
   // FEEDBACK PAGE
