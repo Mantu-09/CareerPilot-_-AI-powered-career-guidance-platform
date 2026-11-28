@@ -2260,6 +2260,7 @@ bodyContent: `
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
           <p style="margin:0 0 6px"><strong>Name:</strong> ${SITE_CONFIG.grievanceOfficer.name}</p>
           <p style="margin:0 0 6px"><strong>Role:</strong> ${SITE_CONFIG.grievanceOfficer.role}</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
           <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.grievanceOfficer.email}" style="color:#4f46e5">${SITE_CONFIG.grievanceOfficer.email}</a></p>
           <p style="margin:0 0 8px"><strong>Address:</strong> ${SITE_CONFIG.grievanceOfficer.address}</p>
           <p style="margin:0">Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.</p>
@@ -2349,6 +2350,7 @@ bodyContent: `
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
           <p style="margin:0 0 6px"><strong>Name:</strong> ${SITE_CONFIG.grievanceOfficer.name}</p>
           <p style="margin:0 0 6px"><strong>Role:</strong> ${SITE_CONFIG.grievanceOfficer.role}</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
           <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.grievanceOfficer.email}" style="color:#4f46e5">${SITE_CONFIG.grievanceOfficer.email}</a></p>
           <p style="margin:0 0 8px"><strong>Address:</strong> ${SITE_CONFIG.grievanceOfficer.address}</p>
           <p style="margin:0">Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.</p>

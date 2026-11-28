@@ -353,6 +353,9 @@ const PrivacyPolicyPage: React.FC = () => {
                     <strong className="text-gray-900 dark:text-white">Role:</strong> {SITE_CONFIG.grievanceOfficer.role}
                   </p>
                   <p className="text-gray-700 dark:text-gray-300 text-sm">
+                    <strong className="text-gray-900 dark:text-white">Entity:</strong> {SITE_CONFIG.entityName}, {SITE_CONFIG.address.country}
+                  </p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm">
                     <strong className="text-gray-900 dark:text-white">Email:</strong>{' '}
                     <a href={`mailto:${SITE_CONFIG.grievanceOfficer.email}`} className="text-primary-600 dark:text-primary-400 hover:underline">
                       {SITE_CONFIG.grievanceOfficer.email}
