@@ -42,8 +42,10 @@ export const SITE_CONFIG = {
     email: 'mantu@careerpilot.software',
     address: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
   },
-  policyLastUpdated: '26 October 2026',
+  policyLastUpdated: '28 November 2026',
+  policyLastUpdatedIso: '2026-11-28',
   effectiveDate: '26 October 2026',
+  minAge: 16,
   baseUrl: 'https://careerpilot.software',
   social: {
     linkedin: 'https://www.linkedin.com/in/mantu-kumar2004/',

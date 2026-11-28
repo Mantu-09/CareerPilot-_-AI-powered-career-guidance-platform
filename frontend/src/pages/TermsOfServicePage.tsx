@@ -70,7 +70,7 @@ const TermsOfServicePage: React.FC = () => {
               </p>
               <ul className="list-disc list-inside space-y-2 text-sm">
                 <li>You have read, understood, and agree to be bound by these Terms</li>
-                <li>You are at least 13 years of age (or have parental consent if between 13–18)</li>
+                <li>You meet the minimum age of {SITE_CONFIG.minAge} set by these Terms (and, if under 18, are using CareerPilot with a parent or legal guardian&apos;s knowledge)</li>
                 <li>You have the legal capacity to enter into a binding agreement</li>
                 <li>You agree to our <a href="/privacy-policy" className="text-primary-600 dark:text-primary-400 hover:underline">Privacy Policy</a>, which is incorporated into these Terms</li>
               </ul>
@@ -114,8 +114,8 @@ const TermsOfServicePage: React.FC = () => {
                 <Users className="w-6 h-6 text-purple-600 dark:text-purple-400" /> 3. Eligibility
               </h2>
               <ul className="list-disc list-inside space-y-2 text-sm">
-                <li>You must be at least 13 years old to create an account</li>
-                <li>Users between 13–18 must have verifiable parental or guardian consent</li>
+                <li>Public pages can be read without an account; by using the platform you agree to these Terms, which set the minimum age at {SITE_CONFIG.minAge}. The email sign-up form includes a minimum-age confirmation checkbox, and CareerPilot does not currently verify dates of birth or operate a parental-consent workflow</li>
+                <li>Users under 18 should use CareerPilot with a parent or guardian&apos;s knowledge</li>
                 <li>Teachers, counselors, and PG owners must be 18+ and provide accurate professional information</li>
                 <li>You must not have been previously banned or removed from the Service</li>
                 <li>Corporate or organizational accounts require authorization from a legal representative</li>

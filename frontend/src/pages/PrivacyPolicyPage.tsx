@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { Shield, Eye, Lock, Mail, Phone, FileText, Globe, Cookie, UserCheck } from 'lucide-react';
 
@@ -229,7 +230,7 @@ const PrivacyPolicyPage: React.FC = () => {
             <section id="children" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Children's Privacy and Minors</h2>
               <p className="text-sm leading-relaxed mb-3">
-                CareerPilot is designed for students and career seekers aged 16 and above. We require all users to confirm they are at least 16 years old during registration. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe a child under 16 has registered, please contact us at <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.privacy}</a> and we will promptly delete the account and associated data.
+                CareerPilot is designed for students and career seekers aged {SITE_CONFIG.minAge} and above. Public pages and guides can be read without an account. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. By using the platform, you agree to our <a href="/terms" className="text-primary-600 dark:text-primary-400 hover:underline">Terms of Service</a>, which set the minimum age at {SITE_CONFIG.minAge}. Users under 18 should use the platform with a parent or guardian&apos;s knowledge. We do not knowingly collect personal information from children under {SITE_CONFIG.minAge}. If you are a parent or guardian and believe a child under {SITE_CONFIG.minAge} has registered, please contact us via our <Link to="/contact" className="text-primary-600 dark:text-primary-400 hover:underline">Contact page</Link>, at <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.privacy}</a>, or through our <a href="#grievance-officer" className="text-primary-600 dark:text-primary-400 hover:underline">Grievance Officer</a> and we will promptly delete the account and associated data.
               </p>
             </section>
 
