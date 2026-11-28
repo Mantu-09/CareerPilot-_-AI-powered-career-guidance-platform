@@ -44,6 +44,7 @@ export const SITE_CONFIG = {
   },
   policyLastUpdated: '26 October 2026',
   effectiveDate: '26 October 2026',
+  minAge: 16,
   baseUrl: 'https://careerpilot.software',
   social: {
     linkedin: 'https://www.linkedin.com/in/mantu-kumar2004/',

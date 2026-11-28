@@ -2251,7 +2251,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Children's Privacy</h2>
-        <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
+        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages can be read without an account. Creating an account asks users to confirm by self-declaration that they meet the minimum age of ${SITE_CONFIG.minAge}; CareerPilot does not currently verify dates of birth or operate a parental-consent flow. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
       </section>
 
       <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
@@ -2341,7 +2341,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Children's Privacy</h2>
-        <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
+        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages can be read without an account. Creating an account asks users to confirm by self-declaration that they meet the minimum age of ${SITE_CONFIG.minAge}; CareerPilot does not currently verify dates of birth or operate a parental-consent flow. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
       </section>
 
       <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
@@ -2372,7 +2372,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>1. Acceptance of Terms &amp; Eligibility</h2>
-        <p>By using CareerPilot, you represent and warrant that you are at least 13 years of age (or possess verifiable parental/guardian consent if between 13 and 18 years old) and have full legal capacity to enter into this agreement. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
+        <p>By using CareerPilot, you confirm that you are at least ${SITE_CONFIG.minAge} years of age (and, if under 18, are using the platform with a parent or legal guardian's knowledge), confirm minimum-age eligibility by self-declaration during account signup (without automated age verification or a parental-consent workflow), and have capacity or permission to enter into these Terms. Teachers, counselors, and PG owners must be 18+. Public pages remain readable without an account. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
       </section>
 
       <section style="margin-bottom:28px">

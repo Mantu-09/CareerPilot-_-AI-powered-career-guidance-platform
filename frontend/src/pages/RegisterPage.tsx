@@ -17,6 +17,7 @@ import {
   HeartHandshake,
   Compass,
 } from 'lucide-react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { useAuth } from '../context/AuthContext';
 
 const RegisterPage: React.FC = () => {
@@ -455,7 +456,7 @@ const RegisterPage: React.FC = () => {
                 className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
               />
               <span className="text-xs text-gray-500 dark:text-gray-400">
-                I confirm that I am 16 years of age or older.
+                I confirm that I am {SITE_CONFIG.minAge} years of age or older.
               </span>
             </label>
             {errors.over16 && <p className="text-red-500 text-xs -mt-1">{errors.over16}</p>}
