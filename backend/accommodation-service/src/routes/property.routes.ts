@@ -8,6 +8,7 @@ const router = Router();
 router.get('/', optionalAuth, propertyController.getProperties);
 router.get('/featured', optionalAuth, propertyController.getFeaturedProperties);
 router.get('/popular-cities', propertyController.getPopularCities);
+router.get('/:id/contact', authenticate, propertyController.getPropertyOwnerContact);
 router.get('/:id', optionalAuth, propertyController.getPropertyById);
 
 // Write operations require authentication (property owner or admin only)

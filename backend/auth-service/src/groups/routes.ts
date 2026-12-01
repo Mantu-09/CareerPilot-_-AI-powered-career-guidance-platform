@@ -63,7 +63,6 @@ StudyGroup.init({
   isActive:    { type: DataTypes.BOOLEAN, defaultValue: true },
   startedAt:   { type: DataTypes.DATE },
   status:      { type: DataTypes.STRING(50), defaultValue: 'waiting' },
-  createdAt:   { type: DataTypes.DATE, field: 'created_at' },
 }, { sequelize, modelName: 'StudyGroup', tableName: 'study_groups', underscored: true, timestamps: false });
 
 // ─── StudyGroupMember Model ───────────────────────────────────────────────────
@@ -101,23 +100,10 @@ function isMissingGroupTableError(err: any): boolean {
 // ─── Router ───────────────────────────────────────────────────────────────────
 const router = Router();
 
-// List active waiting public groups (prevents fall-through to /api/:id papers route)
-router.get('/', optionalAuth, async (req, res) => {
-  try {
-    const limitNum = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
-    const groups = await StudyGroup.findAll({
-      where: { isActive: true, status: 'waiting' },
-      attributes: ['id', 'name', 'description', 'paperId', 'inviteCode', 'maxMembers', 'status', 'startedAt', 'createdAt'],
-      order: [['createdAt', 'DESC']],
-      limit: limitNum,
-    });
-    res.json({ success: true, data: groups });
-  } catch (e: any) {
-    if (isMissingGroupTableError(e)) {
-      return res.json({ success: true, data: [] });
-    }
-    res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message });
-  }
+// Root GET /api/groups has no directory feature; terminate cleanly with 404
+// so requests never fall through to papersRouter mounted at /api/:id.
+router.get('/', (_req, res) => {
+  res.status(404).json({ success: false, message: 'Group route not found' });
 });
 
 // Create group

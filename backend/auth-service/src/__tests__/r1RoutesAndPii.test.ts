@@ -222,11 +222,10 @@ describe('R1b — Route & SQL Fixes (500 Elimination)', () => {
     const srv = await startTestServer(app);
     try {
       const resGroups = await fetch(`${srv.baseUrl}/api/groups`);
-      assert.equal(resGroups.status, 200);
+      assert.equal(resGroups.status, 404);
       const grpBody: any = await resGroups.json();
-      assert.equal(grpBody.success, true);
-      assert.equal(grpBody.data.length, 1);
-      assert.equal(grpBody.data[0].name, 'JEE Physics Cohort');
+      assert.equal(grpBody.success, false);
+      assert.equal(paperFindOneCalls.length, 0, 'GET /api/groups must NOT fall through to papersRouter');
 
       // Non-UUID group route must NOT leak to papersRouter and cause 500 invalid uuid
       const resGroupUnknown = await fetch(`${srv.baseUrl}/api/groups/not-a-uuid`, {
@@ -472,6 +471,139 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
       ).json();
       assert.equal(ownerDetailRes.data.phone, '+91-9876543210');
       assert.equal(ownerDetailRes.data.email, 'ananya.private@gmail.com');
+      assert.equal(ownerDetailRes.data.full_address, tutorFixture.full_address);
+
+      // Authenticated admin gets full detail on search & detail
+      const adminDetailRes: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/home-tutors/profile/tutor-1`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'admin-1', role: 'admin' })}` },
+        })
+      ).json();
+      assert.equal(adminDetailRes.data.phone, '+91-9876543210');
+      assert.equal(adminDetailRes.data.id_proof_number, '1234-5678-9012');
+
+      // Reviewer author sees own user_id on /:tutorId/reviews; stranger does not; admin does
+      const strangerRevRes: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/home-tutors/tutor-1/reviews`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'stranger-9', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(strangerRevRes.data.reviews[0].user_id, undefined);
+      assert.equal(strangerRevRes.data.reviews[0].reviewer.email, undefined);
+
+      const authorRevRes: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/home-tutors/tutor-1/reviews`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'reviewer-user-1', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(authorRevRes.data.reviews[0].user_id, 'reviewer-user-1');
+
+      const adminRevRes: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/home-tutors/tutor-1/reviews`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'admin-1', role: 'super_admin' })}` },
+        })
+      ).json();
+      assert.equal(adminRevRes.data.reviews[0].user_id, 'reviewer-user-1');
+    } finally {
+      await srv.close();
+    }
+  });
+
+  it('enforces anonymous vs non-admin vs admin PII whitelisting on jobs & paper requests HTTP routes', async () => {
+    const models = await import('../models');
+    const { PaperRequest } = await import('../papers/models');
+    const jobRoutes = (await import('../routes/job.routes')).default;
+    const papersRoutes = (await import('../papers/routes')).default;
+
+    stubMethod(models.User, 'findByPk', async (uid: string) => ({
+      id: uid,
+      sessionVersion: 1,
+      getDataValue: (k: string) => (k === 'sessionVersion' ? 1 : undefined),
+    }));
+
+    const jobRow = {
+      id: '22222222-2222-2222-2222-222222222222',
+      title: 'Backend Engineer',
+      company: 'Acme Corp',
+      status: 'active',
+      contactEmail: 'recruiter@acme.in',
+      contactPhone: '+91-9000011111',
+      createdById: 'creator-user-1',
+      createdByName: 'Hiring Owner',
+      toJSON() {
+        return { ...this };
+      },
+    };
+    stubMethod(models.Job, 'findAndCountAll', async () => ({ count: 1, rows: [jobRow] }));
+    stubMethod(models.Job, 'findOne', async () => ({
+      ...jobRow,
+      increment: async () => {},
+      toJSON: () => ({ ...jobRow }),
+    }));
+    stubMethod(models.Job, 'findByPk', async () => jobRow);
+
+    const paperReqRow = {
+      id: '33333333-3333-3333-3333-333333333333',
+      title: 'GATE CSE 2023 Set 2',
+      examName: 'GATE',
+      requestedBy: 'stu-owner-1',
+      requesterEmail: 'stu.owner@private.in',
+      upvotedBy: ['stu-owner-1', '10.0.0.1'],
+      upvoteCount: 2,
+      status: 'pending',
+      toJSON() {
+        return { ...this };
+      },
+    };
+    stubMethod(PaperRequest, 'findAndCountAll', async () => ({ count: 1, rows: [paperReqRow] }));
+
+    const app = express();
+    app.use('/api/v1/jobs', jobRoutes);
+    app.use('/api/papers', papersRoutes);
+    const srv = await startTestServer(app);
+    try {
+      // Jobs: anonymous vs regular user (owner/student) vs admin
+      const anonJobs: any = await (await fetch(`${srv.baseUrl}/api/v1/jobs/public`)).json();
+      assert.equal(anonJobs.data.jobs[0].contactEmail, undefined);
+      assert.equal(anonJobs.data.jobs[0].contactPhone, undefined);
+      assert.equal(anonJobs.data.jobs[0].createdById, undefined);
+
+      const userJobDetail: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/jobs/public/22222222-2222-2222-2222-222222222222`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'creator-user-1', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(userJobDetail.data.contactEmail, undefined);
+      assert.equal(userJobDetail.data.createdById, undefined);
+
+      const adminJobDetail: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/jobs/public/22222222-2222-2222-2222-222222222222`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'adm-1', role: 'super_admin' })}` },
+        })
+      ).json();
+      assert.equal(adminJobDetail.data.contactEmail, 'recruiter@acme.in');
+      assert.equal(adminJobDetail.data.createdById, 'creator-user-1');
+
+      // Paper requests: anonymous vs requester owner vs admin
+      const anonReq: any = await (await fetch(`${srv.baseUrl}/api/papers/requests/list`)).json();
+      assert.equal(anonReq.data.requests[0].requesterEmail, undefined);
+      assert.equal(anonReq.data.requests[0].requestedBy, undefined);
+      assert.equal(anonReq.data.requests[0].upvotedBy, undefined);
+
+      const ownerReq: any = await (
+        await fetch(`${srv.baseUrl}/api/papers/requests/list`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'stu-owner-1', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(ownerReq.data.requests[0].requesterEmail, 'stu.owner@private.in');
+      assert.equal(ownerReq.data.requests[0].requestedBy, 'stu-owner-1');
+
+      const adminReq: any = await (
+        await fetch(`${srv.baseUrl}/api/papers/requests/list`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'adm-1', role: 'admin' })}` },
+        })
+      ).json();
+      assert.equal(adminReq.data.requests[0].requesterEmail, 'stu.owner@private.in');
     } finally {
       await srv.close();
     }

@@ -26,6 +26,7 @@ import * as accModels from '../models';
 import * as propController from '../controllers/property.controller';
 import ownerRoutes from '../routes/owner.routes';
 import interactionRoutes from '../routes/interaction.routes';
+import propertyRoutes from '../routes/property.routes';
 
 const JWT_SECRET = process.env.JWT_SECRET!;
 
@@ -209,6 +210,98 @@ describe('R1b & R1c — Accommodation Featured Query & Public PII Whitelisting',
         })
       ).json();
       assert.equal(ownerInq.data.inquiries[0].guest_email, 'priya@mail.com');
+
+      const adminOwner: any = await (
+        await fetch(`${srv.baseUrl}/owners/own-1`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'adm-1', role: 'admin' })}` },
+        })
+      ).json();
+      assert.equal(adminOwner.data.aadhar_number, ownerRaw.aadhar_number);
+
+      const adminInq: any = await (
+        await fetch(`${srv.baseUrl}/inquiries/owner/own-1`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'adm-1', role: 'super_admin' })}` },
+        })
+      ).json();
+      assert.equal(adminInq.data.inquiries[0].guest_phone, '9999999999');
+    } finally {
+      await srv.close();
+    }
+  });
+
+  it('preserves owner_type on public GET /properties/:id and gates direct contact behind auth + inquiry', async () => {
+    const propData = {
+      id: 'prop-pg-1',
+      owner_id: 'own-1',
+      property_name: 'Sunrise Student PG',
+      property_slug: 'sunrise-student-pg',
+      status: 'active',
+      owner: ownerRaw,
+      increment: async () => {},
+      toJSON() {
+        return { id: this.id, owner_id: this.owner_id, property_name: this.property_name, owner: ownerRaw };
+      },
+    };
+    stubMethod(accModels.Property, 'findOne', async () => propData);
+    stubMethod(accModels.PropertyReview, 'findAll', async () => [
+      { toJSON: () => ({ id: 'rev-1', property_id: 'prop-pg-1', student_id: 'stu-reviewer', booking_id: 'bk-1', overall_rating: 5 }) },
+    ]);
+    stubMethod(accModels.PropertyReview, 'findOne', async () => ({ avg_rating: '5', total_reviews: '1' }));
+    stubMethod(accModels.PropertyInquiry, 'findOne', async (opts: any) => {
+      if (opts?.where?.student_id === 'stu-inquirer') return { id: 'inq-99', status: 'pending' };
+      return null;
+    });
+
+    const app = express();
+    app.use('/properties', propertyRoutes);
+    const srv = await startTestServer(app);
+    try {
+      // Public GET preserves non-PII owner_type while omitting owner.phone/email/owner_id and review student_id
+      const anonProp: any = await (await fetch(`${srv.baseUrl}/properties/prop-pg-1`)).json();
+      assert.equal(anonProp.data.property.owner.owner_type, 'individual');
+      assert.equal(anonProp.data.property.owner.phone, undefined);
+      assert.equal(anonProp.data.property.owner.email, undefined);
+      assert.equal(anonProp.data.property.owner_id, undefined);
+      assert.equal(anonProp.data.reviews[0].student_id, undefined);
+
+      // Review author sees own student_id (matching Frontend delete button contract)
+      const authorProp: any = await (
+        await fetch(`${srv.baseUrl}/properties/prop-pg-1`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'stu-reviewer', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(authorProp.data.reviews[0].student_id, 'stu-reviewer');
+
+      // Direct contact route requires auth + prior inquiry (or owner/admin)
+      const anonContactRes = await fetch(`${srv.baseUrl}/properties/prop-pg-1/contact`);
+      assert.equal(anonContactRes.status, 401);
+
+      const nonInqContactRes = await fetch(`${srv.baseUrl}/properties/prop-pg-1/contact`, {
+        headers: { Authorization: `Bearer ${signToken({ userId: 'stu-stranger', role: 'student' })}` },
+      });
+      assert.equal(nonInqContactRes.status, 403);
+
+      const inqContact: any = await (
+        await fetch(`${srv.baseUrl}/properties/prop-pg-1/contact`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'stu-inquirer', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(inqContact.success, true);
+      assert.equal(inqContact.data.phone, '+91-9988776655');
+
+      const ownerContact: any = await (
+        await fetch(`${srv.baseUrl}/properties/prop-pg-1/contact`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'usr-own-1', role: 'owner' })}` },
+        })
+      ).json();
+      assert.equal(ownerContact.data.phone, '+91-9988776655');
+
+      const adminContact: any = await (
+        await fetch(`${srv.baseUrl}/properties/prop-pg-1/contact`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'adm-1', role: 'admin' })}` },
+        })
+      ).json();
+      assert.equal(adminContact.data.email, 'meena@private.in');
     } finally {
       await srv.close();
     }

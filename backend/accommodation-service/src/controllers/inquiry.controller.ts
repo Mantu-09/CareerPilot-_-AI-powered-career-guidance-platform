@@ -25,9 +25,16 @@ export const createInquiry = async (req: Request, res: Response) => {
       source
     } = req.body;
 
-    // Validate property exists
-    const property = await Property.findOne({
-      where: { id: property_id, status: 'active' }
+    // Validate property exists (include owner so authenticated inquirer unlocks direct contact immediately)
+    const property: any = await Property.findOne({
+      where: { id: property_id, status: 'active' },
+      include: [
+        {
+          model: PropertyOwner,
+          as: 'owner',
+          attributes: ['id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email'],
+        },
+      ],
     });
 
     if (!property) {
@@ -37,9 +44,11 @@ export const createInquiry = async (req: Request, res: Response) => {
       });
     }
 
+    const effectiveStudentId = (req as any).user?.userId || student_id;
+
     const inquiry = await PropertyInquiry.create({
       property_id,
-      student_id,
+      student_id: effectiveStudentId,
       guest_name,
       guest_email,
       guest_phone,
@@ -53,10 +62,25 @@ export const createInquiry = async (req: Request, res: Response) => {
     // Increment property inquiry count
     await property.increment('inquiries_count');
 
+    const owner = property.owner;
+    const ownerContact = owner
+      ? {
+          owner_name: owner.owner_name,
+          owner_type: owner.owner_type,
+          phone: owner.phone || null,
+          whatsapp_number: owner.whatsapp_number || owner.phone || null,
+          email: owner.email || null,
+          hasInquired: true,
+        }
+      : null;
+
     res.status(201).json({
       success: true,
       message: 'Inquiry submitted successfully',
-      data: inquiry
+      data: {
+        ...inquiry.toJSON(),
+        owner_contact: ownerContact,
+      }
     });
   } catch (error) {
     console.error('Error creating inquiry:', error);

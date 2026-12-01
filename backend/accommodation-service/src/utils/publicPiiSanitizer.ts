@@ -53,6 +53,7 @@ function pick(source: Record<string, any>, fields: readonly string[]): Record<st
 export const PUBLIC_OWNER_EMBEDDED_FIELDS = [
   'id',
   'owner_name',
+  'owner_type',
   'is_verified',
   'rating',
   'total_reviews',
@@ -66,7 +67,6 @@ export const PUBLIC_OWNER_EMBEDDED_FIELDS = [
 /** Public-safe PropertyOwner fields returned on GET /owners/:id. */
 export const PUBLIC_OWNER_PROFILE_FIELDS = [
   ...PUBLIC_OWNER_EMBEDDED_FIELDS,
-  'owner_type',
   'company_name',
   'city',
   'state',

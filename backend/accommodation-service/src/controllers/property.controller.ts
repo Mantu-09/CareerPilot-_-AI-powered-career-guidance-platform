@@ -1,7 +1,11 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
-import { Property, PropertyOwner, Room, Amenity, PropertyImage, PropertyReview } from '../models';
-import { shapePublicProperty, shapePublicPropertyReview } from '../utils/publicPiiSanitizer';
+import { Property, PropertyOwner, Room, Amenity, PropertyImage, PropertyReview, PropertyInquiry } from '../models';
+import {
+  shapePublicProperty,
+  shapePublicPropertyReview,
+  isPrivilegedAccommodationViewer,
+} from '../utils/publicPiiSanitizer';
 
 /**
  * Get all properties with filters
@@ -225,7 +229,7 @@ export const getPropertyById = async (req: Request, res: Response) => {
           {
             model: PropertyOwner,
             as: 'owner',
-            attributes: ['id', 'user_id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
+            attributes: ['id', 'user_id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email', 'is_verified', 
                          'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
                          'profile_image', 'bio', 'languages']
           },
@@ -257,7 +261,7 @@ export const getPropertyById = async (req: Request, res: Response) => {
           {
             model: PropertyOwner,
             as: 'owner',
-            attributes: ['id', 'user_id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
+            attributes: ['id', 'user_id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email', 'is_verified', 
                          'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
                          'profile_image', 'bio', 'languages']
           },
@@ -744,6 +748,86 @@ export const getPopularCities = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch popular cities'
+    });
+  }
+};
+
+/**
+ * Get direct PG owner contact details for authenticated inquirers, the property owner, or admins.
+ * Kept strictly off public GET /properties/:id so contact phone/WhatsApp/email are never scraped publicly.
+ */
+export const getPropertyOwnerContact = async (req: Request, res: Response) => {
+  try {
+    const viewer = (req as any).user;
+    if (!viewer?.userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required to view owner contact details',
+      });
+    }
+
+    const { id } = req.params;
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const where: any = uuidRegex.test(id) ? { id } : { property_slug: id };
+
+    const property: any = await Property.findOne({
+      where: { ...where, status: 'active' },
+      include: [
+        {
+          model: PropertyOwner,
+          as: 'owner',
+          attributes: ['id', 'user_id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email'],
+        },
+      ],
+    });
+
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: 'Property not found',
+      });
+    }
+
+    const owner = property.owner;
+    if (!owner) {
+      return res.status(404).json({
+        success: false,
+        message: 'Owner contact details not available',
+      });
+    }
+
+    const isOwnerOrAdmin = isPrivilegedAccommodationViewer(viewer, owner.user_id);
+    const existingInquiry = isOwnerOrAdmin
+      ? null
+      : await PropertyInquiry.findOne({
+          where: { property_id: property.id, student_id: viewer.userId },
+          attributes: ['id', 'status'],
+        });
+
+    if (!isOwnerOrAdmin && !existingInquiry) {
+      return res.status(403).json({
+        success: false,
+        code: 'INQUIRY_REQUIRED',
+        message: 'Send an inquiry first to unlock direct owner phone and WhatsApp details.',
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: {
+        owner_name: owner.owner_name,
+        owner_type: owner.owner_type,
+        phone: owner.phone || null,
+        whatsapp_number: owner.whatsapp_number || owner.phone || null,
+        email: owner.email || null,
+        hasInquired: true,
+      },
+    });
+  } catch (error) {
+    console.error('Error fetching property owner contact:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to fetch owner contact details',
     });
   }
 };
