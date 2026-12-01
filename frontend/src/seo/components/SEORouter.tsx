@@ -109,7 +109,7 @@ const SEORouter: React.FC = () => {
           if (disposed || resolved) return;
           if (!tryScrollToTarget()) {
             cleanup();
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
           }
         }, HASH_SCROLL_RETRY_TIMEOUT_MS);
 
@@ -117,10 +117,10 @@ const SEORouter: React.FC = () => {
       }
     }
 
-    // Without a hash, preserve scrollTo(0, 0) on initial mount / non-POP pathname changes,
-    // without overriding browser scroll restoration during Back/Forward navigation.
+    // Without a hash, preserve instant scroll-to-top on initial mount / non-POP pathname changes,
+    // overriding global CSS `scroll-behavior: smooth` without breaking POP Back/Forward restoration.
     if (isFirstMount || (pathnameChanged && navigationType !== NavigationType.Pop)) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, [location.pathname, location.hash, location.key, navigationType]);
 
