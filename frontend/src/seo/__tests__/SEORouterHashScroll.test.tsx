@@ -109,11 +109,11 @@ describe('SEORouter hash and scroll handling', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(100);
     });
-    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
   });
 
-  it('calls window.scrollTo(0, 0) on no-hash PUSH navigation and does not force scrollTo(0, 0) on POP back', async () => {
+  it('calls instant window.scrollTo(0, 0) on no-hash PUSH navigation and does not force scrollTo on POP back', async () => {
     const Controls = () => {
       const navigate = useNavigate();
       return (
@@ -142,17 +142,17 @@ describe('SEORouter hash and scroll handling', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(50);
     });
-    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
 
     vi.mocked(window.scrollTo).mockClear();
 
-    // Forward no-hash Link PUSH -> scrollTo(0, 0)
+    // Forward no-hash Link PUSH -> instant scrollTo(0, 0)
     await act(async () => {
       getByText('About').click();
       await vi.advanceTimersByTimeAsync(50);
     });
     expect(window.scrollTo).toHaveBeenCalledTimes(1);
-    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
 
     vi.mocked(window.scrollTo).mockClear();
 
