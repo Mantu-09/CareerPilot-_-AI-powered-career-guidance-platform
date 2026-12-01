@@ -178,7 +178,7 @@ gh pr merge 14 --squash
 curl -fsS -w "\nHTTP %{http_code} in %{time_total}s\n" https://careerpilot-apii.onrender.com/health
 
 # Smoke test newly column-mapped papers & notes GETs immediately
-curl -fsS "https://careerpilot-apii.onrender.com/api/papers?limit=2" | head -c 400
+curl -fsS "https://careerpilot-apii.onrender.com/api/papers/search?limit=2" | head -c 400
 echo ""
 curl -fsS "https://careerpilot-apii.onrender.com/api/notes/streams" | head -c 400
 echo ""
@@ -212,21 +212,29 @@ curl -fsS -w "\nHTTP %{http_code} in %{time_total}s\n" https://careerpilot-apii.
 
 Run read-only / non-destructive verification commands against `https://careerpilot-apii.onrender.com`:
 
-### 7.1 Verify All R1 Fixed 500 Routes Return `200` with Expected Shapes
+### 7.1 Verify All R1 Fixed Routes & Contact Gating
 
 ```bash
+# Routes returning HTTP 200 with preserved shapes:
 for path in \
   "/api/v1/coaching/public?page=1&limit=5" \
   "/api/v1/coaching/featured" \
   "/api/v1/coaching/filters" \
   "/api/papers/stats" \
-  "/api/groups" \
   "/api/v1/accommodation/properties/featured"
 do
   echo "=== GET $path ==="
   curl -sS -w "\nHTTP %{http_code}\n" "https://careerpilot-apii.onrender.com$path" | head -c 500
   echo ""
 done
+
+# GET /api/groups intentionally returns clean 404 (no unused root list endpoint; must never 500 via papers/:id):
+curl -sS -w "\nHTTP %{http_code}\n" "https://careerpilot-apii.onrender.com/api/groups"
+echo ""
+
+# Direct PG owner contact must reject unauthenticated callers with HTTP 401 (only inquiries/owner/admin may fetch):
+curl -sS -w "\nHTTP %{http_code}\n" "https://careerpilot-apii.onrender.com/api/v1/accommodation/properties/00000000-0000-0000-0000-000000000000/contact"
+echo ""
 ```
 
 ### 7.2 Verify R1 Public PII Whitelists (Unauthenticated Requests Omit Private Fields)
@@ -256,7 +264,7 @@ Use safe non-destructive requests (either against an invalid/nonexistent UUID fo
 #   "report details appears to contain repetitive spam characters."
 #   "report details contains too many external links."
 
-PAPER_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/papers?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.papers?.[0]?.id||"")')
+PAPER_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/papers/search?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.papers?.[0]?.id||"")')
 FEEDBACK_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/v1/feedback?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.feedback?.[0]?.id||d.feedback?.[0]?.id||"")')
 TUTOR_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/v1/home-tutors/search?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.tutors?.[0]?.id||d.tutors?.[0]?.id||"")')
 REV_ID="00000000-0000-0000-0000-000000000000"
