@@ -5,7 +5,7 @@
  */
 
 import { Router } from 'express';
-import { authenticate, authorize } from '../middleware/auth.middleware';
+import { authenticate, authorize, optionalAuth } from '../middleware/auth.middleware';
 import { UserRole } from '../types';
 import {
   registerAsTutor,
@@ -32,11 +32,11 @@ const router = Router();
 // PUBLIC ROUTES - Browse Tutors
 // =====================================================
 
-// Search verified home tutors (public)
-router.get('/search', searchTutors);
+// Search verified home tutors (public — PII stripped unless owner/admin)
+router.get('/search', optionalAuth, searchTutors);
 
-// Get tutor profile by ID (public - only approved tutors)
-router.get('/profile/:id', getTutorById);
+// Get tutor profile by ID (public — PII stripped unless owner/admin)
+router.get('/profile/:id', optionalAuth, getTutorById);
 
 // =====================================================
 // AUTHENTICATED USER ROUTES
@@ -61,8 +61,8 @@ router.post('/contact', authenticate, requestContact);
 // REVIEW ROUTES
 // =====================================================
 
-// Get reviews for a tutor (public)
-router.get('/:tutorId/reviews', getTutorReviews);
+// Get reviews for a tutor (public — PII stripped unless reviewer/admin)
+router.get('/:tutorId/reviews', optionalAuth, getTutorReviews);
 
 // Submit or update a review (authenticated)
 router.post('/:tutorId/reviews', authenticate, submitReview);

@@ -6,7 +6,7 @@
 
 import { Router } from 'express';
 import * as JobController from '../controllers/job.controller';
-import { authenticate, authorize } from '../middleware/auth.middleware';
+import { authenticate, authorize, optionalAuth } from '../middleware/auth.middleware';
 import { UserRole } from '../types';
 
 const router = Router();
@@ -16,7 +16,7 @@ const router = Router();
 // ========================
 
 // Get active jobs list
-router.get('/public', JobController.getActiveJobs);
+router.get('/public', optionalAuth, JobController.getActiveJobs);
 
 // Get featured jobs
 router.get('/featured', JobController.getFeaturedJobs);
@@ -25,7 +25,7 @@ router.get('/featured', JobController.getFeaturedJobs);
 router.get('/categories', JobController.getJobCategories);
 
 // Get job details
-router.get('/public/:id', JobController.getJobDetails);
+router.get('/public/:id', optionalAuth, JobController.getJobDetails);
 
 // ========================
 // Authenticated User Routes

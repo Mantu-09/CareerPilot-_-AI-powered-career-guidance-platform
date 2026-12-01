@@ -1,14 +1,14 @@
 import { Router } from 'express';
 import * as inquiryController from '../controllers/inquiry.controller';
-import { authenticate } from '../middleware/auth.middleware';
+import { authenticate, optionalAuth } from '../middleware/auth.middleware';
 
 const router = Router();
 
 // ============================================
 // INQUIRY ROUTES
 // ============================================
-// Read-only public lookups (owner needs to see inquiries on their listing page)
-router.get('/inquiries/owner/:ownerId', inquiryController.getOwnerInquiries);
+// Read-only lookup (owner/admin see full inquiries; unauthenticated callers get sanitized view)
+router.get('/inquiries/owner/:ownerId', optionalAuth, inquiryController.getOwnerInquiries);
 
 // All write operations require authentication
 router.post('/inquiries', authenticate, inquiryController.createInquiry);
@@ -28,7 +28,7 @@ router.get('/wishlist/:studentId/:propertyId/check', authenticate, inquiryContro
 // REVIEW ROUTES
 // ============================================
 // Public read — listing pages show reviews
-router.get('/reviews/property/:propertyId', inquiryController.getPropertyReviews);
+router.get('/reviews/property/:propertyId', optionalAuth, inquiryController.getPropertyReviews);
 
 // Write operations require authentication
 router.post('/reviews', authenticate, inquiryController.createReview);

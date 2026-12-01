@@ -6,7 +6,7 @@
 
 import { Router } from 'express';
 import * as CollegeController from '../controllers/college.controller';
-import { authenticate, authorize } from '../middleware/auth.middleware';
+import { authenticate, authorize, optionalAuth } from '../middleware/auth.middleware';
 import { UserRole } from '../types';
 
 const router = Router();
@@ -31,7 +31,7 @@ router.get('/filters', CollegeController.getFilterOptions);
 router.get('/compare', CollegeController.compareColleges);
 
 // Get college details
-router.get('/public/:id', CollegeController.getCollegeDetails);
+router.get('/public/:id', optionalAuth, CollegeController.getCollegeDetails);
 
 // ========================
 // Authenticated User Routes

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { PropertyInquiry, Property, PropertyOwner, SavedProperty, PropertyReview } from '../models';
+import { shapePublicOwnerInquiry, shapePublicPropertyReview, isAccommodationAdmin } from '../utils/publicPiiSanitizer';
 
 // ============================================
 // INQUIRY CONTROLLERS
@@ -116,6 +117,11 @@ export const getOwnerInquiries = async (req: Request, res: Response) => {
   try {
     const { ownerId } = req.params;
     const { status, page = 1, limit = 20 } = req.query;
+    const viewer = (req as any).user;
+
+    const ownerRecord = await PropertyOwner.findByPk(ownerId, {
+      attributes: ['id', 'user_id']
+    });
 
     // Get owner's property IDs
     const properties = await Property.findAll({
@@ -142,10 +148,15 @@ export const getOwnerInquiries = async (req: Request, res: Response) => {
       offset: (Number(page) - 1) * Number(limit)
     });
 
+    const ownerUserId = ownerRecord?.get?.('user_id') ?? (ownerRecord as any)?.user_id ?? null;
+    const shapedInquiries = inquiries.map((inq) =>
+      shapePublicOwnerInquiry(inq, viewer, ownerUserId)
+    );
+
     res.json({
       success: true,
       data: {
-        inquiries,
+        inquiries: shapedInquiries,
         pagination: {
           total: count,
           page: Number(page),
@@ -497,6 +508,7 @@ export const getPropertyReviews = async (req: Request, res: Response) => {
   try {
     const { propertyId } = req.params;
     const { page = 1, limit = 10, sort_by = 'created_at' } = req.query;
+    const viewer = (req as any).user;
 
     const order: any = [];
     if (sort_by === 'helpful') {
@@ -508,17 +520,24 @@ export const getPropertyReviews = async (req: Request, res: Response) => {
     }
     order.push(['created_at', 'DESC']);
 
+    const reviewWhere: any = { property_id: propertyId };
+    if (!isAccommodationAdmin(viewer)) {
+      reviewWhere.is_approved = true;
+    }
+
     const { count, rows: reviews } = await PropertyReview.findAndCountAll({
-      where: { property_id: propertyId },
+      where: reviewWhere,
       order,
       limit: Number(limit),
       offset: (Number(page) - 1) * Number(limit)
     });
 
+    const shapedReviews = reviews.map((rev) => shapePublicPropertyReview(rev, viewer));
+
     res.json({
       success: true,
       data: {
-        reviews,
+        reviews: shapedReviews,
         pagination: {
           total: count,
           page: Number(page),

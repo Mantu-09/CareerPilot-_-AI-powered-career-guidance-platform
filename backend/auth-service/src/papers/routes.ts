@@ -14,6 +14,9 @@ import {
   PaperQuestion, ExamAttempt, PaperBookmark, PaperRequest,
 } from './models';
 import { logger } from '../utils/logger';
+import { shapePublicPaper, shapePublicPaperRequest } from '../utils/publicPiiSanitizer';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 
 const router = Router();
@@ -115,13 +118,29 @@ router.get('/subjects', async (_req, res) => {
 // ─── STATS ────────────────────────────────────────────────────────────────────
 router.get('/stats', async (_req, res) => {
   try {
-    const [totalPapers, totalDownloads, categoryCounts, yearCounts] = await Promise.all([
+    const [totalPapers, totalDownloadsRow, categoryCounts, yearCounts] = await Promise.all([
       Paper.count({ where: { isActive: true } }),
-      Paper.sum('downloadCount', { where: { isActive: true } }),
-      Paper.findAll({ attributes: ['categoryId', [fn('COUNT','*'), 'count']], where: { isActive: true }, group: ['categoryId'], raw: true }),
-      Paper.findAll({ attributes: ['year', [fn('COUNT','*'), 'count']], where: { isActive: true }, group: ['year'], order: [['year','DESC']], raw: true }),
+      Paper.findOne({
+        attributes: [[fn('COALESCE', fn('SUM', col('download_count')), 0), 'totalDownloads']],
+        where: { isActive: true },
+        raw: true,
+      }),
+      Paper.findAll({
+        attributes: [[col('category_id'), 'categoryId'], [fn('COUNT', '*'), 'count']],
+        where: { isActive: true },
+        group: ['category_id'],
+        raw: true,
+      }),
+      Paper.findAll({
+        attributes: [[col('year'), 'year'], [fn('COUNT', '*'), 'count']],
+        where: { isActive: true },
+        group: ['year'],
+        order: [[col('year'), 'DESC']],
+        raw: true,
+      }),
     ]);
-    res.json({ success: true, data: { totalPapers, totalDownloads: totalDownloads || 0, totalViews: 0, categoryCounts, yearCounts } });
+    const totalDownloads = Number((totalDownloadsRow as any)?.totalDownloads || 0);
+    res.json({ success: true, data: { totalPapers, totalDownloads, totalViews: 0, categoryCounts, yearCounts } });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
@@ -179,41 +198,52 @@ router.get('/search', optionalAuth, async (req, res) => {
       order: [[orderField, sortOrder === 'ASC' ? 'ASC' : 'DESC']],
       limit: Math.min(Number(limit), 50), offset, distinct: true,
     });
-    res.json({ success: true, data: { papers: rows, pagination: { total: count, page: Number(page), limit: Number(limit), totalPages: Math.ceil(count / Number(limit)) } } });
+    const viewer = (req as any).user;
+    res.json({
+      success: true,
+      data: {
+        papers: rows.map(p => shapePublicPaper(p, viewer)),
+        pagination: { total: count, page: Number(page), limit: Number(limit), totalPages: Math.ceil(count / Number(limit)) },
+      },
+    });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── FEATURED ─────────────────────────────────────────────────────────────────
-router.get('/featured', async (req, res) => {
+router.get('/featured', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true, isFeatured: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── POPULAR ──────────────────────────────────────────────────────────────────
-router.get('/popular', async (req, res) => {
+router.get('/popular', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['downloadCount','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
-router.get('/trending', async (req, res) => {
+router.get('/trending', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['downloadCount','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── RECENT ───────────────────────────────────────────────────────────────────
-router.get('/recent', async (req, res) => {
+router.get('/recent', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
@@ -536,7 +566,14 @@ router.get('/requests/list', optionalAuth, async (req, res) => {
       order: [['upvoteCount','DESC'],['id','DESC']],
       limit, offset: (page-1)*limit,
     });
-    res.json({ success: true, data: { requests: rows, pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) } } });
+    const viewer = (req as any).user;
+    res.json({
+      success: true,
+      data: {
+        requests: rows.map(r => shapePublicPaperRequest(r, viewer)),
+        pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) },
+      },
+    });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
@@ -590,19 +627,27 @@ router.put('/requests/:id/status', authenticate, requireAdmin, async (req, res) 
 // ─── SINGLE PAPER (must come LAST) ───────────────────────────────────────────
 router.get('/:id', optionalAuth, async (req, res) => {
   try {
+    const rawId = String(req.params.id || '');
+    const where: any = UUID_RE.test(rawId)
+      ? { [Op.or]: [{ id: rawId }, { slug: rawId }], isActive: true }
+      : { slug: rawId, isActive: true };
     const paper = await Paper.findOne({
-      where: { [Op.or]: [{ id: req.params.id }, { slug: req.params.id }], isActive: true },
+      where,
       include: paperIncludes(),
     });
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.increment('viewCount');
-    res.json({ success: true, data: paper });
+    res.json({ success: true, data: shapePublicPaper(paper, (req as any).user) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/:id/download', optionalAuth, downloadLimiter, async (req, res) => {
   try {
-    const paper = await Paper.findOne({ where: { id: req.params.id, isActive: true } });
+    const rawId = String(req.params.id || '');
+    const where: any = UUID_RE.test(rawId)
+      ? { [Op.or]: [{ id: rawId }, { slug: rawId }], isActive: true }
+      : { slug: rawId, isActive: true };
+    const paper = await Paper.findOne({ where });
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.increment('downloadCount');
     res.json({ success: true, data: { downloadUrl: (paper as any).fileUrl } });

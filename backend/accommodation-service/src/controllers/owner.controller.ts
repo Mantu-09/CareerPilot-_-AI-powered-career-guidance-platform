@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { PropertyOwner, Property, PropertyImage } from '../models';
+import { shapePublicPropertyOwner, shapePublicProperty } from '../utils/publicPiiSanitizer';
 
 /**
  * Register as property owner
@@ -93,6 +94,7 @@ export const registerOwner = async (req: Request, res: Response) => {
 export const getOwnerProfile = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    const viewer = (req as any).user;
 
     const owner = await PropertyOwner.findByPk(id, {
       include: [
@@ -105,6 +107,7 @@ export const getOwnerProfile = async (req: Request, res: Response) => {
             {
               model: PropertyImage,
               as: 'images',
+              separate: true,
               limit: 1,
               where: { is_primary: true },
               required: false
@@ -121,9 +124,17 @@ export const getOwnerProfile = async (req: Request, res: Response) => {
       });
     }
 
+    const shapedOwner = shapePublicPropertyOwner(owner, viewer, 'profile');
+    if (Array.isArray(shapedOwner.properties)) {
+      const ownerUserId = (owner as any).user_id;
+      shapedOwner.properties = shapedOwner.properties.map((p: any) =>
+        shapePublicProperty({ ...p, owner: { user_id: ownerUserId } }, viewer)
+      ).map(({ owner: _dropSyntheticOwner, ...rest }: any) => rest);
+    }
+
     res.json({
       success: true,
-      data: owner
+      data: shapedOwner
     });
   } catch (error) {
     console.error('Error fetching owner profile:', error);

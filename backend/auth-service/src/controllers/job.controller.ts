@@ -9,6 +9,7 @@ import { Op, WhereOptions } from 'sequelize';
 import { Job, JobApplication } from '../models/Job.model';
 import { User } from '../models';
 import { logger } from '../utils/logger';
+import { shapePublicJob } from '../utils/publicPiiSanitizer';
 
 // ========================
 // Admin Operations
@@ -414,6 +415,13 @@ export const getActiveJobs = async (req: Request, res: Response) => {
       ];
     }
 
+    const viewer = (req as any).user;
+    const isAdmin = Boolean(
+      viewer?.role &&
+      ['admin', 'super_admin', 'platform_admin', 'moderator', 'content_manager', 'support'].includes(
+        String(viewer.role).toLowerCase()
+      )
+    );
     const { rows: jobs, count: total } = await Job.findAndCountAll({
       where,
       limit: Number(limit),
@@ -423,13 +431,15 @@ export const getActiveJobs = async (req: Request, res: Response) => {
         ['isUrgent', 'DESC'],
         [String(sortBy), String(sortOrder).toUpperCase()]
       ],
-      attributes: { exclude: ['createdById', 'createdByName'] }
+      ...(isAdmin ? {} : { attributes: { exclude: ['createdById', 'createdByName', 'contactEmail', 'contactPhone'] } })
     });
+
+    const shapedJobs = jobs.map((job) => shapePublicJob(job, viewer));
 
     res.json({
       success: true,
       data: {
-        jobs,
+        jobs: shapedJobs,
         pagination: {
           page: Number(page),
           limit: Number(limit),
@@ -450,10 +460,17 @@ export const getActiveJobs = async (req: Request, res: Response) => {
 export const getJobDetails = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    const viewer = (req as any).user;
+    const isAdmin = Boolean(
+      viewer?.role &&
+      ['admin', 'super_admin', 'platform_admin', 'moderator', 'content_manager', 'support'].includes(
+        String(viewer.role).toLowerCase()
+      )
+    );
 
     const job = await Job.findOne({
       where: { id, status: 'active' },
-      attributes: { exclude: ['createdById', 'createdByName'] }
+      ...(isAdmin ? {} : { attributes: { exclude: ['createdById', 'createdByName', 'contactEmail', 'contactPhone'] } })
     });
 
     if (!job) {
@@ -463,7 +480,7 @@ export const getJobDetails = async (req: Request, res: Response) => {
     // Increment view count
     await job.increment('viewCount');
 
-    res.json({ success: true, data: job });
+    res.json({ success: true, data: shapePublicJob(job, viewer) });
   } catch (error) {
     logger.error('Error fetching job details:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch job details' });

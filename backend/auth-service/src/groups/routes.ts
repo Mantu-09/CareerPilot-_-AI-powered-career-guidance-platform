@@ -63,6 +63,7 @@ StudyGroup.init({
   isActive:    { type: DataTypes.BOOLEAN, defaultValue: true },
   startedAt:   { type: DataTypes.DATE },
   status:      { type: DataTypes.STRING(50), defaultValue: 'waiting' },
+  createdAt:   { type: DataTypes.DATE, field: 'created_at' },
 }, { sequelize, modelName: 'StudyGroup', tableName: 'study_groups', underscored: true, timestamps: false });
 
 // ─── StudyGroupMember Model ───────────────────────────────────────────────────
@@ -90,9 +91,34 @@ StudyGroupMember.belongsTo(StudyGroup, { foreignKey: 'groupId', as: 'group' });
 
 // ─── Helper: generate invite code ─────────────────────────────────────────────
 const generateCode = () => Math.random().toString(36).substring(2, 8).toUpperCase();
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isMissingGroupTableError(err: any): boolean {
+  const code = err?.original?.code || err?.parent?.code || err?.code;
+  return code === '42P01' || /does not exist|no such table/i.test(String(err?.message || ''));
+}
 
 // ─── Router ───────────────────────────────────────────────────────────────────
 const router = Router();
+
+// List active waiting public groups (prevents fall-through to /api/:id papers route)
+router.get('/', optionalAuth, async (req, res) => {
+  try {
+    const limitNum = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
+    const groups = await StudyGroup.findAll({
+      where: { isActive: true, status: 'waiting' },
+      attributes: ['id', 'name', 'description', 'paperId', 'inviteCode', 'maxMembers', 'status', 'startedAt', 'createdAt'],
+      order: [['createdAt', 'DESC']],
+      limit: limitNum,
+    });
+    res.json({ success: true, data: groups });
+  } catch (e: any) {
+    if (isMissingGroupTableError(e)) {
+      return res.json({ success: true, data: [] });
+    }
+    res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message });
+  }
+});
 
 // Create group
 router.post('/create', authenticate, async (req, res) => {
@@ -153,6 +179,9 @@ router.get('/invite/:code', optionalAuth, async (req, res) => {
 // Get group by ID
 router.get('/:id', authenticate, async (req, res) => {
   try {
+    if (!UUID_RE.test(String(req.params.id || ''))) {
+      return res.status(404).json({ success: false, message: 'Group not found' });
+    }
     const group = await StudyGroup.findOne({
       where: { id: req.params.id, isActive: true },
       include: [{ model: StudyGroupMember, as: 'members' }],
@@ -165,6 +194,9 @@ router.get('/:id', authenticate, async (req, res) => {
 // Start exam (host only)
 router.post('/:id/start', authenticate, async (req, res) => {
   try {
+    if (!UUID_RE.test(String(req.params.id || ''))) {
+      return res.status(404).json({ success: false, message: 'Group not found' });
+    }
     const userId = (req as any).user.userId;
     const group = await StudyGroup.findOne({ where: { id: req.params.id, creatorId: userId } });
     if (!group) return res.status(403).json({ success: false, message: 'Not the group host' });
@@ -176,6 +208,9 @@ router.post('/:id/start', authenticate, async (req, res) => {
 // Submit score
 router.post('/:id/submit', authenticate, async (req, res) => {
   try {
+    if (!UUID_RE.test(String(req.params.id || ''))) {
+      return res.status(404).json({ success: false, message: 'Group not found' });
+    }
     const userId = (req as any).user.userId;
     const member = await StudyGroupMember.findOne({ where: { groupId: req.params.id, userId } });
     if (!member) return res.status(404).json({ success: false, message: 'Not a member' });
@@ -187,12 +222,20 @@ router.post('/:id/submit', authenticate, async (req, res) => {
 // Leaderboard
 router.get('/:id/leaderboard', authenticate, async (req, res) => {
   try {
+    if (!UUID_RE.test(String(req.params.id || ''))) {
+      return res.status(404).json({ success: false, message: 'Group not found' });
+    }
     const members = await StudyGroupMember.findAll({
       where: { groupId: req.params.id },
       order: [['score','DESC'],['finishedAt','ASC']],
     });
     res.json({ success: true, data: members });
   } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+});
+
+// Prevent unmatched /api/groups/* paths from falling through to /api/:id in papersRouter
+router.use((_req, res) => {
+  res.status(404).json({ success: false, message: 'Group route not found' });
 });
 
 export { StudyGroup, StudyGroupMember };
