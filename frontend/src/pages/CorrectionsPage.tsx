@@ -121,12 +121,27 @@ const CorrectionsPage: React.FC = () => {
 
         <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            What Content Scope Is Covered by Corrections vs. Moderation?
+          </h2>
+          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            CareerPilot handles editorial amendments and community-submission complaints through distinct verification rules depending on the source of the record:
+          </p>
+          <ul className="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <li><strong>Entrance Exam Schedules &amp; Prerequisite Rules:</strong> Dates, application windows, marking distributions, and eligibility conditions (for example on JEE Main, JEE Advanced, NEET UG, GATE, CAT, UPSC CSE, CUET UG, CLAT, BITSAT, WBJEE, and <Link to="/tools/stream-selector" className="text-primary-600 underline">/tools/stream-selector</Link>) are checked exclusively against published conducting-body bulletins and official circulars.</li>
+            <li><strong>Institutional Directory Attributes:</strong> College identifiers, NIRF cycles, location fields, and verification requests follow statutory AISHE/NIRF registries and institutional submissions at <Link to="/colleges/verify" className="text-primary-600 underline">/colleges/verify</Link>.</li>
+            <li><strong>Community &amp; External Listings:</strong> User-reported issues covering question papers, study notes, job links, reviews, or accommodation listings (handled alongside our <Link to="/editorial-policy" className="text-primary-600 underline">Editorial &amp; UGC Moderation Policy</Link>) trigger source checks, placeholder removal, or de-listing when broken or unverified.</li>
+          </ul>
+        </section>
+
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
             What Happens After a Correction Request Is Received?
           </h2>
-          <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-            <li>We cross-check every submitted claim against the primary conducting body or statutory regulator bulletin. We aim to acknowledge general support requests within 3 business days.</li>
-            <li>Confirmed fixes update the live source data, visible &ldquo;Last verified&rdquo; / &ldquo;Last updated&rdquo; timestamp, and JSON-LD <code>dateModified</code> together.</li>
-            <li>Significant regulatory corrections are also recorded in <Link to="/colleges/transparency" className="text-primary-600 underline">Public Transparency Logs</Link> and <Link to="/changelog" className="text-primary-600 underline">/changelog</Link>.</li>
+          <ol className="list-decimal list-inside space-y-2.5 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <li>We triage each report using the submitted CareerPilot URL, affected claim or record ID, and the primary conducting-body bulletin or regulatory link. We aim to acknowledge general support requests within 3 business days.</li>
+            <li>If an upcoming exam cycle bulletin, cutoff dataset, or institutional fact has not been published officially yet, we remove unverified figures and mark the schedule as not yet announced rather than carrying forward estimates.</li>
+            <li>Confirmed fixes update the live source data, visible &ldquo;Last verified&rdquo; / &ldquo;Last updated&rdquo; timestamp, and structured schema <code>dateModified</code> field together so students can trace when the page changed.</li>
+            <li>Substantive institutional reconciliations are recorded in <Link to="/colleges/transparency" className="text-primary-600 underline">Public Transparency Logs</Link> and build updates appear in <Link to="/changelog" className="text-primary-600 underline">/changelog</Link>.</li>
             <li>For formal statutory complaints under India&apos;s IT (Intermediary Guidelines) Rules 2021, refer to our <Link to="/privacy-policy#grievance-officer" className="text-primary-600 underline">Grievance Officer</Link> details on the Privacy Policy page.</li>
           </ol>
         </section>

@@ -33,6 +33,11 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import {
+  getJobDescriptionDisplay,
+  getSafeCompanyDisplay,
+  getSafeJobApplyUrl,
+} from '../utils/jobDisplayHelpers';
 import { getSEOMetadata, useSEO } from '../seo';
 
 interface Job {
@@ -166,6 +171,54 @@ function getSanitizedSkillChips(skills?: string[] | null): string[] {
       return true;
     });
   return filtered.slice(0, 8);
+}
+
+function JobDescriptionSection({ job, compact = false }: { job: Job; compact?: boolean }) {
+  if (!SHOW_JOB_DESCRIPTIONS || !job.description) return null;
+  const descDisplay = getJobDescriptionDisplay(
+    job.description,
+    job.company,
+    job.applyLink,
+    job.companyWebsite
+  );
+  if (!descDisplay) return null;
+
+  return (
+    <section>
+      {compact ? (
+        <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1">
+          <Info size={11} />About the Role
+        </p>
+      ) : (
+        <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-2">
+          <Info size={12} />About the Role
+        </h3>
+      )}
+      <div
+        className={`text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 ${
+          compact ? 'p-3 space-y-2' : 'p-4 space-y-2.5'
+        }`}
+      >
+        <p>{descDisplay.text}</p>
+        {descDisplay.showSourceNotice && (
+          <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">
+            {descDisplay.sourceUrl ? (
+              <a
+                href={descDisplay.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline inline-flex items-center gap-1"
+              >
+                Read the full description at the source ({descDisplay.sourceName}) <ExternalLink size={11} />
+              </a>
+            ) : (
+              <span>Read the full description at the source: {descDisplay.sourceName}</span>
+            )}
+          </p>
+        )}
+      </div>
+    </section>
+  );
 }
 
 const JobsPage: React.FC = () => {
@@ -339,9 +392,9 @@ const JobsPage: React.FC = () => {
     setShowApplyModal(true);
   };
 
-  // Step 2: Open company career page + advance to confirm step
+  // Step 2: Open company career page + advance to confirm step (only if verified non-homepage URL exists)
   const handleGoToCompanyPage = (job: Job) => {
-    const link = job.applyLink || job.companyWebsite;
+    const link = getSafeJobApplyUrl(job.applyLink, job.companyWebsite);
     if (link) {
       window.open(link, '_blank', 'noopener,noreferrer');
     }
@@ -810,7 +863,7 @@ const JobsPage: React.FC = () => {
                                       {job.isUrgent && <span className="px-1.5 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300 text-xs font-bold rounded-full flex-shrink-0">Urgent</span>}
                                       {isApplied(job.id) && <span className="px-1.5 py-0.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-xs font-medium rounded-full flex items-center gap-0.5 flex-shrink-0"><CheckCircle size={10} />Applied</span>}
                                     </div>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{job.company}</p>
+                                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{getSafeCompanyDisplay(job.company).label}</p>
                                   </div>
                                   {/* Actions — right side */}
                                   <div className="flex items-center gap-1.5 flex-shrink-0" onClick={e => e.stopPropagation()}>
@@ -825,14 +878,14 @@ const JobsPage: React.FC = () => {
                                       <span className="px-3 py-1.5 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-lg">Closed</span>
                                     ) : isApplied(job.id) ? (
                                       <span className="px-3 py-1.5 text-xs font-medium bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg flex items-center gap-1"><CheckCircle size={12} />Applied</span>
-                                    ) : (
+                                    ) : getSafeJobApplyUrl(job.applyLink, job.companyWebsite) ? (
                                       <button
                                         onClick={() => handleApplyClick(job)}
                                         className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1"
                                       >
                                         Apply <ExternalLink size={11} />
                                       </button>
-                                    )}
+                                    ) : null}
                                   </div>
                                 </div>
 
@@ -900,7 +953,7 @@ const JobsPage: React.FC = () => {
                                 </div>
                                 <div className="min-w-0">
                                   <h3 className="font-semibold text-sm text-gray-900 dark:text-white leading-tight line-clamp-1">{job.title}</h3>
-                                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{job.company}</p>
+                                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{getSafeCompanyDisplay(job.company).label}</p>
                                 </div>
                               </div>
                               <div className="flex-shrink-0 flex items-center gap-1" onClick={e => e.stopPropagation()}>
@@ -968,14 +1021,14 @@ const JobsPage: React.FC = () => {
                                 <span className="px-2.5 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-500 rounded-lg">Closed</span>
                               ) : isApplied(job.id) ? (
                                 <span className="px-2.5 py-1 text-xs font-medium bg-green-50 dark:bg-green-900/30 text-green-600 rounded-lg">Applied</span>
-                              ) : (
+                              ) : getSafeJobApplyUrl(job.applyLink, job.companyWebsite) ? (
                                 <button
                                   onClick={() => handleApplyClick(job)}
                                   className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1"
                                 >
                                   Apply <ExternalLink size={10} />
                                 </button>
-                              )}
+                              ) : null}
                             </div>
                           </div>
                         </div>
@@ -1130,7 +1183,7 @@ const JobsPage: React.FC = () => {
                       </div>
                       <div className="min-w-0">
                         <h2 className="text-base font-bold text-white leading-tight">{selectedJob.title}</h2>
-                        <p className="text-indigo-200 text-xs flex items-center gap-1 mt-0.5"><Building2 size={10} />{selectedJob.company}</p>
+                        <p className="text-indigo-200 text-xs flex items-center gap-1 mt-0.5"><Building2 size={10} />{getSafeCompanyDisplay(selectedJob.company).label}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1.5 mb-3">
@@ -1204,12 +1257,7 @@ const JobsPage: React.FC = () => {
                         Full role details are on the employer's career page.
                       </div>
                     )}
-                    {SHOW_JOB_DESCRIPTIONS && selectedJob.description && (
-                      <section>
-                        <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1"><Info size={11} />About the Role</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">{selectedJob.description}</p>
-                      </section>
-                    )}
+                    <JobDescriptionSection job={selectedJob} compact />
                     {SHOW_JOB_DESCRIPTIONS && selectedJob.responsibilities?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
                         <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2 flex items-center gap-1"><CheckCircle size={11} />Responsibilities</p>
@@ -1268,14 +1316,14 @@ const JobsPage: React.FC = () => {
                     <div className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold">
                       <X size={16} />Applications Closed
                     </div>
-                  ) : (
+                  ) : getSafeJobApplyUrl(selectedJob.applyLink, selectedJob.companyWebsite) ? (
                     <button
                       onClick={() => { setShowJobModal(false); handleApplyClick(selectedJob); }}
                       className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl flex items-center justify-center gap-2 text-sm font-bold transition-all active:scale-95 shadow-lg shadow-indigo-500/25"
                     >
                       Apply Now <ExternalLink size={15} />
                     </button>
-                  )}
+                  ) : null}
                 </div>
               </div>
 
@@ -1294,7 +1342,7 @@ const JobsPage: React.FC = () => {
                       <div className="min-w-0">
                         <h2 className="text-lg font-bold text-white leading-tight">{selectedJob.title}</h2>
                         <p className="text-indigo-200 text-sm flex items-center gap-1 mt-0.5">
-                          <Building2 size={11} />{selectedJob.company}
+                          <Building2 size={11} />{getSafeCompanyDisplay(selectedJob.company).label}
                         </p>
                       </div>
                     </div>
@@ -1408,14 +1456,14 @@ const JobsPage: React.FC = () => {
                       <div className="w-full py-2.5 bg-red-500/20 border border-red-300/40 text-red-200 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold cursor-not-allowed">
                         <X size={15} />Applications Closed
                       </div>
-                    ) : (
+                    ) : getSafeJobApplyUrl(selectedJob.applyLink, selectedJob.companyWebsite) ? (
                       <button
                         onClick={() => { setShowJobModal(false); handleApplyClick(selectedJob); }}
                         className="w-full py-2.5 bg-white text-indigo-700 hover:bg-indigo-50 rounded-xl flex items-center justify-center gap-2 text-sm font-bold transition-all active:scale-95 shadow-lg"
                       >
                         Apply Now <ExternalLink size={14} />
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 </div>
 
@@ -1429,16 +1477,7 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* About the Role */}
-                    {SHOW_JOB_DESCRIPTIONS && selectedJob.description && (
-                      <section>
-                        <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-2">
-                          <Info size={12} />About the Role
-                        </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
-                          {selectedJob.description}
-                        </p>
-                      </section>
-                    )}
+                    <JobDescriptionSection job={selectedJob} />
 
                     {/* Responsibilities + Requirements side by side if both exist */}
                     {SHOW_JOB_DESCRIPTIONS && (selectedJob.responsibilities?.length > 0 || selectedJob.requirements?.length > 0) && (
@@ -1600,10 +1639,10 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* Apply link notice */}
-                    {selectedJob.applyLink && (
+                    {getSafeJobApplyUrl(selectedJob.applyLink, selectedJob.companyWebsite) && (
                       <div className="flex items-center gap-2 p-3 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs text-indigo-700 dark:text-indigo-300">
                         <ExternalLink size={13} className="flex-shrink-0" />
-                        Clicking "Apply Now" will open <strong className="ml-0.5">{selectedJob.company}</strong>'s career page in a new tab.
+                        Clicking &quot;Apply Now&quot; will open <strong className="ml-0.5">{getSafeCompanyDisplay(selectedJob.company).label}</strong>&apos;s career page in a new tab.
                       </div>
                     )}
                   </div>
@@ -1707,16 +1746,18 @@ const JobsPage: React.FC = () => {
                           </>
                         )}
                       </button>
-                      <button
-                        onClick={() => {
-                          const link = applyingJob.applyLink || applyingJob.companyWebsite;
-                          if (link) window.open(link, '_blank', 'noopener,noreferrer');
-                        }}
-                        className="w-full py-2.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
-                      >
-                        <ExternalLink size={14} />
-                        Go back to their page
-                      </button>
+                      {getSafeJobApplyUrl(applyingJob.applyLink, applyingJob.companyWebsite) && (
+                        <button
+                          onClick={() => {
+                            const link = getSafeJobApplyUrl(applyingJob.applyLink, applyingJob.companyWebsite);
+                            if (link) window.open(link, '_blank', 'noopener,noreferrer');
+                          }}
+                          className="w-full py-2.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+                        >
+                          <ExternalLink size={14} />
+                          Go back to their page
+                        </button>
+                      )}
                       <button
                         onClick={handleApplyLater}
                         className="w-full py-2.5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 text-sm transition-colors"

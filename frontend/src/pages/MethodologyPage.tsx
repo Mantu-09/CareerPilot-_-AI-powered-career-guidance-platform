@@ -79,12 +79,28 @@ const MethodologyPage: React.FC = () => {
 
         <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            How Does CareerPilot Structure Source Precedence?
+          </h2>
+          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Every factual statement on CareerPilot follows a three-tier evidence hierarchy so students and parents can separate regulatory rules from advisory commentary:
+          </p>
+          <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <li><strong>Primary Statutory Bulletins &amp; Registries:</strong> Conducting-body PDFs and official announcements (NTA Public Notices, IIT JAB JEE Advanced notices, GATE organizing institute pattern tables, UPSC annual calendars, Consortium of NLUs releases, AISHE registries, and NIRF rankings) carry top precedence and are stamped with source links and dates read.</li>
+            <li><strong>Institutional Admissions Brochures:</strong> University-specific criteria (such as DU UG-CSAS Class XII subject mapping rules or BITS Pilani degree eligibility tables) are isolated cleanly per institution and never merged across differing counselling bodies.</li>
+            <li><strong>Advisory Rules &amp; External Benchmarks:</strong> Practical mentorship rules of thumb and industry compensation ranges name their provenance explicitly and are never framed as official cutoffs or hiring guarantees.</li>
+          </ol>
+        </section>
+
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
             How Does CareerPilot Handle Incomplete or Unverified Data?
           </h2>
           <ul className="list-disc list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
             <li><strong>Fail-Closed College Predictor Banner:</strong> When cutoff datasets are empty or offline, <Link to="/colleges/predictor" className="text-primary-600 underline">College Predictor</Link> displays a visible &ldquo;Cutoff Dataset Currently Unavailable&rdquo; notice and keeps search engines out via <code>noindex, follow</code>.</li>
+            <li><strong>Separated Eligibility Rulebooks:</strong> In <Link to="/tools/stream-selector" className="text-primary-600 underline">Stream Selector</Link>, JoSAA IIT criteria, JoSAA NIT+ criteria, BITSAT track rules, NEET (UG) subject codes, and Delhi University commerce/economics mappings are maintained as distinct rules rather than averaged together.</li>
             <li><strong>Indicative Range Disclaimers:</strong> Career salary benchmarks and percentile-to-rank estimates always name their source dataset (for example, 7th Central Pay Commission, NASSCOM reports, or ICAI annual disclosures) and explain estimation assumptions at <Link to="/colleges/predictor/methodology" className="text-primary-600 underline">/colleges/predictor/methodology</Link> and <Link to="/tools/rank-predictor" className="text-primary-600 underline">/tools/rank-predictor</Link>.</li>
-            <li><strong>Institutional Neutrality:</strong> Colleges cannot purchase ranking placement or override statutory attributes. Read full governance details at <Link to="/colleges/data-and-methods" className="text-primary-600 underline">Data Sources &amp; Methods</Link>.</li>
+            <li><strong>Employer Attribution on Jobs &amp; Exam Links on Papers:</strong> External job summaries written in first-person employer voice show brief excerpts attributing the official source link, and paper cards without hosted archives link out directly to conducting bodies.</li>
+            <li><strong>Institutional Neutrality:</strong> Colleges cannot purchase ranking placement or override statutory attributes. Read full governance details at <Link to="/colleges/transparency" className="text-primary-600 underline">Public Transparency &amp; Methods</Link>.</li>
           </ul>
         </section>
 
