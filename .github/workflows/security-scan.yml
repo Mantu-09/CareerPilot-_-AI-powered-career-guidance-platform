@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: '0 2 * * 1'  # Every Monday at 2am UTC
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # ─── Secret Scanning with Gitleaks ─────────────────────────────────────────
   gitleaks:

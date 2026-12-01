@@ -73,7 +73,11 @@ test.describe('Hash anchor navigation and scroll restoration', () => {
     await targetLink.click();
 
     await expect(page).toHaveURL(/\/terms$/, { timeout: 20_000 });
-    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 10_000 }).toBe(0);
+    // Wait for lazy chunk paint & instant scroll-to-top to settle stably at y === 0
+    await expect(page.locator('h1')).toBeVisible({ timeout: 15_000 });
+    await page.waitForFunction(() => Math.round(window.scrollY) === 0, null, { timeout: 10_000 });
+    const settledY = await page.evaluate(() => Math.round(window.scrollY));
+    expect(settledY).toBe(0);
   });
 
   test('browser back and forward across same-page hashes preserves hash scrolling and top return', async ({
