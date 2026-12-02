@@ -194,9 +194,11 @@ echo ""
 
 **Coupling Rule:** PR #20 and PR #21 **must be merged back-to-back** — **backend PR #20 first**, verify `/health` returns `200` on the new Render deploy, **then frontend PR #21 within minutes**. Do not leave PR #20 deployed without PR #21 (or vice versa) across an extended window.
 
-1. Merge PR #20 and wait for Render (`careerpilot-apii`) `/health`:
+1. Sync PR #20 with `main` (after PR #14 lands, resolve the 4 known import-header overlaps cleanly in `backend/accommodation-service/src/controllers/inquiry.controller.ts`, `backend/auth-service/src/controllers/home-tutor.controller.ts`, `backend/auth-service/src/papers/routes.ts`, and `backend/auth-service/src/routes/home-tutor.routes.ts` by keeping **both** PR #14 and PR #20 imports), verify checks, mark ready, merge PR #20, and wait for Render (`careerpilot-apii`) `/health`:
 
 ```bash
+git checkout adsense/backend-routes-pii-2026-12 && git merge origin/main
+# If Git flags the 4 import headers above, keep both PR #14 + PR #20 import lines, commit, and push.
 gh pr checks 20 --watch
 gh pr ready 20
 gh pr merge 20 --merge
