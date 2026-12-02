@@ -100,6 +100,8 @@
     "follow-redirects": "^1.16.3",
     "dompurify": "^3.4.17",
     "axios": "^1.21.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "ws": "^8.23.1",
+    "websocket-driver": "^0.8.3"
   }
 }
