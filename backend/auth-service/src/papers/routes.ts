@@ -14,7 +14,6 @@ import {
   PaperQuestion, ExamAttempt, PaperBookmark, PaperRequest,
 } from './models';
 import { logger } from '../utils/logger';
-import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
 
 
 const router = Router();
@@ -64,7 +63,6 @@ const requireAdmin = (req: Request, res: Response, next: NextFunction) => {
 const downloadLimiter = rateLimit({ windowMs: 60*60*1000, max: 30, standardHeaders: true, legacyHeaders: false });
 const examStartLimiter = rateLimit({ windowMs: 60*60*1000, max: 10, standardHeaders: true, legacyHeaders: false });
 const requestLimiter  = rateLimit({ windowMs: 60*60*1000, max: 5, standardHeaders: true, legacyHeaders: false });
-const reportLimiter   = rateLimit({ windowMs: 60*60*1000, max: 15, standardHeaders: true, legacyHeaders: false });
 
 // ─── HELPER: build paper include array ────────────────────────────────────────
 const paperIncludes = () => [
@@ -545,57 +543,14 @@ router.get('/requests/list', optionalAuth, async (req, res) => {
 router.post('/requests', requestLimiter, optionalAuth, async (req, res) => {
   try {
     const user = (req as any).user;
-    const { title, description, category, examType, year, subject, requesterName, requesterEmail } = req.body || {};
-    const titleCheck = validateUgcText(title, 'Title', { minLength: 5, maxUrls: 0 });
-    if (!titleCheck.ok) {
-      return res.status(400).json({ success: false, message: titleCheck.reason });
-    }
-    if (description) {
-      const descCheck = validateUgcText(description, 'Description', { minLength: 5, maxUrls: 1 });
-      if (!descCheck.ok) {
-        return res.status(400).json({ success: false, message: descCheck.reason });
-      }
-    }
     const request = await PaperRequest.create({
-      title: String(title).trim().slice(0, 500),
-      description: typeof description === 'string' ? description.trim().slice(0, 2000) : null,
-      category,
-      examType,
-      year,
-      subject,
-      requesterEmail,
+      ...req.body,
       requestedBy: user?.userId,
-      requesterName: requesterName || user?.email?.split('@')[0] || 'Anonymous',
+      requesterName: req.body.requesterName || user?.email?.split('@')[0] || 'Anonymous',
       upvoteCount: 0, upvotedBy: [], status: 'pending',
     });
     res.status(201).json({ success: true, data: request });
   } catch (e: any) { res.status(400).json({ success: false, message: e.message }); }
-});
-
-router.post('/requests/:id/report', reportLimiter, optionalAuth, async (req, res) => {
-  try {
-    const parsed = normalizeReportPayload(req.body || {});
-    if (!parsed.ok) return res.status(400).json({ success: false, message: parsed.error });
-    const request = await PaperRequest.findByPk(req.params.id);
-    if (!request) return res.status(404).json({ success: false, message: 'Request not found' });
-    logger.warn('[UGC_REPORT][paper_request]', { requestId: req.params.id, reason: parsed.reason, details: parsed.details, reporterIp: req.ip });
-    res.status(202).json({ success: true, message: 'Report received for editorial review.' });
-  } catch (e: any) {
-    res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message });
-  }
-});
-
-router.post('/:id/report', reportLimiter, optionalAuth, async (req, res) => {
-  try {
-    const parsed = normalizeReportPayload(req.body || {});
-    if (!parsed.ok) return res.status(400).json({ success: false, message: parsed.error });
-    const paper = await Paper.findByPk(req.params.id);
-    if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
-    logger.warn('[UGC_REPORT][paper]', { paperId: req.params.id, reason: parsed.reason, details: parsed.details, reporterIp: req.ip });
-    res.status(202).json({ success: true, message: 'Copyright or accuracy report received for review.' });
-  } catch (e: any) {
-    res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message });
-  }
 });
 
 router.post('/requests/:id/upvote', optionalAuth, async (req, res) => {

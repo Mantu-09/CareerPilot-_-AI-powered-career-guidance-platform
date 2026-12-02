@@ -5,7 +5,6 @@
  */
 
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
 import { authenticate, authorize } from '../middleware/auth.middleware';
 import { UserRole } from '../types';
 import {
@@ -25,26 +24,9 @@ import {
   submitReview,
   getTutorReviews,
   deleteReview,
-  reportTutorReview,
 } from '../controllers/home-tutor.controller';
 
 const router = Router();
-
-const tutorReviewWriteLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many review submissions. Please try again later.' },
-});
-
-const tutorReviewReportLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 15,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many moderation reports from this address.' },
-});
 
 // =====================================================
 // PUBLIC ROUTES - Browse Tutors
@@ -83,10 +65,7 @@ router.post('/contact', authenticate, requestContact);
 router.get('/:tutorId/reviews', getTutorReviews);
 
 // Submit or update a review (authenticated)
-router.post('/:tutorId/reviews', tutorReviewWriteLimiter, authenticate, submitReview);
-
-// Report an abusive or inaccurate review
-router.post('/:tutorId/reviews/report', tutorReviewReportLimiter, reportTutorReview);
+router.post('/:tutorId/reviews', authenticate, submitReview);
 
 // Delete own review (authenticated)
 router.delete('/:tutorId/reviews', authenticate, deleteReview);
