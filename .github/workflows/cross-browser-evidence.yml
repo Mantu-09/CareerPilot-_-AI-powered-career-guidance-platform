@@ -4,8 +4,16 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [ main, master ]
+    paths:
+      - 'frontend/**'
+      - 'vercel.json'
+      - '.github/workflows/cross-browser-evidence.yml'
   # Removed 'push' trigger — runs only on PRs and manual dispatch
   # so it doesn't block every production push
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   playwright:
