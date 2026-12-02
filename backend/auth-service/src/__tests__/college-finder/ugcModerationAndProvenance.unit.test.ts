@@ -73,4 +73,23 @@ describe('Amendment G: Backend UGC Moderation & Nullable Provenance Fields', () 
     );
     assert.match(inquiryCtrl, /is_approved:\s*true/);
   });
+
+  it('validates report payloads before querying DB so invalid payloads on zero-UUID return 400 cleanly', () => {
+    const root = path.resolve(process.cwd(), 'backend');
+    for (const rel of [
+      'auth-service/src/controllers/feedback.controller.ts',
+      'auth-service/src/controllers/home-tutor.controller.ts',
+      'auth-service/src/papers/routes.ts',
+      'accommodation-service/src/controllers/inquiry.controller.ts',
+    ]) {
+      const src = fs.readFileSync(path.join(root, rel), 'utf8');
+      const normIdx = src.indexOf('normalizeReportPayload(req.body');
+      assert.notEqual(normIdx, -1, `Missing normalizeReportPayload in ${rel}`);
+      const postReportIdx = src.indexOf('findByPk', src.lastIndexOf('report', normIdx));
+      assert.ok(
+        postReportIdx === -1 || normIdx < postReportIdx,
+        `normalizeReportPayload should precede findByPk in ${rel}`
+      );
+    }
+  });
 });

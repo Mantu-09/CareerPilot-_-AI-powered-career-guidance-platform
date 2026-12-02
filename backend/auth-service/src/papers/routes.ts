@@ -574,10 +574,10 @@ router.post('/requests', requestLimiter, optionalAuth, async (req, res) => {
 
 router.post('/requests/:id/report', reportLimiter, optionalAuth, async (req, res) => {
   try {
-    const request = await PaperRequest.findByPk(req.params.id);
-    if (!request) return res.status(404).json({ success: false, message: 'Request not found' });
     const parsed = normalizeReportPayload(req.body || {});
     if (!parsed.ok) return res.status(400).json({ success: false, message: parsed.error });
+    const request = await PaperRequest.findByPk(req.params.id);
+    if (!request) return res.status(404).json({ success: false, message: 'Request not found' });
     logger.warn('[UGC_REPORT][paper_request]', { requestId: req.params.id, reason: parsed.reason, details: parsed.details, reporterIp: req.ip });
     res.status(202).json({ success: true, message: 'Report received for editorial review.' });
   } catch (e: any) {
@@ -587,10 +587,10 @@ router.post('/requests/:id/report', reportLimiter, optionalAuth, async (req, res
 
 router.post('/:id/report', reportLimiter, optionalAuth, async (req, res) => {
   try {
-    const paper = await Paper.findByPk(req.params.id);
-    if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     const parsed = normalizeReportPayload(req.body || {});
     if (!parsed.ok) return res.status(400).json({ success: false, message: parsed.error });
+    const paper = await Paper.findByPk(req.params.id);
+    if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     logger.warn('[UGC_REPORT][paper]', { paperId: req.params.id, reason: parsed.reason, details: parsed.details, reporterIp: req.ip });
     res.status(202).json({ success: true, message: 'Copyright or accuracy report received for review.' });
   } catch (e: any) {

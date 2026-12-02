@@ -802,17 +802,17 @@ export const getUserReviews = async (req: Request, res: Response) => {
 export const reportReview = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    const parsed = normalizeReportPayload(req.body || {});
+    if (!parsed.ok) {
+      return res.status(400).json({ success: false, message: parsed.error });
+    }
+
     const review = await PropertyReview.findByPk(id);
     if (!review) {
       return res.status(404).json({
         success: false,
         message: 'Review not found',
       });
-    }
-
-    const parsed = normalizeReportPayload(req.body || {});
-    if (!parsed.ok) {
-      return res.status(400).json({ success: false, message: parsed.error });
     }
 
     console.warn('[UGC_REPORT][property_review]', {

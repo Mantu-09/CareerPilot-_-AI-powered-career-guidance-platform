@@ -291,14 +291,14 @@ export const toggleHelpful = async (req: AuthRequest, res: Response) => {
 export const reportFeedback = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const feedback = await Feedback.findByPk(id);
-    if (!feedback) {
-      return res.status(404).json({ success: false, message: 'Review not found' });
-    }
-
     const parsed = normalizeReportPayload(req.body || {});
     if (!parsed.ok) {
       return res.status(400).json({ success: false, message: parsed.error });
+    }
+
+    const feedback = await Feedback.findByPk(id);
+    if (!feedback) {
+      return res.status(404).json({ success: false, message: 'Review not found' });
     }
 
     logger.warn('[UGC_REPORT][feedback]', {

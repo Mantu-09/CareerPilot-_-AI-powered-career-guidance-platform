@@ -1264,14 +1264,14 @@ export const deleteReview = async (req: AuthRequest, res: Response) => {
 export const reportTutorReview = async (req: Request, res: Response) => {
   try {
     const { tutorId } = req.params;
-    const tutor = await HomeTutor.findByPk(tutorId);
-    if (!tutor) {
-      return res.status(404).json({ success: false, message: 'Tutor not found' });
-    }
-
     const parsed = normalizeReportPayload(req.body || {});
     if (!parsed.ok) {
       return res.status(400).json({ success: false, message: parsed.error });
+    }
+
+    const tutor = await HomeTutor.findByPk(tutorId);
+    if (!tutor) {
+      return res.status(404).json({ success: false, message: 'Tutor not found' });
     }
 
     logger.warn('[UGC_REPORT][tutor_review]', {
