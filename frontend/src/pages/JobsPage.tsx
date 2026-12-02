@@ -224,7 +224,7 @@ function JobDescriptionSection({ job, compact = false }: { job: Job; compact?: b
 const JobsPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, token } = useAuth();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [featuredJobs, setFeaturedJobs] = useState<Job[]>([]);
   const [myApplications, setMyApplications] = useState<JobApplication[]>([]);
@@ -270,10 +270,13 @@ const JobsPage: React.FC = () => {
       params.append('limit', '1000');
       params.append('page', '1');
 
-      const fetchOpts: RequestInit =
-        typeof AbortSignal !== 'undefined' && typeof (AbortSignal as any).timeout === 'function'
+      const authToken = token || (typeof window !== 'undefined' ? window.localStorage.getItem('token') : null);
+      const fetchOpts: RequestInit = {
+        ...(typeof AbortSignal !== 'undefined' && typeof (AbortSignal as any).timeout === 'function'
           ? { signal: (AbortSignal as any).timeout(10000) }
-          : {};
+          : {}),
+        ...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
+      };
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/public?${params}`, fetchOpts);
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -291,7 +294,7 @@ const JobsPage: React.FC = () => {
       setLoading(false);
       setHasFetched(true);
     }
-  }, [search, filterType, filterLocation, filterExperience]);
+  }, [search, filterType, filterLocation, filterExperience, isAuthenticated, token]);
 
   const fetchFeaturedJobs = async () => {
     try {
@@ -353,7 +356,11 @@ const JobsPage: React.FC = () => {
     const params = new URLSearchParams(location.search);
     const jobId = params.get('id');
     if (jobId) {
-      fetch(API_BASE_URL + '/api/v1/jobs/public/' + jobId)
+      const authToken = token || (typeof window !== 'undefined' ? window.localStorage.getItem('token') : null);
+      fetch(
+        API_BASE_URL + '/api/v1/jobs/public/' + jobId,
+        authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : undefined
+      )
         .then(r => r.json())
         .then(data => {
           if (data.success) {
@@ -363,11 +370,15 @@ const JobsPage: React.FC = () => {
         })
         .catch(() => {});
     }
-  }, [location.search]);
+  }, [location.search, token]);
 
   const handleViewJob = async (job: Job) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/public/${job.id}`);
+      const authToken = token || (typeof window !== 'undefined' ? window.localStorage.getItem('token') : null);
+      const response = await fetch(
+        `${API_BASE_URL}/api/v1/jobs/public/${job.id}`,
+        authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : undefined
+      );
       const data = await response.json();
       if (data.success) {
         setSelectedJob(data.data);
@@ -1242,11 +1253,25 @@ const JobsPage: React.FC = () => {
                       );
                     })()}
                     {/* Contact */}
-                    {(selectedJob.contactEmail || selectedJob.contactPhone) && (
-                      <div className="mt-2 space-y-1">
-                        {selectedJob.contactEmail && <a href={`mailto:${selectedJob.contactEmail}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white"><Mail size={11} /><span className="truncate">{selectedJob.contactEmail}</span></a>}
-                        {selectedJob.contactPhone && <a href={`tel:${selectedJob.contactPhone}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white"><Phone size={11} />{selectedJob.contactPhone}</a>}
-                      </div>
+                    {isAuthenticated ? (
+                      (selectedJob.contactEmail || selectedJob.contactPhone) && (
+                        <div className="mt-2 space-y-1">
+                          {selectedJob.contactEmail && <a href={`mailto:${selectedJob.contactEmail}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white"><Mail size={11} /><span className="truncate">{selectedJob.contactEmail}</span></a>}
+                          {selectedJob.contactPhone && <a href={`tel:${selectedJob.contactPhone}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white"><Phone size={11} />{selectedJob.contactPhone}</a>}
+                        </div>
+                      )
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowJobModal(false);
+                          navigate('/login', { state: { from: location.pathname } });
+                        }}
+                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-indigo-100 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg border border-white/20 transition-colors"
+                      >
+                        <Mail size={11} />
+                        Log in to view contact details
+                      </button>
                     )}
                   </div>
 
@@ -1425,20 +1450,36 @@ const JobsPage: React.FC = () => {
                   })()}
 
                   {/* Contact info */}
-                  {(selectedJob.contactEmail || selectedJob.contactPhone) && (
-                    <div className="mx-5 mb-3 bg-white/10 rounded-lg px-3 py-2 border border-white/20 space-y-1">
-                      {selectedJob.contactEmail && (
-                        <a href={`mailto:${selectedJob.contactEmail}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white transition-colors">
-                          <Mail size={11} className="flex-shrink-0" />
-                          <span className="truncate">{selectedJob.contactEmail}</span>
-                        </a>
-                      )}
-                      {selectedJob.contactPhone && (
-                        <a href={`tel:${selectedJob.contactPhone}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white transition-colors">
-                          <Phone size={11} className="flex-shrink-0" />
-                          <span>{selectedJob.contactPhone}</span>
-                        </a>
-                      )}
+                  {isAuthenticated ? (
+                    (selectedJob.contactEmail || selectedJob.contactPhone) && (
+                      <div className="mx-5 mb-3 bg-white/10 rounded-lg px-3 py-2 border border-white/20 space-y-1">
+                        {selectedJob.contactEmail && (
+                          <a href={`mailto:${selectedJob.contactEmail}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white transition-colors">
+                            <Mail size={11} className="flex-shrink-0" />
+                            <span className="truncate">{selectedJob.contactEmail}</span>
+                          </a>
+                        )}
+                        {selectedJob.contactPhone && (
+                          <a href={`tel:${selectedJob.contactPhone}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white transition-colors">
+                            <Phone size={11} className="flex-shrink-0" />
+                            <span>{selectedJob.contactPhone}</span>
+                          </a>
+                        )}
+                      </div>
+                    )
+                  ) : (
+                    <div className="mx-5 mb-3 bg-white/10 rounded-lg px-3 py-2 border border-white/20">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowJobModal(false);
+                          navigate('/login', { state: { from: location.pathname } });
+                        }}
+                        className="flex items-center gap-2 text-xs font-medium text-indigo-100 hover:text-white transition-colors w-full text-left"
+                      >
+                        <Mail size={11} className="flex-shrink-0" />
+                        <span>Log in to view contact details</span>
+                      </button>
                     </div>
                   )}
 
