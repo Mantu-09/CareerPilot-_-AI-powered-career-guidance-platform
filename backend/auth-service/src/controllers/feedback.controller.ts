@@ -16,6 +16,7 @@ import Feedback from '../models/Feedback.model';
 import FeedbackHelpful from '../models/FeedbackHelpful.model';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { logger } from '../utils/logger';
+import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
 
 // ─── GET /api/v1/feedback ─────────────────────────────────────────────────────
 export const getAllFeedback = async (req: Request, res: Response) => {
@@ -142,6 +143,15 @@ export const createFeedback = async (req: AuthRequest, res: Response) => {
     if (!['general','teachers','counselors','colleges','accommodation','ai-guide','jobs','study-tools'].includes(category))
       return res.status(400).json({ success: false, message: 'Invalid category' });
 
+    const titleCheck = validateUgcText(title, 'Title', { minLength: 5, maxUrls: 0 });
+    if (!titleCheck.ok) {
+      return res.status(400).json({ success: false, message: titleCheck.reason });
+    }
+    const msgCheck = validateUgcText(message, 'Review message', { minLength: 20, maxUrls: 1 });
+    if (!msgCheck.ok) {
+      return res.status(400).json({ success: false, message: msgCheck.reason });
+    }
+
     const feedback = await Feedback.create({
       user_id:   userId,
       user_name: (userName || 'Anonymous').substring(0, 120),
@@ -196,6 +206,15 @@ export const updateFeedback = async (req: AuthRequest, res: Response) => {
       return res.status(400).json({ success: false, message: 'Title must be at least 5 characters' });
     if (message !== undefined && message.trim().length < 20)
       return res.status(400).json({ success: false, message: 'Review must be at least 20 characters' });
+
+    if (title !== undefined) {
+      const titleCheck = validateUgcText(title, 'Title', { minLength: 5, maxUrls: 0 });
+      if (!titleCheck.ok) return res.status(400).json({ success: false, message: titleCheck.reason });
+    }
+    if (message !== undefined) {
+      const msgCheck = validateUgcText(message, 'Review message', { minLength: 20, maxUrls: 1 });
+      if (!msgCheck.ok) return res.status(400).json({ success: false, message: msgCheck.reason });
+    }
 
     await feedback.update({
       ...(rating   !== undefined && { rating:   parseInt(rating) }),
@@ -265,5 +284,36 @@ export const toggleHelpful = async (req: AuthRequest, res: Response) => {
   } catch (err) {
     logger.error('toggleHelpful error:', err);
     return res.status(500).json({ success: false, message: 'Failed to toggle helpful' });
+  }
+};
+
+// ─── POST /api/v1/feedback/:id/report ─────────────────────────────────────────
+export const reportFeedback = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const parsed = normalizeReportPayload(req.body || {});
+    if (!parsed.ok) {
+      return res.status(400).json({ success: false, message: parsed.error });
+    }
+
+    const feedback = await Feedback.findByPk(id);
+    if (!feedback) {
+      return res.status(404).json({ success: false, message: 'Review not found' });
+    }
+
+    logger.warn('[UGC_REPORT][feedback]', {
+      feedbackId: id,
+      reason: parsed.reason,
+      details: parsed.details,
+      reporterIp: req.ip,
+    });
+
+    return res.status(202).json({
+      success: true,
+      message: 'Report received for moderation review. Thank you for helping keep student reviews safe.',
+    });
+  } catch (err) {
+    logger.error('reportFeedback error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to submit report' });
   }
 };
