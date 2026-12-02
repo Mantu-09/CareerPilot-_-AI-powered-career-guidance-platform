@@ -25,6 +25,10 @@ export function isAdminViewer(viewer?: ViewerContext): boolean {
   return Boolean(viewer?.role && ADMIN_ROLES.has(String(viewer.role).toLowerCase()));
 }
 
+export function isAuthenticatedViewer(viewer?: ViewerContext): boolean {
+  return Boolean(viewer?.userId);
+}
+
 export function isPrivilegedViewer(
   viewer?: ViewerContext,
   ownerUserId?: string | null,
@@ -110,7 +114,12 @@ export function shapePublicHomeTutor(
   if (isPrivilegedViewer(viewer, raw.user_id)) {
     return raw;
   }
-  return pickFields(raw, PUBLIC_HOME_TUTOR_FIELDS);
+  const shaped = pickFields(raw, PUBLIC_HOME_TUTOR_FIELDS);
+  // Authenticated users can view direct phone to initiate calls; anonymous callers cannot.
+  if (isAuthenticatedViewer(viewer) && 'phone' in raw && raw.phone !== undefined) {
+    shaped.phone = raw.phone;
+  }
+  return shaped;
 }
 
 /**
@@ -179,8 +188,11 @@ export function shapePublicCoachingDetail(
 }
 
 /**
- * Shapes Job listing for public consumption.
- * Excludes personal recruiter contactEmail/contactPhone and creator internal metadata.
+ * Shapes Job listing for public vs authenticated consumption.
+ * - Admin: full record.
+ * - Authenticated user / creator: includes contactEmail and contactPhone for HR contact;
+ *   still excludes internal creator metadata unless admin.
+ * - Anonymous caller: excludes contactEmail, contactPhone, createdById, and createdByName.
  */
 export function shapePublicJob(
   jobRecord: any,
@@ -197,6 +209,14 @@ export function shapePublicJob(
     contactPhone: _omitContactPhone,
     ...rest
   } = raw;
+  if (isAuthenticatedViewer(viewer)) {
+    if ('contactEmail' in raw && raw.contactEmail !== undefined) {
+      rest.contactEmail = raw.contactEmail;
+    }
+    if ('contactPhone' in raw && raw.contactPhone !== undefined) {
+      rest.contactPhone = raw.contactPhone;
+    }
+  }
   return rest;
 }
 

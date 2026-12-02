@@ -379,9 +379,12 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
     }
 
     const otherUserView = shapePublicHomeTutor(tutorFixture, { userId: 'stranger-1', role: 'student' });
-    assert.equal(otherUserView.phone, undefined);
+    assert.equal(otherUserView.phone, '+91-9876543210');
     assert.equal(otherUserView.email, undefined);
     assert.equal(otherUserView.full_address, undefined);
+    assert.equal(otherUserView.date_of_birth, undefined);
+    assert.equal(otherUserView.user_id, undefined);
+    assert.equal(otherUserView.id_proof_number, undefined);
 
     const ownerView = shapePublicHomeTutor(tutorFixture, { userId: 'user-tutor-1', role: 'student' });
     assert.equal(ownerView.phone, '+91-9876543210');
@@ -456,6 +459,28 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
       assert.equal(detailRes.data.phone, undefined);
       assert.equal(detailRes.data.date_of_birth, undefined);
       assert.equal(detailRes.data.full_address, undefined);
+
+      // Logged-in non-owner gets tutor phone (for Call button), while all other PII remains stripped
+      const loggedInSearchRes: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/home-tutors/search`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'student-viewer-1', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(loggedInSearchRes.data.tutors[0].phone, '+91-9876543210');
+      assert.equal(loggedInSearchRes.data.tutors[0].email, undefined);
+      assert.equal(loggedInSearchRes.data.tutors[0].full_address, undefined);
+      assert.equal(loggedInSearchRes.data.tutors[0].date_of_birth, undefined);
+      assert.equal(loggedInSearchRes.data.tutors[0].user_id, undefined);
+
+      const loggedInDetailRes: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/home-tutors/profile/tutor-1`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'student-viewer-1', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(loggedInDetailRes.data.phone, '+91-9876543210');
+      assert.equal(loggedInDetailRes.data.email, undefined);
+      assert.equal(loggedInDetailRes.data.full_address, undefined);
+      assert.equal(loggedInDetailRes.data.user_id, undefined);
 
       const reviewsRes: any = await (await fetch(`${srv.baseUrl}/api/v1/home-tutors/tutor-1/reviews`)).json();
       assert.equal(reviewsRes.data.reviews[0].user_id, undefined);
@@ -534,12 +559,22 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
         return { ...this };
       },
     };
-    stubMethod(models.Job, 'findAndCountAll', async () => ({ count: 1, rows: [jobRow] }));
-    stubMethod(models.Job, 'findOne', async () => ({
-      ...jobRow,
-      increment: async () => {},
-      toJSON: () => ({ ...jobRow }),
-    }));
+    const projectJobRow = (opts?: any) => {
+      const excluded = new Set<string>(opts?.attributes?.exclude || []);
+      const projected: Record<string, any> = {};
+      for (const [k, v] of Object.entries(jobRow)) {
+        if (!excluded.has(k)) projected[k] = v;
+      }
+      return {
+        ...projected,
+        increment: async () => {},
+        toJSON() {
+          return { ...projected };
+        },
+      };
+    };
+    stubMethod(models.Job, 'findAndCountAll', async (opts: any) => ({ count: 1, rows: [projectJobRow(opts)] }));
+    stubMethod(models.Job, 'findOne', async (opts: any) => projectJobRow(opts));
     stubMethod(models.Job, 'findByPk', async () => jobRow);
 
     const paperReqRow = {
@@ -562,18 +597,35 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
     app.use('/api/papers', papersRoutes);
     const srv = await startTestServer(app);
     try {
-      // Jobs: anonymous vs regular user (owner/student) vs admin
+      // Jobs: anonymous vs logged-in student vs creator/owner vs admin
       const anonJobs: any = await (await fetch(`${srv.baseUrl}/api/v1/jobs/public`)).json();
       assert.equal(anonJobs.data.jobs[0].contactEmail, undefined);
       assert.equal(anonJobs.data.jobs[0].contactPhone, undefined);
       assert.equal(anonJobs.data.jobs[0].createdById, undefined);
+
+      const anonJobDetail: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/jobs/public/22222222-2222-2222-2222-222222222222`)
+      ).json();
+      assert.equal(anonJobDetail.data.contactEmail, undefined);
+      assert.equal(anonJobDetail.data.contactPhone, undefined);
+      assert.equal(anonJobDetail.data.createdById, undefined);
+
+      const loggedInJobs: any = await (
+        await fetch(`${srv.baseUrl}/api/v1/jobs/public`, {
+          headers: { Authorization: `Bearer ${signToken({ userId: 'student-viewer-1', role: 'student' })}` },
+        })
+      ).json();
+      assert.equal(loggedInJobs.data.jobs[0].contactEmail, 'recruiter@acme.in');
+      assert.equal(loggedInJobs.data.jobs[0].contactPhone, '+91-9000011111');
+      assert.equal(loggedInJobs.data.jobs[0].createdById, undefined);
 
       const userJobDetail: any = await (
         await fetch(`${srv.baseUrl}/api/v1/jobs/public/22222222-2222-2222-2222-222222222222`, {
           headers: { Authorization: `Bearer ${signToken({ userId: 'creator-user-1', role: 'student' })}` },
         })
       ).json();
-      assert.equal(userJobDetail.data.contactEmail, undefined);
+      assert.equal(userJobDetail.data.contactEmail, 'recruiter@acme.in');
+      assert.equal(userJobDetail.data.contactPhone, '+91-9000011111');
       assert.equal(userJobDetail.data.createdById, undefined);
 
       const adminJobDetail: any = await (
@@ -582,6 +634,7 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
         })
       ).json();
       assert.equal(adminJobDetail.data.contactEmail, 'recruiter@acme.in');
+      assert.equal(adminJobDetail.data.contactPhone, '+91-9000011111');
       assert.equal(adminJobDetail.data.createdById, 'creator-user-1');
 
       // Paper requests: anonymous vs requester owner vs admin
@@ -623,7 +676,13 @@ describe('R1c — Public PII Response Shaping Whitelists', () => {
     assert.equal(shapePublicJob(jobRaw).contactEmail, undefined);
     assert.equal(shapePublicJob(jobRaw).contactPhone, undefined);
     assert.equal(shapePublicJob(jobRaw).createdById, undefined);
+    assert.equal(shapePublicJob(jobRaw, { userId: 'stu-1', role: 'student' }).contactEmail, jobRaw.contactEmail);
+    assert.equal(shapePublicJob(jobRaw, { userId: 'stu-1', role: 'student' }).contactPhone, jobRaw.contactPhone);
+    assert.equal(shapePublicJob(jobRaw, { userId: 'stu-1', role: 'student' }).createdById, undefined);
+    assert.equal(shapePublicJob(jobRaw, { userId: 'creator-1', role: 'student' }).contactEmail, jobRaw.contactEmail);
+    assert.equal(shapePublicJob(jobRaw, { userId: 'creator-1', role: 'student' }).contactPhone, jobRaw.contactPhone);
     assert.equal(shapePublicJob(jobRaw, { userId: 'a1', role: 'super_admin' }).contactEmail, jobRaw.contactEmail);
+    assert.equal(shapePublicJob(jobRaw, { userId: 'a1', role: 'super_admin' }).createdById, jobRaw.createdById);
 
     // Paper & PaperRequest
     const paperReqRaw = {

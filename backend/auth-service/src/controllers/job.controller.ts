@@ -422,6 +422,12 @@ export const getActiveJobs = async (req: Request, res: Response) => {
         String(viewer.role).toLowerCase()
       )
     );
+    const isAuthenticated = Boolean(viewer?.userId);
+    const excludeAttrs = isAdmin
+      ? []
+      : isAuthenticated
+        ? ['createdById', 'createdByName']
+        : ['createdById', 'createdByName', 'contactEmail', 'contactPhone'];
     const { rows: jobs, count: total } = await Job.findAndCountAll({
       where,
       limit: Number(limit),
@@ -431,7 +437,7 @@ export const getActiveJobs = async (req: Request, res: Response) => {
         ['isUrgent', 'DESC'],
         [String(sortBy), String(sortOrder).toUpperCase()]
       ],
-      ...(isAdmin ? {} : { attributes: { exclude: ['createdById', 'createdByName', 'contactEmail', 'contactPhone'] } })
+      ...(excludeAttrs.length ? { attributes: { exclude: excludeAttrs } } : {})
     });
 
     const shapedJobs = jobs.map((job) => shapePublicJob(job, viewer));
@@ -467,10 +473,16 @@ export const getJobDetails = async (req: Request, res: Response) => {
         String(viewer.role).toLowerCase()
       )
     );
+    const isAuthenticated = Boolean(viewer?.userId);
+    const excludeAttrs = isAdmin
+      ? []
+      : isAuthenticated
+        ? ['createdById', 'createdByName']
+        : ['createdById', 'createdByName', 'contactEmail', 'contactPhone'];
 
     const job = await Job.findOne({
       where: { id, status: 'active' },
-      ...(isAdmin ? {} : { attributes: { exclude: ['createdById', 'createdByName', 'contactEmail', 'contactPhone'] } })
+      ...(excludeAttrs.length ? { attributes: { exclude: excludeAttrs } } : {})
     });
 
     if (!job) {
