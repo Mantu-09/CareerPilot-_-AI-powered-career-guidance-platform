@@ -7,11 +7,13 @@
 > This runbook governs deploying:
 > - **PR #14** (`adsense/backend-ugc-provenance-2026-11`) — Migration `022`, UGC profanity/spam moderation filters, 5 `/report` endpoints & rate limiters
 > - **PR #20** (`adsense/backend-routes-pii-2026-12`) — Root-cause fixes for R1 500 routes and public-safe PII response whitelisting *(requested as R1/PR #19; GitHub assigned #20 because Dependabot occupied #19)*
+> - **PR #21** (`adsense/live-data-polish-2026-12`) — Frontend live-data polish, college hydration fix, conducting-body official source fallback, auth-gated job HR & tutor Call UI (`"Log in to view contact details"` when logged out)
 >
-> **Strict Constraints During Gate B:**
+> **Strict Constraints & Deployment Coupling:**
 > - **Apply migration `022` BEFORE merging PR #14.** Render auto-deploys `careerpilot-apii` on every merge to `main`. Because PR #14 adds `source`, `source_url`, `license`, `copyright_holder`, and `uploader_attestation` to Sequelize models (`Note` and `Paper`), deploying PR #14 against a database without those columns will trigger immediate 500s on `SELECT` queries.
+> - **PR #20 (backend) and PR #21 (frontend) MUST be merged back-to-back:** merge and deploy **PR #20 first**, wait for `GET https://careerpilot-apii.onrender.com/health` to confirm `200 OK` on the new backend build, then merge and deploy **PR #21 within minutes**. PR #21 sends `Authorization: Bearer <token>` on `/api/v1/jobs/public` & `/api/v1/home-tutors/search` and shows `"Log in to view contact details"` to anonymous visitors; deploying PR #20 without PR #21 hides HR/tutor contacts from logged-in UI users until PR #21 lands, and deploying PR #21 first would briefly prompt users to log in before the backend stops stripping contacts for authenticated callers.
 > - **Do NOT enable `ADS_ENABLED` / `VITE_ADS_ENABLED` and do NOT resubmit to AdSense** during Gate B.
-> - **R3 SQL (`docs/adsense/data-fixes/2026-12-01.sql`) is separate** and is executed ONLY after the owner completes checkbox review and says `"GO R3 SCRIPT REVIEW"`.
+> - **R3 SQL (`docs/adsense/data-fixes/2026-12-01.sql`) is separate** and MUST be executed with `psql -v ON_ERROR_STOP=1` **ONLY AFTER PR #21 is live on production** and the owner completes checkbox review and says `"GO R3 SCRIPT REVIEW"`.
 
 ---
 
@@ -186,31 +188,36 @@ echo ""
 
 ---
 
-## Step 6: Merge & Deploy PR #20 (`adsense/backend-routes-pii-2026-12`)
+## Step 6: Back-to-Back Coupling — Merge & Deploy PR #20 (Backend) then PR #21 (Frontend)
 
-*(PR #20 implements all R1 tasks; requested as PR #19 in remediation spec, numbered #20 on GitHub.)*
+*(PR #20 implements all R1 tasks; PR #21 implements R2 + authenticated contact header forwarding and logged-out prompts.)*
 
-1. Resolve/review PR #20 CI status, mark ready, and merge cleanly on top of updated `main`:
+**Coupling Rule:** PR #20 and PR #21 **must be merged back-to-back** — **backend PR #20 first**, verify `/health` returns `200` on the new Render deploy, **then frontend PR #21 within minutes**. Do not leave PR #20 deployed without PR #21 (or vice versa) across an extended window.
+
+1. Merge PR #20 and wait for Render (`careerpilot-apii`) `/health`:
 
 ```bash
-# Optional: verify PR #20 merges cleanly with main after PR #14
-gh pr update-branch 20 || true
 gh pr checks 20 --watch
 gh pr ready 20
-gh pr merge 20 --squash
+gh pr merge 20 --merge
+# Wait until Render finishes deploying PR #20 before merging PR #21:
+curl -fsS -w "\nHTTP %{http_code} in %{time_total}s\n" https://careerpilot-apii.onrender.com/health
 ```
 
-2. Wait for Render (`careerpilot-apii`) auto-deploy to finish and confirm `/health` returns `200`:
+2. Immediately after `/health` confirms PR #20 is live, merge PR #21 (`adsense/live-data-polish-2026-12`) and wait for Vercel (`https://careerpilot.software/build-info.json`) to reflect the PR #21 commit SHA:
 
 ```bash
-curl -fsS -w "\nHTTP %{http_code} in %{time_total}s\n" https://careerpilot-apii.onrender.com/health
+gh pr checks 21 --watch
+gh pr ready 21
+gh pr merge 21 --merge
+curl -fsS https://careerpilot.software/build-info.json
 ```
 
 ---
 
-## Step 7: Post-Deploy Live Verification (PR #14 + PR #20)
+## Step 7: Post-Deploy Live Verification (PR #14 + PR #20 + PR #21)
 
-Run read-only / non-destructive verification commands against `https://careerpilot-apii.onrender.com`:
+Run read-only / non-destructive verification commands against `https://careerpilot-apii.onrender.com` and `https://careerpilot.software`:
 
 ### 7.1 Verify All R1 Fixed Routes & Contact Gating
 
@@ -232,96 +239,106 @@ done
 curl -sS -w "\nHTTP %{http_code}\n" "https://careerpilot-apii.onrender.com/api/groups"
 echo ""
 
-# Direct PG owner contact must reject unauthenticated callers with HTTP 401 (only inquiries/owner/admin may fetch):
+# Direct PG owner contact must reject unauthenticated callers with HTTP 401 (only inquirers/owner/admin -> 200):
 curl -sS -w "\nHTTP %{http_code}\n" "https://careerpilot-apii.onrender.com/api/v1/accommodation/properties/00000000-0000-0000-0000-000000000000/contact"
 echo ""
 ```
 
-### 7.2 Verify R1 Public PII Whitelists (Unauthenticated Requests Omit Private Fields)
+### 7.2 Verify R1 Public PII Whitelists (Anonymous vs Authenticated)
 
 ```bash
-# Home tutors public search must omit phone, email, date_of_birth, full_address, user_id, etc.
+# Anonymous home tutors search must omit phone, email, date_of_birth, full_address, user_id, etc.
 curl -fsS "https://careerpilot-apii.onrender.com/api/v1/home-tutors/search?limit=3" | \
-  node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("Tutor keys:", Object.keys((d.data?.tutors||d.tutors||[])[0]||{}));'
+  node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("Anon Tutor keys:", Object.keys((d.data?.tutors||d.tutors||[])[0]||{}));'
 
-# Jobs public list must omit contactEmail, contactPhone, createdById, createdByName
+# Anonymous jobs list must omit contactEmail, contactPhone, createdById, createdByName
 curl -fsS "https://careerpilot-apii.onrender.com/api/v1/jobs/public?limit=3" | \
-  node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("Job keys:", Object.keys((d.data?.jobs||d.jobs||[])[0]||{}));'
+  node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("Anon Job keys:", Object.keys((d.data?.jobs||d.jobs||[])[0]||{}));'
 
-# Accommodation search & featured properties must omit owner.email, owner.phone, owner.aadhar_number, owner.pan_number, owner_id
+# Accommodation search & featured properties must omit owner.email, owner.phone, owner.aadhar_number, owner.pan_number, owner_id (while keeping owner_type)
 curl -fsS "https://careerpilot-apii.onrender.com/api/v1/accommodation/search?limit=3" | \
   node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); const p=(d.data?.properties||[])[0]||{}; console.log("Prop keys:", Object.keys(p), "Owner keys:", Object.keys(p.owner||{}));'
+
+# Optional with valid test JWT ($TEST_USER_JWT): verify authenticated callers receive tutor.phone & job.contactEmail/contactPhone (still no DOB/address/proofs/createdById)
+curl -fsS -H "Authorization: Bearer $TEST_USER_JWT" "https://careerpilot-apii.onrender.com/api/v1/home-tutors/search?limit=1" | \
+  node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); const t=(d.data?.tutors||[])[0]||{}; console.log("Auth Tutor has phone:", "phone" in t, "has email:", "email" in t, "has dob:", "date_of_birth" in t);'
+curl -fsS -H "Authorization: Bearer $TEST_USER_JWT" "https://careerpilot-apii.onrender.com/api/v1/jobs/public?limit=1" | \
+  node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); const j=(d.data?.jobs||[])[0]||{}; console.log("Auth Job has contactEmail:", "contactEmail" in j, "has createdById:", "createdById" in j);'
 ```
 
-### 7.3 Verify `POST /report` Endpoints, Keyword Filter Validation Messages & Rate Limits (PR #14)
+### 7.3 Verify `POST /report` Validation (`400`), `404` & `RateLimit-*` Headers (Zero DB Writes)
 
-Use safe non-destructive requests (either against an invalid/nonexistent UUID for `404` or against a known review/paper ID with **abusive test payload** so the `400` keyword validator rejects BEFORE persisting or mutating anything, and check `RateLimit-*` response headers):
+All `POST /report` verification calls in this section use **ONLY the all-zero UUID (`00000000-0000-0000-0000-000000000000`)** — **never** a real feedback, paper, tutor, review, or paper-request UUID:
+- **Zero persistence guarantee:** Profanity/spam/link checks (`validateUgcText`) reject invalid payloads with **`HTTP 400`** in middleware/controller validation **before** any database query; clean-payload requests against the all-zero UUID perform a primary-key lookup and exit with **`HTTP 404`** **before** any `INSERT` or `UPDATE`. **Nothing is persisted** in any table or moderation log.
 
 ```bash
-# 1. Verify exact profanity/spam keyword error messages (expect HTTP 400 on clean 4xx validation BEFORE DB writes)
-# Exact message expected from validateUgcText:
-#   "report details contains disallowed or abusive language."
-#   "report details appears to contain repetitive spam characters."
-#   "report details contains too many external links."
+ZERO_UUID="00000000-0000-0000-0000-000000000000"
 
-PAPER_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/papers/search?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.papers?.[0]?.id||"")')
-FEEDBACK_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/v1/feedback?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.feedback?.[0]?.id||d.feedback?.[0]?.id||"")')
-TUTOR_ID=$(curl -fsS "https://careerpilot-apii.onrender.com/api/v1/home-tutors/search?limit=1" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.data?.tutors?.[0]?.id||d.tutors?.[0]?.id||"")')
-REV_ID="00000000-0000-0000-0000-000000000000"
-
-# Paper report route: keyword guard + RateLimit headers (max 15/hour)
-curl -i -sS -X POST "https://careerpilot-apii.onrender.com/api/papers/${PAPER_ID}/report" \
+# 1. Profanity/scam keyword guard -> expect HTTP 400 ("report details contains disallowed or abusive language.") + RateLimit-* headers (nothing persisted)
+curl -i -sS -X POST "https://careerpilot-apii.onrender.com/api/papers/${ZERO_UUID}/report" \
   -H "Content-Type: application/json" \
   -d '{"reason":"spam","details":"This is a crypto giveaway free followers scam"}'
 
-# Repeated character flood guard (expect 400 "report details appears to contain repetitive spam characters.")
-curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://careerpilot-apii.onrender.com/api/papers/${PAPER_ID}/report" \
+# 2. Repeated character flood guard -> expect HTTP 400 ("report details appears to contain repetitive spam characters.") + RateLimit-* headers (nothing persisted)
+curl -i -sS -X POST "https://careerpilot-apii.onrender.com/api/v1/feedback/${ZERO_UUID}/report" \
   -H "Content-Type: application/json" \
   -d '{"reason":"spam","details":"aaaaaaaaaaa spam text"}'
 
-# Excessive URLs guard (maxUrls: 1 for report details; expect 400 "report details contains too many external links.")
-curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://careerpilot-apii.onrender.com/api/papers/${PAPER_ID}/report" \
+# 3. Excessive URLs guard (maxUrls: 1 for report details) -> expect HTTP 400 ("report details contains too many external links.") + RateLimit-* headers (nothing persisted)
+curl -i -sS -X POST "https://careerpilot-apii.onrender.com/api/v1/home-tutors/${ZERO_UUID}/reviews/report" \
   -H "Content-Type: application/json" \
   -d '{"reason":"spam","details":"Check https://a.example https://b.example"}'
 
-# Clean report payload verification across the 5 moderation endpoints:
-#   1) POST /api/v1/feedback/:id/report              (202 -> "Report received for moderation review. Thank you for helping keep student reviews safe.")
-#   2) POST /api/v1/home-tutors/:tutorId/reviews/report (202 -> "Tutor review report submitted for editorial moderation.")
-#   3) POST /api/papers/:id/report                   (202 -> "Copyright or accuracy report received for review.")
-#   4) POST /api/papers/requests/:id/report          (404 -> "Request not found" when UUID absent, 202 when present)
-#   5) POST /api/v1/accommodation/reviews/:id/report (404 -> "Review not found" when UUID absent, 202 when present)
-curl -i -sS -X POST "https://careerpilot-apii.onrender.com/api/v1/feedback/${FEEDBACK_ID}/report" \
-  -H "Content-Type: application/json" \
-  -d '{"reason":"inaccurate","details":"Post-deploy Gate B verification check."}'
-
-curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://careerpilot-apii.onrender.com/api/v1/home-tutors/${TUTOR_ID}/reviews/report" \
-  -H "Content-Type: application/json" \
-  -d '{"reason":"inaccurate","details":"Post-deploy Gate B verification check."}'
-
-curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://careerpilot-apii.onrender.com/api/papers/requests/${REV_ID}/report" \
-  -H "Content-Type: application/json" \
-  -d '{"reason":"other"}'
-
-curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://careerpilot-apii.onrender.com/api/v1/accommodation/reviews/${REV_ID}/report" \
-  -H "Content-Type: application/json" \
-  -d '{"reason":"other"}'
+# 4. Nonexistent-record 404 + RateLimit-* header verification across all 5 /report routes (nothing persisted):
+for route in \
+  "/api/v1/feedback/${ZERO_UUID}/report" \
+  "/api/v1/home-tutors/${ZERO_UUID}/reviews/report" \
+  "/api/papers/${ZERO_UUID}/report" \
+  "/api/papers/requests/${ZERO_UUID}/report" \
+  "/api/v1/accommodation/reviews/${ZERO_UUID}/report"
+do
+  echo "=== POST $route (ZERO_UUID -> expect 404) ==="
+  curl -i -sS -X POST "https://careerpilot-apii.onrender.com${route}" \
+    -H "Content-Type: application/json" \
+    -d '{"reason":"other","details":"Gate B zero-UUID dry-run check."}' | grep -iE "^(HTTP/|RateLimit-|Content-Type:|\{)"
+done
 ```
 
 ### 7.4 Verify Rate-Limit Enforcement (`429`) Safely
 
-Each `/report` route configures `express-rate-limit` with `windowMs: 60 * 60 * 1000`, `max: 15`, `standardHeaders: true`. Inspect `RateLimit-Limit: 15` and `RateLimit-Remaining` decrementing on consecutive calls against a single nonexistent UUID (`$REV_ID`, which returns `404` without logging spurious moderation events, or hits `429` at request #16):
+Each `/report` route configures `express-rate-limit` with `windowMs: 60 * 60 * 1000`, `max: 15`, `standardHeaders: true`. Inspect `RateLimit-Limit: 15` and `RateLimit-Remaining` decrementing on consecutive calls against the all-zero UUID (`$ZERO_UUID`, which returns `404` with nothing persisted until request #16 returns `429`):
 
 ```bash
+ZERO_UUID="00000000-0000-0000-0000-000000000000"
 for i in $(seq 1 16); do
   CODE=$(curl -sS -o /tmp/rl_body.json -w "%{http_code}" -X POST \
-    "https://careerpilot-apii.onrender.com/api/papers/requests/${REV_ID}/report" \
+    "https://careerpilot-apii.onrender.com/api/papers/requests/${ZERO_UUID}/report" \
     -H "Content-Type: application/json" -d '{"reason":"other"}')
   echo "Attempt $i -> HTTP $CODE $(cat /tmp/rl_body.json)"
 done
 # Note: Only run the 16-request loop from a disposable test IP / wait 1 hour afterward before using report endpoints from the same IP.
 ```
 
-### 7.5 Verify Existing Published Content Counts Are Unchanged
+### 7.5 Post-Deploy UI & Feature Smoke Checklist (After PR #20 + PR #21 Live)
+
+Run right after PR #21 finishes deploying to `https://careerpilot.software`:
+- [ ] **PG Detail Contact (`GET /api/v1/accommodation/properties/:id/contact` & `/accommodation` modal):**
+  - Anonymous request -> `401 Unauthorized`; UI hides direct owner phone/email behind inquiry gate.
+  - Logged-in user **without** an inquiry (`$OTHER_USER_JWT`) -> `403 Forbidden`.
+  - Logged-in **inquirer** (after inquiry), property **owner**, or **admin** -> `200 OK` with unlocked `owner_contact` (`phone` / `email` / `alternate_phone`) displayed in UI.
+- [ ] **Home Tutor Contact (`/home-tutors` cards & detail modal + `/api/v1/home-tutors/{search,profile/:id}`):**
+  - Anonymous visitor -> `phone` omitted in API; card and modal show `"Log in to view contact details"` button linking to `/login` (no `tel:` Call button).
+  - Logged-in user / owner / admin -> `Authorization: Bearer` sent; `phone` returned in API (all non-public PII still omitted for non-owner/non-admin) and **Call** / **Call Tutor** `tel:` button renders cleanly.
+- [ ] **Jobs Contact (`/jobs` detail panel + `/api/v1/jobs/{public,public/:id}`):**
+  - Anonymous visitor -> `contactEmail`/`contactPhone` omitted in API; detail panel shows `"Log in to view contact details"` prompt linking to `/login`.
+  - Logged-in user / owner / admin -> `Authorization: Bearer` sent; HR box renders `mailto:` & `tel:` (`createdById`/`createdByName` still omitted for non-admins).
+- [ ] **Papers Cards (`/papers`, `/papers/competitive`, `/papers/school`, `/papers/college`):**
+  - Zero links pointing to `orimi.com`, `w3.org`, `example.com`, or placeholder domains.
+  - Seeded/digital papers render conducting-body `"Official source"` link + exam/year/pattern metadata cleanly.
+- [ ] **Colleges Directory & Detail Slugs (`/colleges`, sample `/colleges/:slug` desktop + mobile):**
+  - Directory returns live data (`200`), zero `"coming soon"` fallback copy, zero console errors, zero React hydration warnings across desktop and mobile.
+
+### 7.6 Verify Existing Published Content Counts Are Unchanged
 
 Re-run the Step 2 baseline query and compare row-for-row against the pre-Gate-B snapshot:
 

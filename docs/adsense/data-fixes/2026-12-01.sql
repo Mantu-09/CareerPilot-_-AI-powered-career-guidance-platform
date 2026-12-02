@@ -2,11 +2,21 @@
 -- CareerPilot Production Data Remediation Script (R3 — 2026-12-01)
 -- STATUS: DRAFT FOR OWNER REVIEW ONLY — DO NOT EXECUTE WITHOUT MANUAL APPROVAL
 --
+-- EXECUTION TIMING & INVOCATION RULE:
+--   Run with:
+--     psql "$PROD_DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/adsense/data-fixes/2026-12-01.sql
+--   ONLY AFTER PR #21 (frontend) is live on https://careerpilot.software AND
+--   PR #14 + PR #20 are deployed on https://careerpilot-apii.onrender.com.
+--   (Variant A clears orimi.com PDF URLs to NULL; running before PR #21 is
+--   live would temporarily expose the pre-PR #21 "PDF Pending" UI.)
+--
 -- Preconditions:
 --   1. Take a fresh production PostgreSQL backup (pg_dump) BEFORE executing.
---   2. Review every UUID below and tick [x] ONLY after confirming it is
---      test/demo/incomplete data you want hidden or sanitized.
---   3. Remove or comment out any line you do NOT confirm.
+--   2. Review every UUID marked "-- [ ] OWNER CONFIRMS THIS IS TEST DATA" and
+--      confirm it is test/demo/incomplete data you want hidden or sanitized.
+--   3. If you do NOT confirm a row, delete BOTH its matching VALUES line AND
+--      its matching WHERE id IN (...) line (fixing any trailing comma); otherwise
+--      the built-in logged <> updated assertion will safely abort and roll back.
 --   4. Strictly non-destructive: reversible UPDATEs on status/visibility or
 --      placeholder PDF URLs only inside one transaction. Zero row/table removal.
 --   5. Note on orimi.com papers: Variant A (ACTIVE DEFAULT) sets
@@ -16,7 +26,7 @@
 --      Choose EITHER Variant A (default) OR Variant B — never both.
 -- ============================================================================
 
--- 1. Create persistent audit log table (idempotent, outside or before logging)
+-- 1. Create persistent audit log table (idempotent)
 CREATE TABLE IF NOT EXISTS adsense_fix_log (
   log_id         BIGSERIAL PRIMARY KEY,
   fix_batch      VARCHAR(64)  NOT NULL,
@@ -31,6 +41,31 @@ CREATE TABLE IF NOT EXISTS adsense_fix_log (
 );
 
 BEGIN;
+
+-- Pre-check: print is_nullable for papers.language_en_url & papers.solution_en_url and abort if NOT NULL
+DO $$
+DECLARE
+  v_lang_nullable TEXT;
+  v_sol_nullable  TEXT;
+BEGIN
+  SELECT is_nullable INTO v_lang_nullable
+  FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = 'papers' AND column_name = 'language_en_url';
+
+  SELECT is_nullable INTO v_sol_nullable
+  FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = 'papers' AND column_name = 'solution_en_url';
+
+  RAISE NOTICE '[Pre-check] papers.language_en_url is_nullable=%, papers.solution_en_url is_nullable=%',
+    COALESCE(v_lang_nullable, '<MISSING>'),
+    COALESCE(v_sol_nullable, '<MISSING>');
+
+  IF v_lang_nullable IS DISTINCT FROM 'YES' OR v_sol_nullable IS DISTINCT FROM 'YES' THEN
+    RAISE EXCEPTION 'Pre-check FAILED: papers.language_en_url (%) and papers.solution_en_url (%) must both be nullable (YES) before running Variant A.',
+      COALESCE(v_lang_nullable, '<MISSING>'),
+      COALESCE(v_sol_nullable, '<MISSING>');
+  END IF;
+END $$;
 
 DO $$
 DECLARE
