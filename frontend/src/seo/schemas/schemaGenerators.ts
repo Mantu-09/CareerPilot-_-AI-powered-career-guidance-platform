@@ -202,7 +202,7 @@ export function getEducationalOrganizationSchema() {
     '@type': 'EducationalOrganization',
     'name': 'CareerPilot',
     'url': 'https://careerpilot.software',
-    'logo': 'https://careerpilot.software/logo-square.png',
+    'logo': 'https://careerpilot.software/logo512.png',
     'description': 'AI-powered career guidance and educational resource platform for Indian students',
     'foundingDate': '2023',
     'areaServed': [
@@ -232,12 +232,13 @@ export function getJobPostingSchema(jobData: {
   description: string;
   employmentType: 'FULL_TIME' | 'PART_TIME' | 'CONTRACTOR' | 'TEMPORARY' | 'INTERN' | 'SEASONAL';
   companyName: string;
-  companyUrl: string;
+  companyUrl?: string;
+  companyLogo?: string;
   jobLocation: string;
   salary?: number;
   salaryCurrency?: string;
   salaryPeriod?: 'YEAR' | 'MONTH' | 'WEEK' | 'DAY' | 'HOUR';
-  postingDate: string;
+  postingDate?: string;
   validUntilDate?: string;
   experienceRequired?: string;
   educationRequired?: string;
@@ -252,8 +253,8 @@ export function getJobPostingSchema(jobData: {
     'hiringOrganization': {
       '@type': 'Organization',
       'name': jobData.companyName,
-      'url': jobData.companyUrl,
-      'logo': jobData.companyUrl + '/logo.png'
+      ...(jobData.companyUrl && { 'url': jobData.companyUrl }),
+      ...(jobData.companyLogo && { 'logo': jobData.companyLogo })
     },
     'jobLocation': {
       '@type': 'Place',
@@ -272,7 +273,7 @@ export function getJobPostingSchema(jobData: {
         'pricePeriod': jobData.salaryPeriod || 'YEAR'
       }
     }),
-    'datePosted': jobData.postingDate,
+    ...(jobData.postingDate && { 'datePosted': jobData.postingDate }),
     'validUntil': jobData.validUntilDate || new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
     ...(jobData.experienceRequired && { 'experienceRequirements': jobData.experienceRequired }),
     ...(jobData.educationRequired && { 'educationRequirements': jobData.educationRequired }),
@@ -382,26 +383,28 @@ export function getLocalBusinessSchema(businessData: {
   name: string;
   type: 'PG' | 'Tutor' | 'CoachingCentre';
   url: string;
-  phone: string;
-  address: string;
+  phone?: string;
+  address?: string;
   city: string;
-  state: string;
+  state?: string;
   priceRange?: string;
   rating?: number;
   reviewCount?: number;
   image?: string;
 }) {
+  const validPhone = businessData.phone && !businessData.phone.includes('XXXX') ? businessData.phone : undefined;
+  const validRegion = businessData.state && businessData.state !== 'India' ? businessData.state : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     'name': businessData.name,
     'url': businessData.url,
-    'telephone': businessData.phone,
+    ...(validPhone && { 'telephone': validPhone }),
     'address': {
       '@type': 'PostalAddress',
-      'streetAddress': businessData.address,
+      ...(businessData.address && { 'streetAddress': businessData.address }),
       'addressLocality': businessData.city,
-      'addressRegion': businessData.state,
+      ...(validRegion && { 'addressRegion': validRegion }),
       'addressCountry': 'IN'
     },
     ...(businessData.priceRange && { 'priceRange': businessData.priceRange }),
@@ -646,6 +649,31 @@ export function getArticleSchema(articleData: {
       }
     },
     'image': articleData.image || 'https://careerpilot.software/og-image-default.png'
+  };
+}
+
+/**
+ * WebPage Schema with explicit dateModified for legal & policy pages
+ */
+export function getWebPageSchema(pageData: {
+  name: string;
+  description: string;
+  url: string;
+  dateModified: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'name': pageData.name,
+    'description': pageData.description,
+    'url': pageData.url,
+    'dateModified': pageData.dateModified,
+    'inLanguage': 'en-IN',
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'CareerPilot',
+      'url': 'https://careerpilot.software'
+    }
   };
 }
 

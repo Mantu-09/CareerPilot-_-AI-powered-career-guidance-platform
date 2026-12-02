@@ -31,7 +31,8 @@ export const SITE_CONFIG = {
   },
   grievanceOfficer: {
     name: 'Mantu Kumar',
-    title: 'Grievance Officer (Sole Proprietor)',
+    role: 'Grievance Officer',
+    title: 'Grievance Officer',
     email: 'mantu@careerpilot.software',
     address: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
   },
@@ -41,9 +42,15 @@ export const SITE_CONFIG = {
     email: 'mantu@careerpilot.software',
     address: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
   },
-  policyLastUpdated: '26 October 2026',
+  policyLastUpdated: '28 November 2026',
+  policyLastUpdatedIso: '2026-11-28',
   effectiveDate: '26 October 2026',
+  minAge: 16,
   baseUrl: 'https://careerpilot.software',
+  social: {
+    linkedin: 'https://www.linkedin.com/in/mantu-kumar2004/',
+    instagram: 'https://www.instagram.com/careerpilot_in',
+  },
 } as const;
 
 export type SiteConfig = typeof SITE_CONFIG;

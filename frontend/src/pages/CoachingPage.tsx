@@ -180,8 +180,8 @@ const CoachingPage: React.FC = () => {
         if (data.success) {
           setFilterOptions(data.data);
         }
-      } catch (err) {
-        console.error('Failed to fetch filter options');
+      } catch (_err) {
+        // Live coaching filter options unavailable while backend is offline
       }
     };
     fetchFilters();
@@ -196,8 +196,8 @@ const CoachingPage: React.FC = () => {
         if (data.success) {
           setFeaturedInstitutes(data.data);
         }
-      } catch (err) {
-        console.error('Failed to fetch featured institutes');
+      } catch (_err) {
+        // Live featured coaching unavailable while backend is offline
       }
     };
     fetchFeatured();
@@ -218,8 +218,8 @@ const CoachingPage: React.FC = () => {
           const savedIds = new Set(data.data.map((item: any) => item.coachingId));
           setSavedInstitutes(savedIds as Set<string>);
         }
-      } catch (err) {
-        console.error('Failed to fetch saved institutes');
+      } catch (_err) {
+        // Saved coaching list unavailable while backend is offline
       }
     };
     fetchSaved();
@@ -254,8 +254,8 @@ const CoachingPage: React.FC = () => {
         setTotalPages(data.data.pagination.totalPages);
         setTotal(data.data.pagination.total);
       }
-    } catch (err) {
-      console.error('Failed to fetch institutes');
+    } catch (_err) {
+      setInstitutes([]);
     } finally {
       setLoading(false);
       setHasFetched(true);
@@ -276,8 +276,8 @@ const CoachingPage: React.FC = () => {
         setSelectedInstitute(data.data);
         setShowDetailModal(true);
       }
-    } catch (err) {
-      console.error('Failed to fetch institute details');
+    } catch (_err) {
+      // Coaching detail unavailable while backend is offline
     }
   };
 

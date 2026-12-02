@@ -418,14 +418,22 @@ const NoteViewerPage: React.FC = () => {
             </span>
           )}
 
-          {/* Download CTA */}
-          <button
-            id="note-download-btn"
-            onClick={() => setShowDownloadModal(true)}
-            className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors"
-          >
-            <Download className="w-4 h-4" /> Download PDF
-          </button>
+          {/* Download CTA & Copyright Report */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <Link
+              to={`/copyright?source=note-viewer&id=${encodeURIComponent(String(note?.id || ''))}`}
+              className="px-3 py-2 rounded-xl border border-gray-700 text-xs font-medium text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+            >
+              Report
+            </Link>
+            <button
+              id="note-download-btn"
+              onClick={() => setShowDownloadModal(true)}
+              className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors"
+            >
+              <Download className="w-4 h-4" /> Download PDF
+            </button>
+          </div>
         </div>
       </div>
 

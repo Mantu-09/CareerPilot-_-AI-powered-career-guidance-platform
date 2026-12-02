@@ -59,6 +59,7 @@
     "build-ssr": "vite build --ssr src/entry-server.tsx --outDir build-ssr",
     "build": "tsc --noEmit && vite build && npm run build-ssr && node postbuild.js",
     "build:nocheck": "vite build && npm run build-ssr && node postbuild.js",
+    "check:links": "node scripts/check-links.cjs",
     "preview": "vite preview",
     "test": "vitest",
     "test:e2e": "playwright test",

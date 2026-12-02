@@ -1,15 +1,26 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { getSEOMetadata, useSEO } from '../seo';
 import { SITE_CONFIG } from '../config/siteConfig';
 import TrustAuthorBox from '../components/TrustAuthorBox';
 
-const LAST_UPDATED = '2026-11-25';
+const LAST_UPDATED = '2026-11-27';
 
 const CorrectionsPage: React.FC = () => {
   const seo = getSEOMetadata('/corrections');
   useSEO(seo);
+  const [searchParams] = useSearchParams();
+  const reportType = searchParams.get('type');
+  const reportSource = searchParams.get('source');
+  const reportId = searchParams.get('id');
+  const hasUgcReport = Boolean(reportType || reportSource || reportId);
+  const mailtoSubject = encodeURIComponent(
+    `CareerPilot Report${reportSource ? ` [${reportSource}]` : ''}${reportId ? ` #${reportId}` : ''}`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Report Type: ${reportType || 'correction'}\nSource Section: ${reportSource || 'N/A'}\nItem ID: ${reportId || 'N/A'}\n\nDetails of the inaccuracy, broken link, spam, or policy concern:\n`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-24 pb-16">
@@ -43,6 +54,30 @@ const CorrectionsPage: React.FC = () => {
             email or through our Contact form for review against primary regulatory documents.
           </p>
         </header>
+
+        {hasUgcReport && (
+          <section className="bg-amber-50 dark:bg-amber-950/30 rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200 dark:border-amber-800 space-y-3">
+            <h2 className="text-lg font-bold text-amber-900 dark:text-amber-200">
+              Submit Content or Accuracy Report
+            </h2>
+            <p className="text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
+              Pre-filled report context &mdash; Source: <code>{reportSource || 'general'}</code>
+              {reportId ? (
+                <>
+                  {' '}| Reference ID: <code>{reportId}</code>
+                </>
+              ) : null}
+              . Email our editorial desk with supporting details so we can review, correct, or remove
+              the flagged entry.
+            </p>
+            <a
+              href={`mailto:${SITE_CONFIG.emails.primary}?subject=${mailtoSubject}&body=${mailtoBody}`}
+              className="inline-flex items-center px-4 py-2 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors"
+            >
+              Send Pre-Filled Report Email
+            </a>
+          </section>
+        )}
 
         <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
@@ -89,9 +124,10 @@ const CorrectionsPage: React.FC = () => {
             What Happens After a Correction Request Is Received?
           </h2>
           <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-            <li>We cross-check every submitted claim against the primary conducting body or statutory regulator bulletin.</li>
+            <li>We cross-check every submitted claim against the primary conducting body or statutory regulator bulletin. We aim to acknowledge general support requests within 3 business days.</li>
             <li>Confirmed fixes update the live source data, visible &ldquo;Last verified&rdquo; / &ldquo;Last updated&rdquo; timestamp, and JSON-LD <code>dateModified</code> together.</li>
             <li>Significant regulatory corrections are also recorded in <Link to="/colleges/transparency" className="text-primary-600 underline">Public Transparency Logs</Link> and <Link to="/changelog" className="text-primary-600 underline">/changelog</Link>.</li>
+            <li>For formal statutory complaints under India&apos;s IT (Intermediary Guidelines) Rules 2021, refer to our <Link to="/privacy-policy#grievance-officer" className="text-primary-600 underline">Grievance Officer</Link> details on the Privacy Policy page.</li>
           </ol>
         </section>
 

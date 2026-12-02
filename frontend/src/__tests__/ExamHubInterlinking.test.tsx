@@ -198,7 +198,7 @@ describe('Phase 5 Tranche 4: Exam Hubs Interlinking & Cross-Navigation', () => {
 
       // Section 9 heading
       expect(
-        screen.getByText(/Related Entrance Exam Blueprints & Alternatives/i)
+        screen.getByText(/Related Examinations & Academic Alternatives/i)
       ).toBeInTheDocument();
 
       // Related exam links for JEE Main include JEE Advanced, BITSAT, WBJEE, GATE

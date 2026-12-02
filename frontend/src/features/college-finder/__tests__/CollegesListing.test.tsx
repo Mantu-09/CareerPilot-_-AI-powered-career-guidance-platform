@@ -177,7 +177,7 @@ describe('CollegesPage & Discovery Features', () => {
     renderCollegesPage('/colleges');
 
     // Error message displayed
-    expect(await screen.findByText('Unable to Load Colleges')).toBeDefined();
+    expect(await screen.findByText('Live College Feed Temporarily Unavailable')).toBeDefined();
     expect(screen.getByText('Network error: server unreachable')).toBeDefined();
 
     // Click "Try Again"

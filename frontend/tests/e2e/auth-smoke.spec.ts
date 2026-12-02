@@ -10,6 +10,7 @@ test('register page renders', async ({ page }) => {
   await page.goto('/register');
   await expect(page.getByRole('heading', { name: /create your account/i })).toBeVisible();
   await expect(page.getByPlaceholder(/you@example.com/i)).toBeVisible();
+  await expect(page.getByText('I confirm that I am 16 years of age or older.')).toBeVisible();
 });
 
 test('forgot-password page renders', async ({ page }) => {

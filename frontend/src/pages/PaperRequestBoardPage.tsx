@@ -96,7 +96,7 @@ function timeAgo(dateStr: string): string {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 const PaperRequestBoardPage: React.FC = () => {
-  useSEO(getSEOMetadata('/papers/requests'));
+  useSEO(getSEOMetadata('/paper-requests'));
 
   // State
   const [requests, setRequests] = useState<PaperRequest[]>([]);
@@ -497,9 +497,15 @@ const PaperRequestBoardPage: React.FC = () => {
                           </p>
                         )}
 
-                        <p className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400">
-                          {timeAgo(req.createdAt)}
-                        </p>
+                        <div className="flex items-center justify-between gap-2 text-[10px] text-gray-400 dark:text-gray-500">
+                          <span>{timeAgo(req.createdAt)}</span>
+                          <a
+                            href={`/corrections?type=ugc-report&source=paper-request&id=${encodeURIComponent(String(req.id))}`}
+                            className="hover:text-rose-600 dark:hover:text-rose-400 underline"
+                          >
+                            Report
+                          </a>
+                        </div>
                       </div>
                     </div>
                   );

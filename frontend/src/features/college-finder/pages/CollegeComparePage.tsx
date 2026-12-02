@@ -36,9 +36,12 @@ export const CollegeComparePage: React.FC = () => {
   const c3 = searchParams.get('c3');
   const c4 = searchParams.get('c4');
 
+  const hasInitialSelection = Boolean((c1 && c2) || slugsParam || compareList.length >= 2);
   const [data, setData] = useState<CompareMatrixData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(hasInitialSelection);
+  const [error, setError] = useState<string | null>(
+    hasInitialSelection ? null : 'Select 2 to 4 institutions from the College Directory to view a side-by-side comparison.'
+  );
 
   const fetchComparison = useCallback(async () => {
     const queryParamSlugs = [c1, c2, c3, c4].filter(Boolean) as string[];
@@ -160,16 +163,41 @@ export const CollegeComparePage: React.FC = () => {
         )}
 
         {!loading && error && (
-          <div className="p-8 bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-3xl text-center max-w-lg mx-auto shadow-sm">
-            <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Comparison Unavailable</h2>
-            <p className="text-sm text-slate-500 mb-6">{error}</p>
-            <Link
-              to="/colleges"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-sm"
-            >
-              Browse Colleges to Compare
-            </Link>
+          <div className="space-y-6">
+            <div className="p-8 bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-3xl text-center max-w-2xl mx-auto shadow-sm">
+              <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                Choose 2 to 4 Institutions to Compare
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">{error}</p>
+              <Link
+                to="/colleges"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-sm hover:bg-indigo-700"
+              >
+                Browse Colleges to Compare
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Statutory Accreditation &amp; Rank</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Aligns NIRF ranking bands, NAAC grades, AISHE codes, and regulatory approvals side by side with source citations.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Tuition &amp; Fee Structure</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Compares reported annual programme fees alongside hostel and recurring cost disclosures where available.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Placement &amp; Cutoffs</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Contrasts median CTC outcomes and historical closing ranks when institution-verified datasets are active.
+                </p>
+              </div>
+            </div>
           </div>
         )}
 

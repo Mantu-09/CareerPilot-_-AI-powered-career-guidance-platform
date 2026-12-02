@@ -61,7 +61,7 @@ const TermsOfServicePage: React.FC = () => {
             </div>
 
             {/* 1. Acceptance */}
-            <section id="acceptance">
+            <section id="acceptance" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" /> 1. Acceptance of Terms
               </h2>
@@ -70,7 +70,7 @@ const TermsOfServicePage: React.FC = () => {
               </p>
               <ul className="list-disc list-inside space-y-2 text-sm">
                 <li>You have read, understood, and agree to be bound by these Terms</li>
-                <li>You are at least 13 years of age (or have parental consent if between 13–18)</li>
+                <li>You meet the minimum age of {SITE_CONFIG.minAge} set by these Terms (and, if under 18, are using CareerPilot with a parent or legal guardian&apos;s knowledge)</li>
                 <li>You have the legal capacity to enter into a binding agreement</li>
                 <li>You agree to our <a href="/privacy-policy" className="text-primary-600 dark:text-primary-400 hover:underline">Privacy Policy</a>, which is incorporated into these Terms</li>
               </ul>
@@ -78,7 +78,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 2. Description */}
-            <section id="description">
+            <section id="description" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" /> 2. Description of Service
               </h2>
@@ -109,13 +109,13 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 3. Eligibility */}
-            <section id="eligibility">
+            <section id="eligibility" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Users className="w-6 h-6 text-purple-600 dark:text-purple-400" /> 3. Eligibility
               </h2>
               <ul className="list-disc list-inside space-y-2 text-sm">
-                <li>You must be at least 13 years old to create an account</li>
-                <li>Users between 13–18 must have verifiable parental or guardian consent</li>
+                <li>Public pages can be read without an account; by using the platform you agree to these Terms, which set the minimum age at {SITE_CONFIG.minAge}. The email sign-up form includes a minimum-age confirmation checkbox, and CareerPilot does not currently verify dates of birth or operate a parental-consent workflow</li>
+                <li>Users under 18 should use CareerPilot with a parent or guardian&apos;s knowledge</li>
                 <li>Teachers, counselors, and PG owners must be 18+ and provide accurate professional information</li>
                 <li>You must not have been previously banned or removed from the Service</li>
                 <li>Corporate or organizational accounts require authorization from a legal representative</li>
@@ -123,7 +123,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 4. Accounts */}
-            <section id="accounts">
+            <section id="accounts" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Shield className="w-6 h-6 text-indigo-600 dark:text-indigo-400" /> 4. User Accounts
               </h2>
@@ -142,7 +142,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 5. Acceptable Use */}
-            <section id="acceptable-use">
+            <section id="acceptable-use" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <XCircle className="w-6 h-6 text-red-600 dark:text-red-400" /> 5. Acceptable Use Policy
               </h2>
@@ -172,7 +172,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 6. Content */}
-            <section id="content">
+            <section id="content" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <FileText className="w-6 h-6 text-orange-600 dark:text-orange-400" /> 6. User Content
               </h2>
@@ -189,7 +189,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 7. Payments */}
-            <section id="payments">
+            <section id="payments" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Scale className="w-6 h-6 text-green-600 dark:text-green-400" /> 7. Payments & Refunds
               </h2>
@@ -209,7 +209,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 8. Advertising */}
-            <section id="advertising">
+            <section id="advertising" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Globe className="w-6 h-6 text-blue-600 dark:text-blue-400" /> 8. Advertising
               </h2>
@@ -226,7 +226,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 9. IP */}
-            <section id="ip">
+            <section id="ip" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Shield className="w-6 h-6 text-gray-600 dark:text-gray-400" /> 9. Intellectual Property
               </h2>
@@ -242,7 +242,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 10. Termination */}
-            <section id="termination">
+            <section id="termination" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <AlertTriangle className="w-6 h-6 text-yellow-600 dark:text-yellow-400" /> 10. Termination
               </h2>
@@ -258,7 +258,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 11. Disclaimers */}
-            <section id="disclaimers">
+            <section id="disclaimers" className="scroll-mt-28 lg:scroll-mt-32">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <AlertTriangle className="w-6 h-6 text-red-600 dark:text-red-400" /> 11. Disclaimers & Limitation of Liability
               </h2>
@@ -273,7 +273,7 @@ const TermsOfServicePage: React.FC = () => {
             </section>
 
             {/* 12. Contact */}
-            <section id="contact-terms" className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl p-6">
+            <section id="contact-terms" className="scroll-mt-28 lg:scroll-mt-32 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl p-6">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Mail className="w-6 h-6 text-gray-700 dark:text-gray-300" /> 12. Contact & Governing Law
               </h2>

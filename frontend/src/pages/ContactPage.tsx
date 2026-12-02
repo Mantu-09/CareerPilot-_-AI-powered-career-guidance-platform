@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -27,6 +28,7 @@ const ContactPage: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -35,19 +37,23 @@ const ContactPage: React.FC = () => {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
+    const subjectLine = `[CareerPilot Contact: ${formData.subject || 'General'}] from ${formData.name || 'Visitor'}`;
+    const bodyLines = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone ? `Phone: ${formData.phone}` : '',
+      `Topic: ${formData.subject}`,
+      '',
+      formData.message,
+    ].filter(Boolean).join('\n');
+    const href = `mailto:${SITE_CONFIG.emails.primary}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyLines)}`;
+    setMailtoHref(href);
+    window.location.href = href;
     setIsSubmitting(false);
     setIsSubmitted(true);
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-    
-    // Reset success message after 5 seconds
-    setTimeout(() => setIsSubmitted(false), 5000);
   };
 
   const contactInfo = [
@@ -95,8 +101,8 @@ const ContactPage: React.FC = () => {
       answer: `CareerPilot is an educational guidance resource operated by ${SITE_CONFIG.entityName} as an independent sole proprietorship.`
     },
     {
-      question: 'What are CareerPilot support hours and average response times?',
-      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We strive to review and reply to all student questions, counseling requests, and academic inquiries within 24 to 48 business hours via ${SITE_CONFIG.emails.primary}.`
+      question: 'What are CareerPilot support hours and response times?',
+      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We aim to acknowledge general support requests within 3 business days via ${SITE_CONFIG.emails.primary}.`
     },
     {
       question: 'How do I submit personal data access or correction requests?',
@@ -105,8 +111,8 @@ const ContactPage: React.FC = () => {
   ];
 
   const socialLinks = [
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
-    { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' }
+    { icon: Linkedin, href: SITE_CONFIG.social.linkedin, label: 'LinkedIn' },
+    { icon: Instagram, href: SITE_CONFIG.social.instagram, label: 'Instagram' }
   ];
 
   return (
@@ -140,10 +146,30 @@ const ContactPage: React.FC = () => {
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Send us a Message</h2>
                 
                 {isSubmitted ? (
-                  <div className="bg-green-50 dark:bg-green-900/30 rounded-xl p-6 text-center">
-                    <CheckCircle className="w-12 h-12 mx-auto text-green-500 mb-4" />
-                    <h3 className="text-xl font-semibold text-green-700 dark:text-green-300 mb-2">Message Sent!</h3>
-                    <p className="text-green-600 dark:text-green-400">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                  <div className="bg-green-50 dark:bg-green-900/30 rounded-xl p-6 text-center space-y-3">
+                    <CheckCircle className="w-12 h-12 mx-auto text-green-500" />
+                    <h3 className="text-xl font-semibold text-green-700 dark:text-green-300">Email Draft Prepared</h3>
+                    <p className="text-sm text-green-700 dark:text-green-300">
+                      Your message has been prepared for our support inbox ({SITE_CONFIG.emails.primary}). If your email app did not open automatically, click below to send directly:
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-3 pt-1">
+                      <a
+                        href={mailtoHref || `mailto:${SITE_CONFIG.emails.primary}`}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-semibold"
+                      >
+                        <Mail className="w-4 h-4" /> Open Email Client
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSubmitted(false);
+                          setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+                        }}
+                        className="px-4 py-2 rounded-xl border border-green-300 dark:border-green-700 text-green-800 dark:text-green-200 text-sm font-medium"
+                      >
+                        Draft Another Message
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -159,7 +185,7 @@ const ContactPage: React.FC = () => {
                           onChange={handleChange}
                           required
                           className="input-field"
-                          placeholder="John Doe"
+                          placeholder="Enter your full name"
                         />
                       </div>
                       <div>
@@ -173,7 +199,7 @@ const ContactPage: React.FC = () => {
                           onChange={handleChange}
                           required
                           className="input-field"
-                          placeholder="john@example.com"
+                          placeholder="Enter your email address"
                         />
                       </div>
                     </div>
@@ -189,7 +215,7 @@ const ContactPage: React.FC = () => {
                           value={formData.phone}
                           onChange={handleChange}
                           className="input-field"
-                          placeholder="+91 98765 43210"
+                          placeholder="Optional phone number"
                         />
                       </div>
                       <div>
@@ -269,6 +295,20 @@ const ContactPage: React.FC = () => {
                       </div>
                     </div>
                   ))}
+                  <div className="pt-4 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-300">
+                    <p className="font-semibold text-gray-800 dark:text-gray-100 mb-1">Grievance Officer</p>
+                    <p>
+                      Statutory grievance redressal details ({SITE_CONFIG.grievanceOfficer.name} &bull;{' '}
+                      <a href={`mailto:${SITE_CONFIG.grievanceOfficer.email}`} className="text-primary-600 dark:text-primary-400 hover:underline">
+                        {SITE_CONFIG.grievanceOfficer.email}
+                      </a>
+                      ) and complaint handling guidelines are published in our{' '}
+                      <Link to="/privacy-policy#grievance-officer" className="text-primary-600 dark:text-primary-400 underline font-medium">
+                        Grievance Officer section
+                      </Link>
+                      .
+                    </p>
+                  </div>
                 </div>
               </div>
 

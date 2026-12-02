@@ -34,7 +34,6 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
-import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 
 interface Job {
   id: string;
@@ -232,8 +231,7 @@ const JobsPage: React.FC = () => {
       } else {
         throw new Error(data?.message || 'Invalid jobs response');
       }
-    } catch (error) {
-      console.error('Error fetching jobs:', error);
+    } catch (_error) {
       setJobs([]);
       setApiError('Live job and internship listings are temporarily unavailable.');
     } finally {
@@ -249,8 +247,8 @@ const JobsPage: React.FC = () => {
       if (data.success) {
         setFeaturedJobs(data.data);
       }
-    } catch (error) {
-      console.error('Error fetching featured jobs:', error);
+    } catch (_error) {
+      setFeaturedJobs([]);
     }
   };
 
@@ -264,8 +262,8 @@ const JobsPage: React.FC = () => {
       if (data.success) {
         setMyApplications(data.data.applications);
       }
-    } catch (error) {
-      console.error('Error fetching applications:', error);
+    } catch (_error) {
+      setMyApplications([]);
     }
   };
 
@@ -310,7 +308,7 @@ const JobsPage: React.FC = () => {
             setShowJobModal(true);
           }
         })
-        .catch(err => console.error('Error loading shared job:', err));
+        .catch(() => {});
     }
   }, [location.search]);
 
@@ -322,8 +320,8 @@ const JobsPage: React.FC = () => {
         setSelectedJob(data.data);
         setShowJobModal(true);
       }
-    } catch (error) {
-      console.error('Error fetching job details:', error);
+    } catch (_error) {
+      // Shared modal details unavailable while job service is offline
     }
   };
 
@@ -511,11 +509,6 @@ const JobsPage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* AdSense Banner */}
-      <div className="container mx-auto px-4 pt-8">
-        <AdBannerHorizontal adSlot="1265536666" />
-      </div>
 
         {/* Informational Intro Block (150-250 words) */}
         <div className="container mx-auto px-4 mb-8">
@@ -774,12 +767,12 @@ const JobsPage: React.FC = () => {
                     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
                       <Briefcase className="mx-auto text-indigo-300 dark:text-indigo-600 mb-4" size={64} />
                       <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                        {search || filterType || filterLocation || filterExperience ? 'No matching jobs found' : 'New opportunities coming soon'}
+                        {search || filterType || filterLocation || filterExperience ? 'No matching jobs found' : 'Live Job Feed Unavailable'}
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-md mx-auto">
                         {search || filterType || filterLocation || filterExperience
                           ? 'Try adjusting your search criteria or removing filters to see more opportunities.'
-                          : 'We regularly update job opportunities across engineering, business, and technology fields. Check back soon!'}
+                          : 'Active employer job listings are currently unavailable. Explore career roadmaps, fresher resume guides, and internship advice above while the live feed reconnects.'}
                       </p>
                       {(search || filterType || filterLocation || filterExperience) && (
                         <button
@@ -888,9 +881,6 @@ const JobsPage: React.FC = () => {
                             </div>
                           </div>
                         </div>
-                        {(jobIndex + 1) % 8 === 0 && (
-                          <AdBannerAuto adSlot="1918328690" className="my-4" />
-                        )}
                       </React.Fragment>
                     ))}
                   </div>
@@ -989,11 +979,6 @@ const JobsPage: React.FC = () => {
                             </div>
                           </div>
                         </div>
-                        {(jobIndex + 1) % 8 === 0 && (
-                          <div className="col-span-full">
-                            <AdBannerAuto adSlot="1918328690" className="my-4" />
-                          </div>
-                        )}
                       </React.Fragment>
                     ))}
                   </div>

@@ -130,7 +130,7 @@ const ExamHubPage: React.FC = () => {
               Conducted by {exam.conductingAuthority}
             </span>
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
-              By CareerPilot Editorial Team &bull; Last verified: {exam.lastUpdated}
+              By CareerPilot Editorial Team &bull; Last updated: {exam.lastUpdated}
             </span>
           </div>
 
@@ -176,14 +176,14 @@ const ExamHubPage: React.FC = () => {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 space-y-6">
         <div className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            What Are the Key Verified Facts for {exam.shortName}?
+            What Are the Key Facts for {exam.shortName}?
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700">
             <table className="w-full text-left text-sm">
               <thead className="bg-gray-50 dark:bg-gray-750 text-xs uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Parameter</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Verified Specification</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Official Specification</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -238,7 +238,7 @@ const ExamHubPage: React.FC = () => {
       {/* Main Content Layout */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Important Dates Schedule (Checked Against Official Notices Only) */}
-        <section id="important-dates" className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+        <section id="important-dates" className="scroll-mt-28 lg:scroll-mt-32 bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
@@ -798,10 +798,10 @@ const ExamHubPage: React.FC = () => {
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                Which Related Entrance Exam Blueprints &amp; Alternatives Should You Compare?
+                {exam.shortName}: Related Examinations &amp; Academic Alternatives
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Explore adjacent national and state entrance tests sharing similar syllabus foundations
+                Compare syllabus overlap and timelines across comparable admission pathways
               </p>
             </div>
           </div>
@@ -825,12 +825,9 @@ const ExamHubPage: React.FC = () => {
                         {relExam.pattern.totalMarks} Marks
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-1">
-                      {relExam.name}
+                    <h3 className="text-base font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-2">
+                      {relExam.shortName}
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed mb-4">
-                      {relExam.conductingAuthority} &bull; {relExam.pattern.duration}
-                    </p>
                   </div>
                   <Link
                     to={`/exams/${relExam.slug}`}

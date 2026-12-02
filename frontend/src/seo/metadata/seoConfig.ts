@@ -15,12 +15,15 @@ import {
   getOrganizationSchema,
   getPersonSchema,
   getSoftwareApplicationSchema,
+  getWebPageSchema,
   getWebsiteSchema
 } from '../schemas/schemaGenerators';
+import { SITE_CONFIG } from '../../config/siteConfig';
 import { publishedCollege } from '../collegePublication.mjs';
 import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
 import { getGuideBySlug } from '../../content/guides';
+import { getReversibleRobotsDirective } from '../noindexOverrides';
 
 export interface SEOMetadata {
   title: string;
@@ -92,7 +95,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'college fees in india',
       'private college admission'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges`,
     onPage: {
@@ -124,7 +127,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'cutoff rank predictor',
       'josaa college predictor'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/predictor`,
     onPage: {
@@ -154,7 +157,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'brier score calibration',
       'admission chance algorithm'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/colleges/predictor/methodology`,
     onPage: {
@@ -186,7 +189,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'choice filling strategy',
       'seat allocation guide'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/counselling`,
     onPage: {
@@ -217,9 +220,10 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'careerpilot neutrality charter',
       'open education data'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
+    robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
+    canonicalUrl: `${BASE_URL}/colleges/transparency`,
     onPage: {
       h1: 'Data Sources, Provenance & Neutrality Charter',
       h2: [
@@ -246,7 +250,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'unbiased college guide',
       'careerpilot governance'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/transparency`,
     robots: 'index, follow',
@@ -279,7 +283,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'b-school admission chances',
       'xlri profile evaluator'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/management/profile-fit`,
     onPage: {
@@ -302,7 +306,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // COLLEGE COMPARISON
   '/colleges/compare': {
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
-    description: 'Direct side-by-side comparison of Indian colleges. Compare verified NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
+    description: 'Direct side-by-side comparison of Indian colleges. Compare published NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
     robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
     keywords: [
       'compare colleges india',
@@ -311,7 +315,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'compare fees and placements',
       'nirf side-by-side comparison'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/compare`,
     onPage: {
@@ -341,7 +345,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'college recommendation system',
       'best colleges for my rank'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/advisor`,
     robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
@@ -372,7 +376,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'institutional claim verification',
       'official data audit'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/verify`,
     robots: process.env.CF_COLLEGE_TOOLS_READY === 'true' ? 'index, follow' : 'noindex, follow',
@@ -401,7 +405,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'verify college data',
       'higher education audit'
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/verify`,
     robots: 'noindex, follow',
@@ -430,7 +434,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'ai career counseling',
       'personalized career advice'
     ],
-    ogImage: `${BASE_URL}/og-image-ai-chat.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/ai-chat`,
     robots: 'index, follow',
@@ -467,7 +471,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'personality career test',
       'career fit analysis'
     ],
-    ogImage: `${BASE_URL}/og-image-assessment.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/assessment`,
     onPage: {
@@ -496,7 +500,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'aptitude test for students India',
       'learning style assessment'
     ],
-    ogImage: `${BASE_URL}/og-image-assessment.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/assessment/take`,
   },
@@ -510,39 +514,41 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'career cluster results',
       'stream recommendation Class 10'
     ],
-    ogImage: `${BASE_URL}/og-image-assessment.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/assessment/results`,
   },
 
   // TEACHER DIRECTORY
   '/teachers': {
-    title: 'Teacher Directory | Find Verified Tutors Near You',
-    description: 'Discover verified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
+    title: 'Teacher Directory | Find Tutors Near You',
+    description: 'Discover tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
+    robots: 'noindex, follow',
     keywords: [
       'teacher directory india',
       'tutors near me',
       'private tutor search',
-      'verified home tutors'
+      'home tutors india'
     ],
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/teachers`,
     onPage: {
-      h1: 'Find Verified Teachers and Tutors Near You',
+      h1: 'Find Teachers and Tutors Near You',
       h2: [
         'Search by Subject, Class, and Location',
         'Compare Fees, Ratings, and Experience',
         'Connect with the Right Tutor Faster'
       ],
       primaryKeyword: 'teacher directory india',
-      lsiKeywords: ['tutors near me', 'private tutor search', 'verified home tutors']
+      lsiKeywords: ['tutors near me', 'private tutor search', 'home tutors india']
     }
   },
 
   '/coaching': {
-    title: 'Best Coaching Institutes in India - Compare Exam Prep Centers',
-    description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and success records across India.',
+    title: 'Coaching Institutes in India - Compare Exam Prep Centers',
+    description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and programs across India.',
+    robots: 'noindex, follow',
     keywords: [
       'coaching institutes',
       'best coaching for jee',
@@ -553,22 +559,23 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'exam preparation centers',
       'competitive exam coaching'
     ],
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/coaching`
   },
 
   // HOME TUITION FINDER
   '/home-tutors': {
-    title: 'Home Tuition Finder | Trusted Tutors in India',
-    description: 'Find trusted home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
+    title: 'Home Tuition Finder | Home Tutors in India',
+    description: 'Find home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
+    robots: 'noindex, follow',
     keywords: [
       'home tuition finder',
       'home tutors in india',
       'private home tuition',
       'tutor booking platform'
     ],
-    ogImage: `${BASE_URL}/og-image-home-tutors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/home-tutors`,
     onPage: {
@@ -594,7 +601,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'cbse board papers',
       'ssc previous papers'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/papers`,
     onPage: {
@@ -617,13 +624,14 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/accommodation': {
     title: 'FindPG | Student PG and Hostel Search in India',
     description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
+    robots: 'noindex, follow',
     keywords: [
       'student pg finder',
       'hostels near college',
       'pg in india for students',
       'student accommodation search'
     ],
-    ogImage: `${BASE_URL}/og-image-accommodation.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/accommodation`,
     onPage: {
@@ -648,7 +656,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'student flatmate finder',
       'shared living partner'
     ],
-    ogImage: `${BASE_URL}/og-image-roommates.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/roommates`,
     onPage: {
@@ -673,7 +681,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'revision planner',
       'study schedule app'
     ],
-    ogImage: `${BASE_URL}/og-image-study-planner.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/study-planner`,
     onPage: {
@@ -696,8 +704,9 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // COUNSELOR CONNECT
   '/counselors': {
-    title: 'Counselor Connect | Book Expert Career Counselors',
-    description: 'Book expert career counselors for stream selection, college planning, and long-term career strategy.',
+    title: 'Counselor Connect | Career Counselors Online',
+    description: 'Book career counselors for stream selection, college planning, and long-term career strategy.',
+    robots: 'noindex, follow',
     keywords: [
       'career counselor online',
       'career counseling for students',
@@ -707,7 +716,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'career counselor fees',
       'student career counseling free'
     ],
-    ogImage: `${BASE_URL}/og-image-counselors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/counselors`,
     onPage: {
@@ -743,7 +752,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'it jobs for freshers',
       'job vacancies india'
     ],
-    ogImage: `${BASE_URL}/og-image-jobs.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/jobs`,
     onPage: {
@@ -781,7 +790,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'ssc exam official website',
       'clat information portal'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/exam-calendar`,
     onPage: {
@@ -801,7 +810,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         { name: 'Exam Calendar', url: `${BASE_URL}/exam-calendar` }
       ]),
       getFAQSchema([
-        { question: 'Where can I find the official JEE Main exam schedule?', answer: 'The official examination schedule and registration notifications for JEE Main are published exclusively on the NTA JEE Main portal (jeemain.nta.nic.in). Always consult the official information bulletin for verified dates.' },
+        { question: 'Where can I find the official JEE Main exam schedule?', answer: 'The official examination schedule and registration notifications for JEE Main are published exclusively on the NTA JEE Main portal (jeemain.nta.nic.in). Always consult the official information bulletin for current dates.' },
         { question: 'Where are NEET-UG notifications published?', answer: 'NEET-UG examination dates, application deadlines, and admit card release notifications are issued directly by the National Testing Agency on neet.nta.nic.in.' },
         { question: 'How do I check official CAT exam dates?', answer: 'The Indian Institutes of Management release the official CAT registration window and exam dates on iimcat.ac.in.' },
         { question: 'Where does UPSC publish the annual examination calendar?', answer: 'The Union Public Service Commission publishes its annual examination programme and official notifications on upsc.gov.in.' }
@@ -821,7 +830,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'jee main high weightage chapters',
       'jee main roadmap'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/jee-main`,
     onPage: {
@@ -866,7 +875,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'neet high yield biology topics',
       'neet preparation roadmap'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/neet-ug`,
     onPage: {
@@ -911,7 +920,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'gate msq marking scheme',
       'gate preparation roadmap'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/gate`,
     onPage: {
@@ -956,7 +965,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'cat dilr preparation',
       'cat preparation roadmap'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/cat`,
     onPage: {
@@ -1001,7 +1010,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'upsc optional subject weightage',
       'civil services roadmap'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/upsc-cse`,
     onPage: {
@@ -1046,7 +1055,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'jee advanced high weightage topics',
       'jee advanced preparation roadmap'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/jee-advanced`,
     onPage: {
@@ -1090,7 +1099,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'delhi university cuet eligibility',
       'cuet general test'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/cuet-ug`,
     onPage: {
@@ -1134,7 +1143,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'nlsiu bengaluru closing rank',
       'clat negative marking'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/clat`,
     onPage: {
@@ -1178,7 +1187,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'bitsat eligibility 75 percent',
       'bitsat marking scheme'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/bitsat`,
     onPage: {
@@ -1222,7 +1231,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'wbjee domicile rules',
       'wbjee mathematics weightage'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/exams/wbjee`,
     onPage: {
@@ -1259,6 +1268,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   '/paper-requests': {
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
+    robots: getReversibleRobotsDirective('/paper-requests'),
     keywords: [
       'request question papers',
       'paper request board',
@@ -1267,7 +1277,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'jee question paper request',
       'neet paper request'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/paper-requests`,
     onPage: {
@@ -1348,7 +1358,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'engineering notes pdf',
       'handwritten notes download'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/notes`,
     onPage: {
@@ -1383,10 +1393,18 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
     robots: 'index, follow',
-    schema: getBreadcrumbSchema([
-      { name: 'Home', url: `${BASE_URL}/` },
-      { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
+      ]),
+      getWebPageSchema({
+        name: 'Privacy Policy | CareerPilot',
+        description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
+        url: `${BASE_URL}/privacy-policy`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
   },
   '/privacy': {
     title: 'Privacy Policy | CareerPilot',
@@ -1395,7 +1413,19 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/privacy-policy`,
-    robots: 'noindex, follow'
+    robots: 'noindex, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Privacy Policy', url: `${BASE_URL}/privacy-policy` }
+      ]),
+      getWebPageSchema({
+        name: 'Privacy Policy | CareerPilot',
+        description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
+        url: `${BASE_URL}/privacy-policy`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
   },
 
   // TERMS OF SERVICE — indexable legal trust page
@@ -1407,31 +1437,102 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/terms`,
     robots: 'index, follow',
-    schema: getBreadcrumbSchema([
-      { name: 'Home', url: `${BASE_URL}/` },
-      { name: 'Terms of Service', url: `${BASE_URL}/terms` }
-    ])
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Terms of Service', url: `${BASE_URL}/terms` }
+      ]),
+      getWebPageSchema({
+        name: 'Terms of Service | CareerPilot',
+        description: 'Read the terms of service for using CareerPilot\'s career guidance, college finder, and educational tools.',
+        url: `${BASE_URL}/terms`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
+  },
+  '/disclaimer': {
+    title: 'Disclaimer - CareerPilot',
+    description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
+    keywords: ['disclaimer', 'careerpilot disclaimer'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/disclaimer`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Disclaimer', url: `${BASE_URL}/disclaimer` }
+      ]),
+      getWebPageSchema({
+        name: 'Disclaimer - CareerPilot',
+        description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
+        url: `${BASE_URL}/disclaimer`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
+  },
+  '/cookie-policy': {
+    title: 'Cookie Policy - CareerPilot',
+    description: 'CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.',
+    keywords: ['cookie policy', 'careerpilot cookies'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/cookie-policy`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Cookie Policy', url: `${BASE_URL}/cookie-policy` }
+      ]),
+      getWebPageSchema({
+        name: 'Cookie Policy - CareerPilot',
+        description: 'CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.',
+        url: `${BASE_URL}/cookie-policy`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
+  },
+  '/copyright': {
+    title: 'Copyright & DMCA Policy - CareerPilot',
+    description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
+    keywords: ['copyright policy', 'dmca takedown', 'careerpilot copyright'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/copyright`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Copyright & DMCA Policy', url: `${BASE_URL}/copyright` }
+      ]),
+      getWebPageSchema({
+        name: 'Copyright & DMCA Policy - CareerPilot',
+        description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
+        url: `${BASE_URL}/copyright`,
+        dateModified: SITE_CONFIG.policyLastUpdatedIso
+      })
+    ]
   },
 
   // FEEDBACK PAGE
   '/feedback': {
     title: 'Share Feedback | Help Improve CareerPilot',
     description: 'Share your experience and help us improve CareerPilot. Your feedback shapes the future of career guidance in India.',
-    keywords: ['careerpilot feedback', 'review careerpilot', 'student reviews'],
+    keywords: ['careerpilot feedback', 'student reviews', 'platform suggestions'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/feedback`,
-    robots: 'index, follow',
+    robots: getReversibleRobotsDirective('/feedback'),
     schema: getBreadcrumbSchema([
       { name: 'Home', url: `${BASE_URL}/` },
       { name: 'Student Feedback', url: `${BASE_URL}/feedback` }
     ])
   },
 
-  // CHANGELOG & ROADMAP PAGE
+  // CHANGELOG PAGE
   '/changelog': {
     title: 'Changelog & Product Updates | CareerPilot',
-    description: 'Explore the official release history, feature updates, and public product roadmap for CareerPilot — India\'s student-first career guidance platform.',
+    description: 'Explore the official release history and platform updates for CareerPilot — India\'s student-first career guidance platform.',
     keywords: ['careerpilot changelog', 'product updates', 'release notes', 'careerpilot roadmap'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
@@ -1563,7 +1664,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     title: 'JEE Main 2024 Question Papers & Final Answer Keys | CareerPilot',
     description: 'Access official JEE Main 2024 Session 1 & Session 2 question papers and final answer keys released by the National Testing Agency (NTA).',
     keywords: ['jee main 2024 question paper', 'jee main 2024 answer key', 'nta final answer keys', 'jee past papers'],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/jee-main-2024`,
     robots: 'index, follow',
@@ -1585,12 +1686,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
   '/papers/jee-advanced-2024': {
     title: 'JEE Advanced 2024 Question Papers & Official Keys | CareerPilot',
-    description: 'Download official JEE Advanced 2024 Paper 1 and Paper 2 question papers with answer keys prepared by IIT Madras.',
+    description: 'Open official JEE Advanced 2024 Paper 1 and Paper 2 archives and preparation guidance.',
     keywords: ['jee advanced 2024 question paper', 'jee advanced 2024 answer key', 'iit madras jee advanced papers'],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/jee-advanced-2024`,
-    robots: 'index, follow',
+    robots: getReversibleRobotsDirective('/papers/jee-advanced-2024'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1609,12 +1710,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
   '/papers/gate-cs-2025': {
     title: 'GATE 2025 CS Question Papers & Answer Keys | CareerPilot',
-    description: 'Official GATE 2025 Computer Science and Information Technology (CS) master question papers and final answer keys from IIT Roorkee.',
+    description: 'Official GATE 2025 Computer Science and Information Technology (CS) paper pattern guide and links to IIT archives.',
     keywords: ['gate 2025 cs question paper', 'gate 2025 answer key', 'iit roorkee gate papers', 'gate computer science paper'],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/gate-cs-2025`,
-    robots: 'index, follow',
+    robots: getReversibleRobotsDirective('/papers/gate-cs-2025'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1633,12 +1734,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
   '/papers/upsc-prelims-2025': {
     title: 'UPSC Civil Services Prelims 2025 Question Papers | CareerPilot',
-    description: 'Official UPSC CSE Preliminary Examination 2025 General Studies Paper I and Paper II (CSAT) question papers and analysis.',
+    description: 'Official UPSC CSE Preliminary Examination 2025 General Studies Paper I and Paper II (CSAT) study reference.',
     keywords: ['upsc prelims 2025 question paper', 'upsc 2025 gs paper 1', 'upsc csat paper 2025', 'civil services prelims papers'],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/upsc-prelims-2025`,
-    robots: 'index, follow',
+    robots: getReversibleRobotsDirective('/papers/upsc-prelims-2025'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1657,12 +1758,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
   '/papers/neet-ug-2025': {
     title: 'NEET UG 2025 Question Papers & Official Answer Keys | CareerPilot',
-    description: 'Official NEET UG 2025 question papers and final answer keys released by NTA across all booklet codes with review guidelines.',
+    description: 'Official NEET UG 2025 answer keys reference released by NTA across booklet codes with review guidelines.',
     keywords: ['neet ug 2025 question paper', 'neet 2025 answer key', 'nta neet final keys', 'neet previous year paper'],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'article',
     canonicalUrl: `${BASE_URL}/papers/neet-ug-2025`,
-    robots: 'index, follow',
+    robots: getReversibleRobotsDirective('/papers/neet-ug-2025'),
     schema: [
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -1763,7 +1864,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       title: 'Teacher Profile - CareerPilot',
       description: 'View tutor qualifications, experience, subjects, and reviews on CareerPilot.',
       keywords: ['teacher profile', 'tutor profile', 'home tuition'],
-      ogImage: `${BASE_URL}/og-image-teachers.png`,
+      ogImage: `${BASE_URL}/og-image-default.png`,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`
     };
@@ -1772,11 +1873,23 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
   if (pathForLookup.startsWith('/accommodation/') && pathForLookup.split('/').length >= 3) {
     return {
       title: 'PG & Hostel Detail - CareerPilot',
-      description: 'View verified PG and hostel details including rent, amenities, photos, and reviews.',
+      description: 'View PG and hostel details including rent, amenities, photos, and reviews.',
       keywords: ['pg detail', 'hostel detail', 'student accommodation'],
-      ogImage: `${BASE_URL}/og-image-accommodation.png`,
+      ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`
+    };
+  }
+
+  if (pathForLookup === '/notes/upload') {
+    return {
+      title: 'Contribute Study Notes & Guidelines | CareerPilot',
+      description: 'Learn how Indian students can contribute original handwritten notes and study summaries to CareerPilot with clear authorship and copyright compliance.',
+      keywords: ['upload study notes', 'contribute handwritten notes', 'careerpilot notes'],
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}/notes/upload`,
+      robots: 'noindex, follow'
     };
   }
 
@@ -1786,9 +1899,10 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       title: 'Study Notes - CareerPilot',
       description: 'Access free handwritten study notes for JEE, NEET, CBSE, and competitive exams on CareerPilot.',
       keywords: ['handwritten notes', 'study notes', 'exam notes', 'free notes pdf'],
-      ogImage: `${BASE_URL}/og-image-papers.png`,
+      ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
-      canonicalUrl: `${BASE_URL}${cleanPath}`
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, follow'
     };
   }
 
@@ -1801,7 +1915,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
         title: `${hub.name} Guide: Pattern & Strategy | CareerPilot`,
         description: hub.metaDescription,
         keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`],
-        ogImage: `${BASE_URL}/og-image-papers.png`,
+        ogImage: `${BASE_URL}/og-image-default.png`,
         ogType: 'article',
         canonicalUrl: `${BASE_URL}/exams/${hub.slug}`,
         schema: [
@@ -1884,7 +1998,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       title: `${examName} Previous Year Papers & Patterns | CareerPilot`,
       description: `View ${examName} paper listings, exam patterns, and syllabus structures on CareerPilot. Session PDFs are currently being added.`,
       keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} exam archives`],
-      ogImage: `${BASE_URL}/og-image-papers.png`,
+      ogImage: `${BASE_URL}/og-image-default.png`,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`
     };
@@ -1908,7 +2022,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       title: 'Career Counselor Profile - CareerPilot',
       description: 'View career counselor qualifications, session fees, reviews, and book an online career guidance session on CareerPilot.',
       keywords: ['career counselor', 'book counselor', 'online career counseling'],
-      ogImage: `${BASE_URL}/og-image-counselors.png`,
+      ogImage: `${BASE_URL}/og-image-default.png`,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`
     };
@@ -1928,7 +2042,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       title: 'College Finder & Counselling Tools | CareerPilot',
       description: 'Official Indian higher education directory, counselling guides, and admission tools powered by AISHE and NIRF datasets.',
       keywords: ['college finder india', 'counselling copilot', 'aishe college directory'],
-      ogImage: `${BASE_URL}/og-image-colleges.png`,
+      ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`,
     };
@@ -1985,7 +2099,7 @@ export function getCollegePageMetadata(collegeName: string, state: string, city:
       `colleges in ${city}`,
       `colleges in ${state}`
     ],
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl,
     schema: [
@@ -2027,7 +2141,7 @@ export function getPGPageMetadata(pgName: string, city: string): SEOMetadata {
       `student housing ${city}`,
       `affordable pg ${city}`
     ],
-    ogImage: `${BASE_URL}/og-image-accommodation.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl,
     schema: [
@@ -2040,10 +2154,7 @@ export function getPGPageMetadata(pgName: string, city: string): SEOMetadata {
         name: pgName,
         type: 'PG',
         url: canonicalUrl,
-        phone: '+91-XXXXXXXXXX',
-        address: city,
-        city,
-        state: 'India'
+        city
       })
     ]
   };
@@ -2070,7 +2181,7 @@ export function getTeacherPageMetadata(teacherName: string, subject: string, cit
       `coaching ${subject} ${city}`,
       `private tuition ${city}`
     ],
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl,
     schema: [
@@ -2116,7 +2227,7 @@ export function getJobPageMetadata(
       'fresher jobs india 2026',
       'job vacancies 2026'
     ],
-    ogImage: `${BASE_URL}/og-image-jobs.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl,
     schema: [
@@ -2127,9 +2238,7 @@ export function getJobPageMetadata(
           : employmentType === 'Part Time' ? 'PART_TIME'
           : 'FULL_TIME',
         companyName: company,
-        companyUrl: BASE_URL,
-        jobLocation: location,
-        postingDate: new Date().toISOString()
+        jobLocation: location
       }),
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
@@ -2163,7 +2272,7 @@ export function getCounselorPageMetadata(
       'online career guidance session',
       'career counseling for students india'
     ],
-    ogImage: `${BASE_URL}/og-image-counselors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'profile',
     canonicalUrl,
     schema: [
@@ -2206,7 +2315,7 @@ export function getNotesStreamMetadata(
       'free study material india',
       'handwritten notes download'
     ],
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl,
     schema: getBreadcrumbSchema([

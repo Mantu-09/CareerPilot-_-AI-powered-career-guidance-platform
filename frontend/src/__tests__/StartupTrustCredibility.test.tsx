@@ -45,31 +45,31 @@ describe('Phase 7: Startup Credibility, Trust Layer & Brand Provenance', () => {
       expect(screen.getByText(/Direct Email/i)).toBeInTheDocument();
     });
 
-    it('renders the dated platform stats and "What is Live Today" section', () => {
+    it('renders the platform stats and "What is Live Today" section', () => {
       renderWithProviders(<AboutPage />);
 
-      // Real, dated platform stats
+      // Platform coverage stats
       expect(screen.getAllByText('10').length).toBeGreaterThan(0);
       expect(screen.getByText(/National & State Exam Hubs/i)).toBeInTheDocument();
       expect(screen.getByText('6')).toBeInTheDocument();
-      expect(screen.getAllByText(/Authoritative Career Roadmaps/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Career Roadmaps/i).length).toBeGreaterThan(0);
       expect(screen.getByText('71,000+')).toBeInTheDocument();
       expect(screen.getByText(/Higher Education Records/i)).toBeInTheDocument();
 
       // What's live
       expect(screen.getByText(/What's Live on CareerPilot Today/i)).toBeInTheDocument();
       expect(screen.getByText(/10 National Exam Intelligence Hubs/i)).toBeInTheDocument();
-      expect(screen.getByText(/Transparent College Predictor/i)).toBeInTheDocument();
+      expect(screen.getByText(/Neutrality & Methodology Documentation/i)).toBeInTheDocument();
       expect(screen.getByText(/PYQs & Paper Request Board/i)).toBeInTheDocument();
     });
 
-    it('renders the public product roadmap with upcoming milestones', () => {
+    it('links to accountability docs without unshipped roadmap or geo-verified claims', () => {
       renderWithProviders(<AboutPage />);
 
-      expect(screen.getByText(/Public Roadmap & Upcoming Milestones/i)).toBeInTheDocument();
-      expect(screen.getByText(/JoSAA 2026 Round-by-Round Rank Cutoff Simulation Engine/i)).toBeInTheDocument();
-      expect(screen.getByText(/Geo-Verified Campus Reviews & Audited Placement Metrics/i)).toBeInTheDocument();
-      expect(screen.getByText(/View Full Platform Changelog & Release Notes →/i)).toBeInTheDocument();
+      expect(screen.queryByText(/Public Roadmap & Upcoming Milestones/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Geo-Verified Campus Reviews/i)).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Platform Changelog/i })).toHaveAttribute('href', '/changelog');
+      expect(screen.getByRole('link', { name: /Verification Methodology/i })).toHaveAttribute('href', '/methodology');
     });
   });
 
@@ -81,7 +81,7 @@ describe('Phase 7: Startup Credibility, Trust Layer & Brand Provenance', () => {
       expect(screen.getByText('v2.4.0')).toBeInTheDocument();
       expect(screen.getByText(/Entrance Exam Intelligence Hubs & Comprehensive Career Roadmaps/i)).toBeInTheDocument();
       expect(screen.getByText('v2.3.0')).toBeInTheDocument();
-      expect(screen.getByText(/Admission Predictor Calibration & Institutional Transparency Portal/i)).toBeInTheDocument();
+      expect(screen.getByText(/Predictor Methodology & Institutional Transparency Portal/i)).toBeInTheDocument();
       expect(screen.getByText('v1.0.0')).toBeInTheDocument();
     });
   });

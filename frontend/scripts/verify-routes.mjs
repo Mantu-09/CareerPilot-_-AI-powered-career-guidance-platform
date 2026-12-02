@@ -75,6 +75,7 @@ const APP_ROUTES = [
   '/papers/exam/:attemptId',
   '/papers/exam/:attemptId/result',
   '/notes',
+  '/notes/upload',
   '/notes/:slug',
   '/notes/:slug/:id',
   '/paper-requests',

@@ -11,6 +11,10 @@
  */
 const fs = require('fs');
 const path = require('path');
+let ADSENSE_CLIENT = '';
+let isAdAllowedPath = () => false;
+let isReversibleNoindex = () => false;
+let getReversibleRobotsDirective = () => 'index, follow';
 
 function loadSiteConfig() {
   const configPath = path.join(__dirname, 'src', 'config', 'siteConfig.ts');
@@ -196,7 +200,7 @@ const PUBLIC_ROUTES = [
     robots: 'index, follow',
     title: 'College Finder India | Compare Top Colleges',
     description: 'Search and compare Top Colleges in India by course, fees, location, placements, and admissions.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find and Compare Colleges in India',
     bodyContent: `
       <p>Search from 71,000+ Colleges across India. Filter by stream (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>
@@ -224,11 +228,11 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'College Predictor 2026 | Admission Chances by Rank & Category',
     description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'College Admission Chance Predictor',
     bodyContent: CF_PREDICTOR_DATA_READY
       ? `<p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on archived government cutoffs and allotment records.</p>`
-      : `<div data-testid="predictor-no-cutoff-data-banner"><p>Cutoff data is being verified; predictions are unavailable until verified data is loaded. Historical cutoffs and admission matrices are undergoing editorial audit. No speculative admission probabilities or predictive ranks are shown.</p></div>`,
+      : `<div data-testid="predictor-no-cutoff-data-banner"><p>Official round-wise cutoff records are currently unavailable while counselling datasets are being compiled from official releases. No speculative admission probabilities or predictive ranks are shown.</p></div>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -243,7 +247,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Predictor Methodology & Calibration | CareerPilot',
     description: 'Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'How Our Admission Predictor Works',
     bodyContent: `
       <p>Every year, families are misled by rule-of-thumb college predictors that assume uniform &plusmn;15% cutoff windows. IIT Bombay CSE barely fluctuates year-to-year, whereas newer GFTIs can shift significantly. CareerPilot Predictor v2 models program-specific volatility (&sigma;) and trend (&beta;) using log-normal distributions across five consecutive counselling cycles (2022–2026).</p>
@@ -270,7 +274,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
     description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Central & State Counselling Authority Guides',
     bodyContent: `
       <p>Step-by-step counselling guides, seat matrix analysis, and choice list strategy across 9 major national and state admission systems.</p>`,
@@ -287,7 +291,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'DASA & CIWG 2026 Scheme | NRI NIT Admissions',
     description: 'Guide for DASA and CIWG admission scheme: eligibility, documents, fee structure, and JEE Main cutoffs for NRIs and foreign students.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'DASA & CIWG Admission Guide: Supernumerary Seats for NRI & International Students',
     bodyContent: `
       <p>Direct Admission of Students Abroad (DASA) and Children of Indian Workers in Gulf (CIWG) centralized admission portal for NITs, IIITs, SPAs, and CFTIs. 15% supernumerary quota details, JEE Main CRL cutoffs, Indian Embassy certification requirements, and tuition fee breakdown.</p>`,
@@ -304,7 +308,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'JoSAA Counselling 2026 | Seat Matrix & Cutoffs',
     description: 'JoSAA 2026 official guidance: business rules, opening and closing ranks across all rounds, document checklists, and seat rules.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'JoSAA Counselling Authority Guide & Business Rules',
     bodyContent: `
       <p>Centralised seat allocation for premier Indian institutions (IITs, NITs, IIITs, GFTIs). Multi-year closing ranks, category reservation rules, and freeze/float/slide choice management.</p>`,
@@ -321,7 +325,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'MCC NEET UG Counselling 2026 | AIQ Admissions',
     description: 'MCC NEET UG 2026 complete overview: 15% All India Quota, 85% state quota rules, AIIMS seat matrix, and fee structures.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'MCC NEET UG Counselling: MBBS & BDS Admission Architecture',
     bodyContent: `
       <p>Centralised allocation for 15% AIQ MBBS/BDS seats, 100% Deemed/Central Universities, AIIMS, and JIPMER. Statutory document requirements and closing cutoff trends.</p>`,
@@ -337,11 +341,11 @@ const PUBLIC_ROUTES = [
     robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
     renderPublicBody: true,
     title: 'Top Colleges in Maharashtra 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore verified colleges and universities in Maharashtra. Compare official NIRF rankings, MHT-CET/JEE cutoffs, placement packages, and fee structures.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    description: 'Explore indexed colleges and universities in Maharashtra. Review official NIRF rankings and AISHE directory records.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Colleges and Universities in Maharashtra',
     bodyContent: `
-      <p>Explore engineering, medical, management, and arts institutions across Maharashtra including Mumbai, Pune, Nagpur, and Aurangabad. AISHE-verified directory with NIRF rankings and placement records.</p>`,
+      <p>Explore engineering, medical, management, and arts institutions across Maharashtra including Mumbai, Pune, Nagpur, and Aurangabad indexed from AISHE and NIRF public directories.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -354,11 +358,11 @@ const PUBLIC_ROUTES = [
     robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
     renderPublicBody: true,
     title: 'Top Colleges in Karnataka 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore top colleges in Karnataka: official NIRF rankings, KCET/COMEDK cutoffs, median salaries, and fee structures.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    description: 'Explore indexed colleges in Karnataka alongside published NIRF rankings and AISHE institutional directories.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Colleges and Universities in Karnataka',
     bodyContent: `
-      <p>Explore premier engineering, medical, and management institutions in Bangalore, Mangalore, Mysore, and Belgaum with verified fee data and historical closing cutoffs.</p>`,
+      <p>Explore engineering, medical, and management institutions in Bangalore, Mangalore, Mysore, and Belgaum indexed from statutory AISHE and NIRF records.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -371,11 +375,11 @@ const PUBLIC_ROUTES = [
     robots: CF_COLLEGE_TOOLS_READY ? 'index, follow' : 'noindex, follow',
     renderPublicBody: true,
     title: 'Top Colleges in Delhi NCR 2026 | Rankings, Fees & Cutoffs',
-    description: 'Explore leading colleges and central universities in Delhi NCR. Compare NIRF rankings, CUET/JEE cutoffs, fees, and median CTC packages.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    description: 'Explore colleges and central universities in Delhi NCR with AISHE institutional identifiers and NIRF standings.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Colleges and Universities in Delhi NCR',
     bodyContent: `
-      <p>Explore IIT Delhi, DTU, NSUT, DU North & South Campus colleges, IIIT Delhi, and premier institutions across the National Capital Region with verified statutory data.</p>`,
+      <p>Explore IIT Delhi, DTU, NSUT, Delhi University colleges, IIIT Delhi, and institutions across the National Capital Region mapped to public AISHE and NIRF datasets.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -385,17 +389,19 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges/data-and-methods',
-    robots: 'index, follow',
+    noindex: isReversibleNoindex('/colleges/data-and-methods'),
+    robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
+    canonicalUrl: `${BASE_URL}/colleges/transparency`,
     renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
     description: 'Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Data Sources, Provenance & Neutrality Charter',
     bodyContent: `
       <p>CareerPilot College Finder indexes 71,023 active Indian higher education institutions (71,024 AISHE-cataloged records) alongside 543 NIRF 2025 ranking entries across 326 institutions. Fee structures, placement disclosures, program seat matrices, and entrance cutoffs currently hold zero promoted production rows and are never fabricated in static HTML snapshots.</p>
       <h2>Live Statutory Datasets in Production</h2>
       <ul>
-        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-XXXX</code> and <code>C-XXXX</code>), districts, states, institution categories, and years of establishment across 63,588 cataloged records.</li>
+        <li><strong>AISHE (Ministry of Education, <a href="https://aishe.gov.in/">aishe.gov.in</a>):</strong> Official institution names, statutory AISHE codes (<code>U-</code> prefixed university codes and <code>C-</code> prefixed college codes), districts, states, institution categories, and years of establishment across 63,588 cataloged records.</li>
         <li><strong>NIRF (<a href="https://www.nirfindia.org/">nirfindia.org</a>):</strong> National Institutional Ranking Framework 2025 rank entries (543 rows covering 326 institutions).</li>
       </ul>
       <h2>Planned Cutoff Pipeline &amp; Modeling Charter</h2>
@@ -414,7 +420,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Data Transparency & Neutrality Statement | CareerPilot',
     description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Institutional Neutrality Charter & Governance',
     bodyContent: `
       <p>CareerPilot College Finder operates on an uncompromising charter of algorithmic neutrality, institutional independence, and student-first data ethics. Recommendations exist solely to help students and families evaluate verified options honestly.</p>
@@ -426,7 +432,7 @@ const PUBLIC_ROUTES = [
         <li><strong>Audited Primary Sources:</strong> Every verified fact links back to its statutory source authority, academic cycle year, and SHA-256 snapshot digest.</li>
       </ul>
       <h2>DPDP Act 2023 Rights &amp; Grievance Redressal</h2>
-      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>grievance@careerpilot.in</code> (48-business-hour initial acknowledgement; 7-calendar-day resolution SLA).</p>`,
+      <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>${SITE_CONFIG.emails.grievance}</code> or via our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> listing. We aim to acknowledge general support requests within 3 business days.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -440,7 +446,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
     description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'MBA & B-School Composite Score & Profile Fit Evaluator',
     bodyContent: `
       <p>Evaluate composite scoring metrics for premier Indian management institutes based on published selection criteria.</p>`,
@@ -457,7 +463,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
     description: 'Direct side-by-side comparison of Indian colleges. Compare official NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Multi-College Side-by-Side Comparison Engine',
     bodyContent: `
       <p>Compare colleges side-by-side with statutory-sourced data on NIRF ranking, placement CTC packages, annual tuition fees, and admission cutoff ranks.</p>`,
@@ -475,7 +481,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'AI College Fit Advisor | Personalized College Recommendations',
     description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'AI College Fit & Preference Matcher',
     bodyContent: `
       <p>Personalized college shortlisting based on historical cutoff trends, budget preferences, and location criteria.</p>`,
@@ -493,7 +499,7 @@ const PUBLIC_ROUTES = [
     renderPublicBody: true,
     title: 'College Data Verification & Institutional Claims | CareerPilot',
     description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
-    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Institutional Verification & Correction Request Portal',
     bodyContent: `
       <p>Institutional claim submission and public data correction tracking for higher education data accuracy.</p>`,
@@ -509,7 +515,7 @@ const PUBLIC_ROUTES = [
     noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'Teacher Directory | Find Qualified Tutors Near You',
     description: 'Discover qualified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find Qualified Teachers and Tutors Near You',
     bodyContent: `
       <p>Browse CareerPilot's directory of qualified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read student reviews and compare fees before booking.</p>
@@ -528,7 +534,7 @@ const PUBLIC_ROUTES = [
     robots: 'noindex, follow',
     title: 'Home Tuition Finder | Home Tutors in India',
     description: 'Find dedicated home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
-    ogImage: `${BASE_URL}/og-image-home-tutors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find Home Tutors in Your City',
     bodyContent: `
       <p>Connect with home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. Explore profiles and student reviews before booking.</p>
@@ -545,7 +551,7 @@ const PUBLIC_ROUTES = [
     noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'Counselor Connect | Book Career Counselors Online',
     description: 'Book career counselors for stream selection, college planning, and long-term career strategy.',
-    ogImage: `${BASE_URL}/og-image-counselors.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Book Career Counselors Online',
     bodyContent: `
       <p>CareerPilot connects students with career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy  our counselors guide you at every step.</p>
@@ -571,13 +577,13 @@ const PUBLIC_ROUTES = [
   {
     path: '/papers',
     title: 'Previous Year Papers & Exam Patterns | CareerPilot',
-    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot. Paper PDFs are currently being added.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    description: 'Explore previous year paper listings and exam patterns for JEE Main, NEET UG, CBSE, and SSC CGL on CareerPilot alongside official exam archive links.',
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Previous Year Question Paper Listings & Exam Patterns',
 bodyContent: `
       <section style="margin-bottom:28px">
         <h2>Previous Year Examination Papers &amp; Patterns</h2>
-        <p>Explore question paper listings and exam patterns for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Review past paper structure, question distribution, and marking schemes while digitized PDFs are being added.</p>
+        <p>Explore question paper listings, exam structures, and official board portals for JEE Main, NEET UG, CBSE board exams, and SSC CGL. Analyze past paper format, question distribution, and official marking rules.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -602,7 +608,7 @@ bodyContent: `
     robots: 'noindex, follow',
     title: 'FindPG | Student PG and Hostel Search in India',
     description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
-    ogImage: `${BASE_URL}/og-image-accommodation.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Find Student PGs and Hostels Near Your College',
     bodyContent: `
       <p>Search student PGs, hostels, and apartments near top colleges and universities. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>
@@ -619,7 +625,7 @@ bodyContent: `
     path: '/jobs',
     title: 'Internships & Jobs for Students - Entry-Level Opportunities',
     description: 'Explore internships and entry-level jobs for students and freshers. Find opportunities in tech, finance, consulting, and 50+ industries.',
-    ogImage: `${BASE_URL}/og-image-jobs.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Internships and Entry-Level Jobs for Students',
     bodyContent: `
       <p>Find internships and entry-level job opportunities for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
@@ -647,7 +653,7 @@ bodyContent: `
     robots: 'noindex, follow',
     title: 'Coaching Institutes in India - Compare Exam Prep Centers',
     description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and programs across India.',
-    ogImage: `${BASE_URL}/og-image-teachers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Compare Coaching Institutes for JEE, NEET, UPSC, CAT',
     bodyContent: `
       <p>Find and compare coaching institutes near you. Read student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>
@@ -665,7 +671,7 @@ bodyContent: `
     path: '/exam-calendar',
     title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
     description: 'Directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NDA. Official portal links and schedule tracking guidance.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Indian Entrance Exams Directory — Official Portals & Schedule Guide',
     bodyContent: `
       <p>Never rely on unverified third-party exam dates. CareerPilot's Entrance Exam Directory provides direct links to the official examination portals and conducting authorities for over 20 major Indian competitive, technical, medical, and civil services examinations.</p>
@@ -690,7 +696,7 @@ bodyContent: `
     path: '/exams/jee-main',
     title: 'JEE Main Guide: Pattern, Eligibility & Strategy | CareerPilot',
     description: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'JEE Main: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -732,12 +738,12 @@ bodyContent: `
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <h2>Structured 4-Stage Preparation Roadmap</h2>
         <ol>
-          <li><strong>Phase 1: Foundational Syllabus Mastery (Months 1–4):</strong> Complete Class 11 and 12 NCERT theory across all subjects. Solve in-text and exemplar questions and maintain a formula summary notebook.</li>
-          <li><strong>Phase 2: Chapter-Wise PYQ Solving (Months 5–7):</strong> Solve 5 to 10 years of authentic previous year question papers sorted by chapter. Analyze repeating question formats in Section B numerical problems.</li>
-          <li><strong>Phase 3: Timed Computer-Based Mocks (Months 8–9):</strong> Attempt two 3-hour full-length mock tests per week during official shift hours (9:00 AM–12:00 PM or 3:00 PM–6:00 PM). Maintain an error log and restrict negative marks to fewer than 15 total marks.</li>
-          <li><strong>Phase 4: Final Revision Sprint (Final 30 Days):</strong> Daily formula review, organic reaction charts revision, and re-solving weak spots documented in your error log. Avoid learning new topics in the final month.</li>
+          <li><strong>Stage 1: Foundational Syllabus Mastery (Months 1–4):</strong> Complete Class 11 and 12 NCERT theory across all subjects. Solve in-text and exemplar questions and maintain a formula summary notebook.</li>
+          <li><strong>Stage 2: Chapter-Wise PYQ Solving (Months 5–7):</strong> Solve 5 to 10 years of authentic previous year question papers sorted by chapter. Analyze repeating question formats in Section B numerical problems.</li>
+          <li><strong>Stage 3: Timed Computer-Based Mocks (Months 8–9):</strong> Attempt two 3-hour full-length mock tests per week during official shift hours (9:00 AM–12:00 PM or 3:00 PM–6:00 PM). Maintain an error log and restrict negative marks to fewer than 15 total marks.</li>
+          <li><strong>Stage 4: Final Revision Sprint (Final 30 Days):</strong> Daily formula review, organic reaction charts revision, and re-solving weak spots documented in your error log. Avoid learning new topics in the final month.</li>
         </ol>
       </section>
 
@@ -828,7 +834,7 @@ bodyContent: `
     path: '/exams/neet-ug',
     title: 'NEET UG Guide: Pattern, Syllabus & Cutoffs | CareerPilot',
     description: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'NEET UG: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -871,10 +877,10 @@ bodyContent: `
       <section style="margin-bottom:28px">
         <h2>Month-by-Month Medical Preparation Strategy</h2>
         <ol>
-          <li><strong>Phase 1: Line-by-Line NCERT Assimilation (Months 1–4):</strong> Read NCERT Biology thoroughly at least twice. Master all diagram labels, footnote tables, and unit summaries. Build formula reference sheets for Physics and Chemistry.</li>
-          <li><strong>Phase 2: High-Volume Question Practice (Months 5–7):</strong> Solve 15 years of authentic NEET previous year questions. Target answering 90 Biology questions in 40 to 45 minutes with high accuracy. Maintain a dedicated error log.</li>
-          <li><strong>Phase 3: Full-Length OMR Simulations (Months 8–9):</strong> Take two full-length 180-question mock tests per week strictly using physical printed OMR sheets between 2:00 PM and 5:00 PM to align your biological clock with test day.</li>
-          <li><strong>Phase 4: High-Yield Revision Sprint (Final 30 Days):</strong> Rapid sweeps of NCERT Biology, daily revision of Physics formula charts and organic chemical reactions, and reviewing documented errors from mock tests.</li>
+          <li><strong>Stage 1: Line-by-Line NCERT Assimilation (Months 1–4):</strong> Read NCERT Biology thoroughly at least twice. Master all diagram labels, footnote tables, and unit summaries. Build formula reference sheets for Physics and Chemistry.</li>
+          <li><strong>Stage 2: High-Volume Question Practice (Months 5–7):</strong> Solve 15 years of authentic NEET previous year questions. Target answering 90 Biology questions in 40 to 45 minutes with high accuracy. Maintain a dedicated error log.</li>
+          <li><strong>Stage 3: Full-Length OMR Simulations (Months 8–9):</strong> Take two full-length 180-question mock tests per week strictly using physical printed OMR sheets between 2:00 PM and 5:00 PM to align your biological clock with test day.</li>
+          <li><strong>Stage 4: High-Yield Revision Sprint (Final 30 Days):</strong> Rapid sweeps of NCERT Biology, daily revision of Physics formula charts and organic chemical reactions, and reviewing documented errors from mock tests.</li>
         </ol>
       </section>
 
@@ -965,7 +971,7 @@ bodyContent: `
     path: '/exams/gate',
     title: 'GATE Exam Guide: Pattern, PSUs & Strategy | CareerPilot',
     description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1009,12 +1015,12 @@ bodyContent: `
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <h2>Structured 4-Stage Preparation Roadmap</h2>
         <ol>
-          <li><strong>Phase 1: Conceptual Foundations &amp; Mathematics (Months 1–4):</strong> Complete Engineering Mathematics and General Aptitude thoroughly. Build concise short notes for core subjects focusing on derivations and boundary assumptions.</li>
-          <li><strong>Phase 2: Chapter-Wise PYQ Solving (Months 5–7):</strong> Solve 15 to 20 years of authentic GATE previous year question papers. Practice calculations strictly with the virtual calculator interface to build speed.</li>
-          <li><strong>Phase 3: National-Level Test Series &amp; Slot Simulations (Months 8–9):</strong> Attempt 15 to 20 full-length 3-hour mocks during official slot hours (9:30 AM–12:30 PM or 2:30 PM–5:30 PM). Refine your strategy for tackling 1-mark questions first before attempting 2-mark problems.</li>
-          <li><strong>Phase 4: High-Yield Revision Sprint (Final 30 Days):</strong> Daily formula sweeps, re-solving Error Log questions, and reviewing MSQ trap patterns. Avoid studying new topics in the final month.</li>
+          <li><strong>Stage 1: Conceptual Foundations &amp; Mathematics (Months 1–4):</strong> Complete Engineering Mathematics and General Aptitude thoroughly. Build concise short notes for core subjects focusing on derivations and boundary assumptions.</li>
+          <li><strong>Stage 2: Chapter-Wise PYQ Solving (Months 5–7):</strong> Solve 15 to 20 years of authentic GATE previous year question papers. Practice calculations strictly with the virtual calculator interface to build speed.</li>
+          <li><strong>Stage 3: National-Level Test Series &amp; Slot Simulations (Months 8–9):</strong> Attempt 15 to 20 full-length 3-hour mocks during official slot hours (9:30 AM–12:30 PM or 2:30 PM–5:30 PM). Refine your strategy for tackling 1-mark questions first before attempting 2-mark problems.</li>
+          <li><strong>Stage 4: High-Yield Revision Sprint (Final 30 Days):</strong> Daily formula sweeps, re-solving Error Log questions, and reviewing MSQ trap patterns. Avoid studying new topics in the final month.</li>
         </ol>
       </section>
 
@@ -1038,7 +1044,7 @@ bodyContent: `
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "GATE: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation",
-        "description": "Complete breakdown of GATE 100-mark CBT pattern, negative marking rules, PSU cutoffs, and 4-phase roadmap.",
+        "description": "Complete breakdown of GATE 100-mark CBT pattern, negative marking rules, PSU cutoffs, and 4-stage roadmap.",
         "url": `${BASE_URL}/exams/gate`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
@@ -1105,7 +1111,7 @@ bodyContent: `
     path: '/exams/cat',
     title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
     description: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1148,12 +1154,12 @@ bodyContent: `
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <h2>Structured 4-Stage Preparation Roadmap</h2>
         <ol>
-          <li><strong>Phase 1: Arithmetic Mastery &amp; Long-Form Reading (Months 1–3):</strong> Read 2 high-level editorial essays daily (Aeon, The Economist). Master Arithmetic and Algebra foundational concepts and eliminate reliance on physical calculators.</li>
-          <li><strong>Phase 2: DILR Caselet Drills &amp; Sectional Tests (Months 4–6):</strong> Solve 250+ diverse DILR puzzle sets from past CAT papers. Practice 40-minute timed sectional tests to calibrate pacing and set-selection discernment.</li>
-          <li><strong>Phase 3: Full-Length 120-Minute Mocks (Months 7–8):</strong> Attempt 20 to 25 full-length computer-based mocks under realistic test conditions matching your assigned slot timings. Conduct detailed 3-hour post-mock audits.</li>
-          <li><strong>Phase 4: Percentile Preservation Sprint (Final 30 Days):</strong> Review formula sheets and error logs. Maintain strict accuracy discipline: avoid blind guessing in MCQs while leveraging non-negative TITA questions.</li>
+          <li><strong>Stage 1: Arithmetic Mastery &amp; Long-Form Reading (Months 1–3):</strong> Read 2 high-level editorial essays daily (Aeon, The Economist). Master Arithmetic and Algebra foundational concepts and eliminate reliance on physical calculators.</li>
+          <li><strong>Stage 2: DILR Caselet Drills &amp; Sectional Tests (Months 4–6):</strong> Solve 250+ diverse DILR puzzle sets from past CAT papers. Practice 40-minute timed sectional tests to calibrate pacing and set-selection discernment.</li>
+          <li><strong>Stage 3: Full-Length 120-Minute Mocks (Months 7–8):</strong> Attempt 20 to 25 full-length computer-based mocks under realistic test conditions matching your assigned slot timings. Conduct detailed 3-hour post-mock audits.</li>
+          <li><strong>Stage 4: Percentile Preservation Sprint (Final 30 Days):</strong> Review formula sheets and error logs. Maintain strict accuracy discipline: avoid blind guessing in MCQs while leveraging non-negative TITA questions.</li>
         </ol>
       </section>
 
@@ -1244,7 +1250,7 @@ bodyContent: `
     path: '/exams/upsc-cse',
     title: 'UPSC CSE Guide: 3 Stages, Syllabus & Plan | CareerPilot',
     description: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'UPSC CSE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1284,12 +1290,12 @@ bodyContent: `
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <h2>Structured 4-Stage Preparation Roadmap</h2>
         <ol>
-          <li><strong>Phase 1: NCERT Foundation &amp; Daily Newspaper Analysis (Months 1–4):</strong> Read foundational NCERT textbooks (Class 6 to 12) across History, Geography, Polity, and Economics. Establish a daily habit of reading The Hindu or The Indian Express.</li>
-          <li><strong>Phase 2: Standard Reference Texts &amp; Optional Completion (Months 5–8):</strong> Cover Laxmikanth (Polity), Spectrum (Modern History), and complete 100% of your Optional Subject syllabus with consolidated notes. Begin daily answer writing.</li>
-          <li><strong>Phase 3: Prelims Test Series &amp; CSAT Simulation (Months 9–11):</strong> Solve 40 to 50 full-length mock tests across GS-I and CSAT. Master elimination techniques and simulate exact test hours (GS-I at 9:30 AM, CSAT at 2:30 PM).</li>
-          <li><strong>Phase 4: Mains Answer Writing &amp; Full Simulation (Post-Prelims to Mains):</strong> Write full-length 3-hour descriptive tests under strict time limits (7 mins for 10-markers, 11 mins for 15-markers), incorporating diagrams, articles, and case laws.</li>
+          <li><strong>Stage 1: NCERT Foundation &amp; Daily Newspaper Analysis (Months 1–4):</strong> Read foundational NCERT textbooks (Class 6 to 12) across History, Geography, Polity, and Economics. Establish a daily habit of reading The Hindu or The Indian Express.</li>
+          <li><strong>Stage 2: Standard Reference Texts &amp; Optional Completion (Months 5–8):</strong> Cover Laxmikanth (Polity), Spectrum (Modern History), and complete 100% of your Optional Subject syllabus with consolidated notes. Begin daily answer writing.</li>
+          <li><strong>Stage 3: Prelims Test Series &amp; CSAT Simulation (Months 9–11):</strong> Solve 40 to 50 full-length mock tests across GS-I and CSAT. Master elimination techniques and simulate exact test hours (GS-I at 9:30 AM, CSAT at 2:30 PM).</li>
+          <li><strong>Stage 4: Mains Answer Writing &amp; Full Simulation (Post-Prelims to Mains):</strong> Write full-length 3-hour descriptive tests under strict time limits (7 mins for 10-markers, 11 mins for 15-markers), incorporating diagrams, articles, and case laws.</li>
         </ol>
       </section>
 
@@ -1380,7 +1386,7 @@ bodyContent: `
     path: '/exams/jee-advanced',
     title: 'JEE Advanced Guide: Pattern & IIT Admissions | CareerPilot',
     description: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'JEE Advanced: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -1421,12 +1427,12 @@ bodyContent: `
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Structured 4-Phase Preparation Roadmap</h2>
+        <h2>Structured 4-Stage Preparation Roadmap</h2>
         <ol>
-          <li><strong>Phase 1: First-Principles Derivation &amp; Advanced Problems (Months 1–3):</strong> Solve advanced problem collections (Irodov, MS Chouhan, Black Book). Practice deriving all formulas from first principles.</li>
-          <li><strong>Phase 2: 15 Years of JEE Advanced Paper Pairs (Months 4–5):</strong> Solve past papers strictly in Paper 1 and Paper 2 pairs. Develop partial marking exploitation strategies: bank safe partial marks rather than gambling for full marks.</li>
-          <li><strong>Phase 3: Consecutive 6-Hour Stamina Simulations (Month 6):</strong> Take full-day 6-hour test simulations once every 5 days: Paper 1 from 9:00 AM to 12:00 PM, 2.5-hour break, then Paper 2 from 2:30 PM to 5:30 PM to eliminate afternoon mental fatigue.</li>
-          <li><strong>Phase 4: Final Consolidation &amp; Error Review (Final 15 Days):</strong> Review your Error Log, short notes, and reaction charts daily. Cease full mocks 5 days prior to the test to ensure complete nervous system recovery.</li>
+          <li><strong>Stage 1: First-Principles Derivation &amp; Advanced Problems (Months 1–3):</strong> Solve advanced problem collections (Irodov, MS Chouhan, Black Book). Practice deriving all formulas from first principles.</li>
+          <li><strong>Stage 2: 15 Years of JEE Advanced Paper Pairs (Months 4–5):</strong> Solve past papers strictly in Paper 1 and Paper 2 pairs. Develop partial marking exploitation strategies: bank safe partial marks rather than gambling for full marks.</li>
+          <li><strong>Stage 3: Consecutive 6-Hour Stamina Simulations (Month 6):</strong> Take full-day 6-hour test simulations once every 5 days: Paper 1 from 9:00 AM to 12:00 PM, 2.5-hour break, then Paper 2 from 2:30 PM to 5:30 PM to eliminate afternoon mental fatigue.</li>
+          <li><strong>Stage 4: Final Consolidation &amp; Error Review (Final 15 Days):</strong> Review your Error Log, short notes, and reaction charts daily. Cease full mocks 5 days prior to the test to ensure complete nervous system recovery.</li>
         </ol>
       </section>
 
@@ -1517,9 +1523,9 @@ bodyContent: `
     "path": "/exams/cuet-ug",
     "title": "CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot",
     "description": "Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "CUET-UG: Complete Exam Pattern, Domain Subjects, Eligibility & Strategy",
-    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common University Entrance Test (Undergraduate) — Statutory Mandate</h2>\n        <p>The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.</p>\n        <p>CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Marking Rules &amp; CBT Standardization</h2>\n        <p>Under the updated NTA guidelines (2025 onwards), CUET-UG is administered uniformly in Computer-Based Test (CBT) mode with 60 minutes per test paper:</p>\n        <ul>\n          <li><strong>Section IA &amp; IB (Languages):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Tests factual, narrative, and literary reading comprehension, vocabulary, and literary aptitude.</li>\n          <li><strong>Section II (Domain-Specific Subjects):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Strictly covers Class 12 NCERT curriculum across all domain subjects without optional question skipping.</li>\n          <li><strong>Section III (General Aptitude Test):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Evaluates General Knowledge, Current Affairs, Mental Ability, Quantitative Reasoning, and Logical Reasoning.</li>\n          <li><strong>Marking Scheme:</strong> +5 marks are awarded for every correct answer; -1 mark is deducted for every incorrect response; 0 marks for unattempted questions. Raw marks are normalized via the equipercentile method when examinations span multiple shifts.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Statutory Eligibility &amp; University Subject-Mapping Norms</h2>\n        <p>To register and appear for CUET-UG, candidates must have passed the Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). There is no statutory upper age limit. However, individual participating universities establish program-specific eligibility criteria:</p>\n        <ul>\n          <li><strong>Delhi University Subject-Mapping Rule:</strong> The University of Delhi strictly mandates that candidates MUST appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.</li>\n          <li><strong>B.Com (Hons) Combination at DU:</strong> Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects (evaluated out of 800 normalized marks).</li>\n          <li><strong>B.A. (Hons) Economics Combination:</strong> Any 1 Language + Mathematics + Any 2 Domain Subjects. Mathematics is strictly compulsory in Class 12 and in CUET.</li>\n          <li><strong>B.Sc. (Hons) Science Programs:</strong> Physics + Chemistry + Mathematics/Biology with a minimum 30% qualifying score in any 1 Language.</li>\n          <li><strong>Statutory Reservations:</strong> Central reservations apply strictly: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD reservation.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>High-Yield Domain Syllabi &amp; Preparation Strategy</h2>\n        <p>The CUET-UG syllabus is strictly restricted to Class 12 NCERT textbooks (unlike JEE or NEET which span both Class 11 and 12). Preparation requires systematic mastery across four structured phases:</p>\n        <ul>\n          <li><strong>Phase 1 (Board Integration &amp; Syllabus Mapping):</strong> Align Class 12 board preparations directly with NTA subject-wise syllabus guidelines. Master in-text illustrations, summary points, and NCERT exercises.</li>\n          <li><strong>Phase 2 (Speed Building &amp; MCQ Conversion):</strong> Solve 40-question domain sets under strict 45-minute timers. Build rapid quantitative calculation shortcuts for Section III.</li>\n          <li><strong>Phase 3 (Full-Length Multi-Subject Simulation):</strong> Take full mock test days simulating actual test windows (Language + 2 Domains + General Test) to build physical and mental endurance.</li>\n          <li><strong>Phase 4 (CSAS Counseling Preparation &amp; Revision):</strong> Analyze historical opening-closing percentiles across Delhi University North Campus, South Campus, and Off-Campus colleges to formulate optimal CSAS preference lists.</li>\n        </ul>\n      </section>",
+    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common University Entrance Test (Undergraduate) — Statutory Mandate</h2>\n        <p>The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.</p>\n        <p>CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Marking Rules &amp; CBT Standardization</h2>\n        <p>Under the updated NTA guidelines (2025 onwards), CUET-UG is administered uniformly in Computer-Based Test (CBT) mode with 60 minutes per test paper:</p>\n        <ul>\n          <li><strong>Section IA &amp; IB (Languages):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Tests factual, narrative, and literary reading comprehension, vocabulary, and literary aptitude.</li>\n          <li><strong>Section II (Domain-Specific Subjects):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Strictly covers Class 12 NCERT curriculum across all domain subjects without optional question skipping.</li>\n          <li><strong>Section III (General Aptitude Test):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Evaluates General Knowledge, Current Affairs, Mental Ability, Quantitative Reasoning, and Logical Reasoning.</li>\n          <li><strong>Marking Scheme:</strong> +5 marks are awarded for every correct answer; -1 mark is deducted for every incorrect response; 0 marks for unattempted questions. Raw marks are normalized via the equipercentile method when examinations span multiple shifts.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Statutory Eligibility &amp; University Subject-Mapping Norms</h2>\n        <p>To register and appear for CUET-UG, candidates must have passed the Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). There is no statutory upper age limit. However, individual participating universities establish program-specific eligibility criteria:</p>\n        <ul>\n          <li><strong>Delhi University Subject-Mapping Rule:</strong> The University of Delhi strictly mandates that candidates MUST appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.</li>\n          <li><strong>B.Com (Hons) Combination at DU:</strong> Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects (evaluated out of 800 normalized marks).</li>\n          <li><strong>B.A. (Hons) Economics Combination:</strong> Any 1 Language + Mathematics + Any 2 Domain Subjects. Mathematics is strictly compulsory in Class 12 and in CUET.</li>\n          <li><strong>B.Sc. (Hons) Science Programs:</strong> Physics + Chemistry + Mathematics/Biology with a minimum 30% qualifying score in any 1 Language.</li>\n          <li><strong>Statutory Reservations:</strong> Central reservations apply strictly: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD reservation.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>High-Yield Domain Syllabi &amp; Preparation Strategy</h2>\n        <p>The CUET-UG syllabus is strictly restricted to Class 12 NCERT textbooks (unlike JEE or NEET which span both Class 11 and 12). Preparation requires systematic mastery across four structured stages:</p>\n        <ul>\n          <li><strong>Phase 1 (Board Integration &amp; Syllabus Mapping):</strong> Align Class 12 board preparations directly with NTA subject-wise syllabus guidelines. Master in-text illustrations, summary points, and NCERT exercises.</li>\n          <li><strong>Phase 2 (Speed Building &amp; MCQ Conversion):</strong> Solve 40-question domain sets under strict 45-minute timers. Build rapid quantitative calculation shortcuts for Section III.</li>\n          <li><strong>Phase 3 (Full-Length Multi-Subject Simulation):</strong> Take full mock test days simulating actual test windows (Language + 2 Domains + General Test) to build physical and mental endurance.</li>\n          <li><strong>Phase 4 (CSAS Counseling Preparation &amp; Revision):</strong> Analyze historical opening-closing percentiles across Delhi University North Campus, South Campus, and Off-Campus colleges to formulate optimal CSAS preference lists.</li>\n        </ul>\n      </section>",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1550,7 +1556,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "CUET-UG: Comprehensive Guide to Exam Pattern, Domain Subjects, Eligibility & Preparation",
         "description": "Complete breakdown of CUET-UG multi-section pattern, NTA marking (+5/-1), Central University cutoffs, and strategy.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1631,10 +1637,10 @@ bodyContent: `
   {
     "path": "/exams/clat",
     "title": "CLAT Exam Guide: Pattern & NLU Cutoffs | CareerPilot",
-    "description": "Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "description": "Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-stage strategy.",
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "CLAT: Complete Exam Pattern, Legal Reasoning, Eligibility & Strategy",
-    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common Law Admission Test (Undergraduate) — Executive Overview</h2>\n        <p>The Common Law Admission Test (Undergraduate), universally recognized as CLAT UG, is India’s premier centralized national entrance examination for admission into five-year integrated undergraduate law degree programs. Conducted annually by the Consortium of National Law Universities (consisting of 24 apex state law universities), CLAT assesses an applicant’s aptitude for legal scholarship through comprehension, critical reasoning, and analytical evaluation rather than rote legal knowledge.</p>\n        <p>CLAT UG is the exclusive gateway to 24 participating National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar. It governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons), granting admission into over 3,200 prestigious undergraduate seats.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Passage-Based Format &amp; Marking Rules</h2>\n        <p>CLAT UG features an offline pen-and-paper format utilizing Optical Mark Recognition (OMR) sheets. The exam has a duration of 2 hours (120 minutes) typically from 2:00 PM to 4:00 PM IST across 120 passage-based objective multiple-choice questions:</p>\n        <ul>\n          <li><strong>English Language (24 Questions, ~20%):</strong> Passages of approximately 450 words testing reading comprehension, contextual vocabulary, grammatical inferences, and central arguments.</li>\n          <li><strong>Current Affairs &amp; General Knowledge (28 Questions, ~25%):</strong> Passages of up to 450 words covering national and international events, constitutional developments, judicial verdicts, and historical perspectives.</li>\n          <li><strong>Legal Reasoning (32 Questions, ~25%):</strong> Passages stating legal principles and fact scenarios. Candidates must strictly apply stated principles without importing external legal presumptions across torts, contracts, criminal law, and constitutional law.</li>\n          <li><strong>Logical Reasoning (24 Questions, ~20%):</strong> Critical reasoning passages testing premise identification, conclusions, unstated assumptions, argument strengthening/weakening, and logical fallacies.</li>\n          <li><strong>Quantitative Techniques (12 Questions, ~10%):</strong> Caselets and data sets followed by Class 10 mathematics: percentages, ratios, data interpretation, and commercial arithmetic.</li>\n          <li><strong>Marking Scheme:</strong> +1 mark for each correct answer; -0.25 mark deduction for each incorrect answer (25% Negative Marking); 0 marks for unattempted questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; Domicile Quotas</h2>\n        <p>Candidates must have passed 10+2 or equivalent examination with at least 45% aggregate marks for General/OBC/NRI categories (40% for SC/ST candidates). Candidates appearing for their 10+2 examinations in the exam year are fully eligible on a provisional basis. There is NO upper age restriction to appear for CLAT UG.</p>\n        <p>In addition to statutory all-India reservations (15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD), participating NLUs enforce significant state domicile quotas (ranging from 25% to 50% at institutions like NALSAR Hyderabad, WBNUJS Kolkata, and NLIU Bhopal) for permanent residents of their respective host states.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Reading Strategy</h2>\n        <p>Succeeding in CLAT requires developing high reading stamina to process nearly 15,000 words within 120 minutes:</p>\n        <ul>\n          <li><strong>Phase 1 (Reading Stamina &amp; Legal Frameworks):</strong> Read national editorials and legal columns (LiveLaw/Bar &amp; Bench) daily. Learn basic principles of torts, contracts, and constitutional law.</li>\n          <li><strong>Phase 2 (Sectional Mastery &amp; Zero Assumptions):</strong> Practice 5 legal reasoning sets daily. Solve timed 25-minute English and Logical Reasoning drills to achieve 300+ words per minute.</li>\n          <li><strong>Phase 3 (Full-Length OMR Mock Simulations):</strong> Take full mocks strictly from 2:00 PM to 4:00 PM with authentic OMR bubble filling. Track errors and enforce negative marking discipline.</li>\n          <li><strong>Phase 4 (Final Revision &amp; Accuracy Lockdown):</strong> Review the last 12 months of legal developments, Chief Justice tenures, and landmark constitutional judgments.</li>\n        </ul>\n      </section>",
+    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common Law Admission Test (Undergraduate) — Executive Overview</h2>\n        <p>The Common Law Admission Test (Undergraduate), universally recognized as CLAT UG, is India’s premier centralized national entrance examination for admission into five-year integrated undergraduate law degree programs. Conducted annually by the Consortium of National Law Universities (consisting of 26 National Law Universities), CLAT assesses an applicant’s aptitude for legal scholarship through comprehension, critical reasoning, and analytical evaluation rather than rote legal knowledge.</p>\n        <p>CLAT UG is the exclusive gateway to 26 participating National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar. It governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons), granting admission into over 3,200 prestigious undergraduate seats.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Passage-Based Format &amp; Marking Rules</h2>\n        <p>CLAT UG features an offline pen-and-paper format utilizing Optical Mark Recognition (OMR) sheets. The exam has a duration of 2 hours (120 minutes) typically from 2:00 PM to 4:00 PM IST across 120 passage-based objective multiple-choice questions:</p>\n        <ul>\n          <li><strong>English Language (24 Questions, ~20%):</strong> Passages of approximately 450 words testing reading comprehension, contextual vocabulary, grammatical inferences, and central arguments.</li>\n          <li><strong>Current Affairs &amp; General Knowledge (28 Questions, ~25%):</strong> Passages of up to 450 words covering national and international events, constitutional developments, judicial verdicts, and historical perspectives.</li>\n          <li><strong>Legal Reasoning (32 Questions, ~25%):</strong> Passages stating legal principles and fact scenarios. Candidates must strictly apply stated principles without importing external legal presumptions across torts, contracts, criminal law, and constitutional law.</li>\n          <li><strong>Logical Reasoning (24 Questions, ~20%):</strong> Critical reasoning passages testing premise identification, conclusions, unstated assumptions, argument strengthening/weakening, and logical fallacies.</li>\n          <li><strong>Quantitative Techniques (12 Questions, ~10%):</strong> Caselets and data sets followed by Class 10 mathematics: percentages, ratios, data interpretation, and commercial arithmetic.</li>\n          <li><strong>Marking Scheme:</strong> +1 mark for each correct answer; -0.25 mark deduction for each incorrect answer (25% Negative Marking); 0 marks for unattempted questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; Domicile Quotas</h2>\n        <p>Candidates must have passed 10+2 or equivalent examination with at least 45% aggregate marks for General/OBC/NRI categories (40% for SC/ST candidates). Candidates appearing for their 10+2 examinations in the exam year are fully eligible on a provisional basis. There is NO upper age restriction to appear for CLAT UG.</p>\n        <p>In addition to statutory all-India reservations (15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD), participating NLUs enforce significant state domicile quotas (ranging from 25% to 50% at institutions like NALSAR Hyderabad, WBNUJS Kolkata, and NLIU Bhopal) for permanent residents of their respective host states.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Reading Strategy</h2>\n        <p>Succeeding in CLAT requires developing high reading stamina to process nearly 15,000 words within 120 minutes:</p>\n        <ul>\n          <li><strong>Phase 1 (Reading Stamina &amp; Legal Frameworks):</strong> Read national editorials and legal columns (LiveLaw/Bar &amp; Bench) daily. Learn basic principles of torts, contracts, and constitutional law.</li>\n          <li><strong>Phase 2 (Sectional Mastery &amp; Zero Assumptions):</strong> Practice 5 legal reasoning sets daily. Solve timed 25-minute English and Logical Reasoning drills to achieve 300+ words per minute.</li>\n          <li><strong>Phase 3 (Full-Length OMR Mock Simulations):</strong> Take full mocks strictly from 2:00 PM to 4:00 PM with authentic OMR bubble filling. Track errors and enforce negative marking discipline.</li>\n          <li><strong>Phase 4 (Final Revision &amp; Accuracy Lockdown):</strong> Review the last 12 months of legal developments, Chief Justice tenures, and landmark constitutional judgments.</li>\n        </ul>\n      </section>",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1664,8 +1670,8 @@ bodyContent: `
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "CLAT: Comprehensive Guide to Exam Pattern, Legal Reasoning, NLU Cutoffs & Preparation",
-        "description": "Complete breakdown of CLAT 120-question comprehension pattern, Consortium of NLUs marking (+1/-0.25), and 4-phase strategy.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "description": "Complete breakdown of CLAT 120-question comprehension pattern, Consortium of NLUs marking (+1/-0.25), and 4-stage strategy.",
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1747,9 +1753,9 @@ bodyContent: `
     "path": "/exams/bitsat",
     "title": "BITSAT Guide: Exam Pattern & Cutoffs | CareerPilot",
     "description": "Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "BITSAT: Complete Exam Pattern, 12 Bonus Questions, Eligibility & Strategy",
-    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>BITS Admission Test (BITSAT) — Institutional Overview</h2>\n        <p>The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.</p>\n        <p>BITSAT is the exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS in Computer Science (CSE), Electrical &amp; Electronics (EEE), Electronics &amp; Communication (ECE), Mechanical, and Chemical Engineering, as well as flexible M.Sc. dual-degree programs and B.Pharm.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 130 Questions &amp; 12 Bonus Questions Mechanics</h2>\n        <p>BITSAT is conducted as a 3-hour (180 minutes) Computer Based Test without any sectional time limits across 130 objective multiple-choice questions for 390 total marks:</p>\n        <ul>\n          <li><strong>Part I (Physics):</strong> 30 questions (90 marks) testing Class 11 and 12 mechanics, electrodynamics, optics, and modern physics.</li>\n          <li><strong>Part II (Chemistry):</strong> 30 questions (90 marks) covering physical stoichiometry, organic mechanisms, and inorganic trends based on NCERT.</li>\n          <li><strong>Part III (English Proficiency &amp; Logical Reasoning):</strong> 30 questions (90 marks) divided into English Proficiency (10 questions) and Logical Reasoning (20 questions).</li>\n          <li><strong>Part IV (Mathematics / Biology for B.Pharm):</strong> 40 questions (120 marks) covering calculus, coordinate geometry, algebra, vectors, and 3D geometry.</li>\n          <li><strong>Marking Scheme:</strong> +3 marks for every correct answer; -1 mark deduction for every incorrect answer; 0 marks for unattempted questions.</li>\n          <li><strong>The 12 Bonus Questions Feature:</strong> If a candidate answers all 130 regular questions before the 3-hour timer expires, they can unlock 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Math/Bio, 3 Logic) for up to 36 extra marks. However, once unlocked, the candidate CANNOT return to edit any of the previous 130 questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; The Mandatory 75% Board Rule</h2>\n        <p>Candidates must have passed Class 12 with Physics, Chemistry, and Mathematics (or Biology for B.Pharm) with adequate English proficiency. BITS enforces two non-negotiable board percentage requirements:</p>\n        <ul>\n          <li><strong>75% PCM Aggregate:</strong> Minimum 75% aggregate marks in Physics, Chemistry, and Mathematics (or PCB for B.Pharm) in the Class 12 board examination.</li>\n          <li><strong>60% Per-Subject Minimum:</strong> Minimum 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately).</li>\n          <li><strong>Passing Year Limit:</strong> Only candidates appearing in Class 12 in the current admission year or who passed in the immediately preceding year are eligible (maximum 2 consecutive years).</li>\n          <li><strong>Zero Reservation Policy:</strong> BITS Pilani enforces zero reservation quotas for SC, ST, OBC, or EWS categories. All-India Board Toppers (Rank 1 in their respective board) receive guaranteed direct admission into their chosen branch regardless of BITSAT score.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Speed-Accuracy Strategy</h2>\n        <p>Securing Computer Science at BITS Pilani typically requires a score of 325+ out of 390 marks (averaging under 83 seconds per question):</p>\n        <ul>\n          <li><strong>Phase 1 (Syllabus Synchronization &amp; Speed Arithmetic):</strong> Master formula memorization so standard results are recalled instantly without derivation. Practice mental calculations and shortcut tables.</li>\n          <li><strong>Phase 2 (Question Volume &amp; Accuracy Refinement):</strong> Solve 100+ MCQs daily under countdown timers. Practice English and Logical Reasoning tests to aim for 25+ correct out of 30.</li>\n          <li><strong>Phase 3 (CBT Platform Mocks &amp; Bonus Decisions):</strong> Take 15–20 full-length CBT mocks. Establish a strict bonus question decision rule (only unlock if all 130 are attempted with 20+ minutes left).</li>\n          <li><strong>Phase 4 (Revision Tapering &amp; Test-Day Peak):</strong> Consolidate formula handbooks, review error logs, and ensure psychological readiness for rapid problem solving.</li>\n        </ul>\n      </section>",
+    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>BITS Admission Test (BITSAT) — Institutional Overview</h2>\n        <p>The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.</p>\n        <p>BITSAT is the exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS in Computer Science (CSE), Electrical &amp; Electronics (EEE), Electronics &amp; Communication (ECE), Mechanical, and Chemical Engineering, as well as flexible M.Sc. dual-degree programs and B.Pharm.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 130 Questions &amp; 12 Bonus Questions Mechanics</h2>\n        <p>BITSAT is conducted as a 3-hour (180 minutes) Computer Based Test without any sectional time limits across 130 objective multiple-choice questions for 390 total marks:</p>\n        <ul>\n          <li><strong>Part I (Physics):</strong> 30 questions (90 marks) testing Class 11 and 12 mechanics, electrodynamics, optics, and modern physics.</li>\n          <li><strong>Part II (Chemistry):</strong> 30 questions (90 marks) covering physical stoichiometry, organic mechanisms, and inorganic trends based on NCERT.</li>\n          <li><strong>Part III (English Proficiency &amp; Logical Reasoning):</strong> 30 questions (90 marks) divided into English Proficiency (10 questions) and Logical Reasoning (20 questions).</li>\n          <li><strong>Part IV (Mathematics / Biology for B.Pharm):</strong> 40 questions (120 marks) covering calculus, coordinate geometry, algebra, vectors, and 3D geometry.</li>\n          <li><strong>Marking Scheme:</strong> +3 marks for every correct answer; -1 mark deduction for every incorrect answer; 0 marks for unattempted questions.</li>\n          <li><strong>The 12 Bonus Questions Feature:</strong> If a candidate answers all 130 regular questions before the 3-hour timer expires, they can unlock 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Math/Bio, 3 Logic) for up to 36 extra marks. However, once unlocked, the candidate CANNOT return to edit any of the previous 130 questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; The Mandatory 75% Board Rule</h2>\n        <p>Candidates must have passed Class 12 with Physics, Chemistry, and Mathematics (or Biology for B.Pharm) with adequate English proficiency. BITS enforces two non-negotiable board percentage requirements:</p>\n        <ul>\n          <li><strong>75% PCM Aggregate:</strong> Minimum 75% aggregate marks in Physics, Chemistry, and Mathematics (or PCB for B.Pharm) in the Class 12 board examination.</li>\n          <li><strong>60% Per-Subject Minimum:</strong> Minimum 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately).</li>\n          <li><strong>Passing Year Limit:</strong> Only candidates appearing in Class 12 in the current admission year or who passed in the immediately preceding year are eligible (maximum 2 consecutive years).</li>\n          <li><strong>Zero Reservation Policy:</strong> BITS Pilani enforces zero reservation quotas for SC, ST, OBC, or EWS categories. All-India Board Toppers scheme applicants are considered for direct admission under the official BITS Pilani Board Toppers rules.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Speed-Accuracy Strategy</h2>\n        <p>Securing Computer Science at BITS Pilani typically requires a score of 325+ out of 390 marks (averaging under 83 seconds per question):</p>\n        <ul>\n          <li><strong>Phase 1 (Syllabus Synchronization &amp; Speed Arithmetic):</strong> Master formula memorization so standard results are recalled instantly without derivation. Practice mental calculations and shortcut tables.</li>\n          <li><strong>Phase 2 (Question Volume &amp; Accuracy Refinement):</strong> Solve 100+ MCQs daily under countdown timers. Practice English and Logical Reasoning tests to aim for 25+ correct out of 30.</li>\n          <li><strong>Phase 3 (CBT Platform Mocks &amp; Bonus Decisions):</strong> Take 15–20 full-length CBT mocks. Establish a strict bonus question decision rule (only unlock if all 130 are attempted with 20+ minutes left).</li>\n          <li><strong>Phase 4 (Revision Tapering &amp; Test-Day Peak):</strong> Consolidate formula handbooks, review error logs, and ensure psychological readiness for rapid problem solving.</li>\n        </ul>\n      </section>",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1780,7 +1786,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "BITSAT: Comprehensive Guide to Exam Pattern, 12 Bonus Questions, Eligibility & Preparation",
         "description": "Complete breakdown of BITSAT 130-question CBT pattern, +3/-1 marking, 12 bonus questions, and BITS cutoffs.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1862,7 +1868,7 @@ bodyContent: `
     "path": "/exams/wbjee",
     "title": "WBJEE Guide: Pattern & Jadavpur Cutoffs | CareerPilot",
     "description": "Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.",
-    "ogImage": `${BASE_URL}/og-image-papers.png`,
+    "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "WBJEE: Complete Exam Pattern, Category 1 2 3 Marking, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>West Bengal Joint Entrance Examination (WBJEE) — Overview</h2>\n        <p>The West Bengal Joint Entrance Examination (WBJEE) is India’s premier state-level engineering and technology entrance examination, conducted annually by the West Bengal Joint Entrance Examinations Board (WBJEEB). Established as a statutory state body, WBJEE governs undergraduate admissions to government engineering colleges, state universities, and private technical institutions across West Bengal. Most notably, it serves as the exclusive gateway to Jadavpur University’s Faculty of Engineering and Technology (FET)—celebrated nationally for world-class technical education, NIRF top-10 engineering standing, nominal 4-year tuition fees (~₹10,000), and premier campus placements.</p>\n        <p>WBJEE directs admissions to premier state government institutions including Calcutta University, Kalyani Government Engineering College (KGEC), Jalpaiguri Government Engineering College (JGEC), MAKAUT, and top private engineering colleges like IEM Kolkata and Heritage Institute of Technology.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 200 Marks &amp; 3-Category Marking Architecture</h2>\n        <p>WBJEE is conducted as an offline pen-and-paper test on OMR sheets across two distinct 2-hour sessions on a single day: Paper 1 (Mathematics) from 11:00 AM to 1:00 PM and Paper 2 (Physics &amp; Chemistry) from 2:00 PM to 4:00 PM:</p>\n        <ul>\n          <li><strong>Paper 1: Mathematics (75 Questions, 100 Marks):</strong> Mathematics constitutes exactly 50% of the entire examination score. Structured into Category 1 (50 questions of 1 mark, -0.25 negative), Category 2 (15 questions of 2 marks, -0.50 negative), and Category 3 (10 questions of 2 marks, multi-correct, NO negative).</li>\n          <li><strong>Paper 2: Physics &amp; Chemistry (80 Questions, 100 Marks):</strong> Physics (40 questions, 50 marks) and Chemistry (40 questions, 50 marks). Both subjects feature Category 1 (30 questions of 1 mark, -0.25 negative), Category 2 (5 questions of 2 marks, -0.50 negative), and Category 3 (5 questions of 2 marks, multi-correct, NO negative).</li>\n          <li><strong>Category 3 Partial Marking Formula:</strong> In Category 3 questions, multiple options may be correct. There is ZERO negative marking. If all correct options are marked, the candidate receives full 2 marks. If some correct options are selected without any wrong choice, marks are awarded proportionately: Marks = 2 × (correct marked) / (total correct). However, marking even ONE incorrect option results in ZERO marks.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; West Bengal Domicile Norms</h2>\n        <p>Candidates must have passed 10+2 with Physics and Mathematics alongside any one of Chemistry, Biotechnology, Biology, or Computer Science with minimum 45% aggregate marks (40% for reserved categories) and pass marks in English (minimum 30%). For Jadavpur University, minimum 60% in PCM and 60% in Mathematics separately is required.</p>\n        <p>West Bengal domicile is mandatory for 90% of general seats and 100% of reserved category seats (SC 22%, ST 6%, OBC-A 10%, OBC-B 7%, EWS 10%) in Jadavpur University and Government Engineering Colleges. Non-domicile candidates from any state in India are eligible to compete for the 10% All-India Open Quota seats in state government universities and 100% of seats in private engineering colleges across West Bengal.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Jadavpur Cutoff Alignment</h2>\n        <p>Securing Computer Science or IT at Jadavpur University requires a General Merit Rank (GMR) within the top 100–150:</p>\n        <ul>\n          <li><strong>Phase 1 (Mathematics Foundation &amp; Calculus Mastery):</strong> Dedicate 50% of daily study hours to Mathematics. Master calculus, coordinate geometry, and complex numbers with deep analytical rigor.</li>\n          <li><strong>Phase 2 (Physics Problem-Solving &amp; Chemistry Precision):</strong> Solve multi-step numericals without calculators. Complete inorganic and organic chemistry NCERT revision to finish Chemistry in under 45 minutes on test day.</li>\n          <li><strong>Phase 3 (Category 3 Multi-Correct Precision &amp; Full-Day Mocks):</strong> Simulate the exact two-session day (11 AM–1 PM and 2 PM–4 PM). Practice Category 3 partial marking strategy: never guess doubtful options.</li>\n          <li><strong>Phase 4 (Final Revision &amp; Jadavpur Target Score):</strong> Review short formula notebooks and target safe score thresholds (125+ marks for CSE/IT, 105+ for Electrical, and 90+ for core engineering).</li>\n        </ul>\n      </section>",
     "schema": [
@@ -1895,7 +1901,7 @@ bodyContent: `
         "@type": "Article",
         "headline": "WBJEE: Comprehensive Guide to Exam Pattern, 3-Category Marking, Jadavpur Cutoffs & Strategy",
         "description": "Complete breakdown of WBJEE 200-mark pattern, Category 1, 2, 3 marking rules, Jadavpur University cutoffs, and roadmap.",
-        "image": `${BASE_URL}/og-image-papers.png`,
+        "image": `${BASE_URL}/og-image-default.png`,
         "datePublished": "2026-11-20",
         "dateModified": "2026-11-25",
         "author": {
@@ -1977,7 +1983,7 @@ bodyContent: `
     path: '/ai-chat',
     title: 'AI Career Guide for Indian Students | CareerPilot',
     description: 'Ask CareerPilot AI career advisor your questions on stream selection, entrance exams, college cutoffs, syllabus planning, and career roadmaps.',
-    ogImage: `${BASE_URL}/og-image-ai-chat.png`,
+    ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'AI Career Guide for Indian Students',
     bodyContent: `
       <section style="margin-bottom:28px">
@@ -2019,11 +2025,11 @@ bodyContent: `
 
   {
     path: '/paper-requests',
-    noindex: false,
-    robots: 'index, follow',
+    noindex: isReversibleNoindex('/paper-requests'),
+    robots: getReversibleRobotsDirective('/paper-requests'),
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
-    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogImage: DEFAULT_OG_IMAGE,
     h1: 'Request Missing Question Papers  Community Vote Board',
     bodyContent: `
       <p>Can't find the question paper you need? Submit a request on CareerPilot's Paper Request Board. Our community upvoting system ensures the most-needed papers are sourced and uploaded first.</p>
@@ -2119,7 +2125,7 @@ bodyContent: `
     bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Get in Touch with Our Team</h2>
-        <p>We are here to assist students, parents, educators, and educational institutions with any questions regarding our career guides, platform features, examination archives, or technical services. Whether you need clarification on choosing an academic stream, evaluating university accreditation, or reporting a technical platform issue, our dedicated support team is available to assist you. We review all incoming communications carefully and respond to formal inquiries within 24 to 48 business hours.</p>
+        <p>We are here to assist students, parents, educators, and educational institutions with any questions regarding our career guides, platform features, examination archives, or technical services. Whether you need clarification on choosing an academic stream, evaluating university accreditation, or reporting a technical platform issue, our dedicated support team is available to assist you. We review all incoming communications carefully. We aim to acknowledge general support requests within 3 business days.</p>
       </section>
 
       <section style="margin-bottom:32px">
@@ -2139,7 +2145,7 @@ bodyContent: `
         <ul style="list-style-type:none;padding:0">
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
             <strong>Grievance Redressal Officer:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a><br>
-            <span style="font-size:14px;color:#64748b">Officer: Mantu Kumar. Dedicated channel for user grievances, statutory complaints, and regulatory inquiries under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. Acknowledged within 24 hours.</span>
+            <span style="font-size:14px;color:#64748b">Officer: ${SITE_CONFIG.grievanceOfficer.name} (${SITE_CONFIG.grievanceOfficer.role}). Dedicated channel for user grievances, statutory complaints, and regulatory inquiries under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. View full details and statutory timelines in our <a href="/privacy-policy#grievance-officer" style="color:#4f46e5;text-decoration:underline">Grievance Officer</a> section.</span>
           </li>
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
             <strong>Designated Copyright Agent:</strong> <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a><br>
@@ -2160,7 +2166,7 @@ bodyContent: `
         <h2>Frequently Asked Questions About Contacting Us</h2>
         <div style="margin-bottom:16px">
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">How quickly can I expect a response?</h3>
-          <p style="font-size:14px;color:#475569;margin:0">Most general and technical email inquiries are addressed within 24 business hours. Formal grievance complaints receive an official acknowledgment within 24 hours and a written resolution within 15 working days.</p>
+          <p style="font-size:14px;color:#475569;margin:0">We aim to acknowledge general support requests within 3 business days.</p>
         </div>
         <div style="margin-bottom:16px">
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Can educators and counselors partner with CareerPilot?</h3>
@@ -2180,8 +2186,8 @@ bodyContent: `
     h1: 'Privacy Policy',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
-        <p>CareerPilot ("Company", "we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.effectiveDate} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
+        <p>${SITE_CONFIG.entityName} ("we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -2245,19 +2251,32 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Children's Privacy</h2>
-        <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
+        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages and guides can be read without an account. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. By using the platform, you agree to our <a href="/terms">Terms of Service</a>, which set the minimum age at ${SITE_CONFIG.minAge}. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
       </section>
 
-      <section style="margin-bottom:28px">
-        <h2>8. Grievance Redressal Mechanism</h2>
-        <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
-        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
-          <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
+      <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
+        <h2>Grievance Officer</h2>
+        <p>In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)), and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints or grievances to our designated Grievance Officer:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
+          <p style="margin:0 0 6px"><strong>Name:</strong> ${SITE_CONFIG.grievanceOfficer.name}</p>
+          <p style="margin:0 0 6px"><strong>Role:</strong> ${SITE_CONFIG.grievanceOfficer.role}</p>
           <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
-          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a></p>
-          <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.grievanceOfficer.email}" style="color:#4f46e5">${SITE_CONFIG.grievanceOfficer.email}</a></p>
+          <p style="margin:0 0 8px"><strong>Address:</strong> ${SITE_CONFIG.grievanceOfficer.address}</p>
+          <p style="margin:0">Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.</p>
         </div>
+        <p style="margin:0;font-size:14px;color:#475569">For general privacy questions: We aim to acknowledge general support requests within 3 business days.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy Policy - CareerPilot",
+      "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
+      "url": `${BASE_URL}/privacy-policy`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/privacy-policy',
@@ -2267,8 +2286,8 @@ bodyContent: `
     h1: 'Privacy Policy',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
-        <p>CareerPilot ("Company", "we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.effectiveDate} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
+        <p>${SITE_CONFIG.entityName} ("we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -2332,19 +2351,32 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Children's Privacy</h2>
-        <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
+        <p>CareerPilot is designed for students and career seekers aged ${SITE_CONFIG.minAge} and above. Public pages and guides can be read without an account. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. By using the platform, you agree to our <a href="/terms">Terms of Service</a>, which set the minimum age at ${SITE_CONFIG.minAge}. Users under 18 should use the platform with a parent or guardian's knowledge. If you are a parent or guardian and believe a child under ${SITE_CONFIG.minAge} has registered, please contact us via <a href="/contact">/contact</a>, at <a href="mailto:${SITE_CONFIG.emails.privacy}">${SITE_CONFIG.emails.privacy}</a>, or through our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> so we can promptly delete the account and associated data.</p>
       </section>
 
-      <section style="margin-bottom:28px">
-        <h2>8. Grievance Redressal Mechanism</h2>
-        <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
-        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
-          <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
+      <section id="grievance-officer" style="scroll-margin-top:128px;margin-bottom:28px">
+        <h2>Grievance Officer</h2>
+        <p>In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (Rule 3(2)), and the Digital Personal Data Protection Act, 2023, you may submit statutory complaints or grievances to our designated Grievance Officer:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
+          <p style="margin:0 0 6px"><strong>Name:</strong> ${SITE_CONFIG.grievanceOfficer.name}</p>
+          <p style="margin:0 0 6px"><strong>Role:</strong> ${SITE_CONFIG.grievanceOfficer.role}</p>
           <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
-          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a></p>
-          <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.grievanceOfficer.email}" style="color:#4f46e5">${SITE_CONFIG.grievanceOfficer.email}</a></p>
+          <p style="margin:0 0 8px"><strong>Address:</strong> ${SITE_CONFIG.grievanceOfficer.address}</p>
+          <p style="margin:0">Complaints are acknowledged within 24 hours and resolved within 15 days of receipt.</p>
         </div>
+        <p style="margin:0;font-size:14px;color:#475569">For general privacy questions: We aim to acknowledge general support requests within 3 business days.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy Policy - CareerPilot",
+      "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
+      "url": `${BASE_URL}/privacy-policy`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/terms',
@@ -2354,13 +2386,13 @@ bodyContent: `
     h1: 'Terms of Service',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
-        <p>These Terms of Service ("Terms") constitute a legally binding agreement between you and CareerPilot ("Company", "we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all associated educational services, features, and applications. By accessing or using the platform, you acknowledge that you have read, understood, and agreed to be bound by these Terms.</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.effectiveDate} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
+        <p>These Terms of Service ("Terms") constitute a legally binding agreement between you and ${SITE_CONFIG.entityName} ("we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all associated educational services, features, and applications. By accessing or using the platform, you acknowledge that you have read, understood, and agreed to be bound by these Terms.</p>
       </section>
 
       <section style="margin-bottom:28px">
         <h2>1. Acceptance of Terms &amp; Eligibility</h2>
-        <p>By using CareerPilot, you represent and warrant that you are at least 13 years of age (or possess verifiable parental/guardian consent if between 13 and 18 years old) and have full legal capacity to enter into this agreement. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
+        <p>Public pages can be read without an account. By using the platform, you agree to these Terms, which set the minimum age at ${SITE_CONFIG.minAge}. The email sign-up form includes a minimum-age confirmation checkbox; CareerPilot does not currently verify dates of birth or operate a parental-consent workflow. Users under 18 should use the platform with a parent or guardian's knowledge. Teachers, counselors, and PG owners must be 18+. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -2400,7 +2432,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>6. Payments, Downloads &amp; Refund Terms</h2>
-        <p>Access to general career guides and examination archives is free of charge. Where premium downloadable notes involve a one-time processing fee, payments are processed securely through licensed payment gateways. If a purchased digital download is corrupted, incomplete, or technically inaccessible, users may request a full refund within 48 hours of purchase by contacting <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a>.</p>
+        <p>Access to general career guides and examination archives is free of charge. Where premium downloadable notes involve a one-time processing fee, payments are processed securely through licensed payment gateways. If a purchased digital download is corrupted, incomplete, or technically inaccessible, users may request a full refund within 7 days of purchase by contacting <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a>.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -2422,6 +2454,16 @@ bodyContent: `
         <h2>10. Contact Information</h2>
         <p>For legal inquiries, terms interpretation, or formal notices, contact <a href="mailto:${SITE_CONFIG.emails.legal}" style="color:#4f46e5">${SITE_CONFIG.emails.legal}</a> or <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a>.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Terms of Service - CareerPilot",
+      "description": "Read CareerPilot's Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.",
+      "url": `${BASE_URL}/terms`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/disclaimer',
@@ -2430,6 +2472,7 @@ bodyContent: `
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Platform Disclaimer',
     bodyContent: `
+      <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
       <section style="margin-bottom:28px">
         <h2>1. For Informational &amp; Educational Guidance Only</h2>
         <p>All career guides, institutional profiles, examination calendars, syllabus summaries, and algorithmic recommendations published across <strong>careerpilot.software</strong> are provided strictly for general informational and educational guidance. Career guidance is inherently contextual; individual student outcomes depend upon verified personal aptitude, academic dedication, entrance examination performance, and changing institutional admission criteria.</p>
@@ -2470,6 +2513,16 @@ bodyContent: `
         <h2>7. Inquiries &amp; Clarifications</h2>
         <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a> or call our helpline at <a href="tel:${SITE_CONFIG.phoneRaw}" style="color:#4f46e5">${SITE_CONFIG.phone}</a>.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Disclaimer - CareerPilot",
+      "description": "Read CareerPilot's Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.",
+      "url": `${BASE_URL}/disclaimer`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/cookie-policy',
@@ -2478,6 +2531,7 @@ bodyContent: `
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Cookie Policy',
     bodyContent: `
+      <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
       <section style="margin-bottom:28px">
         <h2>1. What Are Cookies &amp; Local Storage?</h2>
         <p>Cookies are small text files placed on your browser or device by websites you visit. They allow websites to remember your device, preserve login sessions, store interface preferences, and analyze navigational traffic. Browser local storage functions similarly, allowing persistent data to be stored locally on your device.</p>
@@ -2508,6 +2562,16 @@ bodyContent: `
         <h2>4. Policy Updates &amp; Contact</h2>
         <p>We may periodically update this Cookie Policy to reflect technical or statutory changes. For questions about our cookie practices, please contact <a href="mailto:${SITE_CONFIG.emails.privacy}" style="color:#4f46e5">${SITE_CONFIG.emails.privacy}</a>.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Cookie Policy - CareerPilot",
+      "description": "CareerPilot Cookie Policy: learn how we use cookies and local storage, and how to manage your preferences including Google Analytics and AdSense.",
+      "url": `${BASE_URL}/cookie-policy`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/copyright',
@@ -2516,6 +2580,7 @@ bodyContent: `
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Copyright & DMCA Takedown Policy',
     bodyContent: `
+      <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
       <section style="margin-bottom:28px">
         <h2>1. Commitment to Intellectual Property Rights</h2>
         <p>CareerPilot operates as an educational platform and respects the intellectual property rights of authors, educators, academic publishers, and examining bodies. In compliance with the Indian Copyright Act, 1957, the Information Technology Act, 2000, and standard Digital Millennium Copyright Act (DMCA) principles, we maintain a clear procedure for receiving, evaluating, and responding to copyright infringement claims.</p>
@@ -2523,14 +2588,14 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>2. How to Submit a Copyright Infringement Notice</h2>
-        <p>If you are a copyright owner or authorized agent and believe that content hosted in our handwritten notes repository or examination archive infringes your copyright, please provide a written notice containing:</p>
+        <p>If you are a copyright holder or authorized agent and believe that content hosted in our handwritten notes repository or examination archive infringes your copyright, please provide a written notice containing:</p>
         <ol>
-          <li>A physical or verified electronic signature of the copyright owner or person authorized to act on their behalf.</li>
+          <li>A physical or verified electronic signature of the copyright holder or person authorized to act on their behalf.</li>
           <li>Specific identification of the copyrighted work claimed to have been infringed (including title, edition, or registration number where applicable).</li>
           <li>Identification of the material claimed to be infringing, including the specific URL link on <strong>careerpilot.software</strong> where the material is accessible.</li>
           <li>Your full contact information: legal name, mailing address, contact telephone number, and official email address.</li>
-          <li>A statement affirming a good-faith belief that the disputed use of the material is not authorized by the copyright owner, its agent, or applicable law.</li>
-          <li>A declaration made under penalty of perjury that the information in the notification is accurate and that you are authorized to act on behalf of the copyright owner.</li>
+          <li>A statement affirming a good-faith belief that the disputed use of the material is not authorized by the copyright holder, its agent, or applicable law.</li>
+          <li>A declaration made under penalty of perjury that the information in the notification is accurate and that you are authorized to act on behalf of the copyright holder.</li>
         </ol>
       </section>
 
@@ -2541,7 +2606,8 @@ bodyContent: `
           <p style="margin:0 0 6px"><strong>Designated Agent:</strong> Mantu Kumar</p>
           <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
           <p style="margin:0 0 6px"><strong>Official Email:</strong> <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a></p>
-          <p style="margin:0"><strong>Mailing Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
+          <p style="margin:0 0 6px"><strong>Mailing Address:</strong> ${SITE_CONFIG.address.full}</p>
+          <p style="margin:0"><strong>Grievance Officer:</strong> <a href="/privacy-policy#grievance-officer" style="color:#4f46e5">View Grievance Officer details on our Privacy Policy page</a>.</p>
         </div>
       </section>
 
@@ -2549,8 +2615,8 @@ bodyContent: `
         <h2>4. Review &amp; Takedown Protocol</h2>
         <p>Upon receipt of a complete and legally valid copyright notification, CareerPilot adheres to a strict statutory workflow:</p>
         <ul>
-          <li>We acknowledge receipt within 48 business hours.</li>
-          <li>If the notice meets legal criteria, we expeditiously disable access to or remove the disputed content within 7 business days.</li>
+          <li>We aim to acknowledge general support requests within 3 business days.</li>
+          <li>If the notice meets legal criteria, we disable access to or remove the disputed content upon verification.</li>
           <li>We notify the registered uploader of the takedown action and the legal basis cited.</li>
         </ul>
       </section>
@@ -2564,6 +2630,16 @@ bodyContent: `
         <h2>6. Repeat Infringer Policy</h2>
         <p>CareerPilot enforces a strict repeat infringer policy. Accounts found to have uploaded copyright-infringing content on multiple occasions will have their upload privileges permanently revoked and accounts terminated.</p>
       </section>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Copyright & DMCA Policy - CareerPilot",
+      "description": "CareerPilot's copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.",
+      "url": `${BASE_URL}/copyright`,
+      "dateModified": SITE_CONFIG.policyLastUpdatedIso,
+      "inLanguage": "en-IN",
+      "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+    },
   },
   {
     path: '/notes',
@@ -2609,8 +2685,8 @@ bodyContent: `
   },
   {
     path: '/feedback',
-    noindex: false,
-    robots: 'index, follow',
+    noindex: isReversibleNoindex('/feedback'),
+    robots: getReversibleRobotsDirective('/feedback'),
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
@@ -2630,23 +2706,23 @@ bodyContent: `
     bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Continuous Platform Evolution &amp; Provenance</h2>
-        <p>CareerPilot maintains an open, verifiable changelog documenting every major feature release, dataset calibration, architectural enhancement, and bug fix across our educational guidance platform.</p>
+        <p>CareerPilot maintains an open, documented changelog recording feature releases, methodology documentation updates, architectural enhancements, and corrections across our educational platform.</p>
       </section>
 
       <section style="margin-bottom:32px">
         <h2>v2.4.0 — November 2026: Entrance Exam Intelligence Hubs &amp; Comprehensive Career Roadmaps</h2>
-        <p>Major platform milestone introducing 16 exhaustive knowledge hubs, rebalanced site-wide link architecture, community paper requests, and full structured data compliance.</p>
+        <p>Major platform milestone introducing 16 knowledge hubs, site-wide navigation updates, community paper requests, and structured data markup.</p>
         <ul>
-          <li><strong>10 Comprehensive Exam Hubs:</strong> Detailed guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE.</li>
-          <li><strong>6 Authoritative Career Roadmaps:</strong> Education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, CA, and Corporate Law.</li>
-          <li><strong>Rebalanced Internal Linking Architecture:</strong> 100% of indexable pages reachable in &le; 2 clicks from root.</li>
-          <li><strong>Community Paper Requests:</strong> Public board allowing students to request past papers and monitor fulfillment status.</li>
+          <li><strong>10 National Exam Hubs:</strong> Guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE.</li>
+          <li><strong>6 Career Roadmaps:</strong> Education-to-career blueprints for Software Engineering, Data Science, Medical MBBS, Civil Services IAS, CA, and Corporate Law.</li>
+          <li><strong>Navigation Architecture:</strong> Updated global navigation menus and 5-column footer across public routes.</li>
+          <li><strong>Community Paper Requests:</strong> Portal for students to request past papers and track upload status.</li>
         </ul>
       </section>
 
       <section style="margin-bottom:32px">
-        <h2>v2.3.0 — October 2026: Admission Predictor Calibration &amp; Neutrality Charter</h2>
-        <p>Introduced our Bayesian cutoff predictor with empirical shrinkage and published our Higher Education Neutrality Charter guaranteeing non-sponsored college rankings.</p>
+        <h2>v2.3.0 — October 2026: Predictor Methodology &amp; Neutrality Charter</h2>
+        <p>Published our predictor methodology notes, offline backtest evaluation, and Higher Education Neutrality Charter documenting non-sponsored college listings.</p>
       </section>
 
       <section style="margin-bottom:32px">
@@ -2712,7 +2788,7 @@ bodyContent: `
     description: 'CareerPilot editorial standards covering official primary sources, zero unverified dates or salary claims, independence, and verification dates.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Editorial Policy & Fact-Verification Standards',
-    bodyContent: `<p>CareerPilot publishes exam guides and career roadmaps sourced directly from Indian statutory bulletins with visible verification dates and zero sponsored rankings.</p>`,
+    bodyContent: `<p>CareerPilot publishes exam guides and career roadmaps sourced directly from Indian statutory bulletins with visible revision dates and zero sponsored rankings. We aim to acknowledge general support requests within 3 business days.</p>`,
   },
   {
     path: '/corrections',
@@ -2722,7 +2798,7 @@ bodyContent: `
     description: 'Report inaccurate exam facts, broken official links, or institutional directory errors on CareerPilot with transparent editorial review.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Corrections Policy & How to Report Errors',
-    bodyContent: `<p>Students, educators, and institutions can report factual discrepancies or broken links via mantu@careerpilot.software or the Contact page for verification against official bulletins.</p>`,
+    bodyContent: `<p>Students, educators, and institutions can report factual discrepancies or broken links via mantu@careerpilot.software or the Contact page for verification against official bulletins. We aim to acknowledge general support requests within 3 business days. For formal statutory complaints under IT Rules 2021, see our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> section on the Privacy Policy page.</p>`,
   },
 ];
 
@@ -2733,6 +2809,7 @@ if (fs.existsSync(studyResourcesFile)) {
   for (const item of studyResources) {
     const isTool = item.path.startsWith('/tools/');
     const isPaper = item.path.startsWith('/papers/');
+    const isResourceNoindex = isReversibleNoindex(item.path);
     const schema = isTool
       ? {
           '@context': 'https://schema.org',
@@ -2758,7 +2835,7 @@ if (fs.existsSync(studyResourcesFile)) {
 
     const sourcesHtml = (item.sources || []).length > 0 ? `
       <section style="margin-bottom:24px">
-        <h2>Official Verification Sources</h2>
+        <h2>Official Sources</h2>
         <ul>
           ${item.sources.map(([label, url]) => `<li><a href="${url}" style="color:#4f46e5">${label}</a></li>`).join('')}
         </ul>
@@ -2779,11 +2856,11 @@ if (fs.existsSync(studyResourcesFile)) {
 
     PUBLIC_ROUTES.push({
       path: item.path,
-      noindex: false,
-      robots: 'index, follow',
+      noindex: isResourceNoindex,
+      robots: isResourceNoindex ? 'noindex, follow' : 'index, follow',
       title: item.title + ' | CareerPilot',
       description: item.description,
-      ogImage: isPaper ? `${BASE_URL}/og-image-papers.png` : DEFAULT_OG_IMAGE,
+      ogImage: DEFAULT_OG_IMAGE,
       h1: item.title,
       bodyContent: `
         <p style="font-size:18px;margin-bottom:20px">${item.description}</p>
@@ -2947,7 +3024,7 @@ const CAREER_HUBS_ROUTES = [
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Phase-Wise Preparation &amp; Execution Roadmap</h2>
+        <h2>Stage-by-Stage Preparation &amp; Execution Roadmap</h2>
         <ol>
           <li><strong>Class 11–12 (2 years):</strong> Master PCM for JEE Main (NTA syllabus) Start competitive programming: Codeforces Div 3, Codechef Long Challenges Complete CBSE Computer Science / Informatics Practices Target ≥75% board aggregate for NIT seat eligibility Register for JEE Main (January session) in Class 12</li>
           <li><strong>Year 1–2 of B.Tech (2 years):</strong> Solidify C/C++/Java programming fundamentals Start DSA: Arrays, Linked Lists, Trees, Graphs (CLRS + Striver's DSA sheet) Join college coding club / competitive programming society Build at least one side project (web app, CLI tool, or mobile app) on GitHub Attempt ICPC regional rounds and Google Kick Start (now Google Code Jam)</li>
@@ -3118,7 +3195,7 @@ const CAREER_HUBS_ROUTES = [
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Phase-Wise Preparation &amp; Execution Roadmap</h2>
+        <h2>Stage-by-Stage Preparation &amp; Execution Roadmap</h2>
         <ol>
           <li><strong>Foundation (Class 11–12) (2 years):</strong> Master Calculus, Probability, Statistics in class curriculum Learn Python basics (think-python.com or CS50P — free) Begin data manipulation with Pandas tutorials Explore Kaggle's introductory competitions (Titanic, Housing Prices)</li>
           <li><strong>Undergraduate Years 1–2 (2 years):</strong> Complete Math foundation: Linear Algebra (3Blue1Brown), Probability Theory Learn ML fundamentals via Andrew Ng's ML Specialization (Coursera) Practice SQL on HackerRank, Mode Analytics, or LeetCode Database problems Build first project: EDA + predictive model on a Kaggle dataset</li>
@@ -3287,7 +3364,7 @@ const CAREER_HUBS_ROUTES = [
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Phase-Wise Preparation &amp; Execution Roadmap</h2>
+        <h2>Stage-by-Stage Preparation &amp; Execution Roadmap</h2>
         <ol>
           <li><strong>Class 11–12 (NEET Prep) (2 years):</strong> Complete NCERT Biology Class 11 and 12 — the primary NEET source Solve 3,000+ NEET Biology MCQs (NTA Abhyas app + coaching material) Master Physics numericals and Chemistry organic/inorganic reaction mechanisms Appear in NEET Mock Tests monthly from ALLEN, Aakash, or NTA Abhyas Target NEET score above 600+ for government college seats; 650+ for AIIMS-tier</li>
           <li><strong>MBBS (Years 1–3: Pre-clinical + Para-clinical) (3 years):</strong> Master Anatomy, Physiology, Biochemistry with Gray's Anatomy and Harper's Biochemistry Build clinical reasoning from second year with Harrison's Principles of Internal Medicine Participate in anatomy dissection and para-clinical practical sessions without shortcuts Begin NEET-PG / NExT preparation awareness from Year 2 (review as you go) Develop research interest: hospital audit studies, case reports with faculty supervision</li>
@@ -3453,9 +3530,9 @@ const CAREER_HUBS_ROUTES = [
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Phase-Wise Preparation &amp; Execution Roadmap</h2>
+        <h2>Stage-by-Stage Preparation &amp; Execution Roadmap</h2>
         <ol>
-          <li><strong>Foundation Phase (1–1.5 years before first attempt) (12–18 months):</strong> Complete all NCERT Class 6–12 books (History, Polity, Geography, Science, Economy) Read standard reference books: Laxmikant, Spectrum, Ramesh Singh, Shankar IAS Environment Subscribe to The Hindu or Indian Express — read daily, make current affairs notes Begin optional subject: pick one from UPSC list based on graduation subject or interest Join a reputed test series for Prelims (Vision IAS, ForumIAS, InsightsIAS) for MCQ practice</li>
+          <li><strong>Foundation Stage (1–1.5 years before first attempt) (12–18 months):</strong> Complete all NCERT Class 6–12 books (History, Polity, Geography, Science, Economy) Read standard reference books: Laxmikant, Spectrum, Ramesh Singh, Shankar IAS Environment Subscribe to The Hindu or Indian Express — read daily, make current affairs notes Begin optional subject: pick one from UPSC list based on graduation subject or interest Join a reputed test series for Prelims (Vision IAS, ForumIAS, InsightsIAS) for MCQ practice</li>
           <li><strong>Prelims Preparation (3–4 months intensive) (3–4 months):</strong> Solve previous 10 years' UPSC Prelims papers (GS Paper 1 and CSAT Paper 2) Target 60+ correct in CSAT (Paper 2 is qualifying — 33% minimum) Revise static GS content 3–4 times; use mnemonics for polity/constitution Current affairs: compile monthly capsules from Vision IAS or Insights IAS Appear in full-length Prelims mock tests weekly in June–July (exam typically June)</li>
           <li><strong>Mains Preparation (Oct–Dec, post-Prelims) (3–4 months):</strong> Write 10+ full-length answers daily for GS Papers 1–4 (250 and 150-word formats) Complete optional subject syllabus thoroughly with standard books Practice essay writing: 1,000–1,200 word essays on social, ethical, and national issues Compile an Integrated Answer Writing Practice notebook Join a Mains test series (Vajiram, Vision IAS, or ForumIAS) for evaluation and feedback</li>
           <li><strong>Personality Test (Interview) Preparation (1–2 months):</strong> Prepare your DAF (Detailed Application Form): every entry may be questioned Mock interviews with coaching institutes (Vajiram, ALS, Chanakya IAS Academy) Stay updated on current affairs in your home state and graduation discipline Develop balanced, reasoned views on controversial national/international issues Practice Hindi/English communication — the interview is in your preferred medium</li>
@@ -3623,7 +3700,7 @@ const CAREER_HUBS_ROUTES = [
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Phase-Wise Preparation &amp; Execution Roadmap</h2>
+        <h2>Stage-by-Stage Preparation &amp; Execution Roadmap</h2>
         <ol>
           <li><strong>Class 12 (CA Registration) (1 year):</strong> Complete Class 12 Commerce with Accountancy (or any stream) Register for CA Foundation with ICAI after Class 12 results Begin self-study for CA Foundation papers (ICAI study material is official) Attend CA Foundation coaching (ICAI-approved coaching or reputed institutes like Neeraj Arora, Nitin Goel)</li>
           <li><strong>CA Foundation &amp; Intermediate (2–3 years) (2–3 years):</strong> Clear CA Foundation (May or November attempt) — target first attempt success Register for CA Intermediate immediately after Foundation clearance Target clearing both groups of CA Intermediate in one or two sittings Secure articleship at a reputed firm — Big 4 preference list opens after Intermediate Group 1 clearance If pursuing B.Com simultaneously (Intermediate Direct Entry route), maintain 55%+ marks</li>
@@ -3755,8 +3832,8 @@ const CAREER_HUBS_ROUTES = [
       <section style="margin-bottom:28px">
         <h2>Career Progression &amp; Professional Roles</h2>
         <ul>
-          <li><strong>Associate (Junior) (0–2 years (post-LL.B.) — Indicative ₹12–23 LPA at major firms):</strong> Entry-level lawyer at a law firm. Conducts due diligence, drafts agreements, prepares legal memos, and assists senior lawyers on transactions. Major corporate firms report starting Day-Zero associate packages broadly around ₹15.7–23 LPA in recent 2024–25 recruitment cycles, while boutique firms pay lower retainers.</li>
-          <li><strong>Senior Associate (3–6 years — Indicative ₹25–60 LPA):</strong> Takes ownership of discrete parts of transactions. Leads due diligence, drafts and negotiates contracts independently, manages client communication for sub-matters, and supervises juniors.</li>
+          <li><strong>Associate (Junior) (0–2 years (post-LL.B.) — Indicative ₹12–23 LPA at major firms):</strong> Entry-level lawyer at a law firm. Conducts due diligence, prepares agreements, prepares legal memos, and assists senior lawyers on transactions. Major corporate firms report starting Day-Zero associate packages broadly around ₹15.7–23 LPA in recent 2024–25 recruitment cycles, while boutique firms pay lower retainers.</li>
+          <li><strong>Senior Associate (3–6 years — Indicative ₹25–60 LPA):</strong> Takes ownership of discrete parts of transactions. Leads due diligence, writes and negotiates contracts independently, manages client communication for sub-matters, and supervises juniors.</li>
           <li><strong>Principal Associate / Of Counsel (6–10 years — Indicative senior-associate/counsel band):</strong> Manages entire practice area matters independently. Leads deal teams on major M&amp;A, PE, or arbitration mandates. Responsible for client relationship management and business development.</li>
           <li><strong>Partner (Law Firm) (10–15 years — Equity / salaried profit-share dependent):</strong> Full equity or salaried partner at a top-tier Indian law firm. Responsible for originating and managing major mandates, firm governance, and practice area leadership. Compensation depends heavily on firm profitability and origination.</li>
           <li><strong>General Counsel / Chief Legal Officer (12–20 years — Fixed + bonus + ESOPs (company-dependent)):</strong> Head of in-house legal at a major corporate. Reports to Board/CEO. Oversees all legal, compliance, regulatory, and government affairs functions. Compensation varies with company size, sector, and equity grants.</li>
@@ -3792,7 +3869,7 @@ const CAREER_HUBS_ROUTES = [
       </section>
 
       <section style="margin-bottom:28px">
-        <h2>Phase-Wise Preparation &amp; Execution Roadmap</h2>
+        <h2>Stage-by-Stage Preparation &amp; Execution Roadmap</h2>
         <ol>
           <li><strong>Class 11–12 (CLAT Preparation) (2 years):</strong> Build English comprehension skills: read The Hindu editorial daily Study Current Affairs, Polity, and Legal Reasoning for CLAT Enrol in CLAT coaching (Career Launcher, T.I.M.E., or CL dedicated batch) Solve CLAT previous year papers and Official NTA Abhyas mock tests Target CLAT rank in top 500 for NLSIU/NALSAR; top 1,500 for all Tier-1 NLUs</li>
           <li><strong>LL.B. Years 1–3 (3 years):</strong> Develop foundational legal reasoning: Contracts, Torts, Constitutional Law, Property Law Join the college moot court society — moot court experience is the top law firm placement differentiator Win or participate in national / international moot court competitions (NLSIU, NALSAR, Jessup, Vis Moot) Begin internships in Year 2 (at law firms, courts, or in-house legal departments) Publish case comments or legal articles in SSRN or college law reviews</li>
@@ -3907,8 +3984,9 @@ const NOINDEX_ROUTES = [
   { path: '/admin/dashboard',            title: 'Admin - CareerPilot' },
   { path: '/teacher/dashboard',          title: 'Teacher Portal - CareerPilot' },
   { path: '/counselor/dashboard',        title: 'Counselor Portal - CareerPilot' },
-  { path: '/pg-owner/dashboard',         title: 'PG Owner Portal - CareerPilot' },
+  { path: '/pg-owner/dashboard',         title: 'PG Host Portal - CareerPilot' },
   { path: '/accommodation/my-inquiries', title: 'My Accommodation Inquiries - CareerPilot' },
+  { path: '/notes/upload',               title: 'Contribute Study Notes & Guidelines - CareerPilot' },
 ];
 
 const SHOW_EMPTY_NAV = process.env.VITE_SHOW_EMPTY_NAV === 'true';
@@ -3938,6 +4016,7 @@ const STATIC_LINKS = {
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact CareerPilot support' },
+    { href: '/privacy-policy#grievance-officer', text: 'Grievance Officer details and statutory complaint redressal' },
     { href: '/colleges/advisor', text: 'AI College Admissions Advisor' },
     { href: '/colleges/transparency', text: 'Institutional Neutrality Charter' },
     { href: '/colleges/verify', text: 'Institutional Verification Portal' },
@@ -4039,6 +4118,7 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/contact': [
+    { href: '/privacy-policy#grievance-officer', text: 'Grievance Officer details on Privacy Policy' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/papers',         text: 'Explore previous year question papers' },
@@ -4250,10 +4330,24 @@ ${items}
 function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   // F4: honour noindex flag from PUBLIC_ROUTES (e.g. empty listing pages)
   const effectiveNoindex = noindex || (route.noindex === true) || Boolean(route.robots && route.robots.includes('noindex'));
-  const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
-  const ogImage = route.ogImage || DEFAULT_OG_IMAGE;
+  const canonical = route.canonicalUrl || (route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path);
+  const candidateOgRel = route.ogImage ? route.ogImage.replace(BASE_URL, '') : '';
+  const ogImage = (route.ogImage && candidateOgRel && fs.existsSync(path.join(__dirname, 'public', candidateOgRel.replace(/^\/+/, ''))))
+    ? route.ogImage
+    : DEFAULT_OG_IMAGE;
 
   let out = baseHtml;
+
+  // Strip any leftover AdSense tags and apply strict allow-list + noindex policy
+  out = out.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  if (effectiveNoindex) {
+    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  } else if (isAdAllowedPath(route.path)) {
+    out = out.replace(
+      '</head>',
+      `  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n</head>`
+    );
+  }
 
   // Replace <title>
   out = out.replace(
@@ -4431,6 +4525,20 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
 // Load SSR pages if bundle exists
 async function prerenderAll() {
+  const [allowMod, noindexMod] = await Promise.all([
+    import('./src/seo/adAllowList.shared.mjs'),
+    import('./src/seo/noindexOverrides.shared.mjs'),
+  ]);
+  ADSENSE_CLIENT = allowMod.ADSENSE_CLIENT;
+  isAdAllowedPath = allowMod.isAdAllowedPath;
+  isReversibleNoindex = noindexMod.isReversibleNoindex;
+  getReversibleRobotsDirective = noindexMod.getReversibleRobotsDirective;
+  for (const route of PUBLIC_ROUTES) {
+    if (Object.prototype.hasOwnProperty.call(noindexMod.REVERSIBLE_NOINDEX_FLAGS, route.path)) {
+      route.noindex = isReversibleNoindex(route.path);
+      route.robots = getReversibleRobotsDirective(route.path);
+    }
+  }
   let baseHtml = fs.readFileSync(indexPath, 'utf8');
   // Ensure baseHtml has a clean <div id="root"></div> in case postbuild is executed multiple times
   const rootIdx = baseHtml.indexOf('<div id="root">');
@@ -4491,8 +4599,15 @@ async function prerenderAll() {
       const routeDir = path.join(buildDir, rPath);
       fs.mkdirSync(routeDir, { recursive: true });
       const slugUpper = rPath.split('/').pop().toUpperCase();
-      const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
-      const routeDesc = `Explore ${slugUpper} question paper listings and exam patterns on CareerPilot. Session PDFs are currently being added.`;
+      const isUpload = rPath === '/notes/upload';
+      const routeTitle = isUpload
+        ? 'Contribute Study Notes & Guidelines | CareerPilot'
+        : rPath.startsWith('/papers/')
+          ? `${slugUpper} Previous Year Papers | CareerPilot`
+          : `${slugUpper} Handwritten Notes | CareerPilot`;
+      const routeDesc = isUpload
+        ? 'Learn how students can contribute original handwritten notes and study summaries with attribution and copyright compliance.'
+        : `Explore structured ${slugUpper} exam patterns, reference paper listings, and study resources on CareerPilot.`;
       const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc, robots: 'noindex,follow' }, true, bodyHtml);
       fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
       const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -4500,11 +4615,12 @@ async function prerenderAll() {
     }
   }
 
-  // Generate noindex HTML files for protected routes
+  // Generate noindex HTML files for protected routes (with SSR body when available to avoid hydration mismatch)
   for (const route of NOINDEX_ROUTES) {
     const routeDir = path.join(buildDir, route.path);
     fs.mkdirSync(routeDir, { recursive: true });
-    const routeHtml = buildRouteHtml(baseHtml, route, true);
+    const ssrNoindexBody = ssrPagesMap.get(route.path) || null;
+    const routeHtml = buildRouteHtml(baseHtml, route, true, ssrNoindexBody);
     fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
     console.log(`  🔒 Generated noindex: build${route.path}/index.html`);
   }
@@ -4520,6 +4636,8 @@ async function prerenderAll() {
   // Condition 1: Generate build/spa-noindex.html for non-prerendered /colleges/:slug rewrites
   const spaNoindexPath = path.join(buildDir, 'spa-noindex.html');
   let spaNoindexHtml = baseHtml;
+  spaNoindexHtml = spaNoindexHtml.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
   spaNoindexHtml = spaNoindexHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
   fs.writeFileSync(spaNoindexPath, spaNoindexHtml, 'utf8');
@@ -4854,6 +4972,16 @@ function buildGuideHtml(baseHtml, opts) {
 
   // Robots directive for guide / category pages
   const robotsDirective = robots || (routePath.startsWith('/guides/category/') ? 'noindex, follow' : null);
+  const effectiveGuideNoindex = Boolean((robotsDirective && robotsDirective.includes('noindex')) || routePath.startsWith('/guides/category/'));
+  out = out.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  if (effectiveGuideNoindex) {
+    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  } else if (isAdAllowedPath(routePath)) {
+    out = out.replace(
+      '</head>',
+      `  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n</head>`
+    );
+  }
   if (robotsDirective) {
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="${robotsDirective}" />\n</head>`);

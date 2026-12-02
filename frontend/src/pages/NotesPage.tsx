@@ -76,7 +76,7 @@ const NotesPage: React.FC = () => {
     ...getSEOMetadata('/notes'),
     title: 'Handwritten Notes — CareerPilot',
     description: 'Free in-app handwritten notes by toppers across Engineering, Medical, Agriculture and more streams. Browse by subject, semester, and language.',
-    robots: 'noindex, follow',
+    robots: 'index, follow',
   });
 
   useEffect(() => {
@@ -165,10 +165,14 @@ const NotesPage: React.FC = () => {
             {[...Array(6)].map((_, i) => <SkeletonCard key={i} />)}
           </div>
         ) : streams.length === 0 ? (
-          <div className="text-center py-20">
-            <BookOpen className="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-            <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-400 mb-2">No streams yet</h3>
-            <p className="text-gray-500 dark:text-gray-500">Notes are being added — check back soon!</p>
+          <div className="text-center py-10 px-6 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 max-w-2xl mx-auto">
+            <BookOpen className="w-12 h-12 mx-auto text-indigo-400 mb-3" />
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+              Live Stream Directory Temporarily Unavailable
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Our backend API is temporarily offline for maintenance. Browse our direct curriculum stream hubs and revision guidelines below.
+            </p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -177,6 +181,28 @@ const NotesPage: React.FC = () => {
             ))}
           </div>
         )}
+
+        {/* Always-present static academic stream reference & copyright notice */}
+        <section className="mt-10 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm space-y-4">
+          <div className="flex flex-wrap gap-2 text-xs font-medium">
+            <Link to="/notes/cbse" className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">CBSE Notes</Link>
+            <Link to="/notes/jee" className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">JEE Notes</Link>
+            <Link to="/notes/neet" className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">NEET Notes</Link>
+            <Link to="/notes/gate" className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">GATE Notes</Link>
+            <Link to="/notes/upsc" className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100">UPSC Notes</Link>
+            <Link to="/notes/upload" className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Contribution Guidelines</Link>
+            <Link to="/copyright" className="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200">Copyright &amp; Takedown Policy</Link>
+          </div>
+          <div className="text-left border-t border-gray-200 dark:border-gray-700 pt-5 space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            <h2 className="text-base font-bold text-gray-900 dark:text-white">How CareerPilot Organizes Handwritten Revision Material</h2>
+            <p>
+              Structured student notes condense multi-chapter textbooks into formula sheets, reaction pathway maps, NCERT flow diagrams, and quick-review derivations suited for focused exam preparation. Rather than mixing unrelated PDFs together, CareerPilot groups material by board or entrance track (CBSE Classes 11–12, JEE Main &amp; Advanced, NEET UG, GATE engineering disciplines, and UPSC CSE GS subjects) and maps each topic alongside matching previous-year question hubs and official syllabus guides.
+            </p>
+            <p>
+              Contributors may only submit student-authored notebooks or public-domain study summaries. Any third-party textbook scans, commercial coaching handouts, or unauthorized copyrighted files can be reported directly through our Copyright &amp; DMCA takedown channel for prompt review and removal.
+            </p>
+          </div>
+        </section>
       </div>
     </div>
   );

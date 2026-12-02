@@ -1553,8 +1553,8 @@ const PropertyDetailPage: React.FC = () => {
                   ) : (
                     <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-xl">
                       <span className="text-5xl mb-4 block">🏠</span>
-                      <h4 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">Room Details Coming Soon</h4>
-                      <p className="text-gray-500 dark:text-gray-400 mb-4">The owner hasn't added room details yet. Contact them for more information.</p>
+                      <h4 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">Room Specifications Not Listed</h4>
+                      <p className="text-gray-500 dark:text-gray-400 mb-4">The owner hasn't added room details yet. Contact them for availability and pricing.</p>
                       <button
                         onClick={() => requireAuth(() => setShowInquiryModal(true))}
                         className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition"
@@ -1976,6 +1976,12 @@ const PropertyDetailPage: React.FC = () => {
                               </svg>
                               Helpful ({review.helpful_count})
                             </button>
+                            <a
+                              href={`/corrections?type=ugc-report&source=pg-review&id=${encodeURIComponent(String(review.id))}`}
+                              className="text-xs text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 underline ml-auto"
+                            >
+                              Report
+                            </a>
                           </div>
 
                           {/* Inline Edit Form */}
