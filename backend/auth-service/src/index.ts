@@ -39,6 +39,7 @@ import papersRouter from './papers/routes';
 import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
 import { runPapersMigration } from './papers/migrate';
+import { checkProvenanceColumns } from './utils/provenanceSchemaCheck';
 // ─── Embedded Notes Service (loaded from dist/notes-service — copied by postbuild) ─
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const notesRouter = require('./notes-service/routes/notes.routes').default ||
@@ -691,6 +692,9 @@ io.on('connection', (socket: any) => {
     // Run papers migration BEFORE announcing sync complete
     // Adds missing columns to existing tables — each column is independent
     await runPapersMigration();
+
+    // Non-fatal check: log clear error if migration 022 provenance columns are missing
+    await checkProvenanceColumns(sequelize, logger);
 
     logger.info('✅ Database tables synced');
 
