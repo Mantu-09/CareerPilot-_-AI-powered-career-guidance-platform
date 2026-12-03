@@ -17,11 +17,33 @@ export interface NoteAttributes {
   status: NoteStatus;
   viewCount: number;
   downloadCount: number;
+  source?: string | null;
+  sourceUrl?: string | null;
+  license?: string | null;
+  copyrightHolder?: string | null;
+  uploaderAttestation?: boolean | null;
   createdAt?: Date;
 }
 
 interface NoteCreationAttributes
-  extends Optional<NoteAttributes, 'id' | 'description' | 'thumbnailUrl' | 'pages' | 'semesterOrYear' | 'language' | 'status' | 'viewCount' | 'downloadCount' | 'createdAt'> {}
+  extends Optional<
+    NoteAttributes,
+    | 'id'
+    | 'description'
+    | 'thumbnailUrl'
+    | 'pages'
+    | 'semesterOrYear'
+    | 'language'
+    | 'status'
+    | 'viewCount'
+    | 'downloadCount'
+    | 'source'
+    | 'sourceUrl'
+    | 'license'
+    | 'copyrightHolder'
+    | 'uploaderAttestation'
+    | 'createdAt'
+  > {}
 
 export class Note extends Model<NoteAttributes, NoteCreationAttributes>
   implements NoteAttributes {
@@ -37,6 +59,11 @@ export class Note extends Model<NoteAttributes, NoteCreationAttributes>
   public status!: NoteStatus;
   public viewCount!: number;
   public downloadCount!: number;
+  public source?: string | null;
+  public sourceUrl?: string | null;
+  public license?: string | null;
+  public copyrightHolder?: string | null;
+  public uploaderAttestation?: boolean | null;
   public readonly createdAt!: Date;
 }
 
@@ -68,6 +95,11 @@ Note.init(
     },
     viewCount: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0, field: 'view_count' },
     downloadCount: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0, field: 'download_count' },
+    source: { type: DataTypes.STRING(250), allowNull: true },
+    sourceUrl: { type: DataTypes.TEXT, allowNull: true, field: 'source_url' },
+    license: { type: DataTypes.STRING(120), allowNull: true },
+    copyrightHolder: { type: DataTypes.STRING(200), allowNull: true, field: 'copyright_holder' },
+    uploaderAttestation: { type: DataTypes.BOOLEAN, allowNull: true, field: 'uploader_attestation' },
     createdAt: { type: DataTypes.DATE, field: 'created_at' },
   },
   {

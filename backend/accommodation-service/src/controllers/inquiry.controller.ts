@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { PropertyInquiry, Property, PropertyOwner, SavedProperty, PropertyReview } from '../models';
+import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
 
 // ============================================
 // INQUIRY CONTROLLERS
@@ -423,6 +424,20 @@ export const createReview = async (req: Request, res: Response) => {
       });
     }
 
+    for (const [label, val] of [
+      ['Review title', review_title],
+      ['Review text', review_text],
+      ['Pros', pros],
+      ['Cons', cons],
+    ] as Array<[string, unknown]>) {
+      if (val) {
+        const check = validateUgcText(val, label, { minLength: 3, maxUrls: 0 });
+        if (!check.ok) {
+          return res.status(400).json({ success: false, message: check.reason });
+        }
+      }
+    }
+
     const review = await PropertyReview.create({
       property_id,
       student_id,
@@ -777,6 +792,45 @@ export const getUserReviews = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch reviews'
+    });
+  }
+};
+
+/**
+ * Report a property review for moderation
+ */
+export const reportReview = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const parsed = normalizeReportPayload(req.body || {});
+    if (!parsed.ok) {
+      return res.status(400).json({ success: false, message: parsed.error });
+    }
+
+    const review = await PropertyReview.findByPk(id);
+    if (!review) {
+      return res.status(404).json({
+        success: false,
+        message: 'Review not found',
+      });
+    }
+
+    console.warn('[UGC_REPORT][property_review]', {
+      reviewId: id,
+      reason: parsed.reason,
+      details: parsed.details,
+      reporterIp: req.ip,
+    });
+
+    return res.status(202).json({
+      success: true,
+      message: 'Review report submitted for moderation review.',
+    });
+  } catch (error) {
+    console.error('Error reporting review:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to submit report',
     });
   }
 };

@@ -127,6 +127,11 @@ export class Paper extends Model {
   declare classLevel: string;
   declare stream: string;
   declare tags: string;
+  declare source: string | null;
+  declare sourceUrl: string | null;
+  declare license: string | null;
+  declare copyrightHolder: string | null;
+  declare uploaderAttestation: boolean | null;
   declare createdAt: Date;
 }
 Paper.init({
@@ -167,6 +172,11 @@ Paper.init({
   languageHiUrl:   { type: DataTypes.STRING(500) },
   solutionEnUrl:   { type: DataTypes.STRING(500) },
   solutionHiUrl:   { type: DataTypes.STRING(500) },
+  source:          { type: DataTypes.STRING(250), allowNull: true },
+  sourceUrl:       { type: DataTypes.TEXT, allowNull: true },
+  license:         { type: DataTypes.STRING(120), allowNull: true },
+  copyrightHolder: { type: DataTypes.STRING(200), allowNull: true },
+  uploaderAttestation: { type: DataTypes.BOOLEAN, allowNull: true },
   createdBy:       { type: DataTypes.UUID },
   createdAt:       { type: DataTypes.DATE },
 }, { ...baseOpts, modelName: 'Paper', tableName: 'papers' });
