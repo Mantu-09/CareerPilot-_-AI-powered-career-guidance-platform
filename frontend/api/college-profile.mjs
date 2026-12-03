@@ -70,7 +70,16 @@ export default async function collegeProfile(req, res) {
     res.setHeader('Allow', 'GET, HEAD');
     return res.status(405).end();
   }
-  const slug = req.query?.slug;
+  const rawSlug = req.query?.slug;
+  const slug = typeof rawSlug === 'string'
+    ? (() => {
+        try {
+          return decodeURIComponent(rawSlug);
+        } catch {
+          return rawSlug;
+        }
+      })().trim().replace(/^\/+|\/+$/g, '').toLowerCase()
+    : '';
   let status = 404;
   let lookupSource = 'notfound'; // 'supabase' | 'fallback' | 'notfound'
   let lookupReason = 'not-found'; // 'no-anon-key' | 'supabase-http-<status>' | 'supabase-network-error' | 'upstream-error' | 'ok' | 'not-found'

@@ -4489,7 +4489,7 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
       seoInjection = ssrBodyHtml;
     } else if ((!effectiveNoindex || route.renderPublicBody) && (route.h1 || route.bodyContent)) {
       const h1Tag = route.h1 ? '<h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">' + route.h1 + '</h1>' : '';
-      seoInjection = '<div style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
+      seoInjection = '<div data-cp-static-fallback="true" style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
         h1Tag +
         '<div style="color:#334155;font-size:16px;line-height:1.75">' + (route.bodyContent || '') + '</div>' +
         '</div>';
@@ -4525,10 +4525,12 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
 // Load SSR pages if bundle exists
 async function prerenderAll() {
-  const [allowMod, noindexMod] = await Promise.all([
+  const [allowMod, noindexMod, slugMod] = await Promise.all([
     import('./src/seo/adAllowList.shared.mjs'),
     import('./src/seo/noindexOverrides.shared.mjs'),
+    import('./src/seo/collegeSlug.shared.mjs'),
   ]);
+  const normalizeCollegeSlug = slugMod.normalizeCollegeSlug;
   ADSENSE_CLIENT = allowMod.ADSENSE_CLIENT;
   isAdAllowedPath = allowMod.isAdAllowedPath;
   isReversibleNoindex = noindexMod.isReversibleNoindex;
@@ -4650,8 +4652,9 @@ async function prerenderAll() {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[ch]);
   for (const college of colleges) {
-    const { slug, directory } = college;
-    if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid college route in snapshot');
+    const { slug: rawSlug, directory } = college;
+    const slug = normalizeCollegeSlug(rawSlug);
+    if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid college route in snapshot: ' + rawSlug);
     const profile = publishedCollege(slug, CF_INDEX_COLLEGES);
     if (profile && (!directory || profile.directoryId !== directory.aishe_code || profile.name !== college.name)) {
       throw new Error('Published college does not match directory identity: ' + slug);

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Filter, MapPin, Star, Heart, ChevronDown, ChevronUp,
@@ -8,6 +9,7 @@ import {
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
+import { DirectoryProgrammeNotice } from '../components/common/DirectoryProgrammeNotice';
 
 const API_BASE = `${API_BASE_URL}/api/v1/coaching`;
 
@@ -176,6 +178,7 @@ const CoachingPage: React.FC = () => {
     const fetchFilters = async () => {
       try {
         const response = await fetch(`${API_BASE}/filters`);
+        if (!response.ok) return;
         const data = await response.json();
         if (data.success) {
           setFilterOptions(data.data);
@@ -192,6 +195,7 @@ const CoachingPage: React.FC = () => {
     const fetchFeatured = async () => {
       try {
         const response = await fetch(`${API_BASE}/featured?limit=4`);
+        if (!response.ok) return;
         const data = await response.json();
         if (data.success) {
           setFeaturedInstitutes(data.data);
@@ -247,12 +251,22 @@ const CoachingPage: React.FC = () => {
       });
 
       const response = await fetch(`${API_BASE}/public?${params}`);
+      if (!response.ok) {
+        setInstitutes([]);
+        setTotalPages(1);
+        setTotal(0);
+        return;
+      }
       const data = await response.json();
 
       if (data.success) {
         setInstitutes(data.data.institutes);
         setTotalPages(data.data.pagination.totalPages);
         setTotal(data.data.pagination.total);
+      } else {
+        setInstitutes([]);
+        setTotalPages(1);
+        setTotal(0);
       }
     } catch (_err) {
       setInstitutes([]);
@@ -766,6 +780,9 @@ const CoachingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <Helmet>
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
       {/* Hero Section */}
       <div className="bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-700 text-white">
         <div className="max-w-7xl mx-auto px-6 py-16">
@@ -818,7 +835,15 @@ const CoachingPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">All Coaching Institutes</h2>
-              <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">{hasFetched ? `${total} institutes found` : <span className="inline-block w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}</p>
+              <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">
+                {!hasFetched ? (
+                  <span className="inline-block w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />
+                ) : total > 0 ? (
+                  `${total} institutes found`
+                ) : (
+                  'Coaching Partner Directory — open for verified institute submissions'
+                )}
+              </p>
             </div>
 
             <div className="flex items-center gap-4">
@@ -1012,16 +1037,15 @@ const CoachingPage: React.FC = () => {
               ))}
             </div>
           ) : institutes.length === 0 ? (
-            <div className="text-center py-20">
-              <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No coaching institutes found</h3>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Try adjusting your search or filters</p>
-              <button
-                onClick={clearFilters}
-                className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-              >
-                Clear Filters
-              </button>
+            <div className="py-6">
+              <DirectoryProgrammeNotice
+                kind="coaching"
+                headingLevel="h2"
+                hasActiveFilters={Boolean(
+                  search || selectedType || selectedCategory || selectedCity || selectedState || selectedCourseMode || hasOnline || hasHostel || hasScholarship || minRating
+                )}
+                onClearFilters={clearFilters}
+              />
             </div>
           ) : (
             <>

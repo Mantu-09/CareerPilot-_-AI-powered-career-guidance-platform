@@ -328,7 +328,11 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
 };
 
 // Inquiry Form Modal
-const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }> = ({ property, onClose }) => {
+const InquiryModal: React.FC<{
+  property: PropertyDetails;
+  onClose: () => void;
+  onInquirySuccess?: (ownerContact?: { owner_name?: string; owner_type?: string; phone?: string | null; whatsapp_number?: string | null; email?: string | null }) => void;
+}> = ({ property, onClose, onInquirySuccess }) => {
   const { user } = useAuth();
   const [formData, setFormData] = useState({
     name: user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '',
@@ -364,15 +368,22 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
       // Attach preferred visit date if provided
       if (formData.preferredMoveIn) payload.preferred_visit_date = formData.preferredMoveIn;
 
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/inquiries`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify(payload),
       });
 
       const data = await response.json();
       if (data.success) {
         setSubmitted(true);
+        if (data.data?.owner_contact) {
+          onInquirySuccess?.(data.data.owner_contact);
+        }
       } else {
         setSubmitError(data.message || 'Failed to send inquiry. Please try again.');
       }
@@ -553,6 +564,7 @@ const PropertyDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
+  const [ownerContact, setOwnerContact] = useState<{ owner_name?: string; owner_type?: string; phone?: string | null; whatsapp_number?: string | null; email?: string | null } | null>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'rooms' | 'amenities' | 'location' | 'reviews'>('overview');
   const [shareSuccess, setShareSuccess] = useState(false);
   
@@ -896,6 +908,34 @@ const PropertyDetailPage: React.FC = () => {
       fetchReviews();
     }
   }, [id, fetchReviews]);
+
+  // Fetch inquiry-gated owner contact details only when authenticated (never via public GET)
+  useEffect(() => {
+    const fetchOwnerContact = async () => {
+      if (!id || !isAuthenticated) {
+        setOwnerContact(null);
+        return;
+      }
+      const token = localStorage.getItem('token');
+      if (!token) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${id}/contact`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.data) {
+            setOwnerContact(data.data);
+          }
+        } else {
+          setOwnerContact(null);
+        }
+      } catch {
+        // Non-blocking: Call/WhatsApp unlocks once user submits an inquiry
+      }
+    };
+    fetchOwnerContact();
+  }, [id, isAuthenticated]);
 
   if (loading) {
     return (
@@ -2125,26 +2165,37 @@ const PropertyDetailPage: React.FC = () => {
                   {isAuthenticated ? 'Send Inquiry' : 'Login to Send Inquiry'}
                 </button>
 
-                <div className="flex gap-3">
-                  {property.owner?.phone && (
-                  <a
-                    href={`tel:${property.owner.phone}`}
-                    className="flex-1 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
-                  >
-                    <PhoneIcon /> Call
-                  </a>
-                  )}
-                  {property.owner?.phone && (
-                  <a
-                    href={`https://wa.me/${property.owner.phone.replace(/[^0-9]/g, '')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-3 bg-[#25D366] text-white font-semibold rounded-lg hover:bg-[#1fb855] transition-colors flex items-center justify-center gap-2"
-                  >
-                    <WhatsAppIcon /> WhatsApp
-                  </a>
-                  )}
-                </div>
+                {(() => {
+                  const contactPhone = ownerContact?.phone || property.owner?.phone || null;
+                  const whatsappPhone = ownerContact?.whatsapp_number || contactPhone;
+                  if (contactPhone) {
+                    return (
+                      <div className="flex gap-3">
+                        <a
+                          href={`tel:${contactPhone}`}
+                          className="flex-1 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+                        >
+                          <PhoneIcon /> Call
+                        </a>
+                        {whatsappPhone && (
+                          <a
+                            href={`https://wa.me/${whatsappPhone.replace(/[^0-9]/g, '')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 py-3 bg-[#25D366] text-white font-semibold rounded-lg hover:bg-[#1fb855] transition-colors flex items-center justify-center gap-2"
+                          >
+                            <WhatsAppIcon /> WhatsApp
+                          </a>
+                        )}
+                      </div>
+                    );
+                  }
+                  return isAuthenticated ? (
+                    <p className="text-xs text-center text-gray-500 dark:text-gray-400">
+                      Send an inquiry to unlock the owner&apos;s direct phone and WhatsApp contact.
+                    </p>
+                  ) : null;
+                })()}
               </div>
 
               {/* Owner Card */}
@@ -2202,7 +2253,13 @@ const PropertyDetailPage: React.FC = () => {
       {/* Inquiry Modal */}
       <AnimatePresence>
         {showInquiryModal && property && (
-          <InquiryModal property={property} onClose={() => setShowInquiryModal(false)} />
+          <InquiryModal
+            property={property}
+            onClose={() => setShowInquiryModal(false)}
+            onInquirySuccess={(unlockedContact) => {
+              if (unlockedContact) setOwnerContact(unlockedContact);
+            }}
+          />
         )}
       </AnimatePresence>
     </div>
