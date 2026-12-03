@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Op, fn, col } from 'sequelize';
 import { Property, PropertyOwner, PropertyImage, Amenity, Room, PropertyReview } from '../models';
+import { shapePublicProperty } from '../utils/publicPiiSanitizer';
 
 /**
  * Advanced search with multiple filters and geo-location
@@ -118,7 +119,7 @@ export const searchProperties = async (req: Request, res: Response) => {
       {
         model: PropertyOwner,
         as: 'owner',
-        attributes: ['id', 'owner_name', 'is_verified', 'rating', 'response_rate'],
+        attributes: ['id', 'user_id', 'owner_name', 'is_verified', 'rating', 'response_rate'],
         required: false
       },
       {
@@ -268,12 +269,19 @@ export const searchProperties = async (req: Request, res: Response) => {
       });
     });
 
-    // Add ratings to properties
-    let propertiesWithRatings = propertiesWithDistance.map(p => ({
-      ...p,
-      rating: ratingMap.get(p.id)?.rating || 0,
-      review_count: ratingMap.get(p.id)?.review_count || 0
-    }));
+    const viewer = (req as any).user;
+
+    // Add ratings to properties and apply public PII response shaping
+    let propertiesWithRatings = propertiesWithDistance.map(p =>
+      shapePublicProperty(
+        {
+          ...p,
+          rating: ratingMap.get(p.id)?.rating || 0,
+          review_count: ratingMap.get(p.id)?.review_count || 0
+        },
+        viewer
+      )
+    );
 
     // Sort by rating if requested
     if (sort_by === 'rating') {
@@ -317,6 +325,7 @@ export const searchNearCollege = async (req: Request, res: Response) => {
   try {
     const { collegeId } = req.params;
     const { radius = 5, page = 1, limit = 20 } = req.query;
+    const viewer = (req as any).user;
 
     // For now, search by college name in nearby_colleges field
     // In production, you'd integrate with college-service to get coordinates
@@ -334,11 +343,12 @@ export const searchNearCollege = async (req: Request, res: Response) => {
         {
           model: PropertyOwner,
           as: 'owner',
-          attributes: ['id', 'owner_name', 'is_verified', 'rating']
+          attributes: ['id', 'user_id', 'owner_name', 'is_verified', 'rating']
         },
         {
           model: PropertyImage,
           as: 'images',
+          separate: true,
           limit: 3,
           order: [['is_primary', 'DESC']]
         },
@@ -353,10 +363,12 @@ export const searchNearCollege = async (req: Request, res: Response) => {
       offset: (Number(page) - 1) * Number(limit)
     });
 
+    const shapedProperties = properties.map((p) => shapePublicProperty(p, viewer));
+
     res.json({
       success: true,
       data: {
-        properties,
+        properties: shapedProperties,
         college_id: collegeId,
         radius_km: radius
       }

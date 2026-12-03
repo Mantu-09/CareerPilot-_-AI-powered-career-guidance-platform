@@ -9,6 +9,7 @@ import { Op, WhereOptions } from 'sequelize';
 import { College, CollegeCourse, CollegeReview, SavedCollege } from '../models/College.model';
 import { User } from '../models';
 import { logger } from '../utils/logger';
+import { shapePublicCollegeReview } from '../utils/publicPiiSanitizer';
 
 // ========================
 // Admin Operations
@@ -630,7 +631,15 @@ export const getCollegeDetails = async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, message: 'College not found' });
     }
 
-    res.json({ success: true, data: college });
+    const viewer = (req as any).user;
+    const collegeJson = typeof college.toJSON === 'function' ? (college.toJSON() as any) : { ...college };
+    if (Array.isArray(collegeJson.reviews)) {
+      collegeJson.reviews = collegeJson.reviews.map((rev: any) =>
+        shapePublicCollegeReview(rev, viewer)
+      );
+    }
+
+    res.json({ success: true, data: collegeJson });
   } catch (error) {
     logger.error('Error fetching college details:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch college details' });

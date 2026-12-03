@@ -14,6 +14,10 @@ import {
   PaperQuestion, ExamAttempt, PaperBookmark, PaperRequest,
 } from './models';
 import { logger } from '../utils/logger';
+import { shapePublicPaper, shapePublicPaperRequest } from '../utils/publicPiiSanitizer';
+import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 
 const router = Router();
@@ -63,6 +67,7 @@ const requireAdmin = (req: Request, res: Response, next: NextFunction) => {
 const downloadLimiter = rateLimit({ windowMs: 60*60*1000, max: 30, standardHeaders: true, legacyHeaders: false });
 const examStartLimiter = rateLimit({ windowMs: 60*60*1000, max: 10, standardHeaders: true, legacyHeaders: false });
 const requestLimiter  = rateLimit({ windowMs: 60*60*1000, max: 5, standardHeaders: true, legacyHeaders: false });
+const reportLimiter   = rateLimit({ windowMs: 60*60*1000, max: 15, standardHeaders: true, legacyHeaders: false });
 
 // ─── HELPER: build paper include array ────────────────────────────────────────
 const paperIncludes = () => [
@@ -115,13 +120,29 @@ router.get('/subjects', async (_req, res) => {
 // ─── STATS ────────────────────────────────────────────────────────────────────
 router.get('/stats', async (_req, res) => {
   try {
-    const [totalPapers, totalDownloads, categoryCounts, yearCounts] = await Promise.all([
+    const [totalPapers, totalDownloadsRow, categoryCounts, yearCounts] = await Promise.all([
       Paper.count({ where: { isActive: true } }),
-      Paper.sum('downloadCount', { where: { isActive: true } }),
-      Paper.findAll({ attributes: ['categoryId', [fn('COUNT','*'), 'count']], where: { isActive: true }, group: ['categoryId'], raw: true }),
-      Paper.findAll({ attributes: ['year', [fn('COUNT','*'), 'count']], where: { isActive: true }, group: ['year'], order: [['year','DESC']], raw: true }),
+      Paper.findOne({
+        attributes: [[fn('COALESCE', fn('SUM', col('download_count')), 0), 'totalDownloads']],
+        where: { isActive: true },
+        raw: true,
+      }),
+      Paper.findAll({
+        attributes: [[col('category_id'), 'categoryId'], [fn('COUNT', '*'), 'count']],
+        where: { isActive: true },
+        group: ['category_id'],
+        raw: true,
+      }),
+      Paper.findAll({
+        attributes: [[col('year'), 'year'], [fn('COUNT', '*'), 'count']],
+        where: { isActive: true },
+        group: ['year'],
+        order: [[col('year'), 'DESC']],
+        raw: true,
+      }),
     ]);
-    res.json({ success: true, data: { totalPapers, totalDownloads: totalDownloads || 0, totalViews: 0, categoryCounts, yearCounts } });
+    const totalDownloads = Number((totalDownloadsRow as any)?.totalDownloads || 0);
+    res.json({ success: true, data: { totalPapers, totalDownloads, totalViews: 0, categoryCounts, yearCounts } });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
@@ -179,41 +200,52 @@ router.get('/search', optionalAuth, async (req, res) => {
       order: [[orderField, sortOrder === 'ASC' ? 'ASC' : 'DESC']],
       limit: Math.min(Number(limit), 50), offset, distinct: true,
     });
-    res.json({ success: true, data: { papers: rows, pagination: { total: count, page: Number(page), limit: Number(limit), totalPages: Math.ceil(count / Number(limit)) } } });
+    const viewer = (req as any).user;
+    res.json({
+      success: true,
+      data: {
+        papers: rows.map(p => shapePublicPaper(p, viewer)),
+        pagination: { total: count, page: Number(page), limit: Number(limit), totalPages: Math.ceil(count / Number(limit)) },
+      },
+    });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── FEATURED ─────────────────────────────────────────────────────────────────
-router.get('/featured', async (req, res) => {
+router.get('/featured', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true, isFeatured: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── POPULAR ──────────────────────────────────────────────────────────────────
-router.get('/popular', async (req, res) => {
+router.get('/popular', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['downloadCount','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
-router.get('/trending', async (req, res) => {
+router.get('/trending', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['downloadCount','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── RECENT ───────────────────────────────────────────────────────────────────
-router.get('/recent', async (req, res) => {
+router.get('/recent', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
-    res.json({ success: true, data: papers });
+    const viewer = (req as any).user;
+    res.json({ success: true, data: papers.map(p => shapePublicPaper(p, viewer)) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
@@ -536,21 +568,71 @@ router.get('/requests/list', optionalAuth, async (req, res) => {
       order: [['upvoteCount','DESC'],['id','DESC']],
       limit, offset: (page-1)*limit,
     });
-    res.json({ success: true, data: { requests: rows, pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) } } });
+    const viewer = (req as any).user;
+    res.json({
+      success: true,
+      data: {
+        requests: rows.map(r => shapePublicPaperRequest(r, viewer)),
+        pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) },
+      },
+    });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/requests', requestLimiter, optionalAuth, async (req, res) => {
   try {
     const user = (req as any).user;
+    const { title, description, category, examType, year, subject, requesterName, requesterEmail } = req.body || {};
+    const titleCheck = validateUgcText(title, 'Title', { minLength: 5, maxUrls: 0 });
+    if (!titleCheck.ok) {
+      return res.status(400).json({ success: false, message: titleCheck.reason });
+    }
+    if (description) {
+      const descCheck = validateUgcText(description, 'Description', { minLength: 5, maxUrls: 1 });
+      if (!descCheck.ok) {
+        return res.status(400).json({ success: false, message: descCheck.reason });
+      }
+    }
     const request = await PaperRequest.create({
-      ...req.body,
+      title: String(title).trim().slice(0, 500),
+      description: typeof description === 'string' ? description.trim().slice(0, 2000) : null,
+      category,
+      examType,
+      year,
+      subject,
+      requesterEmail,
       requestedBy: user?.userId,
-      requesterName: req.body.requesterName || user?.email?.split('@')[0] || 'Anonymous',
+      requesterName: requesterName || user?.email?.split('@')[0] || 'Anonymous',
       upvoteCount: 0, upvotedBy: [], status: 'pending',
     });
     res.status(201).json({ success: true, data: request });
   } catch (e: any) { res.status(400).json({ success: false, message: e.message }); }
+});
+
+router.post('/requests/:id/report', reportLimiter, optionalAuth, async (req, res) => {
+  try {
+    const parsed = normalizeReportPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json({ success: false, message: parsed.error });
+    const request = await PaperRequest.findByPk(req.params.id);
+    if (!request) return res.status(404).json({ success: false, message: 'Request not found' });
+    logger.warn('[UGC_REPORT][paper_request]', { requestId: req.params.id, reason: parsed.reason, details: parsed.details, reporterIp: req.ip });
+    res.status(202).json({ success: true, message: 'Report received for editorial review.' });
+  } catch (e: any) {
+    res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message });
+  }
+});
+
+router.post('/:id/report', reportLimiter, optionalAuth, async (req, res) => {
+  try {
+    const parsed = normalizeReportPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json({ success: false, message: parsed.error });
+    const paper = await Paper.findByPk(req.params.id);
+    if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
+    logger.warn('[UGC_REPORT][paper]', { paperId: req.params.id, reason: parsed.reason, details: parsed.details, reporterIp: req.ip });
+    res.status(202).json({ success: true, message: 'Copyright or accuracy report received for review.' });
+  } catch (e: any) {
+    res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message });
+  }
 });
 
 router.post('/requests/:id/upvote', optionalAuth, async (req, res) => {
@@ -590,19 +672,27 @@ router.put('/requests/:id/status', authenticate, requireAdmin, async (req, res) 
 // ─── SINGLE PAPER (must come LAST) ───────────────────────────────────────────
 router.get('/:id', optionalAuth, async (req, res) => {
   try {
+    const rawId = String(req.params.id || '');
+    const where: any = UUID_RE.test(rawId)
+      ? { [Op.or]: [{ id: rawId }, { slug: rawId }], isActive: true }
+      : { slug: rawId, isActive: true };
     const paper = await Paper.findOne({
-      where: { [Op.or]: [{ id: req.params.id }, { slug: req.params.id }], isActive: true },
+      where,
       include: paperIncludes(),
     });
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.increment('viewCount');
-    res.json({ success: true, data: paper });
+    res.json({ success: true, data: shapePublicPaper(paper, (req as any).user) });
   } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/:id/download', optionalAuth, downloadLimiter, async (req, res) => {
   try {
-    const paper = await Paper.findOne({ where: { id: req.params.id, isActive: true } });
+    const rawId = String(req.params.id || '');
+    const where: any = UUID_RE.test(rawId)
+      ? { [Op.or]: [{ id: rawId }, { slug: rawId }], isActive: true }
+      : { slug: rawId, isActive: true };
+    const paper = await Paper.findOne({ where });
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.increment('downloadCount');
     res.json({ success: true, data: { downloadUrl: (paper as any).fileUrl } });

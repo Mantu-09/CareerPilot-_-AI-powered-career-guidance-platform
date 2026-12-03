@@ -69,6 +69,38 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
 };
 
 /**
+ * Optional Authentication Middleware — attaches req.user when a valid Bearer
+ * token is supplied, and continues anonymously otherwise.
+ */
+export const optionalAuth = async (req: Request, _res: Response, next: NextFunction) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.substring(7);
+      const jwtSecret = process.env.JWT_SECRET;
+      if (jwtSecret) {
+        const decoded = jwt.verify(
+          token,
+          jwtSecret,
+        ) as { userId: string; role: UserRole; email: string; sessionVersion?: number };
+        const user = await User.findByPk(decoded.userId);
+        const userSessionVersion = user ? (user.sessionVersion ?? user.getDataValue('sessionVersion')) : null;
+        if (user && decoded.sessionVersion === userSessionVersion) {
+          (req as AuthRequest).user = {
+            userId: decoded.userId,
+            role: decoded.role,
+            email: decoded.email,
+          };
+        }
+      }
+    }
+  } catch {
+    // Invalid or expired optional token — continue as anonymous viewer
+  }
+  next();
+};
+
+/**
  * Role-based Authorization Middleware
  */
 export const authorize = (...roles: UserRole[]) => {

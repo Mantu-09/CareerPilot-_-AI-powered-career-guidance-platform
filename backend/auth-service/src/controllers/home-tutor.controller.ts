@@ -14,6 +14,8 @@ import UserProfile from '../models/UserProfile.model';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { logger } from '../utils/logger';
 import { uploadBase64Image, UPLOAD_FOLDERS } from '../utils/cloudinary';
+import { shapePublicHomeTutor, shapePublicTutorReview } from '../utils/publicPiiSanitizer';
+import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
 
 /**
  * Upload a base64 image to Cloudinary and return the secure URL.
@@ -442,10 +444,11 @@ export const searchTutors = async (req: Request, res: Response) => {
       return null;
     };
 
-    // Parse JSON fields for response
+    const viewer = (req as AuthRequest).user;
+    // Parse JSON fields for response and apply public-safe PII whitelist unless owner/admin
     const parsedTutors = tutors.map(tutor => {
       const tutorData = tutor.toJSON();
-      return {
+      const shaped = {
         ...tutorData,
         profile_image: resolveProfileImage(tutorData),
         subjects: JSON.parse(tutor.subjects || '[]'),
@@ -457,6 +460,7 @@ export const searchTutors = async (req: Request, res: Response) => {
         specializations: tutor.specializations ? JSON.parse(tutor.specializations) : [],
         user: undefined, // don't leak joined user data to client
       };
+      return shapePublicHomeTutor(shaped, viewer);
     });
 
     res.json({
@@ -527,8 +531,9 @@ export const getTutorById = async (req: Request, res: Response) => {
       profileImage = raw.user?.profile?.avatarUrl || null;
     }
 
-    // Parse JSON fields
-    const tutorData = {
+    const viewer = (req as AuthRequest).user;
+    // Parse JSON fields and apply public-safe PII whitelist unless owner/admin
+    const tutorData = shapePublicHomeTutor({
       ...raw,
       profile_image: profileImage,
       subjects: JSON.parse(tutor.subjects || '[]'),
@@ -539,7 +544,7 @@ export const getTutorById = async (req: Request, res: Response) => {
       available_time_slots: JSON.parse(tutor.available_time_slots || '{}'),
       specializations: tutor.specializations ? JSON.parse(tutor.specializations) : [],
       user: undefined, // don't leak joined user data
-    };
+    }, viewer);
 
     res.json({
       success: true,
@@ -1103,6 +1108,12 @@ export const submitReview = async (req: AuthRequest, res: Response) => {
     if (!rating || rating < 1 || rating > 5) {
       return res.status(400).json({ success: false, message: 'Rating must be between 1 and 5' });
     }
+    if (review_text) {
+      const check = validateUgcText(review_text, 'Review text', { minLength: 3, maxUrls: 0 });
+      if (!check.ok) {
+        return res.status(400).json({ success: false, message: check.reason });
+      }
+    }
 
     // Ensure tutor exists and is approved
     const tutor = await HomeTutor.findByPk(tutorId);
@@ -1174,13 +1185,14 @@ export const getTutorReviews = async (req: Request, res: Response) => {
     const limit = parseInt(req.query.limit as string) || 10;
     const offset = (page - 1) * limit;
 
+    const viewer = (req as AuthRequest).user;
     const { count, rows: reviews } = await TutorReview.findAndCountAll({
       where: { tutor_id: tutorId },
       include: [
         {
           model: User,
           as: 'reviewer',
-          attributes: ['id', 'name', 'email'],
+          attributes: ['id', 'name'],
         }
       ],
       order: [['created_at', 'DESC']],
@@ -1191,7 +1203,7 @@ export const getTutorReviews = async (req: Request, res: Response) => {
     res.json({
       success: true,
       data: {
-        reviews,
+        reviews: reviews.map((rev) => shapePublicTutorReview(rev, viewer)),
         pagination: {
           total: count,
           page,
@@ -1247,5 +1259,40 @@ export const deleteReview = async (req: AuthRequest, res: Response) => {
   } catch (error: any) {
     logger.error('Error deleting review:', error?.message || error);
     res.status(500).json({ success: false, message: 'Failed to delete review' });
+  }
+};
+
+/**
+ * Report an abusive or inaccurate tutor review for moderation
+ * POST /api/v1/home-tutors/:tutorId/reviews/report
+ */
+export const reportTutorReview = async (req: Request, res: Response) => {
+  try {
+    const { tutorId } = req.params;
+    const parsed = normalizeReportPayload(req.body || {});
+    if (!parsed.ok) {
+      return res.status(400).json({ success: false, message: parsed.error });
+    }
+
+    const tutor = await HomeTutor.findByPk(tutorId);
+    if (!tutor) {
+      return res.status(404).json({ success: false, message: 'Tutor not found' });
+    }
+
+    logger.warn('[UGC_REPORT][tutor_review]', {
+      tutorId,
+      reviewId: req.body?.reviewId || null,
+      reason: parsed.reason,
+      details: parsed.details,
+      reporterIp: req.ip,
+    });
+
+    return res.status(202).json({
+      success: true,
+      message: 'Tutor review report submitted for editorial moderation.',
+    });
+  } catch (error: any) {
+    logger.error('Error reporting tutor review:', error?.message || error);
+    return res.status(500).json({ success: false, message: 'Failed to submit report' });
   }
 };
