@@ -14,6 +14,7 @@ import UserProfile from '../models/UserProfile.model';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { logger } from '../utils/logger';
 import { uploadBase64Image, UPLOAD_FOLDERS } from '../utils/cloudinary';
+import { shapePublicHomeTutor, shapePublicTutorReview } from '../utils/publicPiiSanitizer';
 import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
 
 /**
@@ -443,10 +444,11 @@ export const searchTutors = async (req: Request, res: Response) => {
       return null;
     };
 
-    // Parse JSON fields for response
+    const viewer = (req as AuthRequest).user;
+    // Parse JSON fields for response and apply public-safe PII whitelist unless owner/admin
     const parsedTutors = tutors.map(tutor => {
       const tutorData = tutor.toJSON();
-      return {
+      const shaped = {
         ...tutorData,
         profile_image: resolveProfileImage(tutorData),
         subjects: JSON.parse(tutor.subjects || '[]'),
@@ -458,6 +460,7 @@ export const searchTutors = async (req: Request, res: Response) => {
         specializations: tutor.specializations ? JSON.parse(tutor.specializations) : [],
         user: undefined, // don't leak joined user data to client
       };
+      return shapePublicHomeTutor(shaped, viewer);
     });
 
     res.json({
@@ -528,8 +531,9 @@ export const getTutorById = async (req: Request, res: Response) => {
       profileImage = raw.user?.profile?.avatarUrl || null;
     }
 
-    // Parse JSON fields
-    const tutorData = {
+    const viewer = (req as AuthRequest).user;
+    // Parse JSON fields and apply public-safe PII whitelist unless owner/admin
+    const tutorData = shapePublicHomeTutor({
       ...raw,
       profile_image: profileImage,
       subjects: JSON.parse(tutor.subjects || '[]'),
@@ -540,7 +544,7 @@ export const getTutorById = async (req: Request, res: Response) => {
       available_time_slots: JSON.parse(tutor.available_time_slots || '{}'),
       specializations: tutor.specializations ? JSON.parse(tutor.specializations) : [],
       user: undefined, // don't leak joined user data
-    };
+    }, viewer);
 
     res.json({
       success: true,
@@ -1181,13 +1185,14 @@ export const getTutorReviews = async (req: Request, res: Response) => {
     const limit = parseInt(req.query.limit as string) || 10;
     const offset = (page - 1) * limit;
 
+    const viewer = (req as AuthRequest).user;
     const { count, rows: reviews } = await TutorReview.findAndCountAll({
       where: { tutor_id: tutorId },
       include: [
         {
           model: User,
           as: 'reviewer',
-          attributes: ['id', 'name', 'email'],
+          attributes: ['id', 'name'],
         }
       ],
       order: [['created_at', 'DESC']],
@@ -1198,7 +1203,7 @@ export const getTutorReviews = async (req: Request, res: Response) => {
     res.json({
       success: true,
       data: {
-        reviews,
+        reviews: reviews.map((rev) => shapePublicTutorReview(rev, viewer)),
         pagination: {
           total: count,
           page,

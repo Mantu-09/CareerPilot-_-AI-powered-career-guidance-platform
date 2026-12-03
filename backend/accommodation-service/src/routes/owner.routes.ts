@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import * as ownerController from '../controllers/owner.controller';
-import { authenticate } from '../middleware/auth.middleware';
+import { authenticate, optionalAuth } from '../middleware/auth.middleware';
 
 const router = Router();
 
-// Public: anyone can view a public owner profile (no PII beyond name/photo)
-router.get('/:id', ownerController.getOwnerProfile);
+// Public: anyone can view a public owner profile (public-safe PII whitelist unless owner/admin)
+router.get('/:id', optionalAuth, ownerController.getOwnerProfile);
 
 // Authenticated: personal data or write operations
 router.post('/register', authenticate, ownerController.registerOwner);

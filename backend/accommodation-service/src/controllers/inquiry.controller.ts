@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { PropertyInquiry, Property, PropertyOwner, SavedProperty, PropertyReview } from '../models';
+import { shapePublicOwnerInquiry, shapePublicPropertyReview, isAccommodationAdmin } from '../utils/publicPiiSanitizer';
 import { normalizeReportPayload, validateUgcText } from '../utils/ugcModeration';
 
 // ============================================
@@ -25,9 +26,16 @@ export const createInquiry = async (req: Request, res: Response) => {
       source
     } = req.body;
 
-    // Validate property exists
-    const property = await Property.findOne({
-      where: { id: property_id, status: 'active' }
+    // Validate property exists (include owner so authenticated inquirer unlocks direct contact immediately)
+    const property: any = await Property.findOne({
+      where: { id: property_id, status: 'active' },
+      include: [
+        {
+          model: PropertyOwner,
+          as: 'owner',
+          attributes: ['id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email'],
+        },
+      ],
     });
 
     if (!property) {
@@ -37,9 +45,11 @@ export const createInquiry = async (req: Request, res: Response) => {
       });
     }
 
+    const effectiveStudentId = (req as any).user?.userId || student_id;
+
     const inquiry = await PropertyInquiry.create({
       property_id,
-      student_id,
+      student_id: effectiveStudentId,
       guest_name,
       guest_email,
       guest_phone,
@@ -53,10 +63,25 @@ export const createInquiry = async (req: Request, res: Response) => {
     // Increment property inquiry count
     await property.increment('inquiries_count');
 
+    const owner = property.owner;
+    const ownerContact = owner
+      ? {
+          owner_name: owner.owner_name,
+          owner_type: owner.owner_type,
+          phone: owner.phone || null,
+          whatsapp_number: owner.whatsapp_number || owner.phone || null,
+          email: owner.email || null,
+          hasInquired: true,
+        }
+      : null;
+
     res.status(201).json({
       success: true,
       message: 'Inquiry submitted successfully',
-      data: inquiry
+      data: {
+        ...inquiry.toJSON(),
+        owner_contact: ownerContact,
+      }
     });
   } catch (error) {
     console.error('Error creating inquiry:', error);
@@ -117,6 +142,11 @@ export const getOwnerInquiries = async (req: Request, res: Response) => {
   try {
     const { ownerId } = req.params;
     const { status, page = 1, limit = 20 } = req.query;
+    const viewer = (req as any).user;
+
+    const ownerRecord = await PropertyOwner.findByPk(ownerId, {
+      attributes: ['id', 'user_id']
+    });
 
     // Get owner's property IDs
     const properties = await Property.findAll({
@@ -143,10 +173,15 @@ export const getOwnerInquiries = async (req: Request, res: Response) => {
       offset: (Number(page) - 1) * Number(limit)
     });
 
+    const ownerUserId = ownerRecord?.get?.('user_id') ?? (ownerRecord as any)?.user_id ?? null;
+    const shapedInquiries = inquiries.map((inq) =>
+      shapePublicOwnerInquiry(inq, viewer, ownerUserId)
+    );
+
     res.json({
       success: true,
       data: {
-        inquiries,
+        inquiries: shapedInquiries,
         pagination: {
           total: count,
           page: Number(page),
@@ -512,6 +547,7 @@ export const getPropertyReviews = async (req: Request, res: Response) => {
   try {
     const { propertyId } = req.params;
     const { page = 1, limit = 10, sort_by = 'created_at' } = req.query;
+    const viewer = (req as any).user;
 
     const order: any = [];
     if (sort_by === 'helpful') {
@@ -523,17 +559,24 @@ export const getPropertyReviews = async (req: Request, res: Response) => {
     }
     order.push(['created_at', 'DESC']);
 
+    const reviewWhere: any = { property_id: propertyId };
+    if (!isAccommodationAdmin(viewer)) {
+      reviewWhere.is_approved = true;
+    }
+
     const { count, rows: reviews } = await PropertyReview.findAndCountAll({
-      where: { property_id: propertyId },
+      where: reviewWhere,
       order,
       limit: Number(limit),
       offset: (Number(page) - 1) * Number(limit)
     });
 
+    const shapedReviews = reviews.map((rev) => shapePublicPropertyReview(rev, viewer));
+
     res.json({
       success: true,
       data: {
-        reviews,
+        reviews: shapedReviews,
         pagination: {
           total: count,
           page: Number(page),

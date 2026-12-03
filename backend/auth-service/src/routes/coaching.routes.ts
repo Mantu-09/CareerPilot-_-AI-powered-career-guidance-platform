@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { authenticate, authorize } from '../middleware/auth.middleware';
+import { authenticate, authorize, optionalAuth } from '../middleware/auth.middleware';
 import { UserRole } from '../types';
 import {
   // Admin - Coaching Institute
@@ -53,11 +53,11 @@ const router = Router();
 // registered BEFORE wildcard paths (/:coachingId/*) to prevent wildcard
 // shadowing. Admin routes under /admin/* are registered after router.use(authenticate)
 // so they can never be reached via the public wildcards.
-router.get('/public', getPublicCoachingInstitutes);
-router.get('/featured', getFeaturedCoachingInstitutes);
-router.get('/top', getTopCoachingInstitutes);
+router.get('/public', optionalAuth, getPublicCoachingInstitutes);
+router.get('/featured', optionalAuth, getFeaturedCoachingInstitutes);
+router.get('/top', optionalAuth, getTopCoachingInstitutes);
 router.get('/filters', getCoachingFilterOptions);
-router.get('/public/:slug', getPublicCoachingBySlug);
+router.get('/public/:slug', optionalAuth, getPublicCoachingBySlug);
 
 // ============================================
 // USER + ADMIN ROUTES (Authentication Required)
