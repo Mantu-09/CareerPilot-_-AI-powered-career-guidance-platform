@@ -1,6 +1,11 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
-import { Property, PropertyOwner, Room, Amenity, PropertyImage, PropertyReview } from '../models';
+import { Property, PropertyOwner, Room, Amenity, PropertyImage, PropertyReview, PropertyInquiry } from '../models';
+import {
+  shapePublicProperty,
+  shapePublicPropertyReview,
+  isPrivilegedAccommodationViewer,
+} from '../utils/publicPiiSanitizer';
 
 /**
  * Get all properties with filters
@@ -86,7 +91,7 @@ export const getProperties = async (req: Request, res: Response) => {
       {
         model: PropertyOwner,
         as: 'owner',
-        attributes: ['id', 'owner_name', 'phone', 'is_verified', 'rating', 'response_rate']
+        attributes: ['id', 'user_id', 'owner_name', 'phone', 'is_verified', 'rating', 'response_rate']
       },
       {
         model: PropertyImage,
@@ -163,13 +168,17 @@ export const getProperties = async (req: Request, res: Response) => {
       console.warn('Review stats fetch failed:', reviewError.message);
     }
 
+    const viewer = (req as any).user;
     const propertiesWithRating = properties.map(property => {
       const stats = reviewStatsMap.get(property.id) || { avg_rating: 0, review_count: 0 };
-      return {
-        ...property.toJSON(),
-        rating: parseFloat(stats.avg_rating) || 0,
-        review_count: parseInt(stats.review_count) || 0
-      };
+      return shapePublicProperty(
+        {
+          ...property.toJSON(),
+          rating: parseFloat(stats.avg_rating) || 0,
+          review_count: parseInt(stats.review_count) || 0
+        },
+        viewer
+      );
     });
 
     res.json({
@@ -220,7 +229,7 @@ export const getPropertyById = async (req: Request, res: Response) => {
           {
             model: PropertyOwner,
             as: 'owner',
-            attributes: ['id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
+            attributes: ['id', 'user_id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email', 'is_verified', 
                          'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
                          'profile_image', 'bio', 'languages']
           },
@@ -252,7 +261,7 @@ export const getPropertyById = async (req: Request, res: Response) => {
           {
             model: PropertyOwner,
             as: 'owner',
-            attributes: ['id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
+            attributes: ['id', 'user_id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email', 'is_verified', 
                          'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
                          'profile_image', 'bio', 'languages']
           },
@@ -312,11 +321,12 @@ export const getPropertyById = async (req: Request, res: Response) => {
       console.warn('Reviews/ratings fetch failed:', reviewError.message);
     }
 
+    const viewer = (req as any).user;
     res.json({
       success: true,
       data: {
-        property: property.toJSON(),
-        reviews,
+        property: shapePublicProperty(property, viewer),
+        reviews: reviews.map((rev: any) => shapePublicPropertyReview(rev, viewer)),
         ratingStats: {
           overall: parseFloat(ratingStats?.avg_rating) || 0,
           cleanliness: parseFloat(ratingStats?.avg_cleanliness) || 0,
@@ -648,6 +658,7 @@ export const publishProperty = async (req: Request, res: Response) => {
 export const getFeaturedProperties = async (req: Request, res: Response) => {
   try {
     const { limit = 10, city } = req.query;
+    const viewer = (req as any).user;
 
     const where: any = { 
       status: 'active', 
@@ -662,9 +673,16 @@ export const getFeaturedProperties = async (req: Request, res: Response) => {
       where,
       include: [
         {
+          model: PropertyOwner,
+          as: 'owner',
+          attributes: ['id', 'user_id', 'owner_name', 'is_verified', 'rating', 'response_rate'],
+          required: false
+        },
+        {
           model: PropertyImage,
           as: 'images',
           attributes: ['id', 'image_url', 'thumbnail_url', 'is_primary'],
+          separate: true,
           limit: 1,
           where: { is_primary: true },
           required: false
@@ -674,16 +692,24 @@ export const getFeaturedProperties = async (req: Request, res: Response) => {
           as: 'amenities',
           attributes: ['id', 'name', 'display_name', 'icon'],
           through: { attributes: [] },
-          limit: 5
+          required: false
         }
       ],
       order: [['views_count', 'DESC']],
       limit: Number(limit)
     });
 
+    const shapedProperties = properties.map((prop) => {
+      const shaped = shapePublicProperty(prop, viewer);
+      if (Array.isArray(shaped.amenities) && shaped.amenities.length > 5) {
+        shaped.amenities = shaped.amenities.slice(0, 5);
+      }
+      return shaped;
+    });
+
     res.json({
       success: true,
-      data: properties
+      data: shapedProperties
     });
   } catch (error) {
     console.error('Error fetching featured properties:', error);
@@ -722,6 +748,86 @@ export const getPopularCities = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch popular cities'
+    });
+  }
+};
+
+/**
+ * Get direct PG owner contact details for authenticated inquirers, the property owner, or admins.
+ * Kept strictly off public GET /properties/:id so contact phone/WhatsApp/email are never scraped publicly.
+ */
+export const getPropertyOwnerContact = async (req: Request, res: Response) => {
+  try {
+    const viewer = (req as any).user;
+    if (!viewer?.userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required to view owner contact details',
+      });
+    }
+
+    const { id } = req.params;
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const where: any = uuidRegex.test(id) ? { id } : { property_slug: id };
+
+    const property: any = await Property.findOne({
+      where: { ...where, status: 'active' },
+      include: [
+        {
+          model: PropertyOwner,
+          as: 'owner',
+          attributes: ['id', 'user_id', 'owner_name', 'owner_type', 'phone', 'whatsapp_number', 'email'],
+        },
+      ],
+    });
+
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: 'Property not found',
+      });
+    }
+
+    const owner = property.owner;
+    if (!owner) {
+      return res.status(404).json({
+        success: false,
+        message: 'Owner contact details not available',
+      });
+    }
+
+    const isOwnerOrAdmin = isPrivilegedAccommodationViewer(viewer, owner.user_id);
+    const existingInquiry = isOwnerOrAdmin
+      ? null
+      : await PropertyInquiry.findOne({
+          where: { property_id: property.id, student_id: viewer.userId },
+          attributes: ['id', 'status'],
+        });
+
+    if (!isOwnerOrAdmin && !existingInquiry) {
+      return res.status(403).json({
+        success: false,
+        code: 'INQUIRY_REQUIRED',
+        message: 'Send an inquiry first to unlock direct owner phone and WhatsApp details.',
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: {
+        owner_name: owner.owner_name,
+        owner_type: owner.owner_type,
+        phone: owner.phone || null,
+        whatsapp_number: owner.whatsapp_number || owner.phone || null,
+        email: owner.email || null,
+        hasInquired: true,
+      },
+    });
+  } catch (error) {
+    console.error('Error fetching property owner contact:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to fetch owner contact details',
     });
   }
 };

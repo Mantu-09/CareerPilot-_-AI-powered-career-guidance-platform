@@ -4,6 +4,7 @@
  * Central export for all database models with associations
  */
 
+import { sequelize } from '../config/database';
 import User from './User.model';
 import UserProfile from './UserProfile.model';
 import PasswordReset from './PasswordReset.model';
@@ -20,7 +21,10 @@ import Transaction, { Payout } from './Transaction.model';
 import { Announcement, FAQ, Career } from './Content.model';
 import { Job, JobApplication } from './Job.model';
 import { College, CollegeCourse, CollegeReview, SavedCollege } from './College.model';
-import { Coaching, CoachingCourse, CoachingReview, SavedCoaching } from './Coaching.model';
+import { Coaching, CoachingCourse, CoachingReview, SavedCoaching, initCoachingModels } from './Coaching.model';
+if (!Coaching.sequelize) {
+  initCoachingModels(sequelize);
+}
 import HomeTutor from './HomeTutor.model';
 import TutorContactRequest from './TutorContactRequest.model';
 import TutorReview from './TutorReview.model';

@@ -375,6 +375,21 @@ export const TransparencyPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8 space-y-4">
+              <h2 className="text-xl font-bold text-slate-900">
+                Production Indexing Boundaries &amp; Institutional Verification Protocol
+              </h2>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                To protect prospective students from incomplete directory pages or speculative probabilities, CareerPilot separates statutory catalog facts from indexable recommendation claims through strict technical gates:
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-sm text-slate-700 leading-relaxed">
+                <li><strong>Gated College Profile Indexing:</strong> Static and dynamic college profiles expose AISHE code, district/state classification, institution category, and establishment year while retaining <code>noindex, follow</code> in build output until manual statutory source review passes all required verification fields.</li>
+                <li><strong>Deterministic API &amp; Fallback Separation:</strong> When educational prediction tables are unpopulated or under maintenance, <Link to="/colleges/predictor" className="text-blue-700 underline">College Predictor</Link> withholds speculative probabilities and refers students to official JoSAA/MCC notices documented under <Link to="/colleges/predictor/methodology" className="text-blue-700 underline">/colleges/predictor/methodology</Link>.</li>
+                <li><strong>Direct Institutional Amendments:</strong> Accredited registrar offices and authorized representatives can submit directory updates via <Link to="/colleges/verify" className="text-blue-700 underline">/colleges/verify</Link> or report discrepancies on <Link to="/corrections" className="text-blue-700 underline">/corrections</Link> without any commercial listing requirement.</li>
+                <li><strong>Privacy &amp; Review Aggregation Thresholds:</strong> Student-contributed campus insights enforce a minimum k &ge; 5 anonymity threshold before aggregated distributions appear, paired with DPDP Act data-erasure controls detailed in the DPDP tab above.</li>
+              </ul>
+            </div>
           </div>
         )}
 

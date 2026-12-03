@@ -5,6 +5,7 @@ import './index.css';
 import App from './App';
 import { register as registerSW } from './serviceWorkerRegistration';
 import { registerPreloaded } from './utils/preloadable';
+import { isCollegeDetailPathname } from './seo/collegeSlug.shared.mjs';
 
 const container = document.getElementById('root') as HTMLElement;
 
@@ -49,6 +50,7 @@ const ROUTE_LOADERS: Array<{ match: (p: string) => boolean; key: string; load: (
   { match: p => p === '/colleges/verify', key: 'colleges-verify', load: () => import('./features/college-finder/pages/CollegeVerifyPage') },
   { match: p => p === '/colleges/counselling' || p.startsWith('/colleges/counselling/'), key: 'colleges-counselling', load: () => import('./features/college-finder/pages/CounsellingHubPage') },
   { match: p => p.startsWith('/colleges/state/'), key: 'colleges-state', load: () => import('./features/college-finder/pages/CollegeProgrammaticListingPage') },
+  { match: p => isCollegeDetailPathname(p), key: 'college-detail', load: () => import('./features/college-finder/pages/CollegeDetailPage') },
   { match: p => p === '/teachers', key: 'teachers', load: () => import('./pages/TeacherSearchPage') },
   { match: p => p === '/counselors', key: 'counselors', load: () => import('./pages/CounselorSearchPage') },
   { match: p => p === '/ai-chat', key: 'ai-chat', load: () => import('./pages/AIChatPage') },
@@ -67,7 +69,7 @@ const ROUTE_LOADERS: Array<{ match: (p: string) => boolean; key: string; load: (
 ];
 
 async function init() {
-  const pathname = window.location.pathname.replace(/\/$/, '') || '/';
+  const pathname = (window.location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
   const matched = ROUTE_LOADERS.find(r => r.match(pathname));
   if (matched) {
     try {
@@ -86,8 +88,9 @@ async function init() {
     </React.StrictMode>
   );
 
-  // Hydrate server-prerendered DOM if present to prevent layout shift and full remount
-  if (container && container.hasChildNodes()) {
+  // Hydrate only true React-SSR DOM; static fallback HTML shells (e.g. /colleges/:slug) mount cleanly via createRoot
+  const hasStaticFallback = Boolean(container?.querySelector('[data-cp-static-fallback="true"]'));
+  if (container && container.hasChildNodes() && !hasStaticFallback) {
     ReactDOM.hydrateRoot(container, appElement);
   } else if (container) {
     const root = ReactDOM.createRoot(container);

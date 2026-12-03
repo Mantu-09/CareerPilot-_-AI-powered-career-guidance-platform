@@ -1,6 +1,32 @@
 import { Request, Response } from 'express';
-import { Op, fn, col, literal } from 'sequelize';
-import { Coaching, CoachingCourse, CoachingReview, SavedCoaching } from '../models/Coaching.model';
+import { Op, fn, col } from 'sequelize';
+import { Coaching, CoachingCourse, CoachingReview, SavedCoaching, initCoachingModels } from '../models/Coaching.model';
+import { sequelize } from '../config/database';
+import { shapePublicCoachingDetail, shapePublicCoachingReview } from '../utils/publicPiiSanitizer';
+
+function ensureCoachingModelsInitialized(): void {
+  if (!Coaching.sequelize) {
+    initCoachingModels(sequelize);
+  }
+}
+
+function isMissingRelationError(error: any): boolean {
+  const code = error?.original?.code || error?.parent?.code || error?.code;
+  const msg = String(error?.message || '');
+  return code === '42P01' || /does not exist|no such table/i.test(msg);
+}
+
+const PUBLIC_COACHING_SORT_FIELDS = new Set([
+  'overallRating',
+  'totalReviews',
+  'averageFees',
+  'minFees',
+  'name',
+  'createdAt',
+  'nationalRank',
+]);
+
+const PUBLIC_REVIEW_SORT_FIELDS = new Set(['createdAt', 'overallRating', 'helpfulCount']);
 
 // Helper function to generate slug
 const generateSlug = (name: string): string => {
@@ -606,6 +632,7 @@ async function updateCoachingRatings(coachingId: string) {
 // Get all coaching institutes (Public)
 export const getPublicCoachingInstitutes = async (req: Request, res: Response) => {
   try {
+    ensureCoachingModelsInitialized();
     const {
       page = 1,
       limit = 12,
@@ -626,7 +653,11 @@ export const getPublicCoachingInstitutes = async (req: Request, res: Response) =
       sortOrder = 'DESC'
     } = req.query;
 
-    const offset = (Number(page) - 1) * Number(limit);
+    const pageNum = Math.max(1, Number(page) || 1);
+    const limitNum = Math.min(100, Math.max(1, Number(limit) || 12));
+    const offset = (pageNum - 1) * limitNum;
+    const safeSortBy = PUBLIC_COACHING_SORT_FIELDS.has(String(sortBy)) ? String(sortBy) : 'overallRating';
+    const safeSortOrder = String(sortOrder).toUpperCase() === 'ASC' ? 'ASC' : 'DESC';
     const where: any = { isActive: true };
 
     if (search) {
@@ -657,9 +688,9 @@ export const getPublicCoachingInstitutes = async (req: Request, res: Response) =
 
     const { count, rows } = await Coaching.findAndCountAll({
       where,
-      limit: Number(limit),
+      limit: limitNum,
       offset,
-      order: [[sortBy as string, sortOrder as string]],
+      order: [[safeSortBy, safeSortOrder]],
       attributes: [
         'id', 'name', 'slug', 'shortName', 'tagline', 'type', 'category',
         'city', 'state', 'logo', 'coverImage', 'primaryExam', 'examsCovered',
@@ -669,19 +700,31 @@ export const getPublicCoachingInstitutes = async (req: Request, res: Response) =
       ],
     });
 
+    const viewer = (req as any).user;
     res.json({
       success: true,
       data: {
-        institutes: rows,
+        institutes: rows.map((r) => shapePublicCoachingDetail(r, viewer)),
         pagination: {
           total: count,
-          page: Number(page),
-          limit: Number(limit),
-          totalPages: Math.ceil(count / Number(limit)),
+          page: pageNum,
+          limit: limitNum,
+          totalPages: Math.ceil(count / limitNum),
         },
       },
     });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      const pageNum = Math.max(1, Number(req.query.page) || 1);
+      const limitNum = Math.min(100, Math.max(1, Number(req.query.limit) || 12));
+      return res.json({
+        success: true,
+        data: {
+          institutes: [],
+          pagination: { total: 0, page: pageNum, limit: limitNum, totalPages: 0 },
+        },
+      });
+    }
     console.error('Error fetching public coaching institutes:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch coaching institutes' });
   }
@@ -690,7 +733,9 @@ export const getPublicCoachingInstitutes = async (req: Request, res: Response) =
 // Get single coaching institute by slug (Public)
 export const getPublicCoachingBySlug = async (req: Request, res: Response) => {
   try {
+    ensureCoachingModelsInitialized();
     const { slug } = req.params;
+    const viewer = (req as any).user;
 
     const institute = await Coaching.findOne({
       where: { slug, isActive: true },
@@ -716,8 +761,11 @@ export const getPublicCoachingBySlug = async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, message: 'Coaching institute not found' });
     }
 
-    res.json({ success: true, data: institute });
+    res.json({ success: true, data: shapePublicCoachingDetail(institute, viewer) });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      return res.status(404).json({ success: false, message: 'Coaching institute not found' });
+    }
     console.error('Error fetching coaching institute:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch coaching institute' });
   }
@@ -726,11 +774,12 @@ export const getPublicCoachingBySlug = async (req: Request, res: Response) => {
 // Get featured coaching institutes (Public)
 export const getFeaturedCoachingInstitutes = async (req: Request, res: Response) => {
   try {
-    const { limit = 6 } = req.query;
+    ensureCoachingModelsInitialized();
+    const limitNum = Math.min(50, Math.max(1, Number(req.query.limit) || 6));
 
     const institutes = await Coaching.findAll({
       where: { isActive: true, isFeatured: true },
-      limit: Number(limit),
+      limit: limitNum,
       order: [['overallRating', 'DESC']],
       attributes: [
         'id', 'name', 'slug', 'shortName', 'tagline', 'type', 'category',
@@ -742,6 +791,9 @@ export const getFeaturedCoachingInstitutes = async (req: Request, res: Response)
 
     res.json({ success: true, data: institutes });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      return res.json({ success: true, data: [] });
+    }
     console.error('Error fetching featured coaching institutes:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch featured coaching institutes' });
   }
@@ -750,7 +802,9 @@ export const getFeaturedCoachingInstitutes = async (req: Request, res: Response)
 // Get top coaching institutes by category (Public)
 export const getTopCoachingInstitutes = async (req: Request, res: Response) => {
   try {
+    ensureCoachingModelsInitialized();
     const { type, category, limit = 10 } = req.query;
+    const limitNum = Math.min(50, Math.max(1, Number(limit) || 10));
     
     const where: any = { isActive: true };
     if (type) where.type = type;
@@ -758,7 +812,7 @@ export const getTopCoachingInstitutes = async (req: Request, res: Response) => {
 
     const institutes = await Coaching.findAll({
       where,
-      limit: Number(limit),
+      limit: limitNum,
       order: [['nationalRank', 'ASC'], ['overallRating', 'DESC']],
       attributes: [
         'id', 'name', 'slug', 'type', 'category', 'city', 'state',
@@ -769,6 +823,9 @@ export const getTopCoachingInstitutes = async (req: Request, res: Response) => {
 
     res.json({ success: true, data: institutes });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      return res.json({ success: true, data: [] });
+    }
     console.error('Error fetching top coaching institutes:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch top coaching institutes' });
   }
@@ -777,6 +834,7 @@ export const getTopCoachingInstitutes = async (req: Request, res: Response) => {
 // Get coaching courses by institute (Public)
 export const getPublicCoachingCourses = async (req: Request, res: Response) => {
   try {
+    ensureCoachingModelsInitialized();
     const { coachingId } = req.params;
     const { examType, mode, enrollmentOpen } = req.query;
 
@@ -792,6 +850,9 @@ export const getPublicCoachingCourses = async (req: Request, res: Response) => {
 
     res.json({ success: true, data: courses });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      return res.json({ success: true, data: [] });
+    }
     console.error('Error fetching coaching courses:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch coaching courses' });
   }
@@ -800,31 +861,48 @@ export const getPublicCoachingCourses = async (req: Request, res: Response) => {
 // Get coaching reviews (Public)
 export const getPublicCoachingReviews = async (req: Request, res: Response) => {
   try {
+    ensureCoachingModelsInitialized();
     const { coachingId } = req.params;
     const { page = 1, limit = 10, sortBy = 'createdAt', sortOrder = 'DESC' } = req.query;
+    const viewer = (req as any).user;
 
-    const offset = (Number(page) - 1) * Number(limit);
+    const pageNum = Math.max(1, Number(page) || 1);
+    const limitNum = Math.min(50, Math.max(1, Number(limit) || 10));
+    const offset = (pageNum - 1) * limitNum;
+    const safeSortBy = PUBLIC_REVIEW_SORT_FIELDS.has(String(sortBy)) ? String(sortBy) : 'createdAt';
+    const safeSortOrder = String(sortOrder).toUpperCase() === 'ASC' ? 'ASC' : 'DESC';
 
     const { count, rows } = await CoachingReview.findAndCountAll({
       where: { coachingId, isApproved: true },
-      limit: Number(limit),
+      limit: limitNum,
       offset,
-      order: [[sortBy as string, sortOrder as string]],
+      order: [[safeSortBy, safeSortOrder]],
     });
 
     res.json({
       success: true,
       data: {
-        reviews: rows,
+        reviews: rows.map((r) => shapePublicCoachingReview(r, viewer)),
         pagination: {
           total: count,
-          page: Number(page),
-          limit: Number(limit),
-          totalPages: Math.ceil(count / Number(limit)),
+          page: pageNum,
+          limit: limitNum,
+          totalPages: Math.ceil(count / limitNum),
         },
       },
     });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      const pageNum = Math.max(1, Number(req.query.page) || 1);
+      const limitNum = Math.min(50, Math.max(1, Number(req.query.limit) || 10));
+      return res.json({
+        success: true,
+        data: {
+          reviews: [],
+          pagination: { total: 0, page: pageNum, limit: limitNum, totalPages: 0 },
+        },
+      });
+    }
     console.error('Error fetching coaching reviews:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch coaching reviews' });
   }
@@ -1101,91 +1179,100 @@ export const getCoachingStatistics = async (req: Request, res: Response) => {
 
 // Get filter options
 export const getCoachingFilterOptions = async (req: Request, res: Response) => {
+  // Type options
+  const types = [
+    { value: 'iit_jee', label: 'IIT JEE' },
+    { value: 'neet', label: 'NEET' },
+    { value: 'upsc', label: 'UPSC' },
+    { value: 'cat', label: 'CAT' },
+    { value: 'gate', label: 'GATE' },
+    { value: 'bank', label: 'Banking' },
+    { value: 'ssc', label: 'SSC' },
+    { value: 'state_psc', label: 'State PSC' },
+    { value: 'clat', label: 'CLAT' },
+    { value: 'nda', label: 'NDA' },
+    { value: 'ca', label: 'CA' },
+    { value: 'cs', label: 'CS' },
+    { value: 'gmat', label: 'GMAT' },
+    { value: 'gre', label: 'GRE' },
+    { value: 'ielts', label: 'IELTS' },
+    { value: 'toefl', label: 'TOEFL' },
+    { value: 'class_11_12', label: 'Class 11-12' },
+    { value: 'class_9_10', label: 'Class 9-10' },
+    { value: 'foundation', label: 'Foundation' },
+    { value: 'multi_exam', label: 'Multi Exam' },
+    { value: 'other', label: 'Other' },
+  ];
+
+  // Category options
+  const categories = [
+    { value: 'engineering', label: 'Engineering' },
+    { value: 'medical', label: 'Medical' },
+    { value: 'civil_services', label: 'Civil Services' },
+    { value: 'management', label: 'Management' },
+    { value: 'banking', label: 'Banking' },
+    { value: 'law', label: 'Law' },
+    { value: 'defence', label: 'Defence' },
+    { value: 'commerce', label: 'Commerce' },
+    { value: 'abroad_studies', label: 'Abroad Studies' },
+    { value: 'school', label: 'School' },
+    { value: 'competitive', label: 'Competitive' },
+    { value: 'skill_development', label: 'Skill Development' },
+    { value: 'other', label: 'Other' },
+  ];
+
+  // Course modes
+  const courseModes = [
+    { value: 'offline', label: 'Offline' },
+    { value: 'online', label: 'Online' },
+    { value: 'hybrid', label: 'Hybrid' },
+  ];
+
   try {
-    // Get unique cities
-    const cities = await Coaching.findAll({
-      attributes: [[fn('DISTINCT', col('city')), 'city']],
-      where: { isActive: true },
-      order: [['city', 'ASC']],
-      raw: true,
-    });
-
-    // Get unique states
-    const states = await Coaching.findAll({
-      attributes: [[fn('DISTINCT', col('state')), 'state']],
-      where: { isActive: true },
-      order: [['state', 'ASC']],
-      raw: true,
-    });
-
-    // Get unique exam types from courses
-    const examTypes = await CoachingCourse.findAll({
-      attributes: [[fn('DISTINCT', col('exam_type')), 'examType']],
-      order: [['examType', 'ASC']],
-      raw: true,
-    });
-
-    // Type options
-    const types = [
-      { value: 'iit_jee', label: 'IIT JEE' },
-      { value: 'neet', label: 'NEET' },
-      { value: 'upsc', label: 'UPSC' },
-      { value: 'cat', label: 'CAT' },
-      { value: 'gate', label: 'GATE' },
-      { value: 'bank', label: 'Banking' },
-      { value: 'ssc', label: 'SSC' },
-      { value: 'state_psc', label: 'State PSC' },
-      { value: 'clat', label: 'CLAT' },
-      { value: 'nda', label: 'NDA' },
-      { value: 'ca', label: 'CA' },
-      { value: 'cs', label: 'CS' },
-      { value: 'gmat', label: 'GMAT' },
-      { value: 'gre', label: 'GRE' },
-      { value: 'ielts', label: 'IELTS' },
-      { value: 'toefl', label: 'TOEFL' },
-      { value: 'class_11_12', label: 'Class 11-12' },
-      { value: 'class_9_10', label: 'Class 9-10' },
-      { value: 'foundation', label: 'Foundation' },
-      { value: 'multi_exam', label: 'Multi Exam' },
-      { value: 'other', label: 'Other' },
-    ];
-
-    // Category options
-    const categories = [
-      { value: 'engineering', label: 'Engineering' },
-      { value: 'medical', label: 'Medical' },
-      { value: 'civil_services', label: 'Civil Services' },
-      { value: 'management', label: 'Management' },
-      { value: 'banking', label: 'Banking' },
-      { value: 'law', label: 'Law' },
-      { value: 'defence', label: 'Defence' },
-      { value: 'commerce', label: 'Commerce' },
-      { value: 'abroad_studies', label: 'Abroad Studies' },
-      { value: 'school', label: 'School' },
-      { value: 'competitive', label: 'Competitive' },
-      { value: 'skill_development', label: 'Skill Development' },
-      { value: 'other', label: 'Other' },
-    ];
-
-    // Course modes
-    const courseModes = [
-      { value: 'offline', label: 'Offline' },
-      { value: 'online', label: 'Online' },
-      { value: 'hybrid', label: 'Hybrid' },
-    ];
+    ensureCoachingModelsInitialized();
+    // Get unique cities, states, and exam types (sort in JS to stay dialect-safe with DISTINCT)
+    const [cities, states, examTypes] = await Promise.all([
+      Coaching.findAll({
+        attributes: [[fn('DISTINCT', col('city')), 'city']],
+        where: { isActive: true },
+        raw: true,
+      }),
+      Coaching.findAll({
+        attributes: [[fn('DISTINCT', col('state')), 'state']],
+        where: { isActive: true },
+        raw: true,
+      }),
+      CoachingCourse.findAll({
+        attributes: [[fn('DISTINCT', col('exam_type')), 'examType']],
+        raw: true,
+      }),
+    ]);
 
     res.json({
       success: true,
       data: {
-        cities: cities.map((c: any) => c.city).filter(Boolean),
-        states: states.map((s: any) => s.state).filter(Boolean),
-        examTypes: examTypes.map((e: any) => e.examType).filter(Boolean),
+        cities: cities.map((c: any) => c.city).filter(Boolean).sort(),
+        states: states.map((s: any) => s.state).filter(Boolean).sort(),
+        examTypes: examTypes.map((e: any) => e.examType).filter(Boolean).sort(),
         types,
         categories,
         courseModes,
       },
     });
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      return res.json({
+        success: true,
+        data: {
+          cities: [],
+          states: [],
+          examTypes: [],
+          types,
+          categories,
+          courseModes,
+        },
+      });
+    }
     console.error('Error fetching filter options:', error);
     res.status(500).json({ success: false, message: 'Failed to fetch filter options' });
   }

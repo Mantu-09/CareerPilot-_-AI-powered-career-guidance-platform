@@ -3,6 +3,7 @@ import { Op } from 'sequelize';
 import { RoommateProfile, ConnectionRequest } from '../models';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { getBlockedUserIds } from '../middleware/block.middleware';
+import { shapePublicRoommateDiscoverProfile } from '../utils/publicPiiSanitizer';
 
 // ============================================
 // Discover Controller
@@ -137,12 +138,8 @@ export const discoverProfiles = async (req: Request, res: Response): Promise<voi
           }
         }
 
-        // Remove sensitive fields
-        delete data.user_id;
-        // Keep user_id for connection button
-        data.user_id = profile.user_id;
-
-        return data;
+        const viewer = (req as AuthRequest).user;
+        return shapePublicRoommateDiscoverProfile(data, viewer);
       })
     );
 

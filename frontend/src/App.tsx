@@ -50,7 +50,7 @@ const TeacherSearchPage = createPreloadable('teachers', () => import('./pages/Te
 const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
 const CounselorSearchPage = createPreloadable('counselors', () => import('./pages/CounselorSearchPage'));
 const CollegesPage = createPreloadable('colleges', () => import('./pages/CollegesPage'));
-const CollegeDetailPage = lazy(() => import('./features/college-finder/pages/CollegeDetailPage'));
+const CollegeDetailPage = createPreloadable('college-detail', () => import('./features/college-finder/pages/CollegeDetailPage'));
 const CollegeProgrammaticListingPage = createPreloadable('colleges-state', () => import('./features/college-finder/pages/CollegeProgrammaticListingPage'));
 const CollegePredictorPage = createPreloadable('colleges-predictor', () => import('./features/college-finder/pages/CollegePredictorPage'));
 const ManagementProfileFitPage = createPreloadable('colleges-profile-fit', () => import('./features/college-finder/pages/ManagementProfileFitPage'));
@@ -197,7 +197,7 @@ function App() {
             <Route path="/colleges/counselling/:system" element={<CounsellingHubPage />} />
             <Route path="/colleges/data-and-methods" element={<TransparencyPage />} />
             <Route path="/colleges/transparency" element={<TransparencyPage />} />
-            <Route path="/colleges/:slug" element={<LazyRoute><CollegeDetailPage /></LazyRoute>} />
+            <Route path="/colleges/:slug" element={<CollegeDetailPage />} />
             <Route path="/universities" element={<CollegesPage />} />
             <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment" element={<LazyRoute><ProtectedRoute><AssessmentPage /></ProtectedRoute></LazyRoute>} />

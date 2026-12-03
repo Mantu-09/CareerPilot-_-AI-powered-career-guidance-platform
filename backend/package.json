@@ -63,7 +63,7 @@
     "proxy-addr": "^2.0.8",
     "dompurify": "^3.4.17",
     "follow-redirects": "^1.16.3",
-    "nodemailer": "^9.0.3",
+    "nodemailer": "^10.1.4",
     "sequelize": {
       "uuid": "^11.1.0"
     },

@@ -46,9 +46,11 @@ import {
 } from '../utils/seoHelpers';
 import toast from 'react-hot-toast';
 import { publishedCollege } from '../../../seo/collegePublication.mjs';
+import { normalizeCollegeSlug } from '../../../seo/collegeSlug.shared.mjs';
 
 export const CollegeDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const normalizedSlug = normalizeCollegeSlug(slug);
   const navigate = useNavigate();
 
   const [college, setCollege] = useState<CollegeDetail | null>(null);
@@ -91,11 +93,11 @@ export const CollegeDetailPage: React.FC = () => {
   };
 
   const fetchCollege = useCallback(async () => {
-    if (!slug) return;
+    if (!normalizedSlug) return;
     setLoading(true);
     setError(null);
     try {
-      const data = await getCollegeDetail(slug);
+      const data = await getCollegeDetail(normalizedSlug);
       setCollege(data);
       getCollegeOfficialLinks(data.id).then(setOfficialLinks).catch(() => {});
 
@@ -115,7 +117,7 @@ export const CollegeDetailPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [slug]);
+  }, [normalizedSlug]);
 
   useEffect(() => {
     fetchCollege();
@@ -196,10 +198,11 @@ export const CollegeDetailPage: React.FC = () => {
     );
   }
 
-  const reviewed = publishedCollege(college.slug, process.env.CF_INDEX_COLLEGES === 'true');
+  const canonicalSlug = normalizeCollegeSlug(college.slug || normalizedSlug);
+  const reviewed = publishedCollege(canonicalSlug, process.env.CF_INDEX_COLLEGES === 'true');
   const isIndexable = Boolean(reviewed && reviewed.directoryId === college.aisheCode && reviewed.name === college.name);
-  const canonicalUrl = `https://careerpilot.software/colleges/${college.slug}`;
-  const reference = college.aisheCode || college.slug;
+  const canonicalUrl = `https://careerpilot.software/colleges/${canonicalSlug}`;
+  const reference = college.aisheCode || canonicalSlug;
   const seoTitle = `${college.name} · ${reference} | CareerPilot`;
   const location = [college.district || college.city, college.state].filter(Boolean).join(', ');
   const seoDesc = `${college.name} in ${location}. Directory reference ${reference}. View institutional facts and data sources.`;

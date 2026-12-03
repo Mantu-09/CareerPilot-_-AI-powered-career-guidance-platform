@@ -127,6 +127,34 @@ export const PressPage: React.FC = () => {
           </div>
         </section>
 
+        {/* Editorial Scope & Coverage Summary */}
+        <section className="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm mb-10 space-y-4">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <FileText className="w-5 h-5 text-primary-600" />
+            Editorial Scope &amp; Public Reference Coverage
+          </h2>
+          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Journalists, education writers, and researchers referencing CareerPilot can point directly to our open web documentation across national entrance examinations (JEE Main, JEE Advanced, NEET UG, GATE, CAT, UPSC CSE, CUET UG, CLAT, BITSAT, and WBJEE), stream-selection eligibility rules, and statutory institution metadata indexed from AISHE and NIRF disclosures.
+          </p>
+          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Every examination hub states its last-updated date alongside primary conducting-body URLs rather than publishing unverified speculative schedules. Individual college directory records preserve statutory registration identifiers while keeping unverified institutional profiles marked non-indexable until manual verification finishes.
+          </p>
+        </section>
+
+        {/* Brand & Attribution Guidelines */}
+        <section className="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm mb-10 space-y-4">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-emerald-600" />
+            Media Citation &amp; Logo Usage Guidelines
+          </h2>
+          <ul className="space-y-2.5 text-sm text-gray-700 dark:text-gray-300 leading-relaxed list-disc list-inside">
+            <li><strong>Naming &amp; Attribution:</strong> Refer to the platform as &ldquo;CareerPilot&rdquo; (single CamelCase word) and link citations to <code>https://careerpilot.software</code> or the specific referenced hub URL.</li>
+            <li><strong>Logo Integrity:</strong> Maintain clear space equal to at least half the mark width around the 512&times;512 PNG symbol, use light neutrals or slate dark surfaces (<code>#0F172A</code>) for contrast, and avoid stretching or recoloring the mark.</li>
+            <li><strong>Neutrality Context:</strong> Coverage should not imply paid ranking partnerships, university sponsorship, or endorsement by statutory bodies such as NTA, IIT JAB, UPSC, UGC, or NIC. CareerPilot does not sell sponsored placement or student leads.</li>
+            <li><strong>Corrections &amp; Clarifications:</strong> If a cited CareerPilot page requires an urgent factual amendment, please note our public <Link to="/corrections" className="text-primary-600 dark:text-primary-400 underline">Corrections Policy</Link> alongside our <Link to="/methodology" className="text-primary-600 dark:text-primary-400 underline">Methodology</Link> documentation.</li>
+          </ul>
+        </section>
+
         {/* Brand Assets Section */}
         <section className="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-sm mb-10">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">

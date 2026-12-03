@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
+import { DirectoryProgrammeNotice } from '../components/common/DirectoryProgrammeNotice';
 
 interface Counselor {
   id: string;
@@ -77,8 +78,9 @@ interface Review {
 const CounselorSearchPage: React.FC = () => {
   const { user } = useAuth();
   useSEO(getSEOMetadata('/counselors'));
+  const COUNSELOR_DIRECTORY_ACTIVE = false;
   const [counselors, setCounselors] = useState<Counselor[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedSpecialization, setSelectedSpecialization] = useState('');
@@ -155,7 +157,9 @@ const CounselorSearchPage: React.FC = () => {
   ];
 
   useEffect(() => {
-    fetchCounselors();
+    if (COUNSELOR_DIRECTORY_ACTIVE) {
+      fetchCounselors();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCity, selectedSpecialization, selectedMode]);
 
@@ -357,27 +361,12 @@ const CounselorSearchPage: React.FC = () => {
 
   if (!loading && counselors.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-14 px-4 sm:px-6 lg:px-8">
-        <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
-        <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm space-y-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-            Career Counseling Directory
-          </h1>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-            Live counselor booking profiles are currently unavailable while the directory service reconnects. CareerPilot&apos;s self-guided educational tools remain open without login or charges.
-          </p>
-          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-            Explore our structured Career Roadmaps after Class 10 and 12, read guides on college evaluation and placements, or ask general academic planning questions via our AI Career Guide.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a href="/career-roadmaps" className="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition-colors">
-              Explore Career Roadmaps
-            </a>
-            <a href="/guides" className="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              Browse Student Guides
-            </a>
-          </div>
-        </div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-14 px-4 sm:px-6 lg:px-8">
+        <Helmet>
+          <title>Independent Career Counselors Programme | CareerPilot</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
+        <DirectoryProgrammeNotice kind="counselors" />
       </div>
     );
   }

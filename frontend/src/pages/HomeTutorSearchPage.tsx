@@ -77,7 +77,7 @@ const resolveImageUrl = (imagePath: string | null | undefined): string | null =>
 
 const HomeTutorSearchPage: React.FC = () => {
   const navigate = useNavigate();
-  const { user, token } = useAuth();
+  const { user, token, isAuthenticated } = useAuth();
   useSEO(getSEOMetadata('/home-tutors'));
   
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
@@ -148,7 +148,11 @@ const HomeTutorSearchPage: React.FC = () => {
       if (minRate) params.append('min_rate', minRate);
       if (maxRate) params.append('max_rate', maxRate);
 
-      const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/search?${params}`);
+      const authToken = token || (typeof window !== 'undefined' ? window.localStorage.getItem('token') : null);
+      const response = await fetch(
+        `${API_BASE_URL}/api/v1/home-tutors/search?${params}`,
+        authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : undefined
+      );
       const data = await response.json();
 
       if (data.success) {
@@ -170,7 +174,7 @@ const HomeTutorSearchPage: React.FC = () => {
   useEffect(() => {
     fetchTutors();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pagination.page, selectedCity, selectedSubject, selectedClass, selectedBoard, selectedTutorType, selectedGender, minRate, maxRate]);
+  }, [pagination.page, selectedCity, selectedSubject, selectedClass, selectedBoard, selectedTutorType, selectedGender, minRate, maxRate, isAuthenticated, token]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -412,15 +416,28 @@ const HomeTutorSearchPage: React.FC = () => {
             <Eye className="w-3.5 h-3.5" /> View Details
           </button>
           <div className="w-px bg-gray-100 dark:bg-gray-700" />
-          {tutor.phone && (
+          {isAuthenticated ? (
+            tutor.phone && (
+              <>
+                <a
+                  href={`tel:${tutor.phone}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex-1 py-2 text-xs font-medium text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 dark:hover:bg-green-900/20 transition flex items-center justify-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5" /> Call
+                </a>
+                <div className="w-px bg-gray-100 dark:bg-gray-700" />
+              </>
+            )
+          ) : (
             <>
-              <a
-                href={`tel:${tutor.phone}`}
-                onClick={(e) => e.stopPropagation()}
-                className="flex-1 py-2 text-xs font-medium text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 dark:hover:bg-green-900/20 transition flex items-center justify-center gap-1.5"
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); navigate('/login'); }}
+                className="flex-1 py-2 px-2 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition flex items-center justify-center gap-1.5"
               >
-                <Phone className="w-3.5 h-3.5" /> Call
-              </a>
+                <Phone className="w-3.5 h-3.5 flex-shrink-0" /> Log in to view contact details
+              </button>
               <div className="w-px bg-gray-100 dark:bg-gray-700" />
             </>
           )}
@@ -1044,15 +1061,26 @@ const HomeTutorSearchPage: React.FC = () => {
             </div>
 
             {/* CTA */}
-            <div className="mt-6 flex gap-3">
-              {selectedTutor.phone && (
-                <a
-                  href={`tel:${selectedTutor.phone}`}
-                  className="py-3 px-5 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+            <div className="mt-6 flex flex-wrap gap-3">
+              {isAuthenticated ? (
+                selectedTutor.phone && (
+                  <a
+                    href={`tel:${selectedTutor.phone}`}
+                    className="py-3 px-5 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-5 h-5" />
+                    Call Tutor
+                  </a>
+                )
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="py-3 px-4 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 rounded-xl font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition flex items-center justify-center gap-2 text-sm"
                 >
-                  <Phone className="w-5 h-5" />
-                  Call Tutor
-                </a>
+                  <Phone className="w-4 h-4" />
+                  Log in to view contact details
+                </button>
               )}
               <button
                 onClick={() => setShowContactModal(true)}

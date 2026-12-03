@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import axios from 'axios';
 import { EmptyState } from '../components/common';
+import { DirectoryProgrammeNotice } from '../components/common/DirectoryProgrammeNotice';
 import { getSEOMetadata, useSEO } from '../seo';
 import {
   Search,
@@ -142,9 +143,10 @@ const TeacherSearchPage: React.FC = () => {
   // Tab state
   const [activeTab, setActiveTab] = useState<'teachers' | 'coaching'>('teachers');
 
-  // Teacher states
+  // Teacher states (standalone teacher-service directory API is not mounted in unified auth-service)
+  const TEACHER_DIRECTORY_ACTIVE = false;
   const [teachers, setTeachers] = useState<Teacher[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
@@ -236,13 +238,15 @@ const TeacherSearchPage: React.FC = () => {
   const [teacherPromotions, setTeacherPromotions] = useState<Record<string, { promotions: number; successStories: number }>>({});
 
   useEffect(() => {
-    fetchTeachers();
+    if (TEACHER_DIRECTORY_ACTIVE) {
+      fetchTeachers();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCity, selectedSubject, selectedMode]);
 
   // Fetch coaching institutes when tab changes or filters change
   useEffect(() => {
-    if (activeTab === 'coaching') {
+    if (TEACHER_DIRECTORY_ACTIVE && activeTab === 'coaching') {
       fetchCoachingInstitutes();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -421,27 +425,12 @@ const TeacherSearchPage: React.FC = () => {
 
   if (!loading && teachers.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-14 px-4 sm:px-6 lg:px-8">
-        <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
-        <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm space-y-4">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-            Subject Teachers &amp; Academic Mentors Directory
-          </h1>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-            CareerPilot&apos;s live teacher and coaching listings service is currently offline or has no active profiles matching this query. Search filters, subject tags, and booking profiles automatically return once the directory API is connected.
-          </p>
-          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-            In the meantime, students preparing for CBSE Class 10/12 boards, JEE, NEET, GATE, CAT, or UPSC can use our open-access exam blueprints, previous year paper index, and study planning resources.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a href="/exam-calendar" className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
-              Explore Exam Portals
-            </a>
-            <a href="/guides" className="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-              Read Student Guides
-            </a>
-          </div>
-        </div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-14 px-4 sm:px-6 lg:px-8">
+        <Helmet>
+          <title>Subject Teachers &amp; Academic Mentors Programme | CareerPilot</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
+        <DirectoryProgrammeNotice kind="teachers" />
       </div>
     );
   }
