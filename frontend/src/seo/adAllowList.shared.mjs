@@ -17,12 +17,26 @@ export function isPrimaryProductionHost(hostname) {
 }
 
 /**
- * Returns a host-gated inline script that injects adsbygoogle.js strictly on
- * PRIMARY_PRODUCTION_HOSTS (blocking Firebase mirror, Vercel previews, and localhost).
+ * Returns true strictly for primary Vercel builds (`VERCEL=1` / explicit `ENABLE_ADSENSE_BUILD=1`),
+ * and false for Firebase mirror builds (`FIREBASE_MIRROR_BUILD=1` / `DISABLE_ADSENSE_BUILD=1` or non-Vercel builds).
  */
-export function buildAdsenseLoaderSnippet(client = ADSENSE_CLIENT) {
+export function isAdsenseBuildEnabled(envObj = typeof process !== 'undefined' ? process.env : {}) {
+  const e = envObj || {};
+  const mirrorDisabled = String(e.FIREBASE_MIRROR_BUILD || e.DISABLE_ADSENSE_BUILD || '').trim().toLowerCase();
+  if (mirrorDisabled === '1' || mirrorDisabled === 'true') {
+    return false;
+  }
+  const vercel = String(e.VERCEL || '').trim().toLowerCase();
+  const explicitEnable = String(e.ENABLE_ADSENSE_BUILD || '').trim().toLowerCase();
+  return vercel === '1' || vercel === 'true' || explicitEnable === '1' || explicitEnable === 'true';
+}
+
+/**
+ * Returns the canonical static AdSense script tag emitted on allow-listed primary Vercel pages.
+ */
+export function buildStaticAdsenseScriptTag(client = ADSENSE_CLIENT) {
   const safeClient = String(client || ADSENSE_CLIENT).replace(/[^a-zA-Z0-9-]/g, '');
-  return `<script>(function(){var h=(window.location&&window.location.hostname?window.location.hostname:'').toLowerCase();if(h!=='careerpilot.software'&&h!=='www.careerpilot.software')return;var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${safeClient}';s.crossOrigin='anonymous';document.head.appendChild(s);})();</script>`;
+  return `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${safeClient}" crossorigin="anonymous"></script>`;
 }
 
 // Strict EEA + UK + Switzerland ISO 3166-1 alpha-2 country codes for Google Consent Mode v2 default-denied.

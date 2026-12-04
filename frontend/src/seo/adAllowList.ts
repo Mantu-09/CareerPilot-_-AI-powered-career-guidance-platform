@@ -7,7 +7,8 @@ import {
   AD_ALLOWED_CAREERS as C_AD_ALLOWED_CAREERS,
   AD_ALLOWED_GUIDES as C_AD_ALLOWED_GUIDES,
   isPrimaryProductionHost as checkPrimaryProductionHost,
-  buildAdsenseLoaderSnippet as createAdsenseLoaderSnippet,
+  isAdsenseBuildEnabled as checkAdsenseBuildEnabled,
+  buildStaticAdsenseScriptTag as createStaticAdsenseScriptTag,
   isAdAllowedPath as checkAdAllowedPath,
 } from './adAllowList.shared.mjs';
 
@@ -24,8 +25,12 @@ export function isPrimaryProductionHost(hostname?: string): boolean {
   return checkPrimaryProductionHost(target);
 }
 
-export function buildAdsenseLoaderSnippet(client: string = ADSENSE_CLIENT): string {
-  return createAdsenseLoaderSnippet(client);
+export function isAdsenseBuildEnabled(envObj?: Record<string, unknown>): boolean {
+  return checkAdsenseBuildEnabled(envObj);
+}
+
+export function buildStaticAdsenseScriptTag(client: string = ADSENSE_CLIENT): string {
+  return createStaticAdsenseScriptTag(client);
 }
 
 export interface AdAllowOptions {

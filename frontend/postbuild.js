@@ -13,7 +13,8 @@ const fs = require('fs');
 const path = require('path');
 let ADSENSE_CLIENT = '';
 let isAdAllowedPath = () => false;
-let buildAdsenseLoaderSnippet = () => '';
+let isAdsenseBuildEnabled = () => false;
+let buildStaticAdsenseScriptTag = () => '';
 let isReversibleNoindex = () => false;
 let getReversibleRobotsDirective = () => 'index, follow';
 
@@ -28,10 +29,10 @@ function applyAdsenseHeadPolicy(html, routePath, isNoindex) {
   let out = stripAdsenseScripts(html);
   if (isNoindex) {
     out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
-  } else if (isAdAllowedPath(routePath)) {
-    const snippet = buildAdsenseLoaderSnippet(ADSENSE_CLIENT);
-    if (snippet) {
-      out = out.replace('</head>', `  ${snippet}\n</head>`);
+  } else if (isAdsenseBuildEnabled() && isAdAllowedPath(routePath)) {
+    const tag = buildStaticAdsenseScriptTag(ADSENSE_CLIENT);
+    if (tag) {
+      out = out.replace('</head>', `  ${tag}\n</head>`);
     }
   }
   return out;
@@ -4546,7 +4547,9 @@ async function prerenderAll() {
   const normalizeCollegeSlug = slugMod.normalizeCollegeSlug;
   ADSENSE_CLIENT = allowMod.ADSENSE_CLIENT;
   isAdAllowedPath = allowMod.isAdAllowedPath;
-  buildAdsenseLoaderSnippet = allowMod.buildAdsenseLoaderSnippet;
+  isAdsenseBuildEnabled = allowMod.isAdsenseBuildEnabled;
+  buildStaticAdsenseScriptTag = allowMod.buildStaticAdsenseScriptTag;
+  console.log(`📢 AdSense build-time gate: ${isAdsenseBuildEnabled() ? 'ENABLED (Vercel / explicit flag)' : 'DISABLED (Firebase mirror / non-Vercel build)'}`);
   isReversibleNoindex = noindexMod.isReversibleNoindex;
   getReversibleRobotsDirective = noindexMod.getReversibleRobotsDirective;
   for (const route of PUBLIC_ROUTES) {

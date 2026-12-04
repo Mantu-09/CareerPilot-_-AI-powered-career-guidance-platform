@@ -14,6 +14,7 @@ export interface AdAllowOptions {
 
 export declare function normalizePath(inputUrl: string): string;
 export declare function isPrimaryProductionHost(hostname?: string): boolean;
-export declare function buildAdsenseLoaderSnippet(client?: string): string;
+export declare function isAdsenseBuildEnabled(envObj?: Record<string, unknown>): boolean;
+export declare function buildStaticAdsenseScriptTag(client?: string): string;
 export declare function isAdAllowedPath(inputUrl: string, options?: AdAllowOptions): boolean;
 export declare function isAdsEnabledFromEnv(envObj?: Record<string, unknown>): boolean;

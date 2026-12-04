@@ -5,7 +5,8 @@ import {
   ADSENSE_CLIENT,
   PRIMARY_PRODUCTION_HOSTS,
   isPrimaryProductionHost,
-  buildAdsenseLoaderSnippet,
+  isAdsenseBuildEnabled,
+  buildStaticAdsenseScriptTag,
 } from '../adAllowList';
 
 const REPO_ROOT = path.resolve(__dirname, '../../../../');
@@ -45,12 +46,7 @@ function runInlineJsWithLocation(
 
   vi.useFakeTimers();
   try {
-    const runner = new Function(
-      'window',
-      'document',
-      'localStorage',
-      scriptBody
-    );
+    const runner = new Function('window', 'document', 'localStorage', scriptBody);
     runner(mockWindow, mockDocument, mockStorage);
 
     for (const fn of listeners.load || []) {
@@ -71,7 +67,7 @@ function runInlineJsWithLocation(
   return { appended, gtagCalls, mockWindow };
 }
 
-describe('Mirror Hygiene & Primary Host Gating', () => {
+describe('Mirror Hygiene, Build-Time AdSense Gating & Host-Gated GA4', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
   });
@@ -98,6 +94,27 @@ describe('Mirror Hygiene & Primary Host Gating', () => {
     expect(xRobots.value.toLowerCase()).toContain('nofollow');
   });
 
+  it('sets FIREBASE_MIRROR_BUILD=1 in deploy-firebase.yml so Firebase builds omit adsbygoogle.js', () => {
+    const wfPath = path.join(REPO_ROOT, '.github/workflows/deploy-firebase.yml');
+    const yaml = fs.readFileSync(wfPath, 'utf8');
+    expect(yaml).toContain("FIREBASE_MIRROR_BUILD: '1'");
+  });
+
+  it('gates AdSense build-time injection to Vercel / explicit enable and disables on mirror builds', () => {
+    expect(isAdsenseBuildEnabled({ VERCEL: '1' })).toBe(true);
+    expect(isAdsenseBuildEnabled({ ENABLE_ADSENSE_BUILD: '1' })).toBe(true);
+    expect(isAdsenseBuildEnabled({})).toBe(false);
+    expect(isAdsenseBuildEnabled({ FIREBASE_MIRROR_BUILD: '1' })).toBe(false);
+    expect(isAdsenseBuildEnabled({ VERCEL: '1', FIREBASE_MIRROR_BUILD: '1' })).toBe(false);
+    expect(isAdsenseBuildEnabled({ VERCEL: '1', DISABLE_ADSENSE_BUILD: '1' })).toBe(false);
+  });
+
+  it('emits the standard static AdSense script tag cleanly', () => {
+    expect(buildStaticAdsenseScriptTag(ADSENSE_CLIENT)).toBe(
+      `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`
+    );
+  });
+
   it('matches PRIMARY_PRODUCTION_HOSTS strictly to careerpilot.software and www.careerpilot.software', () => {
     expect([...PRIMARY_PRODUCTION_HOSTS]).toEqual(['careerpilot.software', 'www.careerpilot.software']);
 
@@ -118,28 +135,6 @@ describe('Mirror Hygiene & Primary Host Gating', () => {
     ];
     for (const host of blocked) {
       expect(isPrimaryProductionHost(host), `expected ${host} to be blocked`).toBe(false);
-    }
-  });
-
-  it('buildAdsenseLoaderSnippet only injects adsbygoogle.js on careerpilot.software / www.careerpilot.software', () => {
-    const snippet = buildAdsenseLoaderSnippet(ADSENSE_CLIENT);
-    const match = snippet.match(/^<script>([\s\S]*)<\/script>$/);
-    expect(match).not.toBeNull();
-    const body = match![1];
-
-    for (const deniedHost of ['careerpilot-b61af.web.app', 'preview-abc.vercel.app', 'localhost']) {
-      const { appended } = runInlineJsWithLocation(body, deniedHost);
-      expect(appended, `expected zero adsbygoogle scripts on ${deniedHost}`).toHaveLength(0);
-    }
-
-    for (const allowedHost of ['careerpilot.software', 'www.careerpilot.software']) {
-      const { appended } = runInlineJsWithLocation(body, allowedHost);
-      expect(appended, `expected adsbygoogle script on ${allowedHost}`).toHaveLength(1);
-      expect(appended[0].src).toBe(
-        `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`
-      );
-      expect(appended[0].async).toBe(true);
-      expect(appended[0].crossOrigin).toBe('anonymous');
     }
   });
 
