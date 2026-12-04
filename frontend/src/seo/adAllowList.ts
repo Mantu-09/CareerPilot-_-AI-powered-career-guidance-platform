@@ -1,19 +1,32 @@
 import {
   ADSENSE_CLIENT as C_ADSENSE_CLIENT,
+  PRIMARY_PRODUCTION_HOSTS as C_PRIMARY_PRODUCTION_HOSTS,
   EEA_UK_CH_REGIONS as C_EEA_UK_CH_REGIONS,
   AD_ALLOWED_EXACT as C_AD_ALLOWED_EXACT,
   AD_ALLOWED_EXAMS as C_AD_ALLOWED_EXAMS,
   AD_ALLOWED_CAREERS as C_AD_ALLOWED_CAREERS,
   AD_ALLOWED_GUIDES as C_AD_ALLOWED_GUIDES,
+  isPrimaryProductionHost as checkPrimaryProductionHost,
+  buildAdsenseLoaderSnippet as createAdsenseLoaderSnippet,
   isAdAllowedPath as checkAdAllowedPath,
 } from './adAllowList.shared.mjs';
 
 export const ADSENSE_CLIENT: string = C_ADSENSE_CLIENT;
+export const PRIMARY_PRODUCTION_HOSTS: Set<string> = C_PRIMARY_PRODUCTION_HOSTS;
 export const EEA_UK_CH_REGIONS: string[] = C_EEA_UK_CH_REGIONS;
 export const AD_ALLOWED_EXACT: Set<string> = C_AD_ALLOWED_EXACT;
 export const AD_ALLOWED_EXAMS: Set<string> = C_AD_ALLOWED_EXAMS;
 export const AD_ALLOWED_CAREERS: Set<string> = C_AD_ALLOWED_CAREERS;
 export const AD_ALLOWED_GUIDES: Set<string> = C_AD_ALLOWED_GUIDES;
+
+export function isPrimaryProductionHost(hostname?: string): boolean {
+  const target = hostname ?? (typeof window !== 'undefined' ? window.location.hostname : '');
+  return checkPrimaryProductionHost(target);
+}
+
+export function buildAdsenseLoaderSnippet(client: string = ADSENSE_CLIENT): string {
+  return createAdsenseLoaderSnippet(client);
+}
 
 export interface AdAllowOptions {
   noindex?: boolean;

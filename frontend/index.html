@@ -150,6 +150,10 @@
     <!-- GA4 — gated by Consent Mode v2 preference -->
     <script>
       (function() {
+        function isPrimaryProductionHost() {
+          var h = (window.location && window.location.hostname ? window.location.hostname : '').toLowerCase();
+          return h === 'careerpilot.software' || h === 'www.careerpilot.software';
+        }
         function isEuropeanTimezone() {
           try {
             var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -159,6 +163,7 @@
           }
         }
         function loadGA4() {
+          if (!isPrimaryProductionHost()) return;
           if (window.__ga4Loaded) return;
           var pref = null;
           try { pref = localStorage.getItem('careerpilot_cookie_consent'); } catch (e) {}

@@ -13,8 +13,29 @@ const fs = require('fs');
 const path = require('path');
 let ADSENSE_CLIENT = '';
 let isAdAllowedPath = () => false;
+let buildAdsenseLoaderSnippet = () => '';
 let isReversibleNoindex = () => false;
 let getReversibleRobotsDirective = () => 'index, follow';
+
+const ADSENSE_SCRIPT_TAG_RE =
+  /<script\b(?:(?!<\/script>)[\s\S])*?pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi;
+
+function stripAdsenseScripts(html) {
+  return html.replace(ADSENSE_SCRIPT_TAG_RE, '');
+}
+
+function applyAdsenseHeadPolicy(html, routePath, isNoindex) {
+  let out = stripAdsenseScripts(html);
+  if (isNoindex) {
+    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  } else if (isAdAllowedPath(routePath)) {
+    const snippet = buildAdsenseLoaderSnippet(ADSENSE_CLIENT);
+    if (snippet) {
+      out = out.replace('</head>', `  ${snippet}\n</head>`);
+    }
+  }
+  return out;
+}
 
 function loadSiteConfig() {
   const configPath = path.join(__dirname, 'src', 'config', 'siteConfig.ts');
@@ -4338,16 +4359,8 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
   let out = baseHtml;
 
-  // Strip any leftover AdSense tags and apply strict allow-list + noindex policy
-  out = out.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
-  if (effectiveNoindex) {
-    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
-  } else if (isAdAllowedPath(route.path)) {
-    out = out.replace(
-      '</head>',
-      `  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n</head>`
-    );
-  }
+  // Strip any leftover AdSense tags and apply strict allow-list + host-gated + noindex policy
+  out = applyAdsenseHeadPolicy(out, route.path, effectiveNoindex);
 
   // Replace <title>
   out = out.replace(
@@ -4533,6 +4546,7 @@ async function prerenderAll() {
   const normalizeCollegeSlug = slugMod.normalizeCollegeSlug;
   ADSENSE_CLIENT = allowMod.ADSENSE_CLIENT;
   isAdAllowedPath = allowMod.isAdAllowedPath;
+  buildAdsenseLoaderSnippet = allowMod.buildAdsenseLoaderSnippet;
   isReversibleNoindex = noindexMod.isReversibleNoindex;
   getReversibleRobotsDirective = noindexMod.getReversibleRobotsDirective;
   for (const route of PUBLIC_ROUTES) {
@@ -4638,7 +4652,7 @@ async function prerenderAll() {
   // Condition 1: Generate build/spa-noindex.html for non-prerendered /colleges/:slug rewrites
   const spaNoindexPath = path.join(buildDir, 'spa-noindex.html');
   let spaNoindexHtml = baseHtml;
-  spaNoindexHtml = spaNoindexHtml.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
+  spaNoindexHtml = stripAdsenseScripts(spaNoindexHtml);
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
   spaNoindexHtml = spaNoindexHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
@@ -4976,15 +4990,7 @@ function buildGuideHtml(baseHtml, opts) {
   // Robots directive for guide / category pages
   const robotsDirective = robots || (routePath.startsWith('/guides/category/') ? 'noindex, follow' : null);
   const effectiveGuideNoindex = Boolean((robotsDirective && robotsDirective.includes('noindex')) || routePath.startsWith('/guides/category/'));
-  out = out.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[\s\S]*?<\/script>\s*/g, '');
-  if (effectiveGuideNoindex) {
-    out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
-  } else if (isAdAllowedPath(routePath)) {
-    out = out.replace(
-      '</head>',
-      `  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n</head>`
-    );
-  }
+  out = applyAdsenseHeadPolicy(out, routePath, effectiveGuideNoindex);
   if (robotsDirective) {
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="${robotsDirective}" />\n</head>`);

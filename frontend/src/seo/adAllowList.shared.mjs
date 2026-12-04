@@ -5,6 +5,26 @@
 
 export const ADSENSE_CLIENT = 'ca-pub-4743582274674079';
 
+// Only canonical production hosts may load AdSense/GA4 runtime tags.
+export const PRIMARY_PRODUCTION_HOSTS = new Set([
+  'careerpilot.software',
+  'www.careerpilot.software',
+]);
+
+export function isPrimaryProductionHost(hostname) {
+  if (!hostname || typeof hostname !== 'string') return false;
+  return PRIMARY_PRODUCTION_HOSTS.has(hostname.trim().toLowerCase());
+}
+
+/**
+ * Returns a host-gated inline script that injects adsbygoogle.js strictly on
+ * PRIMARY_PRODUCTION_HOSTS (blocking Firebase mirror, Vercel previews, and localhost).
+ */
+export function buildAdsenseLoaderSnippet(client = ADSENSE_CLIENT) {
+  const safeClient = String(client || ADSENSE_CLIENT).replace(/[^a-zA-Z0-9-]/g, '');
+  return `<script>(function(){var h=(window.location&&window.location.hostname?window.location.hostname:'').toLowerCase();if(h!=='careerpilot.software'&&h!=='www.careerpilot.software')return;var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${safeClient}';s.crossOrigin='anonymous';document.head.appendChild(s);})();</script>`;
+}
+
 // Strict EEA + UK + Switzerland ISO 3166-1 alpha-2 country codes for Google Consent Mode v2 default-denied.
 export const EEA_UK_CH_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
