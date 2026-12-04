@@ -62,70 +62,163 @@ interface HubDetail {
   };
 }
 
-const STATIC_COUNSELLING_HUBS = [
+export interface CounsellingDirectoryHub {
+  slug: string;
+  name: string;
+  authority: string;
+  authorityFullName: string;
+  officialPortalUrl: string;
+  supportedPrograms: string[];
+  [key: string]: any;
+}
+
+export const STATIC_COUNSELLING_HUBS: CounsellingDirectoryHub[] = [
   {
     slug: 'josaa',
-    name: 'JoSAA Counselling (IITs, NITs, IIITs, GFTIs)',
-    authority: 'JoSAA / NIC',
-    authorityFullName: 'Joint Seat Allocation Authority (Ministry of Education)',
+    name: 'Joint Seat Allocation Authority (JoSAA)',
+    authority: 'Ministry of Education & JoSAA Board',
+    authorityFullName: 'Ministry of Education & JoSAA Board',
     officialPortalUrl: 'https://josaa.nic.in',
     supportedPrograms: ['B.Tech', 'B.E.', 'B.Arch', 'Dual Degree'],
   },
   {
-    slug: 'csab',
-    name: 'CSAB Special & NEUT Rounds',
-    authority: 'CSAB',
-    authorityFullName: 'Central Seat Allocation Board (NIT+ Vacant Seats)',
-    officialPortalUrl: 'https://csab.nic.in',
-    supportedPrograms: ['B.Tech', 'B.Arch (NITs, IIITs, GFTIs)'],
-  },
-  {
-    slug: 'neet-ug',
-    name: 'MCC NEET UG Medical & Dental Counselling',
-    authority: 'MCC / DGHS',
-    authorityFullName: 'Medical Counselling Committee, Directorate General of Health Services',
+    slug: 'neet',
+    name: 'Medical Counselling Committee (MCC NEET UG)',
+    authority: 'Directorate General of Health Services (DGHS), MoHFW',
+    authorityFullName: 'Directorate General of Health Services (DGHS), MoHFW',
     officialPortalUrl: 'https://mcc.nic.in',
-    supportedPrograms: ['MBBS', 'BDS', 'B.Sc Nursing (AIQ / Deemed / Central)'],
+    supportedPrograms: ['MBBS', 'BDS', 'B.Sc Nursing'],
   },
   {
     slug: 'mht-cet',
-    name: 'MHT-CET CAP Counselling (Maharashtra)',
-    authority: 'State CET Cell',
-    authorityFullName: 'State Common Entrance Test Cell, Government of Maharashtra',
+    name: 'Maharashtra State CET Cell (Engineering & Pharmacy CAP)',
+    authority: 'State Common Entrance Test Cell, Maharashtra',
+    authorityFullName: 'State Common Entrance Test Cell, Maharashtra',
     officialPortalUrl: 'https://cetcell.mahacet.org',
     supportedPrograms: ['B.E./B.Tech', 'B.Pharm', 'MBA/MMS'],
   },
   {
     slug: 'kcet',
-    name: 'KCET UGCET Counselling (Karnataka)',
-    authority: 'KEA',
-    authorityFullName: 'Karnataka Examinations Authority',
+    name: 'Karnataka Examinations Authority (KCET Engineering)',
+    authority: 'Karnataka Examinations Authority (KEA)',
+    authorityFullName: 'Karnataka Examinations Authority (KEA)',
     officialPortalUrl: 'https://cetonline.karnataka.gov.in/kea/',
     supportedPrograms: ['B.E./B.Tech', 'B.Arch', 'Agriculture & Allied'],
   },
   {
+    slug: 'tnea',
+    name: 'Tamil Nadu Engineering Admissions (TNEA)',
+    authority: 'Directorate of Technical Education (DoTE), Tamil Nadu',
+    authorityFullName: 'Directorate of Technical Education (DoTE), Tamil Nadu',
+    officialPortalUrl: 'https://www.tneaonline.org',
+    supportedPrograms: ['B.E./B.Tech', 'B.Arch'],
+  },
+  {
+    slug: 'wbjee',
+    name: 'West Bengal Joint Entrance Examinations Board (WBJEE)',
+    authority: 'WBJEEB, West Bengal',
+    authorityFullName: 'WBJEEB, West Bengal',
+    officialPortalUrl: 'https://wbjeeb.nic.in',
+    supportedPrograms: ['B.E./B.Tech', 'B.Pharm', 'B.Arch'],
+  },
+  {
+    slug: 'uptac',
+    name: 'Uttar Pradesh Technical Admission Counselling (UPTAC)',
+    authority: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
+    authorityFullName: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
+    officialPortalUrl: 'https://uptac.admissions.nic.in',
+    supportedPrograms: ['B.Tech', 'B.Arch', 'B.Pharm', 'MBA/MCA'],
+  },
+  {
+    slug: 'clat',
+    name: 'Consortium of National Law Universities (CLAT)',
+    authority: 'Consortium of NLUs',
+    authorityFullName: 'Consortium of NLUs',
+    officialPortalUrl: 'https://consortiumofnlus.ac.in',
+    supportedPrograms: ['5-Year Integrated LL.B.', 'LL.M.'],
+  },
+  {
     slug: 'du-csas',
-    name: 'Delhi University CSAS (UG)',
+    name: 'University of Delhi Common Seat Allocation System (DU CSAS)',
     authority: 'University of Delhi',
-    authorityFullName: 'Common Seat Allocation System (CUET-UG Based)',
+    authorityFullName: 'University of Delhi',
     officialPortalUrl: 'https://admission.uod.ac.in',
     supportedPrograms: ['B.A.', 'B.Com', 'B.Sc', 'BMS/BBA'],
   },
   {
-    slug: 'clat',
-    name: 'CLAT NLU Centralized Admission',
-    authority: 'Consortium of NLUs',
-    authorityFullName: 'Consortium of National Law Universities',
-    officialPortalUrl: 'https://consortiumofnlus.ac.in',
-    supportedPrograms: ['5-Year Integrated LL.B.', 'LL.M.'],
+    slug: 'dasa-ciwg',
+    name: 'Direct Admission of Students Abroad (DASA & CIWG Scheme)',
+    authority: 'Ministry of Education & DASA Coordination Board',
+    authorityFullName: 'Ministry of Education & DASA Coordination Board',
+    officialPortalUrl: 'https://dasanit.org',
+    supportedPrograms: ['B.Tech', 'B.Arch (NITs, IIITs, SPA)'],
   },
 ];
+
+/**
+ * Merges live API hubs onto canonical static hubs in deterministic slot order,
+ * preserving display metadata (authorityFullName, supportedPrograms) so async
+ * hydration never reorders cards or collapses card heights (CLS prevention).
+ */
+export function mergeCounsellingHubs(
+  staticHubs: CounsellingDirectoryHub[],
+  liveHubs: Array<Record<string, any>>
+): CounsellingDirectoryHub[] {
+  if (!Array.isArray(liveHubs) || liveHubs.length === 0) {
+    return staticHubs;
+  }
+
+  const liveBySlug = new Map<string, Record<string, any>>();
+  for (const item of liveHubs) {
+    if (item && typeof item.slug === 'string') {
+      liveBySlug.set(item.slug, item);
+    }
+  }
+
+  const seenSlugs = new Set<string>();
+  const merged = staticHubs.map((base) => {
+    seenSlugs.add(base.slug);
+    const live = liveBySlug.get(base.slug);
+    if (!live) return base;
+    return {
+      ...base,
+      ...live,
+      authority: live.authority || live.governingAuthority || base.authority,
+      authorityFullName: live.authorityFullName || live.governingAuthority || base.authorityFullName,
+      supportedPrograms:
+        Array.isArray(live.supportedPrograms) && live.supportedPrograms.length > 0
+          ? live.supportedPrograms
+          : base.supportedPrograms,
+    };
+  });
+
+  // Append any new backend-only hubs at the bottom so top slots never shift
+  for (const live of liveHubs) {
+    if (!live || typeof live.slug !== 'string' || seenSlugs.has(live.slug)) continue;
+    merged.push({
+      slug: live.slug,
+      name: live.name || live.slug,
+      authority: live.authority || live.governingAuthority || live.shortName || '',
+      authorityFullName: live.authorityFullName || live.governingAuthority || '',
+      officialPortalUrl: live.officialPortalUrl || '',
+      supportedPrograms:
+        Array.isArray(live.supportedPrograms) && live.supportedPrograms.length > 0
+          ? live.supportedPrograms
+          : Array.isArray(live.examCodes) && live.examCodes.length > 0
+            ? live.examCodes
+            : [live.stream].filter(Boolean),
+      ...live,
+    });
+  }
+
+  return merged;
+}
 
 export const CounsellingHubPage: React.FC = () => {
   const { system } = useParams<{ system?: string }>();
   const navigate = useNavigate();
 
-  const [allHubs, setAllHubs] = useState<any[]>(STATIC_COUNSELLING_HUBS);
+  const [allHubs, setAllHubs] = useState<CounsellingDirectoryHub[]>(STATIC_COUNSELLING_HUBS);
   const [hub, setHub] = useState<HubDetail | null>(null);
   const [loading, setLoading] = useState<boolean>(Boolean(system));
   const [error, setError] = useState<string | null>(null);
@@ -137,11 +230,11 @@ export const CounsellingHubPage: React.FC = () => {
 
     if (!system) {
       setLoading(false);
-      // Load live hubs when API is reachable; retain static authoritative directory if unavailable
+      // Merge live hubs into static directory slots so card positions and heights stay invariant
       getCounsellingHubs()
         .then((data) => {
           if (isMounted && Array.isArray(data) && data.length > 0) {
-            setAllHubs(data);
+            setAllHubs((prev) => mergeCounsellingHubs(prev, data));
           }
         })
         .catch(() => {
@@ -209,24 +302,24 @@ export const CounsellingHubPage: React.FC = () => {
               <div
                 key={h.slug}
                 onClick={() => navigate(`/colleges/counselling/${h.slug}`)}
-                className="cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm transition-all hover:shadow-md flex flex-col justify-between"
+                className="cursor-pointer p-6 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm transition-all hover:shadow-md flex flex-col justify-between min-h-[268px]"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl">🏛️</span>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center justify-between gap-2 min-h-[2rem]">
+                    <span className="text-2xl shrink-0">🏛️</span>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 truncate max-w-[75%]" title={h.authority}>
                       {h.authority}
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white line-clamp-2 min-h-[3rem]">
                       {h.name}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 min-h-[2rem]">
                       {h.authorityFullName}
                     </p>
                   </div>
-                  <div className="text-xs text-slate-600 dark:text-slate-300">
+                  <div className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 min-h-[2rem]">
                     <span className="font-semibold">Programs:</span>{' '}
                     {h.supportedPrograms?.join(', ')}
                   </div>
