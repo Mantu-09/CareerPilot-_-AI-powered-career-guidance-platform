@@ -5,6 +5,40 @@
 
 export const ADSENSE_CLIENT = 'ca-pub-4743582274674079';
 
+// Only canonical production hosts may load AdSense/GA4 runtime tags.
+export const PRIMARY_PRODUCTION_HOSTS = new Set([
+  'careerpilot.software',
+  'www.careerpilot.software',
+]);
+
+export function isPrimaryProductionHost(hostname) {
+  if (!hostname || typeof hostname !== 'string') return false;
+  return PRIMARY_PRODUCTION_HOSTS.has(hostname.trim().toLowerCase());
+}
+
+/**
+ * Returns true strictly for primary Vercel builds (`VERCEL=1` / explicit `ENABLE_ADSENSE_BUILD=1`),
+ * and false for Firebase mirror builds (`FIREBASE_MIRROR_BUILD=1` / `DISABLE_ADSENSE_BUILD=1` or non-Vercel builds).
+ */
+export function isAdsenseBuildEnabled(envObj = typeof process !== 'undefined' ? process.env : {}) {
+  const e = envObj || {};
+  const mirrorDisabled = String(e.FIREBASE_MIRROR_BUILD || e.DISABLE_ADSENSE_BUILD || '').trim().toLowerCase();
+  if (mirrorDisabled === '1' || mirrorDisabled === 'true') {
+    return false;
+  }
+  const vercel = String(e.VERCEL || '').trim().toLowerCase();
+  const explicitEnable = String(e.ENABLE_ADSENSE_BUILD || '').trim().toLowerCase();
+  return vercel === '1' || vercel === 'true' || explicitEnable === '1' || explicitEnable === 'true';
+}
+
+/**
+ * Returns the canonical static AdSense script tag emitted on allow-listed primary Vercel pages.
+ */
+export function buildStaticAdsenseScriptTag(client = ADSENSE_CLIENT) {
+  const safeClient = String(client || ADSENSE_CLIENT).replace(/[^a-zA-Z0-9-]/g, '');
+  return `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${safeClient}" crossorigin="anonymous"></script>`;
+}
+
 // Strict EEA + UK + Switzerland ISO 3166-1 alpha-2 country codes for Google Consent Mode v2 default-denied.
 export const EEA_UK_CH_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
