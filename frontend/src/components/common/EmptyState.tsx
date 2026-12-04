@@ -21,6 +21,7 @@ interface EmptyStateProps {
   // Actions
   onClearFilters?: () => void;
   onRefresh?: () => void;
+  actions?: React.ReactNode;
   showNotifyButton?: boolean;
   
   // Feature name for coming soon
@@ -37,6 +38,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   icon,
   onClearFilters,
   onRefresh,
+  actions,
   showNotifyButton = false,
   featureName = 'This section',
   launchInfo = 'Listings are currently unavailable from the directory service'
@@ -170,14 +172,19 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         {description || 'Check back later for updates.'}
       </p>
 
-      {onRefresh && (
-        <button
-          onClick={onRefresh}
-          className="px-6 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition flex items-center gap-2 mx-auto"
-        >
-          <RefreshCw className="w-4 h-4" />
-          Refresh
-        </button>
+      {(onRefresh || actions) && (
+        <div className="flex flex-wrap justify-center gap-3">
+          {onRefresh && (
+            <button
+              onClick={onRefresh}
+              className="px-6 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition flex items-center gap-2"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Refresh
+            </button>
+          )}
+          {actions}
+        </div>
       )}
     </div>
   );

@@ -736,6 +736,7 @@ const AccommodationSearchPage: React.FC = () => {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
+  const [fetchError, setFetchError] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('city') || '');
@@ -779,17 +780,25 @@ const AccommodationSearchPage: React.FC = () => {
       params.set('limit', '12');
 
       const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/search?${params}`);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
       const text = await response.text();
       let data: any;
       try { data = JSON.parse(text); } catch { data = { success: false }; }
       
       if (data.success) {
+        setFetchError(false);
         setProperties(data.data.properties || []);
         setTotalResults(data.data.pagination?.total || 0);
+      } else {
+        setFetchError(true);
+        setProperties([]);
       }
     } catch (error) {
       console.error('Error fetching properties:', error);
       // Return empty array on error - no demo data
+      setFetchError(true);
       setProperties([]);
     } finally {
       setLoading(false);
@@ -1128,10 +1137,37 @@ const AccommodationSearchPage: React.FC = () => {
                 ) : (
                   <EmptyState
                     type="no-data"
-                    title="Live PG Listings Unavailable"
-                    description="Student PG and hostel listings are currently unavailable while the accommodation service reconnects. PG owners can sign in to manage property details."
+                    title={fetchError ? 'Could Not Refresh PG Directory' : 'No Approved PG or Hostel Listings Right Now'}
+                    description={
+                      fetchError
+                        ? 'The accommodation directory did not respond right now. Retry below, browse roommate discovery, or use the student deposit checklist below.'
+                        : 'There are currently no active PG or hostel listings visible in search. Owners can list a property below, and students can review our deposit safety checklist or look for roommates.'
+                    }
                     featureName="FindPG - Accommodation Finder"
                     onRefresh={fetchProperties}
+                    actions={
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isAuthenticated) {
+                              navigate('/pg-owner/onboarding');
+                            } else {
+                              navigate('/register?redirectTo=' + encodeURIComponent('/pg-owner/onboarding') + '&role=pg_owner');
+                            }
+                          }}
+                          className="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+                        >
+                          List Your PG Free
+                        </button>
+                        <Link
+                          to="/rentmate/discover"
+                          className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition"
+                        >
+                          Find Roommates
+                        </Link>
+                      </>
+                    }
                   />
                 );
               })()
@@ -1175,7 +1211,7 @@ const AccommodationSearchPage: React.FC = () => {
           <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
             Finding student housing away from home requires careful verification. Never pay a booking deposit without inspecting the premises in person or having a trusted colleague verify the living conditions.
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
               <h3 className="font-bold text-gray-900 dark:text-white mb-2">1. Essential Amenities &amp; Safety</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -1192,6 +1228,12 @@ const AccommodationSearchPage: React.FC = () => {
               <h3 className="font-bold text-gray-900 dark:text-white mb-2">3. Transit &amp; Campus Proximity</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 Measure actual commute time to your college during peak morning hours. Proximity to metro stations, bus stops, local markets, and medical clinics reduces daily stress and transit expenses.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
+              <h3 className="font-bold text-gray-900 dark:text-white mb-2">4. How Listings Are Reviewed</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                PG owners submit room types, monthly rent, amenities, and property photographs through the owner onboarding workflow. Platform administrators review submissions before verified status badges are enabled, and students sign in to send property inquiries.
               </p>
             </div>
           </div>

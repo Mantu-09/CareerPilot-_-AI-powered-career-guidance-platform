@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { EmptyState } from '../components/common';
@@ -83,6 +84,7 @@ const HomeTutorSearchPage: React.FC = () => {
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
+  const [fetchError, setFetchError] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
@@ -153,17 +155,25 @@ const HomeTutorSearchPage: React.FC = () => {
         `${API_BASE_URL}/api/v1/home-tutors/search?${params}`,
         authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : undefined
       );
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
       const data = await response.json();
 
       if (data.success) {
-        setTutors(data.data.tutors);
+        setFetchError(false);
+        setTutors(data.data.tutors || []);
         setPagination(prev => ({
           ...prev,
-          total: data.data.pagination.total,
-          totalPages: data.data.pagination.totalPages
+          total: data.data.pagination?.total ?? 0,
+          totalPages: data.data.pagination?.totalPages ?? 0
         }));
+      } else {
+        setFetchError(true);
+        setTutors([]);
       }
     } catch (_error) {
+      setFetchError(true);
       setTutors([]);
     } finally {
       setLoading(false);
@@ -1104,6 +1114,7 @@ const HomeTutorSearchPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white py-12">
         <div className="max-w-7xl mx-auto px-4">
@@ -1328,13 +1339,40 @@ const HomeTutorSearchPage: React.FC = () => {
                   onRefresh={fetchTutors}
                 />
               ) : (
-                  <EmptyState
-                    type="no-data"
-                    title="Home Tutor Listings Unavailable"
-                    description="Live tutor profiles are currently unavailable while the directory service reconnects. Tutors can register via tutor onboarding, and students can use self-study resources."
-                    featureName="Home Tuition Finder"
-                    onRefresh={fetchTutors}
-                  />
+                <EmptyState
+                  type="no-data"
+                  title={fetchError ? 'Could Not Refresh Tutor Directory' : 'No Approved Home Tutors Listed Right Now'}
+                  description={
+                    fetchError
+                      ? 'The home tutor feed did not respond right now. Try refreshing below, or review our parent safety checklist and tutor registration guide below.'
+                      : 'There are currently no approved tutor profiles visible in public search. New tutor applications undergo identity, qualification, and address review before appearing here.'
+                  }
+                  featureName="Home Tuition Finder"
+                  onRefresh={fetchTutors}
+                  actions={
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (user) {
+                            navigate('/home-tutors/register');
+                          } else {
+                            navigate('/register?redirectTo=' + encodeURIComponent('/home-tutors/register'));
+                          }
+                        }}
+                        className="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+                      >
+                        Register as a Tutor
+                      </button>
+                      <Link
+                        to="/notes"
+                        className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition"
+                      >
+                        Browse Study Notes
+                      </Link>
+                    </>
+                  }
+                />
               )
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1365,6 +1403,79 @@ const HomeTutorSearchPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Home Tuition Guidance, Safety Checklist & Review Standards */}
+        <section aria-labelledby="home-tutors-guidance-heading" className="mt-12">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 md:p-8">
+            <h2 id="home-tutors-guidance-heading" className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+              Before Choosing a Home Tutor: Verification &amp; Safety Checklist
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed mb-6">
+              Selecting one-on-one academic tuition works best when parents, students, and educators align upfront on curriculum goals, credentials, and safe meeting practices. Review these practical checks before finalizing a tutor.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+              <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-700">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">1. Credentials &amp; Demo Class</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Verify photo identification and relevant academic certificates during an introductory meeting. Request a trial session to evaluate subject clarity, board familiarity (CBSE, ICSE, State Boards, JEE, or NEET), and communication style.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-700">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">2. Written Fee &amp; Schedule Terms</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Confirm hourly or monthly tuition fees, session duration, weekly frequency, reschedule policies, and advance payment rules before starting regular lessons. Avoid large multi-month upfront payments without written terms.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-700">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">3. Student &amp; Family Safety</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  For home visits, conduct initial meetings with a parent or guardian present and keep fee and schedule agreements documented. Direct tutor contact numbers require signing in with a CareerPilot account before display.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-700">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">4. How Tutors List &amp; Get Reviewed</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Educators register through tutor onboarding with subjects, board experience, city coverage, fees, and identity, qualification, and address proof documents. Submissions start in pending status and appear publicly only after administrator approval; inaccurate reviews can be flagged for moderation.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
+              <button
+                type="button"
+                onClick={() => {
+                  if (user) {
+                    navigate('/home-tutors/register');
+                  } else {
+                    navigate('/register?redirectTo=' + encodeURIComponent('/home-tutors/register'));
+                  }
+                }}
+                className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition"
+              >
+                Register as a Home Tutor
+              </button>
+              <Link
+                to="/notes"
+                className="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+              >
+                Study Notes
+              </Link>
+              <Link
+                to="/exam-calendar"
+                className="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+              >
+                Exam Calendar
+              </Link>
+              <Link
+                to="/guides"
+                className="px-5 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-xl text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+              >
+                Preparation Guides
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Modals */}
