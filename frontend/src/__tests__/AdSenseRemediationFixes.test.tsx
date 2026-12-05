@@ -14,6 +14,7 @@ import { hasAcceptedCookieConsent, setUserData, trackEvent } from '../utils/anal
 import CookieConsentBanner from '../components/CookieConsentBanner';
 import AssessmentPage from '../pages/AssessmentPage';
 import ContactPage from '../pages/ContactPage';
+import { generateCollegesHubMeta, generateCollegeDetailMeta, generateListingPageMeta } from '../features/college-finder/utils/seoMeta';
 
 const mockRegister = vi.fn();
 
@@ -191,5 +192,22 @@ describe('AdSense Remediation Regression Suite (Frontend)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Contact CareerPilot');
     expect(cRender.container.textContent).not.toContain('Live Chat Support');
     cRender.unmount();
+  });
+
+  it('Task 1 (Final Correction): Colleges seoMeta avoids unverified fees/cutoffs/placement promises', () => {
+    const hubMeta = generateCollegesHubMeta({});
+    expect(hubMeta.title).not.toContain('Cutoffs & Fees');
+    expect(hubMeta.description).not.toContain('placement packages');
+    expect(hubMeta.description).toContain('wherever verified');
+
+    const detailMeta = generateCollegeDetailMeta({ name: 'Test Institute', slug: 'test-institute', city: 'Pune', state: 'Maharashtra' } as any);
+    expect(detailMeta.title).not.toContain('Fees, Cutoffs, Placements');
+    expect(detailMeta.description).not.toContain('placement statistics');
+    expect(detailMeta.description).toContain('where published');
+
+    const listingMeta = generateListingPageMeta('Maharashtra', 'Engineering', { total: 1200, nirfCount: 25 });
+    expect(listingMeta.title).not.toContain('Rankings & Fees');
+    expect(listingMeta.description).not.toContain('placement packages');
+    expect(listingMeta.description).toContain('where published');
   });
 });

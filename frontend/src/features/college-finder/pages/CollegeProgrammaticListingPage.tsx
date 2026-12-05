@@ -125,12 +125,12 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
     : `https://careerpilot.software/colleges/state/${stateSlug}`;
 
   const pageTitle = streamName
-    ? `Best ${streamName} Colleges in ${stateName} (2025 Rankings & Fees) | CareerPilot`
-    : `Top Colleges in ${stateName} (2025 Rankings & Fees) | CareerPilot`;
+    ? `${streamName} Colleges in ${stateName} | Institutional Directory | CareerPilot`
+    : `Colleges in ${stateName} | Institutional Directory | CareerPilot`;
 
   const metaDesc = streamName
-    ? `Browse ${totalCount.toLocaleString()} AISHE-listed ${streamName} colleges in ${stateName}. Official NIRF ranking history, entrance cutoffs, tuition fees, and placement packages.`
-    : `Explore ${totalCount.toLocaleString()} colleges and universities in ${stateName}. Compare official NIRF rankings, fee structures, cutoffs, and placements.`;
+    ? `Browse ${totalCount.toLocaleString()} AISHE-listed ${streamName} colleges in ${stateName} with available NIRF rankings and verified details where published.`
+    : `Explore ${totalCount.toLocaleString()} colleges and universities in ${stateName} with available NIRF rankings and verified details where published.`;
 
   // Deterministic fact-grounded intro text
   const introText = generateDeterministicStateIntro(stateName, stats, streamName);
@@ -172,9 +172,9 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
             : `Leading colleges in ${stateName} are accredited by regulatory bodies and listed in official rankings.`,
       },
       {
-        question: 'Where do fee structures and cutoffs come from?',
+        question: 'Where do fee structures, cutoffs, and placements come from?',
         answer:
-          'Fee structures, cutoff closing ranks, and placement statistics on CareerPilot are sourced from archived NIRF, AISHE, JoSAA/MCC, and institutional filings.',
+          'Fees, admission cutoffs, and placement details on CareerPilot are displayed only where verified data from official NIRF, AISHE, JoSAA/MCC, or institutional filings is available; unverified fields remain marked as awaiting verification.',
       },
     ];
     return generateFaqJsonLd(questions);
