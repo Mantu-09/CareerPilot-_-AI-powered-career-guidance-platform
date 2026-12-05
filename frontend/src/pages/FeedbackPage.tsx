@@ -71,8 +71,19 @@ const StarRating: React.FC<{
 
 // ─── Avatar Helper ────────────────────────────────────────────────────────────
 
-const getAvatar = (name: string) =>
-  `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}&backgroundColor=b6e3f4,ffd5dc,c0aede,d1d4f9`;
+const getAvatar = (name: string) => {
+  const clean = (name || 'U').trim();
+  const initials = clean
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p.charAt(0).toUpperCase())
+    .join('') || 'U';
+  const palette = ['#4F46E5', '#0D9488', '#7C3AED', '#2563EB', '#DB2777'];
+  const hash = clean.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const bg = palette[hash % palette.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="24" font-weight="700">${initials}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+};
 
 // ─── Feedback Card ────────────────────────────────────────────────────────────
 

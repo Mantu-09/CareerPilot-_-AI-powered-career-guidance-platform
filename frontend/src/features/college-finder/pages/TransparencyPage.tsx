@@ -253,7 +253,7 @@ export const TransparencyPage: React.FC = () => {
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 border-b border-slate-200 flex flex-wrap gap-2 sm:gap-6">
+          <div className="mt-8 border-b border-slate-200 flex flex-wrap gap-2 sm:gap-4">
             <button
               onClick={() => setActiveTab('charter')}
               className={`pb-3 px-1 text-sm font-semibold border-b-2 flex items-center gap-2 transition-colors ${
@@ -612,7 +612,7 @@ export const TransparencyPage: React.FC = () => {
               <ul className="list-disc list-inside space-y-2 pl-2">
                 <li><strong>Purpose Limitation:</strong> Your data is used exclusively to evaluate admission probabilities and provide counselling guidance. It is never sold, leased, or transferred.</li>
                 <li><strong>Ephemeral Scorecard Processing:</strong> Exam scorecards uploaded for document verification are parsed in-memory and discarded immediately without persistent file storage.</li>
-                <li><strong>Right to Complete Erasure:</strong> You can atomically delete your profile, preferences, and advisor conversation history anytime via account settings (<code className="bg-slate-100 px-1 rounded font-mono text-xs">DELETE /colleges/user/data</code>).</li>
+                <li><strong>Right to Complete Erasure:</strong> You can delete your saved profile, preferences, and advisor conversation history anytime via account Settings or by emailing our privacy desk.</li>
                 <li><strong>Minimum-Count Suppression (k &ge; 5):</strong> Student campus reviews are suppressed until at least 5 students submit ratings (k &ge; 5) to prevent personal identification.</li>
               </ul>
             </div>

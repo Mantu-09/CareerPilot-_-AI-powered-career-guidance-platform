@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -21,7 +21,9 @@ import {
 } from 'lucide-react';
 import { CollegeSearchBar } from '../features/college-finder/components/CollegeSearchBar';
 import { AiSearchBar } from '../features/college-finder/components/AiSearchBar';
-import { ProfileWizardModal } from '../features/college-finder/components/ProfileWizardModal';
+const ProfileWizardModal = lazy(() =>
+  import('../features/college-finder/components/ProfileWizardModal').then((m) => ({ default: m.ProfileWizardModal }))
+);
 import { CompareTray } from '../features/college-finder/components/CompareTray';
 import { FloatingAiButton } from '../features/college-finder/components/FloatingAiButton';
 import { CollegeFilterPanel, FilterState } from '../features/college-finder/components/CollegeFilterPanel';
@@ -368,21 +370,21 @@ export const CollegesPage: React.FC = () => {
     const parts: string[] = [];
     if (hasMounted && streamParam) parts.push(`${streamParam} Colleges`);
     if (hasMounted && stateParam) parts.push(`in ${stateParam}`);
-    if (parts.length === 0) return 'College Finder — Search 71,000+ Colleges in India | CareerPilot';
-    return `${parts.join(' ')} | Rankings, Fees & Cutoffs | CareerPilot`;
+    if (parts.length === 0) return 'College Finder — 71,000+ AISHE Colleges in India | CareerPilot';
+    return `${parts.join(' ')} | Rankings & Directory | CareerPilot`;
   })();
 
   const hubDesc = (() => {
     if (hasMounted && streamParam && stateParam) {
-      return `Find ${streamParam} colleges in ${stateParam}. Compare NIRF rankings, fees, cutoff trends, and placement data on CareerPilot.`;
+      return `Find ${streamParam} colleges in ${stateParam}. Browse AISHE institutional records and NIRF rankings where published on CareerPilot.`;
     }
     if (hasMounted && streamParam) {
-      return `Explore ${streamParam} colleges across India. Official NIRF rankings, fees, cutoffs, and placement packages — all in one place.`;
+      return `Explore ${streamParam} colleges across India from the official AISHE directory with NIRF rankings where available.`;
     }
     if (hasMounted && stateParam) {
-      return `Browse colleges in ${stateParam}. Compare NIRF rankings, fee structures, entrance cutoffs, and placement data on CareerPilot.`;
+      return `Browse AISHE-indexed colleges in ${stateParam} and review published NIRF rankings on CareerPilot.`;
     }
-    return 'Find colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.';
+    return 'Explore 71,000+ AISHE-indexed colleges, universities, and standalone institutions in India with NIRF rankings and statutory recognition checks.';
   })();
 
   const hubCanonical = `${SITE_BASE}/colleges`;
@@ -832,12 +834,16 @@ export const CollegesPage: React.FC = () => {
         </section>
       </div>
 
-      {/* Profile Wizard Modal */}
-      <ProfileWizardModal
-        isOpen={isWizardOpen}
-        onClose={() => setIsWizardOpen(false)}
-        onSelectCollege={(slug) => navigate(`/colleges/${slug}`)}
-      />
+      {/* Profile Wizard Modal (lazy-loaded on open for faster mobile LCP) */}
+      {isWizardOpen && (
+        <Suspense fallback={null}>
+          <ProfileWizardModal
+            isOpen={isWizardOpen}
+            onClose={() => setIsWizardOpen(false)}
+            onSelectCollege={(slug) => navigate(`/colleges/${slug}`)}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Compare Tray & AI Button */}
       <CompareTray />

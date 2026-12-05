@@ -182,7 +182,43 @@ const CONDUCTING_BODY_SOURCES: Array<{ pattern: RegExp; source: OfficialPaperSou
     pattern: /\bbitsat\b/i,
     source: {
       authority: 'BITS Pilani Admissions',
-      url: 'https://admissions.bits-pilani.ac.in/FD/FD.html',
+      url: 'https://www.bits-pilani.ac.in/',
+      label: 'Official source',
+      isInternal: false,
+    },
+  },
+  {
+    pattern: /\bssc\b/i,
+    source: {
+      authority: 'Staff Selection Commission (ssc.gov.in)',
+      url: 'https://ssc.gov.in/',
+      label: 'Official source',
+      isInternal: false,
+    },
+  },
+  {
+    pattern: /\baktu\b/i,
+    source: {
+      authority: 'AKTU Official Portal (aktu.ac.in)',
+      url: 'https://aktu.ac.in/',
+      label: 'Official source',
+      isInternal: false,
+    },
+  },
+  {
+    pattern: /\b(?:icse|isc|cisce)\b/i,
+    source: {
+      authority: 'CISCE Official Portal (cisce.org)',
+      url: 'https://cisce.org/',
+      label: 'Official source',
+      isInternal: false,
+    },
+  },
+  {
+    pattern: /\bnios\b/i,
+    source: {
+      authority: 'NIOS Official Portal (nios.ac.in)',
+      url: 'https://www.nios.ac.in/',
       label: 'Official source',
       isInternal: false,
     },

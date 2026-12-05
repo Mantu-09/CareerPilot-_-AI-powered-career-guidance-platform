@@ -31,35 +31,38 @@ const router = Router();
 // Platform-wide AI search (Grok-like) — optional auth for personalization
 router.post('/search', optionalAuth, aiSearch);
 
-// Public health check — tests Gemini API key + model availability
+// Public health check — fast check by default (<50ms); add ?deep=true to run a live Gemini ping
 router.get('/health', async (req: any, res: any) => {
   const { config } = await import('../config');
+  const deep = String(req.query?.deep || '').toLowerCase() === 'true';
   const status: Record<string, any> = {
-    status: 'ok',
+    status: config.gemini.apiKey ? 'ok' : 'degraded',
     timestamp: new Date().toISOString(),
     gemini: {
       apiKeySet: !!(config.gemini.apiKey),
       model: config.gemini.model,
       embeddingModel: config.gemini.embeddingModel,
+      working: Boolean(config.gemini.apiKey),
     },
   };
-  // Quick Gemini ping — generate a tiny response to verify the key works
-  try {
-    const { GoogleGenerativeAI } = await import('@google/generative-ai');
-    if (config.gemini.apiKey) {
-      const ai = new GoogleGenerativeAI(config.gemini.apiKey);
-      const m = ai.getGenerativeModel({ model: config.gemini.model });
-      const r = await m.generateContent('Say "ok" and nothing else.');
-      status.gemini.ping = r.response.text().trim().substring(0, 20);
-      status.gemini.working = true;
-    } else {
+  if (deep) {
+    try {
+      const { GoogleGenerativeAI } = await import('@google/generative-ai');
+      if (config.gemini.apiKey) {
+        const ai = new GoogleGenerativeAI(config.gemini.apiKey);
+        const m = ai.getGenerativeModel({ model: config.gemini.model });
+        const r = await m.generateContent('Say "ok" and nothing else.');
+        status.gemini.ping = r.response.text().trim().substring(0, 20);
+        status.gemini.working = true;
+      } else {
+        status.gemini.working = false;
+        status.gemini.error = 'GEMINI_API_KEY not set';
+      }
+    } catch (e: any) {
       status.gemini.working = false;
-      status.gemini.error = 'GEMINI_API_KEY not set';
+      status.gemini.error = e.message?.substring(0, 200);
+      status.status = 'degraded';
     }
-  } catch (e: any) {
-    status.gemini.working = false;
-    status.gemini.error = e.message?.substring(0, 200);
-    status.status = 'degraded';
   }
   res.json(status);
 });

@@ -47,18 +47,14 @@ export const EEA_UK_CH_REGIONS = [
   'GB', 'CH',
 ];
 
-// Public content pages verified to have >= 300 unique main words, indexable status,
-// full chrome, and zero dependency on suspended/503 API feeds.
+// Public editorial content pages verified to have >= 300 unique main words, indexable status,
+// full chrome, and substantive non-utility publisher content (excluding /about, /tools/*,
+// /exam-calendar, and /colleges/predictor/methodology per Inventory Value / TODO_OWNER-12).
 export const AD_ALLOWED_EXACT = new Set([
   '/',
   '/guides',
   '/career-roadmaps',
-  '/exam-calendar',
-  '/tools/rank-predictor',
-  '/tools/stream-selector',
   '/papers/jee-main-2024',
-  '/about',
-  '/colleges/predictor/methodology',
 ]);
 
 export const AD_ALLOWED_EXAMS = new Set([

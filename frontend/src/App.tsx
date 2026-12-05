@@ -199,10 +199,10 @@ function App() {
             <Route path="/colleges/transparency" element={<TransparencyPage />} />
             <Route path="/colleges/:slug" element={<CollegeDetailPage />} />
             <Route path="/universities" element={<CollegesPage />} />
-            <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />
-            <Route path="/assessment" element={<LazyRoute><ProtectedRoute><AssessmentPage /></ProtectedRoute></LazyRoute>} />
-            <Route path="/assessment/take" element={<LazyRoute><ProtectedRoute><TakeAssessmentPage /></ProtectedRoute></LazyRoute>} />
-            <Route path="/assessment/results" element={<LazyRoute><ProtectedRoute><AssessmentResultPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/study-planner" element={<LazyRoute><StudyPlannerPage /></LazyRoute>} />
+            <Route path="/assessment" element={<LazyRoute><AssessmentPage /></LazyRoute>} />
+            <Route path="/assessment/take" element={<LazyRoute><TakeAssessmentPage /></LazyRoute>} />
+            <Route path="/assessment/results" element={<LazyRoute><AssessmentResultPage /></LazyRoute>} />
             <Route path="/ai-chat" element={<AIChatPage />} />
 
             {/* Public shared roadmap — no auth required */}

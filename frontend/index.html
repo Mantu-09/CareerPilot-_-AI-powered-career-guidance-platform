@@ -90,7 +90,8 @@
 
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
 
-    <!-- Google Consent Mode v2: default denied strictly for EEA, UK, and CH -->
+    <!-- Google Consent Mode v2: default denied across all regions until explicit acceptance,
+         matching CareerPilot's Cookie Policy & Privacy Policy -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -99,12 +100,14 @@
         var EEA_UK_CH = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'];
         var pref = null;
         try { pref = localStorage.getItem('careerpilot_cookie_consent'); } catch (e) {}
-        // Non-EEA default first so regional EEA/UK/CH default strictly overrides for European visitors.
+        var isAccepted = pref === 'accepted';
+        // Global default denied until explicit acceptance (aligned with CookiePolicyPage / PrivacyPolicyPage)
         gtag('consent', 'default', {
-          ad_storage: pref === 'essential' ? 'denied' : 'granted',
-          ad_user_data: pref === 'essential' ? 'denied' : 'granted',
-          ad_personalization: pref === 'essential' ? 'denied' : 'granted',
-          analytics_storage: pref === 'essential' ? 'denied' : 'granted'
+          ad_storage: isAccepted ? 'granted' : 'denied',
+          ad_user_data: isAccepted ? 'granted' : 'denied',
+          ad_personalization: isAccepted ? 'granted' : 'denied',
+          analytics_storage: isAccepted ? 'granted' : 'denied',
+          wait_for_update: 500
         });
         gtag('consent', 'default', {
           ad_storage: 'denied',
@@ -114,14 +117,14 @@
           wait_for_update: 500,
           region: EEA_UK_CH
         });
-        if (pref === 'accepted') {
+        if (isAccepted) {
           gtag('consent', 'update', {
             ad_storage: 'granted',
             ad_user_data: 'granted',
             ad_personalization: 'granted',
             analytics_storage: 'granted'
           });
-        } else if (pref === 'essential') {
+        } else {
           gtag('consent', 'update', {
             ad_storage: 'denied',
             ad_user_data: 'denied',
@@ -154,21 +157,15 @@
           var h = (window.location && window.location.hostname ? window.location.hostname : '').toLowerCase();
           return h === 'careerpilot.software' || h === 'www.careerpilot.software';
         }
-        function isEuropeanTimezone() {
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            return tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Reykjavik';
-          } catch (e) {
-            return false;
-          }
+        function hasAcceptedConsent() {
+          var pref = null;
+          try { pref = localStorage.getItem('careerpilot_cookie_consent'); } catch (e) {}
+          return pref === 'accepted';
         }
         function loadGA4() {
           if (!isPrimaryProductionHost()) return;
           if (window.__ga4Loaded) return;
-          var pref = null;
-          try { pref = localStorage.getItem('careerpilot_cookie_consent'); } catch (e) {}
-          if (pref === 'essential') return;
-          if (isEuropeanTimezone() && pref !== 'accepted') return;
+          if (!hasAcceptedConsent()) return;
           window.__ga4Loaded = true;
           var s = document.createElement('script');
           s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0';
@@ -179,6 +176,21 @@
             window.gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
           };
         }
+        window.__careerpilotLoadAdSense = function(clientId) {
+          if (!isPrimaryProductionHost()) return false;
+          if (!hasAcceptedConsent()) return false;
+          if (window.__careerpilotAdsLoaded || document.querySelector('script[src*="adsbygoogle.js"]')) {
+            return true;
+          }
+          var cid = clientId || 'ca-pub-4743582274674079';
+          window.__careerpilotAdsLoaded = true;
+          var a = document.createElement('script');
+          a.async = true;
+          a.crossOrigin = 'anonymous';
+          a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cid);
+          document.head.appendChild(a);
+          return true;
+        };
         window.addEventListener('load', function() {
           setTimeout(loadGA4, 1500);
         });
@@ -190,6 +202,14 @@
             analytics_storage: 'granted'
           });
           loadGA4();
+        });
+        window.addEventListener('careerpilot:consent-essential', function() {
+          window.gtag('consent', 'update', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied'
+          });
         });
       })();
     </script>

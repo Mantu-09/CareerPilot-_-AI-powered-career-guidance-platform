@@ -208,7 +208,7 @@ export const AdvisorChatPage: React.FC = () => {
 
     if (!isAuthenticated) {
       toast.error('Please sign in to chat with the AI College Advisor');
-      navigate('/login?redirect=/colleges/advisor');
+      navigate('/login?redirectTo=/colleges/advisor');
       return;
     }
 

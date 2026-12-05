@@ -29,6 +29,9 @@ describe('AdUnit ADS_ENABLED & Allow-List Gate', () => {
   });
 
   it('when VITE_ADS_ENABLED=true in a test build, renders <ins> ONLY on allow-listed routes', async () => {
+    try {
+      localStorage.setItem('careerpilot_cookie_consent', 'accepted');
+    } catch {}
     vi.stubEnv('VITE_ADS_ENABLED', 'true');
     vi.stubEnv('ADS_ENABLED', 'true');
     vi.resetModules();
@@ -39,8 +42,7 @@ describe('AdUnit ADS_ENABLED & Allow-List Gate', () => {
       '/exams/jee-main',
       '/guides/choose-stream-after-class-10',
       '/careers/software-engineer',
-      '/tools/rank-predictor',
-      '/about',
+      '/papers/jee-main-2024',
     ];
 
     for (const p of allowedPaths) {
@@ -57,6 +59,11 @@ describe('AdUnit ADS_ENABLED & Allow-List Gate', () => {
     }
 
     const deniedPaths = [
+      '/about',
+      '/exam-calendar',
+      '/tools/rank-predictor',
+      '/tools/stream-selector',
+      '/colleges/predictor/methodology',
       '/login',
       '/register',
       '/dashboard',

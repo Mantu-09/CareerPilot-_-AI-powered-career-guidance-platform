@@ -96,7 +96,7 @@ describe('Suite 45: Public Claims vs Live Database Metrics Reconciliation', () =
     try {
       const cleanLlmsPath = path.resolve(process.cwd(), 'frontend/public/llms.txt');
       const cleanLlms = fs.readFileSync(cleanLlmsPath, 'utf8');
-      const poisoned = cleanLlms.replace(/Cutoffs(?:\*\*)?:\s+[\d,]+\s+rows/i, 'Cutoffs**: 999,999 rows');
+      const poisoned = `${cleanLlms}\n- **Cutoffs**: 999,999 rows (injected mismatch)\n`;
       assert.notEqual(poisoned, cleanLlms, 'Temp copy mutation must alter llms.txt');
 
       const tmpLlmsPath = path.join(tmpDir, 'llms.txt');

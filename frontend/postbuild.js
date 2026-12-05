@@ -14,6 +14,7 @@ const path = require('path');
 let ADSENSE_CLIENT = '';
 let isAdAllowedPath = () => false;
 let isAdsenseBuildEnabled = () => false;
+let isAdsEnabledFromEnv = () => false;
 let buildStaticAdsenseScriptTag = () => '';
 let isReversibleNoindex = () => false;
 let getReversibleRobotsDirective = () => 'index, follow';
@@ -27,9 +28,10 @@ function stripAdsenseScripts(html) {
 
 function applyAdsenseHeadPolicy(html, routePath, isNoindex) {
   let out = stripAdsenseScripts(html);
-  if (isNoindex) {
+  const allowAdRoute = !isNoindex && isAdsenseBuildEnabled() && isAdAllowedPath(routePath);
+  if (!allowAdRoute) {
     out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
-  } else if (isAdsenseBuildEnabled() && isAdAllowedPath(routePath)) {
+  } else if (isAdsEnabledFromEnv(process.env)) {
     const tag = buildStaticAdsenseScriptTag(ADSENSE_CLIENT);
     if (tag) {
       out = out.replace('</head>', `  ${tag}\n</head>`);
@@ -4548,6 +4550,7 @@ async function prerenderAll() {
   ADSENSE_CLIENT = allowMod.ADSENSE_CLIENT;
   isAdAllowedPath = allowMod.isAdAllowedPath;
   isAdsenseBuildEnabled = allowMod.isAdsenseBuildEnabled;
+  isAdsEnabledFromEnv = allowMod.isAdsEnabledFromEnv;
   buildStaticAdsenseScriptTag = allowMod.buildStaticAdsenseScriptTag;
   console.log(`📢 AdSense build-time gate: ${isAdsenseBuildEnabled() ? 'ENABLED (Vercel / explicit flag)' : 'DISABLED (Firebase mirror / non-Vercel build)'}`);
   isReversibleNoindex = noindexMod.isReversibleNoindex;

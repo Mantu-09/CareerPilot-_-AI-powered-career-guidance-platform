@@ -35,18 +35,18 @@ describe('AdSense Allow-List & Slot Gate', () => {
       '/careers/chartered-accountant',
       '/careers/commercial-lawyer',
       '/career-roadmaps',
-      '/exam-calendar',
-      '/tools/rank-predictor',
-      '/tools/stream-selector',
       '/papers/jee-main-2024',
-      '/about',
-      '/colleges/predictor/methodology',
     ];
 
     for (const p of allowed) {
       expect(isAdAllowedPath(p), `expected ${p} to be allowed`).toBe(true);
     }
 
+    expect(isAdAllowedPath('/about')).toBe(false);
+    expect(isAdAllowedPath('/exam-calendar')).toBe(false);
+    expect(isAdAllowedPath('/tools/rank-predictor')).toBe(false);
+    expect(isAdAllowedPath('/tools/stream-selector')).toBe(false);
+    expect(isAdAllowedPath('/colleges/predictor/methodology')).toBe(false);
     expect(isAdAllowedPath('/methodology')).toBe(false);
     expect(isAdAllowedPath('/colleges/data-and-methods')).toBe(false);
   });

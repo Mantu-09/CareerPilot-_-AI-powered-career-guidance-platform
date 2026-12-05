@@ -22,8 +22,17 @@ const CookiePolicyPage: React.FC = () => {
 
   const resetConsent = () => {
     localStorage.removeItem(COOKIE_CONSENT_KEY);
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+    }
     setConsentStatus('not set');
-    // Reload so the cookie banner reappears
+    window.dispatchEvent(new Event('careerpilot:consent-essential'));
+    // Reload so the cookie banner reappears without active analytics/ad scripts
     window.location.reload();
   };
 

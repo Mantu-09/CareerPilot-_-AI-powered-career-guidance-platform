@@ -143,8 +143,8 @@ const TeacherSearchPage: React.FC = () => {
   // Tab state
   const [activeTab, setActiveTab] = useState<'teachers' | 'coaching'>('teachers');
 
-  // Teacher states (standalone teacher-service directory API is not mounted in unified auth-service)
-  const TEACHER_DIRECTORY_ACTIVE = false;
+  // Public read-only teacher directory backed by /api/v1/teachers in auth-service
+  const TEACHER_DIRECTORY_ACTIVE = true;
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');

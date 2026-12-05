@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ADS_ENABLED, ADSENSE_CLIENT, isAdAllowedPath } from '../../seo/adAllowList';
+import { hasAcceptedCookieConsent } from '../../utils/analytics';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type AdFormat = 'auto' | 'horizontal' | 'vertical' | 'rectangle' | 'fluid';
@@ -22,6 +23,7 @@ declare global {
   interface Window {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     adsbygoogle: any[];
+    __careerpilotLoadAdSense?: (clientId?: string) => boolean;
   }
 }
 
@@ -40,8 +42,13 @@ const AdUnitSlot: React.FC<AdUnitProps> = ({
     initialized.current = true;
 
     try {
-      if (typeof window !== 'undefined' && window.adsbygoogle) {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      if (typeof window !== 'undefined') {
+        if (typeof window.__careerpilotLoadAdSense === 'function') {
+          window.__careerpilotLoadAdSense(ADSENSE_CLIENT);
+        }
+        if (window.adsbygoogle) {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        }
       }
     } catch {
       // AdSense blocked by ad blocker — fail silently
@@ -80,12 +87,25 @@ const AdUnitSlot: React.FC<AdUnitProps> = ({
 };
 
 /**
- * AdUnit renders nothing until ADS_ENABLED=true AND the current path passes
- * the editorial allow-list (non-private, non-noindex, non-empty content).
+ * AdUnit renders nothing until ADS_ENABLED=true, non-essential cookie consent is granted,
+ * AND the current path + query pass the editorial allow-list (non-private, non-noindex, non-utility).
  */
 const AdUnit: React.FC<AdUnitProps> = (props) => {
   const location = useLocation();
-  if (!ADS_ENABLED || !isAdAllowedPath(location.pathname)) {
+  const [consented, setConsented] = useState<boolean>(() => hasAcceptedCookieConsent());
+
+  useEffect(() => {
+    const onAccepted = () => setConsented(true);
+    const onEssential = () => setConsented(false);
+    window.addEventListener('careerpilot:consent-accepted', onAccepted);
+    window.addEventListener('careerpilot:consent-essential', onEssential);
+    return () => {
+      window.removeEventListener('careerpilot:consent-accepted', onAccepted);
+      window.removeEventListener('careerpilot:consent-essential', onEssential);
+    };
+  }, []);
+
+  if (!ADS_ENABLED || !consented || !isAdAllowedPath(`${location.pathname}${location.search}`)) {
     return null;
   }
   return <AdUnitSlot {...props} />;

@@ -37,6 +37,18 @@ export const registerSchema = Joi.object({
       'any.required': 'Password is required',
     }),
   
+  ageConfirmed: Joi.boolean()
+    .valid(true)
+    .messages({
+      'any.only': 'You must be at least 16 years of age to register',
+    }),
+
+  over16: Joi.boolean()
+    .valid(true)
+    .messages({
+      'any.only': 'You must be at least 16 years of age to register',
+    }),
+
   phone: Joi.string()
     .optional()
     .allow(''),
@@ -45,6 +57,8 @@ export const registerSchema = Joi.object({
     .valid(...Object.values(UserRole))
     .optional()
     .default(UserRole.STUDENT),
+}).or('ageConfirmed', 'over16').messages({
+  'object.missing': 'Minimum age confirmation (16+) is required to register',
 });
 
 /**

@@ -459,7 +459,7 @@ const FilterSidebar: React.FC<{
               </svg>
               <h2 className="text-lg font-bold">Filters</h2>
             </div>
-            <button onClick={onClose} aria-label="Close filters" className="xl:hidden p-1.5 hover:bg-white dark:bg-gray-800/20 rounded-lg transition-colors">
+            <button onClick={onClose} aria-label="Close filters" className="xl:hidden p-1.5 hover:bg-white/20 rounded-lg transition-colors">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -638,7 +638,7 @@ const FilterSidebar: React.FC<{
                     className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
                       filters.foodAvailable === option.value
                         ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-gray-5 dark:hover:bg-gray-7000 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 border dark:border-gray-700 border-gray-200 dark:border-gray-700'
+                        : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                     }`}
                   >
                     {option.icon} {option.label}
@@ -895,7 +895,7 @@ const AccommodationSearchPage: React.FC = () => {
               </div>
               <button
                 onClick={handleSearch}
-                className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 dark:text-white font-semibold rounded-xl shadow-lg dark:shadow-gray-900/30 transition-colors"
+                className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-xl shadow-lg dark:shadow-gray-900/30 transition-colors"
               >
                 Search
               </button>
@@ -914,7 +914,7 @@ const AccommodationSearchPage: React.FC = () => {
                   setSearchQuery(city.name);
                   setFilters(prev => ({ ...prev, city: city.name }));
                 }}
-                className="px-4 py-1.5 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-full text-sm transition-colors"
+                className="px-4 py-1.5 bg-white/20 hover:bg-white/30 text-white rounded-full text-sm transition-colors"
               >
                 {city.name}
               </button>
@@ -932,20 +932,20 @@ const AccommodationSearchPage: React.FC = () => {
           >
             <div className="flex items-center justify-between p-5 md:p-6">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
                   <span className="text-3xl">🤝</span>
                 </div>
                 <div className="text-white">
                   <h3 className="text-xl font-bold flex items-center gap-2">
                     Find Roommate 
-                    <span className="text-xs bg-white dark:bg-gray-800/30 px-2 py-0.5 rounded-full font-normal">NEW</span>
+                    <span className="text-xs bg-white/30 text-white px-2 py-0.5 rounded-full font-normal">NEW</span>
                   </h3>
                   <p className="text-white/90 text-sm md:text-base">
                     Find your perfect roommate with smart compatibility matching!
                   </p>
                 </div>
               </div>
-              <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-gray-800 text-purple-600 dark:text-purple-400 px-5 py-2.5 rounded-xl font-semibold hover:bg-white dark:bg-gray-800/90 transition-colors">
+              <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-gray-800 text-purple-600 dark:text-purple-400 px-5 py-2.5 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                 Find Roommates
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -1093,7 +1093,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => prev + 1)}
                     disabled={properties.length < 12}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     Next
                   </button>

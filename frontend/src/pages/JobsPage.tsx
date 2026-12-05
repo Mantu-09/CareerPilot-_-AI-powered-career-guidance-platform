@@ -574,33 +574,6 @@ const JobsPage: React.FC = () => {
         </div>
       </section>
 
-        {/* Informational Intro Block (150-250 words) */}
-        <div className="container mx-auto px-4 mb-8">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Jobs &amp; Internships Hub</h2>
-            <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              <p>
-                CareerPilot's Jobs and Internships portal helps Indian students, fresh college graduates, and early-career jobseekers find curated entry-level roles, summer internships, and graduate trainee openings. We aggregate career listings across Software Engineering, Data Science, Marketing, Finance, and Core Engineering fields.
-              </p>
-              <p>
-                <strong>Free Job Exploration vs Candidate Profile:</strong> Searching and viewing job descriptions, salary brackets, required skills, and company eligibility requirements is free to browse with no paywall. To submit direct applications, save shortlisted jobs, or track ongoing application statuses, users can sign in with a free CareerPilot student account.
-              </p>
-              <p>
-                <strong>How to Apply:</strong> Browse active roles by role title, job location (onsite, hybrid, or remote), experience level, or target graduation year. Each job card provides a direct application link to the employer's official recruitment portal or our integrated one-click application system.
-              </p>
-              <p>
-                <strong>About These Listings:</strong> Listings are collected from publicly available employer career pages. We link to each employer's own application page. Details can change or close without notice, so always confirm on the employer's official site before applying. CareerPilot never charges candidates any fee.
-              </p>
-              <p>
-                <strong>Guidelines for Freshers:</strong> Ensure your resume highlights real academic coursework projects, GitHub or portfolio repositories, and tangible skills rather than generic objective statements. Always verify company communications originate from official corporate email domains, and report any suspicious recruitment activity immediately to our support desk.
-              </p>
-              <p>
-                <strong>Evaluating Job Posts and Employer Authenticity:</strong> When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate employers never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.
-              </p>
-            </div>
-          </div>
-        </div>
-
       {/* Main Content */}
       <section className="py-12">
         <div className="container mx-auto px-4">
@@ -928,7 +901,7 @@ const JobsPage: React.FC = () => {
                                 {job.applicationDeadline && (() => {
                                   if (job.applicationDeadline === 'rolling') return (
                                     <div className="mt-2 flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400">
-                                      <Calendar size={11} />Rolling basis — apply anytime
+                                      <Calendar size={11} />Verify closing date on employer portal
                                     </div>
                                   );
                                   const dl = getDeadlineInfo(job.applicationDeadline);
@@ -1012,7 +985,7 @@ const JobsPage: React.FC = () => {
                             {/* Deadline inline */}
                             {job.applicationDeadline && (() => {
                               if (job.applicationDeadline === 'rolling') return (
-                                <p className="text-xs text-blue-500 dark:text-blue-400 mb-2 flex items-center gap-1"><Calendar size={10} />Rolling</p>
+                                <p className="text-xs text-blue-500 dark:text-blue-400 mb-2 flex items-center gap-1"><Calendar size={10} />Verify closing date on portal</p>
                               );
                               const dl = getDeadlineInfo(job.applicationDeadline);
                               if (!dl) return null;
@@ -1137,6 +1110,25 @@ const JobsPage: React.FC = () => {
               )}
             </div>
           )}
+
+        {/* Informational & Candidate Safety Guide (preserved below primary listings) */}
+        <div className="mt-12 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Jobs &amp; Internships Hub</h2>
+          <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p>
+              CareerPilot&apos;s Jobs and Internships portal helps Indian students, fresh college graduates, and early-career jobseekers find curated entry-level roles, summer internships, and graduate trainee openings across Software Engineering, Data Science, Marketing, Finance, and Core Engineering fields.
+            </p>
+            <p>
+              <strong>Free Job Exploration vs Candidate Profile:</strong> Searching and viewing job descriptions, salary brackets, required skills, and company eligibility requirements is free to browse with no paywall. Users can sign in with a free CareerPilot account to bookmark roles or track application status.
+            </p>
+            <p>
+              <strong>About These Listings:</strong> Listings are collected from publicly available employer career pages and link directly to each employer&apos;s official recruitment portal. Deadlines and availability can change without notice, so always verify closing dates and eligibility on the employer&apos;s official site before applying. CareerPilot never charges candidates any fee.
+            </p>
+            <p>
+              <strong>Evaluating Job Posts and Employer Authenticity:</strong> Legitimate employers never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email domain and report any suspicious activity immediately.
+            </p>
+          </div>
+        </div>
         </div>
       </section>
 

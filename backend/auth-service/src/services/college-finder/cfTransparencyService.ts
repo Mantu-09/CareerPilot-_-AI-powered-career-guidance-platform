@@ -292,10 +292,10 @@ export async function getTransparencyData(): Promise<TransparencyReport> {
     correctionsLog,
     knownCoverageGaps,
     grievanceRedressal: {
-      officer: 'Data Protection & Grievance Redressal Officer',
-      email: 'grievance@careerpilot.in',
-      address: 'CareerPilot Education Technologies Pvt Ltd, Bengaluru, Karnataka, India',
-      responseSla: '48 business hours for data verification inquiries; 7 days for correction resolution',
+      officer: 'Mantu Kumar (Grievance Officer)',
+      email: 'mantu@careerpilot.software',
+      address: 'CareerPilot, operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India',
+      responseSla: 'We aim to acknowledge reports and requests within 3 business days.',
     },
   };
 }

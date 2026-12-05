@@ -16,7 +16,7 @@ export const FloatingAiButton: React.FC<FloatingAiButtonProps> = ({ collegeSlug,
     <Link
       to={targetUrl}
       aria-label="Ask AI College Advisor"
-      className={`fixed bottom-6 right-6 z-30 flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 hover:from-indigo-500 hover:to-violet-600 text-white font-bold text-sm rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/20 group ${className}`}
+      className={`fixed bottom-20 right-5 z-30 flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 hover:from-indigo-500 hover:to-violet-600 text-white font-bold text-sm rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/20 group ${className}`}
       style={{
         marginBottom: 'env(safe-area-inset-bottom)',
       }}

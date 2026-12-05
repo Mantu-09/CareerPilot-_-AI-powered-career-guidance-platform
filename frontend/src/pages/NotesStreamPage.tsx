@@ -192,12 +192,6 @@ const NotesStreamPage: React.FC = () => {
 
   const searchDebounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useSEO({
-    ...getSEOMetadata('/papers'),
-    title: `${streamName || 'Stream'} Handwritten Notes — CareerPilot`,
-    description: `Browse free handwritten notes for ${streamName || 'this stream'}. Filter by subject, semester, and language.`,
-  });
-
   // Load subjects (once per slug)
   useEffect(() => {
     if (!slug) return;

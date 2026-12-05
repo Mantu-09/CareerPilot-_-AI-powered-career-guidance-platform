@@ -11,6 +11,22 @@ const CookieConsentBanner: React.FC = () => {
 
   useEffect(() => {
     try {
+      // If a Google-certified IAB TCF v2.2 CMP (e.g., Google Funding Choices in EEA/UK/CH)
+      // is active on the page, defer UI prompting to the certified CMP instead of stacking banners.
+      if (typeof window !== 'undefined' && typeof (window as any).__tcfapi === 'function') {
+        (window as any).__tcfapi('addEventListener', 2, (tcData: any, success: boolean) => {
+          if (!success || !tcData) return;
+          if (tcData.eventStatus === 'useractioncomplete' || tcData.eventStatus === 'tcloaded') {
+            const purposes = tcData?.purpose?.consents || {};
+            const granted = Boolean(purposes[1] && purposes[3] && purposes[4]);
+            try {
+              localStorage.setItem(COOKIE_CONSENT_KEY, granted ? 'accepted' : 'essential');
+            } catch {}
+            setVisible(false);
+          }
+        });
+        return;
+      }
       const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
       if (!consent) {
         const timer = setTimeout(() => setVisible(true), 1200);

@@ -851,7 +851,7 @@ const AIChatPage: React.FC = () => {
                   <h1>CareerPilot — Career Guidance Session</h1>
                   <p>Session: {sessions.find((s) => s.id === currentSessionId)?.title || 'Chat Session'}</p>
                   <p>Date: {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-                  <p>Powered by CareerPilot AI — careerpilot.in</p>
+                  <p>Powered by CareerPilot AI — careerpilot.software</p>
                 </div>
                 {messages.map((message) => (
                   <MessageBubble

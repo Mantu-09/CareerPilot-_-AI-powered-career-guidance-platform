@@ -125,9 +125,11 @@ const AssessmentResultPage: React.FC = () => {
         }
       } catch { /* ignore */ }
 
-      // 2. Try backend
-      try {
-        const res = await assessmentApi.getResults();
+      // 2. Try backend only when signed in
+      const hasAuthToken = Boolean(localStorage.getItem('token') || localStorage.getItem('authToken'));
+      if (hasAuthToken) {
+        try {
+          const res = await assessmentApi.getResults();
         if (res.success && res.data) {
           // Convert backend format to our format
           const backendData = res.data;
@@ -147,7 +149,8 @@ const AssessmentResultPage: React.FC = () => {
             return;
           }
         }
-      } catch { /* Backend unavailable */ }
+        } catch { /* Backend unavailable */ }
+      }
 
       setLoading(false);
     };

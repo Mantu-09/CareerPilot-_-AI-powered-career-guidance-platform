@@ -47,6 +47,7 @@
     "title": "FindPG | Student PG and Hostel Search in India",
     "description": "Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.",
     "h1": "Find Student PGs and Hostels Near Your College",
+    "robots": "noindex, follow",
     "bodyContent": "\n      <p>Search student PGs, hostels, and apartments near top colleges and universities. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>\n      <h2>Top Cities for Student Accommodation</h2>\n      <ul>\n        <li>Delhi NCR — near DU, JNU, IIT Delhi, Jamia</li>\n        <li>Mumbai — near IIT Bombay, Mumbai University, TISS</li>\n        <li>Bengaluru — near IISc, IIM Bangalore, top IT colleges</li>\n        <li>Pune — near COEP, Symbiosis, Fergusson College</li>\n        <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>\n      </ul>"
   },
   {
@@ -90,7 +91,7 @@
     "path": "/contact",
     "title": "Contact CareerPilot - Get in Touch",
     "description": "Have questions? Contact our support team. We're here to help with queries about careers, counseling, or any service.",
-    "h1": "",
+    "h1": "Contact CareerPilot",
     "bodyContent": "\n      <p>Get in touch with CareerPilot for any questions regarding our career guides, platform features, or educational resources.</p>\n      <p><strong>Operating Entity:</strong> CareerPilot educational guidance platform.</p>\n      <p>Contact our support desk for inquiries.</p>"
   },
   {

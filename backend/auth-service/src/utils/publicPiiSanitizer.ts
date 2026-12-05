@@ -194,13 +194,54 @@ export function shapePublicCoachingDetail(
  *   still excludes internal creator metadata unless admin.
  * - Anonymous caller: excludes contactEmail, contactPhone, createdById, and createdByName.
  */
+const TRACKING_QUERY_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'utm_id',
+  'ref',
+  'referralcode',
+  'referral_code',
+  'fbclid',
+  'gclid',
+]);
+
+export function sanitizeExternalJobUrl(rawUrl?: string | null): string | null {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl ?? null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    const toDelete: string[] = [];
+    parsed.searchParams.forEach((_val, key) => {
+      if (TRACKING_QUERY_PARAMS.has(key.toLowerCase())) {
+        toDelete.push(key);
+      }
+    });
+    for (const k of toDelete) {
+      parsed.searchParams.delete(k);
+    }
+    return parsed.toString();
+  } catch {
+    return trimmed;
+  }
+}
+
 export function shapePublicJob(
   jobRecord: any,
   viewer?: ViewerContext,
 ): Record<string, any> {
   const raw = toPlainObject(jobRecord);
+  const applyLinkClean = sanitizeExternalJobUrl(raw.applyLink);
+  const companySiteClean = sanitizeExternalJobUrl(raw.companyWebsite);
   if (isAdminViewer(viewer)) {
-    return raw;
+    return {
+      ...raw,
+      ...(applyLinkClean !== undefined ? { applyLink: applyLinkClean } : {}),
+      ...(companySiteClean !== undefined ? { companyWebsite: companySiteClean } : {}),
+    };
   }
   const {
     createdById: _omitCreatedById,
@@ -209,6 +250,8 @@ export function shapePublicJob(
     contactPhone: _omitContactPhone,
     ...rest
   } = raw;
+  if ('applyLink' in raw) rest.applyLink = applyLinkClean;
+  if ('companyWebsite' in raw) rest.companyWebsite = companySiteClean;
   if (isAuthenticatedViewer(viewer)) {
     if ('contactEmail' in raw && raw.contactEmail !== undefined) {
       rest.contactEmail = raw.contactEmail;

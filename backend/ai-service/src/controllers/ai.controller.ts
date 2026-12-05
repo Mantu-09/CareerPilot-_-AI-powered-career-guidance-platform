@@ -1231,7 +1231,7 @@ export { profileCache };
 
 // ─── Shared Roadmaps ──────────────────────────────────────────────────────────
 
-const FRONTEND_URL = process.env.FRONTEND_URL || 'https://careerpilot.in';
+const FRONTEND_URL = process.env.FRONTEND_URL || 'https://careerpilot.software';
 
 /**
  * POST /api/v1/ai/roadmaps/share

@@ -21,6 +21,13 @@ import { addBookmark, removeBookmark } from '../services/collegeFinderApi';
 import { useCompare } from '../context/CompareContext';
 import toast from 'react-hot-toast';
 
+function formatTaxonomyLabel(raw?: string | null, fallback = 'College'): string {
+  if (!raw || typeof raw !== 'string') return fallback;
+  const cleaned = raw.trim().replace(/_/g, ' ');
+  if (/^arts\s+science$/i.test(cleaned)) return 'Arts & Science';
+  return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
 interface CollegeCardProps {
   college: CollegeSummaryItem;
   isBookmarked?: boolean;
@@ -127,14 +134,14 @@ export const CollegeCard: React.FC<CollegeCardProps> = ({
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {/* Institution Category / Type */}
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 capitalize">
-              {college.institutionCategory || college.collegeType || 'College'}
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+              {formatTaxonomyLabel(college.institutionCategory || college.collegeType, 'College')}
             </span>
 
             {/* Management */}
             {college.management && (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 capitalize">
-                {college.management}
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                {formatTaxonomyLabel(college.management, '')}
               </span>
             )}
 

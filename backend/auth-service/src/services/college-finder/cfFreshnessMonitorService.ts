@@ -154,7 +154,7 @@ export async function checkSourceFreshness(source: {
   try {
     // 2. Perform HTTP HEAD request with timeout
     const headers: Record<string, string> = {
-      'User-Agent': 'CareerPilot-FreshnessMonitor/2.0 (+https://careerpilot.in/transparency)',
+      'User-Agent': 'CareerPilot-FreshnessMonitor/2.0 (+https://careerpilot.software/colleges/transparency)',
     };
     if (source.etag_header) headers['If-None-Match'] = source.etag_header;
     if (source.last_modified_header) headers['If-Modified-Since'] = source.last_modified_header;

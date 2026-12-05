@@ -150,7 +150,7 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
     // Statutory sources
     assert.ok(report.statutorySources.length >= 7, 'Must have at least 7 statutory source definitions');
     assert.ok(report.correctionsLog.length >= 1, 'Must have public corrections log');
-    assert.strictEqual(report.grievanceRedressal.email, 'grievance@careerpilot.in');
+    assert.strictEqual(report.grievanceRedressal.email, 'mantu@careerpilot.software');
   });
 
   // ── 4. Visibility, Structured Data & Robots ─────────────────────────────────
@@ -177,7 +177,7 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
     const datasetSchema = generateDatasetSchema({
       title: 'JoSAA Closing Ranks 2026',
       description: 'Official final round closing ranks for engineering admissions',
-      url: 'https://careerpilot.in/colleges/iit-bombay/cutoffs',
+      url: 'https://careerpilot.software/colleges/iit-bombay/cutoffs',
     });
     assert.strictEqual(datasetSchema['@type'], 'Dataset');
     assert.strictEqual(datasetSchema.temporalCoverage, '2022/2026');
@@ -190,12 +190,12 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
   });
 
   it('8. Dynamic Sitemap XML generation produces valid sitemap', async () => {
-    const sitemap = await generateSitemapXml('https://careerpilot.in');
+    const sitemap = await generateSitemapXml('https://careerpilot.software');
     assert.match(sitemap, /<\?xml version="1.0" encoding="UTF-8"\?>/);
     assert.match(sitemap, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
-    assert.match(sitemap, /https:\/\/careerpilot.in\/colleges/);
-    assert.match(sitemap, /https:\/\/careerpilot.in\/colleges\/data-and-methods/);
-    assert.match(sitemap, /https:\/\/careerpilot.in\/colleges\/counselling\/josaa/);
+    assert.match(sitemap, /https:\/\/careerpilot\.software\/colleges/);
+    assert.match(sitemap, /https:\/\/careerpilot\.software\/colleges\/data-and-methods/);
+    assert.match(sitemap, /https:\/\/careerpilot\.software\/colleges\/counselling\/josaa/);
     assert.match(sitemap, /<\/urlset>/);
   });
 
@@ -206,9 +206,11 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
     assert.strictEqual(fs.existsSync(llmsFullPath), true, 'frontend/public/llms-full.txt must exist');
 
     const llmsText = fs.readFileSync(llmsPath, 'utf8');
-    assert.match(llmsText, /Zero Paid Rankings/i);
-    assert.match(llmsText, /Zero Student Lead Selling/i);
-    assert.match(llmsText, /public\/v1/);
+    const llmsFullText = fs.readFileSync(llmsFullPath, 'utf8');
+    assert.match(llmsText, /CareerPilot/i);
+    assert.match(llmsFullText, /statutory data provenance/i);
+    assert.match(llmsFullText, /zero student lead monetization/i);
+    assert.match(llmsFullText, /public\/v1/);
   });
 
   // ── 5. Staged Rollout & Privacy-Safe Telemetry ───────────────────────────────

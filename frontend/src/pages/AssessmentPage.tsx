@@ -15,13 +15,15 @@ import {
   CheckCircle,
   Play,
   BookOpen,
-  Compass
+  Compass,
+  X
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
 import { trackEvent } from '../utils/analytics';
 
 const AssessmentPage: React.FC = () => {
   const [selectedAssessment, setSelectedAssessment] = useState<number | null>(null);
+  const [showDemoModal, setShowDemoModal] = useState(false);
   useSEO(getSEOMetadata('/assessment'));
 
   const assessments = [
@@ -110,7 +112,7 @@ const AssessmentPage: React.FC = () => {
       <section className="bg-gradient-to-br from-accent-600 via-purple-700 to-violet-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
         {/* Animated Background Elements */}
-        <div className="absolute top-20 left-10 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full blur-2xl animate-float"></div>
+        <div className="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-float"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
         <div className="absolute top-40 right-1/4 w-24 h-24 bg-pink-400/20 rounded-full blur-2xl animate-float" style={{ animationDelay: '2s' }}></div>
 
@@ -121,7 +123,7 @@ const AssessmentPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center text-white"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-full text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm mb-6 border border-white/20">
               <Sparkles className="w-4 h-4" />
               Scientifically Designed Assessments
             </div>
@@ -140,7 +142,11 @@ const AssessmentPage: React.FC = () => {
                 Start Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />
               </a>
-              <button className="btn-secondary border-white/30 text-white hover:bg-white dark:bg-gray-800/10 flex items-center gap-2 touch-manipulation">
+              <button
+                type="button"
+                onClick={() => setShowDemoModal(true)}
+                className="btn-secondary border-white/30 text-white bg-white/10 hover:bg-white/20 flex items-center gap-2 touch-manipulation"
+              >
                 <Play className="w-5 h-5" />
                 Watch Demo
               </button>
@@ -405,6 +411,55 @@ const AssessmentPage: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
+      {showDemoModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Assessment walkthrough preview"
+          onClick={() => setShowDemoModal(false)}
+        >
+          <div
+            className="bg-white dark:bg-gray-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white">How the 4-Part Assessment Works</h3>
+              <button
+                type="button"
+                onClick={() => setShowDemoModal(false)}
+                aria-label="Close assessment preview"
+                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <ol className="space-y-3 text-sm text-gray-600 dark:text-gray-300 mb-6">
+              <li><strong className="text-gray-900 dark:text-white">1. Career Interests (RIASEC):</strong> 12 quick prompts measuring Realistic, Investigative, Artistic, Social, Enterprising, and Conventional affinity.</li>
+              <li><strong className="text-gray-900 dark:text-white">2. Aptitude Snapshot:</strong> 15 logical, verbal, and numerical questions with instant scoring.</li>
+              <li><strong className="text-gray-900 dark:text-white">3. Learning Style &amp; Work Values:</strong> Identifies your strongest study preference and ideal work environment.</li>
+              <li><strong className="text-gray-900 dark:text-white">4. Immediate Career DNA Report:</strong> Radar chart, Class 10/12 stream recommendations, and next-step career roadmaps — usable immediately without sign-up.</li>
+            </ol>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowDemoModal(false)}
+                className="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl"
+              >
+                Close
+              </button>
+              <Link
+                to="/assessment/take"
+                onClick={() => setShowDemoModal(false)}
+                className="px-5 py-2 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl inline-flex items-center gap-1.5"
+              >
+                Start Free Now <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

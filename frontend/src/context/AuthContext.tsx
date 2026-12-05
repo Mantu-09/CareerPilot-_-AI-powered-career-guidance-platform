@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
-import { setUserData, clearUserData } from '../utils/analytics';
+import { setUserData, clearUserData, hasAcceptedCookieConsent } from '../utils/analytics';
 
 interface User {
   id: string;
@@ -41,6 +41,7 @@ interface RegisterData {
   password: string;
   phone?: string;
   role?: string;
+  ageConfirmed?: boolean;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -412,13 +413,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
-        // ── GA4 UPD: send user-provided data for conversion matching ──────────
-        setUserData({
-          email:     u.email,
-          phone:     u.phone,
-          firstName: u.firstName,
-          lastName:  u.lastName,
-        });
+        // ── GA4 UPD: send user-provided data strictly with accepted consent ──
+        if (hasAcceptedCookieConsent()) {
+          setUserData({
+            email:     u.email,
+            phone:     u.phone,
+            firstName: u.firstName,
+            lastName:  u.lastName,
+          });
+        }
         // Register FCM token for push notifications (fire-and-forget, non-fatal)
         import('../services/pushNotifications').then(({ registerFCMToken }) => {
           registerFCMToken(at).catch(() => {});
@@ -456,13 +459,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             sessionActiveRef.current = true;
             scheduleTokenRefresh(at);
             startInactivityWatchdog();
-            // ── GA4 UPD: send user-provided data for conversion matching ──────
-            setUserData({
-              email:     u.email,
-              phone:     u.phone,
-              firstName: u.firstName,
-              lastName:  u.lastName,
-            });
+            // ── GA4 UPD: send user-provided data strictly with accepted consent ──
+            if (hasAcceptedCookieConsent()) {
+              setUserData({
+                email:     u.email,
+                phone:     u.phone,
+                firstName: u.firstName,
+                lastName:  u.lastName,
+              });
+            }
           }
           return { success: true };
         }
@@ -492,13 +497,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
-        // ── GA4 UPD: send user-provided data for conversion matching ──────────
-        setUserData({
-          email:     u.email,
-          phone:     u.phone,
-          firstName: u.firstName,
-          lastName:  u.lastName,
-        });
+        // ── GA4 UPD: send user-provided data strictly with accepted consent ──
+        if (hasAcceptedCookieConsent()) {
+          setUserData({
+            email:     u.email,
+            phone:     u.phone,
+            firstName: u.firstName,
+            lastName:  u.lastName,
+          });
+        }
         // Register FCM token for push notifications (fire-and-forget, non-fatal)
         import('../services/pushNotifications').then(({ registerFCMToken }) => {
           registerFCMToken(at).catch(() => {});

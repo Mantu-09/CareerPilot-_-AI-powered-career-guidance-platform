@@ -78,7 +78,7 @@ interface Review {
 const CounselorSearchPage: React.FC = () => {
   const { user } = useAuth();
   useSEO(getSEOMetadata('/counselors'));
-  const COUNSELOR_DIRECTORY_ACTIVE = false;
+  const COUNSELOR_DIRECTORY_ACTIVE = true;
   const [counselors, setCounselors] = useState<Counselor[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');

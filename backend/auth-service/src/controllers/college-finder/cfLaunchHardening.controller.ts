@@ -155,7 +155,7 @@ export async function getPublicColleges(req: Request, res: Response) {
     const colleges = await selectRows(sequelize, query, params);
 
     res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-    res.setHeader('X-Data-Policy', 'Government Open Data & Statutory Filings; https://careerpilot.in/colleges/data-and-methods');
+    res.setHeader('X-Data-Policy', 'Government Open Data & Statutory Filings; https://careerpilot.software/colleges/data-and-methods');
     return res.status(200).json({
       success: true,
       data: {

@@ -304,13 +304,13 @@ const HomePage: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary-600 to-violet-600 flex items-center justify-center text-white font-bold text-base shadow-md">
-                        M
+                        A
                       </div>
                       <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Mantu Kumar</h4>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Aarav Sharma</h4>
                         <span className="px-2 py-0.5 text-[10px] font-semibold bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 rounded-full border border-primary-200/50 dark:border-primary-800/50">
                           Class 12 · PCM
                         </span>

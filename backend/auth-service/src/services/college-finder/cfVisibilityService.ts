@@ -40,7 +40,7 @@ export function generateCollegeSchema(college: {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: college.name,
-    url: `https://careerpilot.in/colleges/${college.slug}`,
+    url: `https://careerpilot.software/colleges/${college.slug}`,
     sameAs: college.websiteUrl || undefined,
     address: {
       '@type': 'PostalAddress',
@@ -77,7 +77,7 @@ export function generateDatasetSchema(dataset: {
       '@type': 'Organization',
       name: dataset.sourceAuthority || 'Statutory Counselling Authorities of India',
     },
-    license: 'https://careerpilot.in/colleges/data-and-methods',
+    license: 'https://careerpilot.software/colleges/data-and-methods',
     spatialCoverage: dataset.spatialCoverage || 'India',
     temporalCoverage: dataset.temporalCoverage || '2022/2026',
     isAccessibleForFree: true,
@@ -105,7 +105,7 @@ export function generateFaqSchema(faqs: Array<{ question: string; answer: string
 /**
  * Generates XML sitemap of all indexable colleges, counselling hubs, and tool pages.
  */
-export async function generateSitemapXml(baseUrl: string = 'https://careerpilot.in'): Promise<string> {
+export async function generateSitemapXml(baseUrl: string = 'https://careerpilot.software'): Promise<string> {
   const colleges = await selectRows<{
     slug: string;
     updated_at: Date;

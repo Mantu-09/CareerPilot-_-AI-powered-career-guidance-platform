@@ -39,13 +39,23 @@ CREATE POLICY "Users can update own data"
   USING (auth.uid()::text = id::text)
   WITH CHECK (auth.uid()::text = id::text);
 
--- Public/anon can read basic fields (for profile pages)
--- Note: This allows SELECT but Supabase views will still show all columns.
--- Use PostgREST column selection to limit exposed fields.
-CREATE POLICY "Anon can view basic user info"
-  ON public.users FOR SELECT
-  TO anon
-  USING (true);
+-- Note: Authenticated users read strictly their own row; anonymous access disabled
+-- for privacy & DPDP alignment.
+
+DROP POLICY IF EXISTS "Anon can view basic user info" ON public.users;
+DROP POLICY IF EXISTS "Anon can view basic profiles" ON public.user_profiles;
+
+REVOKE ALL ON public.users FROM anon;
+REVOKE ALL ON public.user_profiles FROM anon;
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.views
+    WHERE table_schema = 'public' AND table_name = 'student_profile_completion'
+  ) THEN
+    REVOKE ALL ON public.student_profile_completion FROM anon;
+  END IF;
+END $$;
 
 -- ─── Enable RLS on public.user_profiles ──────────────────────────────────────
 ALTER TABLE public.user_profiles ENABLE ROW LEVEL SECURITY;
@@ -71,11 +81,6 @@ CREATE POLICY "Users can update own profile"
   TO authenticated
   USING (auth.uid()::text = user_id::text)
   WITH CHECK (auth.uid()::text = user_id::text);
-
-CREATE POLICY "Anon can view basic profiles"
-  ON public.user_profiles FOR SELECT
-  TO anon
-  USING (true);
 
 -- ─── IMPORTANT: Allow postgres role to bypass RLS ────────────────────────────
 -- Your Sequelize backend connects as 'postgres' which already bypasses RLS.

@@ -295,7 +295,8 @@ const LoginPage: React.FC = () => {
                         const result = await googleLogin();
                         if (result.success) {
                           if (result.isNewUser) {
-                            navigate('/profile/complete');
+                            sessionStorage.setItem('google_needs_age_confirm', 'true');
+                            navigate('/profile/complete?confirmAge=1');
                           } else {
                             navigate(redirectTo);
                           }

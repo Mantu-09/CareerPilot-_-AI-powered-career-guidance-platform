@@ -2,9 +2,32 @@ import React, { useEffect, useRef } from 'react';
 import { NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import SEOHead from './SEOHead';
 import { getSEOMetadata } from '../metadata/seoConfig';
+import { isAdAllowedPath } from '../adAllowList';
 
 const HASH_SCROLL_RETRY_TIMEOUT_MS = 2000;
 const HASH_SCROLL_POLL_INTERVAL_MS = 50;
+
+/** Known application route patterns — unknown paths receive noindex,nofollow instead of default indexable meta */
+const KNOWN_PUBLIC_OR_APP_PATH_PREFIXES = [
+  '/', '/teachers', '/counselors', '/colleges', '/universities', '/study-planner',
+  '/assessment', '/ai-chat', '/plan/', '/guides', '/about', '/contact', '/privacy',
+  '/privacy-policy', '/terms', '/terms-of-service', '/disclaimer', '/cookie-policy',
+  '/copyright', '/dmca', '/feedback', '/reviews', '/changelog', '/roadmap', '/press',
+  '/methodology', '/editorial-policy', '/corrections', '/login', '/signin', '/register',
+  '/forgot-password', '/reset-password', '/profile', '/settings', '/papers', '/tools/',
+  '/career-roadmaps', '/dashboard', '/exam-calendar', '/exams', '/paper-requests',
+  '/notes', '/join/', '/accommodation', '/pg', '/hostels', '/roommates', '/roommate/',
+  '/rentmate/', '/jobs', '/internships', '/careers', '/coaching', '/home-tutors',
+  '/home-tuition', '/verify', '/admin', '/teacher', '/counselor', '/pg-owner',
+];
+
+function isKnownRoutePath(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/') return true;
+  return KNOWN_PUBLIC_OR_APP_PATH_PREFIXES.some(
+    (p) => p !== '/' && (clean === p.replace(/\/$/, '') || clean.startsWith(p.endsWith('/') ? p : `${p}/`))
+  );
+}
 
 const SEORouter: React.FC = () => {
   const location = useLocation();
@@ -13,10 +36,56 @@ const SEORouter: React.FC = () => {
   const prevPathnameRef = useRef(location.pathname);
 
   const metadata = getSEOMetadata(location.pathname);
+  const isUnknown404 = !isKnownRoutePath(location.pathname);
   const effectiveRobots =
-    location.pathname.replace(/\/+$/, '') === '/colleges' && Boolean(location.search)
-      ? 'noindex, follow'
-      : metadata.robots;
+    isUnknown404
+      ? 'noindex, nofollow'
+      : location.pathname.replace(/\/+$/, '') === '/colleges' && Boolean(location.search)
+        ? 'noindex, follow'
+        : metadata.robots;
+
+  // F-01 & F-12: Synchronize static <head> canonical/robots tags (those baked by index.html/postbuild
+  // without data-rh) AND isolate AdSense Auto Ads away from disallowed SPA transitions.
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      const staticCanonicals = document.querySelectorAll('head link[rel="canonical"]:not([data-rh])');
+      staticCanonicals.forEach((el) => {
+        if (metadata.canonicalUrl) el.setAttribute('href', metadata.canonicalUrl);
+      });
+      const staticRobots = document.querySelectorAll('head meta[name="robots"]:not([data-rh])');
+      if (effectiveRobots) {
+        staticRobots.forEach((el) => el.setAttribute('content', effectiveRobots));
+      }
+    }
+
+    const fullPath = `${location.pathname}${location.search}`;
+    const adAllowed = isAdAllowedPath(fullPath, {
+      noindex: Boolean(effectiveRobots && effectiveRobots.includes('noindex')),
+      isErrorPage: isUnknown404,
+    });
+
+    if (!adAllowed && typeof window !== 'undefined' && typeof document !== 'undefined') {
+      const existingAdsScripts = document.querySelectorAll('script[src*="adsbygoogle.js"]');
+      const hasLoadedAdsRuntime =
+        existingAdsScripts.length > 0 || Boolean((window as any).__careerpilotAdsLoaded);
+
+      // Tear down any ad slots/Auto Ads containers immediately
+      document.querySelectorAll('ins.adsbygoogle, .adsbygoogle-noablate').forEach((node) => node.remove());
+      existingAdsScripts.forEach((node) => node.remove());
+      if (Array.isArray((window as any).adsbygoogle) || (window as any).adsbygoogle) {
+        try {
+          (window as any).adsbygoogle.pauseAdRequests = 1;
+        } catch {}
+      }
+
+      // If adsbygoogle.js already initialized Auto Ads in this JS heap, force a clean
+      // full-document transition onto the non-ad route so zero Auto Ads overlays survive.
+      if (hasLoadedAdsRuntime && hasMountedRef.current && prevPathnameRef.current !== location.pathname) {
+        window.location.replace(`${location.pathname}${location.search}${location.hash}`);
+        return;
+      }
+    }
+  }, [location.pathname, location.search, location.hash, metadata.canonicalUrl, effectiveRobots, isUnknown404]);
 
   useEffect(() => {
     const isFirstMount = !hasMountedRef.current;

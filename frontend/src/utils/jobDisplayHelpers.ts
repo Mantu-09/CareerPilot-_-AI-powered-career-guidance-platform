@@ -35,13 +35,48 @@ export function isBareHomepageUrl(rawUrl?: string | null): boolean {
   }
 }
 
+const TRACKING_QUERY_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'utm_id',
+  'ref',
+  'referralcode',
+  'referral_code',
+  'fbclid',
+  'gclid',
+]);
+
+/**
+ * Removes marketing/AI referral parameters (utm_*, ref, referralCode, etc.)
+ * while preserving essential ATS job identifiers (e.g. gh_jid, jobId).
+ */
+export function sanitizeExternalJobUrl(rawUrl?: string | null): string | null {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    const toDelete: string[] = [];
+    parsed.searchParams.forEach((_v, key) => {
+      if (TRACKING_QUERY_PARAMS.has(key.toLowerCase())) toDelete.push(key);
+    });
+    for (const k of toDelete) parsed.searchParams.delete(k);
+    return parsed.toString();
+  } catch {
+    return trimmed;
+  }
+}
+
 /**
  * Returns a usable external application URL or null when missing / bare homepage.
  */
 export function getSafeJobApplyUrl(applyLink?: string | null, companyWebsite?: string | null): string | null {
   for (const candidate of [applyLink, companyWebsite]) {
     if (!isBareHomepageUrl(candidate)) {
-      return String(candidate).trim();
+      return sanitizeExternalJobUrl(candidate);
     }
   }
   return null;

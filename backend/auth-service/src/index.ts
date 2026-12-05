@@ -21,6 +21,8 @@ import jobRoutes from './routes/job.routes';
 import collegeRoutes from './routes/college.routes';
 import coachingRoutes from './routes/coaching.routes';
 import homeTutorRoutes from './routes/home-tutor.routes';
+import teacherRoutes from './routes/teacher.routes';
+import counselorRoutes from './routes/counselor.routes';
 import profileRoutes from './routes/profile.routes';
 import uploadRoutes from './routes/upload.routes';
 import verificationRoutes from './routes/verification.routes';
@@ -236,6 +238,22 @@ app.use('/api/v1/colleges', collegeFinderRoutes);
 app.use('/api/v1/cf', collegeFinderRoutes);
 app.use('/api/v1/coaching', coachingRoutes);
 app.use('/api/v1/home-tutors', homeTutorRoutes);
+app.use('/api/v1/teachers', teacherRoutes);
+app.use('/api/v1/counselors', counselorRoutes);
+app.get('/api/v1/assessment', (_req: Request, res: Response) => {
+  res.json({
+    success: true,
+    mode: 'local-first',
+    assessments: ['career-aptitude', 'personality-big5', 'interest-riasec'],
+  });
+});
+app.get('/api/v1/study-planner', (_req: Request, res: Response) => {
+  res.json({
+    success: true,
+    mode: 'local-first',
+    message: 'Study Planner runs client-first with browser persistence.',
+  });
+});
 app.use('/api/v1/profile', profileRoutes);
 app.use('/api/v1/upload', uploadRateLimiter(), uploadRoutes);
 app.use('/api/v1/verify',    authRateLimiter(), verificationRoutes);
@@ -248,15 +266,16 @@ app.use('/api/v1/feedback',  feedbackRoutes);
 app.use('/api/v1/accommodation/upload', accomUploadRouter);
 app.use('/api/v1/accommodation', accomRouter);
 
-// ─── Embedded Papers & Study Groups (no separate services needed) ─────────────
-app.use('/api/papers', papersRouter);
-app.use('/api/groups', groupsRouter);
-app.use('/api', papersRouter);
-
-// ─── Embedded Notes Service ─────────────────────────────────────────────────
+// ─── Embedded Notes Service (mount BEFORE /api papers fallback so /api/notes never collides) ─
 app.use('/api/notes/admin', notesAdminRouter);
 app.use('/api/notes', notesRouter);
 app.use('/api/payments/razorpay', notesWebhookRouter);
+
+// ─── Embedded Papers & Study Groups (no separate services needed) ─────────────
+app.use('/api/papers', papersRouter);
+app.use('/api/groups', groupsRouter);
+app.use('/api/v1/groups', groupsRouter);
+app.use('/api', papersRouter);
 
 // ─── Embedded AI Service ─────────────────────────────────────────────────────
 // Rate limiter for AI endpoints (20 req/min in prod — they cost money)

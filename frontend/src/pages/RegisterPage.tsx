@@ -86,6 +86,7 @@ const RegisterPage: React.FC = () => {
       newErrors.password = 'Use uppercase, lowercase, number, and special character';
     }
     if (!formData.agreeTerms) newErrors.agreeTerms = 'You must agree to continue';
+    if (!formData.over16) newErrors.over16 = `Please confirm you are ${SITE_CONFIG.minAge} years of age or older`;
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -108,7 +109,8 @@ const RegisterPage: React.FC = () => {
         lastName,
         email: formData.email,
         password: formData.password,
-        role: formData.role
+        role: formData.role,
+        ageConfirmed: formData.over16,
       });
 
       if (result.success) {
@@ -174,7 +176,7 @@ const RegisterPage: React.FC = () => {
       <div className="hidden lg:flex lg:w-[45%] relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 overflow-hidden">
         {/* Decorative elements */}
         <div className="absolute inset-0">
-          <div className="absolute top-20 -left-10 w-72 h-72 bg-white dark:bg-gray-800/10 rounded-full blur-3xl" />
+          <div className="absolute top-20 -left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-60 h-60 bg-pink-400/20 rounded-full blur-3xl" />
           <div className="absolute top-1/2 left-1/3 w-40 h-40 bg-indigo-300/10 rounded-full blur-2xl" />
           {/* Grid pattern overlay */}
@@ -187,7 +189,7 @@ const RegisterPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border dark:border-gray-700 border-white/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border border-white/20">
               <Sparkles className="w-4 h-4" />
               Free AI-powered career platform
             </div>
@@ -212,7 +214,7 @@ const RegisterPage: React.FC = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  className="flex items-center gap-3 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl px-4 py-3 border dark:border-gray-700 border-white/10"
+                  className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/15"
                 >
                   <span className="text-xl">{feature.icon}</span>
                   <span className="text-white/90 font-medium text-sm">{feature.text}</span>
@@ -263,22 +265,34 @@ const RegisterPage: React.FC = () => {
           {/* Google Sign-Up */}
           <button
             type="button"
-            onClick={async () => {
-              setIsGoogleLoading(true);
-              setErrors({});
-              try {
-                const result = await googleLogin();
-                if (result.success) {
-                  navigate(result.isNewUser ? '/' : redirectTo);
-                } else if (result.error !== 'Redirecting to Google...') {
-                  setErrors({ submit: result.error || 'Google sign-up failed' });
+              onClick={async () => {
+                if (!formData.agreeTerms || !formData.over16) {
+                  setErrors({
+                    ...(formData.agreeTerms ? {} : { agreeTerms: 'You must agree to continue' }),
+                    ...(formData.over16 ? {} : { over16: `Please confirm you are ${SITE_CONFIG.minAge} years of age or older` }),
+                  });
+                  return;
                 }
-              } catch {
-                setErrors({ submit: 'Google sign-up failed. Please try again.' });
-              } finally {
-                setIsGoogleLoading(false);
-              }
-            }}
+                setIsGoogleLoading(true);
+                setErrors({});
+                try {
+                  const result = await googleLogin();
+                  if (result.success) {
+                    if (result.isNewUser) {
+                      sessionStorage.setItem('google_age_confirmed', 'true');
+                      navigate('/profile/complete');
+                    } else {
+                      navigate(redirectTo);
+                    }
+                  } else if (result.error !== 'Redirecting to Google...') {
+                    setErrors({ submit: result.error || 'Google sign-up failed' });
+                  }
+                } catch {
+                  setErrors({ submit: 'Google sign-up failed. Please try again.' });
+                } finally {
+                  setIsGoogleLoading(false);
+                }
+              }}
             disabled={isLoading || isGoogleLoading}
             className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl hover:shadow-md hover:border-gray-300 dark:border-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
@@ -322,7 +336,7 @@ const RegisterPage: React.FC = () => {
                     value={formData.fullName}
                     onChange={handleChange}
                     className={`w-full pl-10 pr-3 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.fullName ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
-                    placeholder="Mantu Kumar"
+                    placeholder="Enter your full name"
                     autoComplete="name"
                   />
                 </div>
@@ -357,7 +371,7 @@ const RegisterPage: React.FC = () => {
                   value={formData.password}
                   onChange={handleChange}
                   className={`w-full pl-10 pr-10 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.password ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
-                  placeholder="Min. 8 characters"
+                  placeholder="Min. 10 characters"
                   autoComplete="new-password"
                 />
                 <button

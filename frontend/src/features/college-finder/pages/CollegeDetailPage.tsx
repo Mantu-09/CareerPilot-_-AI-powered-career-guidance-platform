@@ -48,6 +48,13 @@ import toast from 'react-hot-toast';
 import { publishedCollege } from '../../../seo/collegePublication.mjs';
 import { normalizeCollegeSlug } from '../../../seo/collegeSlug.shared.mjs';
 
+function formatTaxonomyLabel(raw?: string | null, fallback = 'College'): string {
+  if (!raw || typeof raw !== 'string') return fallback;
+  const cleaned = raw.trim().replace(/_/g, ' ');
+  if (/^arts\s+science$/i.test(cleaned)) return 'Arts & Science';
+  return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
 export const CollegeDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const normalizedSlug = normalizeCollegeSlug(slug);
@@ -279,13 +286,13 @@ export const CollegeDetailPage: React.FC = () => {
             <div className="flex-1 min-w-0">
               {/* Badges Bar */}
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 capitalize">
-                  {college.institutionCategory || college.collegeType || 'College'}
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                  {formatTaxonomyLabel(college.institutionCategory || college.collegeType, 'College')}
                 </span>
 
                 {college.management && (
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 capitalize">
-                    {college.management}
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    {formatTaxonomyLabel(college.management, '')}
                   </span>
                 )}
 

@@ -250,24 +250,26 @@ const TakeAssessmentPage: React.FC = () => {
     const results = { riasecScores, aptitudeScores, learningStyle, workValues, completedAt: new Date().toISOString() };
     localStorage.setItem(STORAGE_KEY + '_results', JSON.stringify(results));
 
-    // Try posting to backend — graceful failure
-    try {
-      const startRes = await assessmentApi.startAssessment('holland');
-      const attemptId = startRes.data?.attemptId;
-      if (attemptId) {
-        // Convert our riasec responses to match backend question IDs
-        const backendResponses: Record<string, number> = {};
-        Object.entries(state.riasec).forEach(([key, val]) => {
-          backendResponses[key] = val;
-        });
-        Object.entries(state.aptitude).forEach(([key, val]) => {
-          backendResponses[key] = val;
-        });
-        await assessmentApi.submitAssessment(attemptId, backendResponses, 0);
+    // Sync to backend only when authenticated; localStorage holds full guest results
+    const hasAuthToken = Boolean(localStorage.getItem('token') || localStorage.getItem('authToken'));
+    if (hasAuthToken) {
+      try {
+        const startRes = await assessmentApi.startAssessment('holland');
+        const attemptId = startRes.data?.attemptId;
+        if (attemptId) {
+          const backendResponses: Record<string, number> = {};
+          Object.entries(state.riasec).forEach(([key, val]) => {
+            backendResponses[key] = val;
+          });
+          Object.entries(state.aptitude).forEach(([key, val]) => {
+            backendResponses[key] = val;
+          });
+          await assessmentApi.submitAssessment(attemptId, backendResponses, 0);
+        }
+      } catch {
+        // Backend save failed — results still available from localStorage
+        console.warn('Backend save failed — results saved locally');
       }
-    } catch {
-      // Backend save failed — results still available from localStorage
-      console.warn('Backend save failed — results saved locally');
     }
 
     setSubmitting(false);

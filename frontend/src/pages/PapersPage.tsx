@@ -296,28 +296,7 @@ const PapersPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Informational Intro Block (150-250 words) */}
-        <div className="max-w-6xl mx-auto px-4 mt-8">
-          <div className="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Directory</h2>
-            <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              <p>
-                CareerPilot provides an organized directory of previous year paper listings and exam patterns spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Genuine paper PDFs are actively being digitized and added to the directory.
-              </p>
-              <p>
-                <strong>Free Access vs Account Features:</strong> Browsing and reviewing examination paper listings online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
-              </p>
-              <p>
-                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, and subject. You can review exam paper listings in-browser to analyze exam trends, subject weightage, and question formats. Downloadable PDFs will become available as digitization completes.
-              </p>
-              <p>
-                <strong>Copyright &amp; Fair Use:</strong> Past examination question papers are published for non-commercial educational reference and fair use under the Indian Copyright Act, 1957. All exam trademarks and question formats remain the property of their respective examining bodies. If you represent an examining authority and have inquiries, please review our <a href="/copyright" className="text-indigo-600 dark:text-indigo-400 underline">Copyright Policy</a>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Category Cards (Live Data Dynamic Region) */}
+        {/* Category Cards (Live Data Dynamic Region — above fold) */}
         <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             
@@ -452,7 +431,26 @@ const PapersPage: React.FC = () => {
         </div>
 
         {/* Quick Stats */}
-        <div className="max-w-6xl mx-auto px-4 py-16">
+        <div className="max-w-6xl mx-auto px-4 pt-12 pb-4">
+          <div className="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Directory</h2>
+            <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p>
+                CareerPilot provides an organized directory of previous year paper listings and exam patterns spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Genuine paper PDFs are actively being digitized and added to the directory.
+              </p>
+              <p>
+                <strong>Free Access vs Account Features:</strong> Browsing and reviewing examination paper listings online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
+              </p>
+              <p>
+                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, and subject. Each listing links to the conducting authority&apos;s official exam portal alongside structured pattern summaries.
+              </p>
+              <p>
+                <strong>Copyright &amp; Fair Use:</strong> Past examination question papers are referenced for non-commercial educational use under fair-dealing principles. All exam trademarks remain the property of their respective examining bodies. Review our <a href="/copyright" className="text-indigo-600 dark:text-indigo-400 underline">Copyright Policy</a> for attribution or removal inquiries.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 py-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">All Major</div>

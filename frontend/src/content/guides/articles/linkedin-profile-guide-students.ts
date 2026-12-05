@@ -10,6 +10,7 @@ export const article: GuideArticle = {
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-11-25",
+    verifiedOn: "2026-12-01",
     author: "CareerPilot Editorial Team",
     tags: ["linkedin", "networking", "student jobs", "india"],
     relatedSlugs: ["fresher-resume-guide-india", "getting-first-internship", "campus-placement-preparation-plan"],

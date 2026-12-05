@@ -1,6 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
-import { authenticateToken, optionalAuth } from '../middleware/auth';
+import { authenticateToken, optionalAuth, requireAdmin } from '../middleware/auth';
+import { Stream, NoteSubject } from '../models';
 import {
   listStreams,
   listSubjects,
@@ -49,6 +50,42 @@ const viewerLimiter = rateLimit({
 
 // --- Routes ---
 
+router.get('/', optionalAuth, listingLimiter, async (req: Request, res: Response) => {
+  try {
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
+    const offset = (page - 1) * limit;
+
+    const [streams, notesResult] = await Promise.all([
+      Stream.findAll({ where: { isActive: true }, order: [['order', 'ASC'], ['name', 'ASC']] }),
+      Note.findAndCountAll({
+        where: { status: 'published' },
+        attributes: ['id', 'title', 'description', 'thumbnailUrl', 'pages', 'semesterOrYear', 'language', 'viewCount', 'downloadCount', 'createdAt'],
+        include: [{ model: NoteSubject, as: 'subject', attributes: ['id', 'name', 'slug'] }],
+        order: [['createdAt', 'DESC']],
+        limit,
+        offset,
+      }),
+    ]);
+
+    res.json({
+      success: true,
+      data: {
+        notes: notesResult.rows,
+        streams,
+        pagination: {
+          page,
+          limit,
+          total: notesResult.count,
+          totalPages: Math.ceil(notesResult.count / limit),
+        },
+      },
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, message: 'Failed to fetch notes' });
+  }
+});
+
 router.get('/streams', optionalAuth, listingLimiter, listStreams);
 router.get('/streams/:slug/subjects', optionalAuth, listingLimiter, listSubjects);
 router.get('/streams/:slug', optionalAuth, listingLimiter, listNotes);
@@ -74,8 +111,13 @@ const allowIframe = (_req: Request, res: Response, next: NextFunction) => {
 };
 router.get('/:id/view', allowIframe, authenticateToken, viewerLimiter, streamPdf);
 
-// --- TEMPORARY DIAGNOSTIC (remove after debugging) ---
-router.get('/debug/:noteId', async (req: Request, res: Response) => {
+// Diagnostic route: strictly disabled in production unless explicitly enabled,
+// and always protected by JWT authentication + admin role authorization.
+router.get('/debug/:noteId', authenticateToken, requireAdmin, async (req: Request, res: Response) => {
+  if (process.env.NODE_ENV === 'production' && process.env.ENABLE_NOTES_DEBUG_ENDPOINT !== 'true') {
+    res.status(404).json({ success: false, message: 'Route not found' });
+    return;
+  }
   const { noteId } = req.params;
   const diag: Record<string, unknown> = { noteId, ts: new Date().toISOString() };
   try {

@@ -2,9 +2,10 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import StudentProfileOnboarding from '../components/profile/StudentProfileOnboarding';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 interface ProfileStatus {
   hasProfile: boolean;
@@ -21,6 +22,14 @@ const ProfileCompletionPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<ProfileStatus | null>(null);
   const [completed, setCompleted] = useState(false);
+  const [needsAgeConfirm, setNeedsAgeConfirm] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && sessionStorage.getItem('google_needs_age_confirm') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [ageConfirmChecked, setAgeConfirmChecked] = useState(false);
 
   // Only students need education/career profile completion — redirect others to their profile
   useEffect(() => {
@@ -119,7 +128,7 @@ const ProfileCompletionPage: React.FC = () => {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring' }}
-            className="w-24 h-24 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center mx-auto mb-6"
+            className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6"
           >
             <CheckCircle2 className="w-12 h-12" />
           </motion.div>
@@ -167,6 +176,24 @@ const ProfileCompletionPage: React.FC = () => {
 
       {/* Main Content */}
       <div className="py-8 px-4">
+        {needsAgeConfirm && (
+          <div className="max-w-2xl mx-auto mb-6 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-5">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+              <div className="space-y-3 flex-1">
+                <div>
+                  <h2 className="text-sm font-bold text-gray-900 dark:text-white">Confirm Eligibility Before Continuing</h2>
+                  <p className="text-xs text-gray-600 dark:text-gray-300 mt-1">Accounts on CareerPilot are for users aged {SITE_CONFIG.minAge} and above. Please confirm before setting up your profile.</p>
+                </div>
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked={ageConfirmChecked} onChange={(e) => setAgeConfirmChecked(e.target.checked)} className="w-4 h-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
+                  <span className="text-xs font-medium text-gray-800 dark:text-gray-200">I confirm that I am {SITE_CONFIG.minAge} years of age or older and agree to the Terms &amp; Privacy Policy.</span>
+                </label>
+                <button type="button" disabled={!ageConfirmChecked} onClick={() => { sessionStorage.removeItem('google_needs_age_confirm'); sessionStorage.setItem('google_age_confirmed', 'true'); setNeedsAgeConfirm(false); }} className="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold disabled:opacity-50">Confirm &amp; Continue</button>
+              </div>
+            </div>
+          </div>
+        )}
         <StudentProfileOnboarding
           onComplete={handleComplete}
           onSkip={handleSkip}

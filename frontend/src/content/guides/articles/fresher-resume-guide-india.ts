@@ -10,6 +10,7 @@ export const article: GuideArticle = {
     status: 'published',
     datePublished: "2026-10-11",
     dateModified: "2026-11-25",
+    verifiedOn: "2026-12-01",
     author: "CareerPilot Editorial Team",
     tags: ["resume", "fresher", "ats", "placements"],
     relatedSlugs: ["campus-placement-preparation-plan", "linkedin-profile-guide-students", "getting-first-internship"],

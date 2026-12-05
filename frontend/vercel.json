@@ -216,10 +216,10 @@
     { "source": "/papers/neet", "destination": "/papers/neet/index.html" },
     { "source": "/papers/ssc", "destination": "/papers/ssc/index.html" },
     { "source": "/papers/upsc", "destination": "/papers/upsc/index.html" },
-    { "source": "/papers/group/create", "destination": "/papers/index.html" },
-    { "source": "/papers/group/:id", "destination": "/papers/index.html" },
-    { "source": "/papers/exam/:attemptId", "destination": "/papers/index.html" },
-    { "source": "/papers/exam/:attemptId/result", "destination": "/papers/index.html" },
+    { "source": "/papers/group/create", "destination": "/spa-noindex.html" },
+    { "source": "/papers/group/:id", "destination": "/spa-noindex.html" },
+    { "source": "/papers/exam/:attemptId", "destination": "/spa-noindex.html" },
+    { "source": "/papers/exam/:attemptId/result", "destination": "/spa-noindex.html" },
     { "source": "/notes", "destination": "/notes/index.html" },
     { "source": "/notes/upload", "destination": "/notes/upload/index.html" },
     { "source": "/notes/cbse", "destination": "/notes/cbse/index.html" },
@@ -227,8 +227,8 @@
     { "source": "/notes/jee", "destination": "/notes/jee/index.html" },
     { "source": "/notes/neet", "destination": "/notes/neet/index.html" },
     { "source": "/notes/upsc", "destination": "/notes/upsc/index.html" },
-    { "source": "/notes/:slug", "destination": "/notes/index.html" },
-    { "source": "/notes/:slug/:id", "destination": "/notes/index.html" },
+    { "source": "/notes/:slug", "destination": "/spa-noindex.html" },
+    { "source": "/notes/:slug/:id", "destination": "/spa-noindex.html" },
     { "source": "/paper-requests", "destination": "/paper-requests/index.html" },
 
     { "source": "/assessment", "destination": "/assessment/index.html" },
@@ -272,6 +272,31 @@
     {
       "source": "/colleges",
       "has": [{ "type": "query", "key": "city" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "q" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "search" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "district" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "category" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "query", "key": "utm_source" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
@@ -331,7 +356,11 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "X-XSS-Protection", "value": "1; mode=block" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://fundingchoicesmessages.google.com https://apis.google.com https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.mapbox.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://careerpilot-apii.onrender.com https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://api.mapbox.com https://events.mapbox.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://accounts.google.com https://api.razorpay.com; object-src 'none'; base-uri 'self'"
+        }
       ]
     }
   ]

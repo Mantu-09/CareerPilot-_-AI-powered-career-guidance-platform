@@ -263,7 +263,7 @@ const Navbar: React.FC = () => {
   const closeMobileMenu = () => { setIsOpen(false); setMobileSubmenu(null); };
 
   const navLinkCls = (path?: string) =>
-    `flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+    `flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
       path && isActive(path)
         ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20'
         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -301,7 +301,7 @@ const Navbar: React.FC = () => {
           </div>
         </div>
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center h-16 gap-6">
+          <div className="flex items-center justify-between h-16 gap-3 xl:gap-4">
 
             {/* ── Logo ── */}
             <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
@@ -317,7 +317,7 @@ const Navbar: React.FC = () => {
             </Link>
 
             {/* ── Desktop Nav ── */}
-            <nav className="hidden lg:flex items-center gap-1 flex-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 flex-1 min-w-0">
               {/* Dropdown triggers */}
               {activeNavKeys.map(key => (
                 <div
@@ -379,7 +379,7 @@ const Navbar: React.FC = () => {
               {/* AI Guide pill */}
               <Link
                 to="/ai-chat"
-                className="flex items-center gap-1.5 px-3.5 py-2 border border-primary-200 dark:border-primary-700/60 text-primary-700 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/30 rounded-xl text-sm font-medium transition-all duration-200"
+                className="flex items-center gap-1.5 px-2.5 xl:px-3 py-2 border border-primary-200 dark:border-primary-700/60 text-primary-700 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/30 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200"
               >
                 <Bot className="w-4 h-4" />
                 AI Guide
@@ -387,16 +387,16 @@ const Navbar: React.FC = () => {
 
               {/* Auth buttons */}
               {!isAuthenticated ? (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <Link
                     to="/login"
-                    className="px-3.5 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                    className="px-2.5 xl:px-3 py-2 text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
                   >
                     Sign in
                   </Link>
                   <Link
                     to="/register"
-                    className="flex items-center gap-1 px-4 py-2 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl text-sm font-semibold transition-colors"
+                    className="flex items-center gap-1 px-3.5 py-2 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors"
                   >
                     Start Free <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

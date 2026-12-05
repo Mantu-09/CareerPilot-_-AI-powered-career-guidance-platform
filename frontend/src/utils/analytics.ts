@@ -22,13 +22,28 @@ export interface UserDataPayload {
   lastName?: string;
 }
 
+export const COOKIE_CONSENT_KEY = 'careerpilot_cookie_consent';
+
+/**
+ * Returns true strictly when the user has explicitly accepted non-essential cookies.
+ */
+export const hasAcceptedCookieConsent = (): boolean => {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return false;
+    return window.localStorage.getItem(COOKIE_CONSENT_KEY) === 'accepted';
+  } catch {
+    return false;
+  }
+};
+
 /**
  * Send User-Provided Data (UPD) to GA4.
  * Fixes the "URGENT: Your property is not yet receiving UPD from any source" warning.
- * Only call this after the user has consented (by logging in / registering).
+ * Only transmits data after the user has explicitly accepted non-essential analytics cookies.
  */
 export const setUserData = (userData: UserDataPayload): void => {
   try {
+    if (!hasAcceptedCookieConsent()) return;
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
 
     const payload: Record<string, any> = {};
@@ -73,6 +88,7 @@ export const clearUserData = (): void => {
  */
 export const trackEvent = (eventName: string, eventParams?: Record<string, any>) => {
   try {
+    if (!hasAcceptedCookieConsent()) return;
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventParams);
       
