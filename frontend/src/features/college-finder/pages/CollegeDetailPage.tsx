@@ -554,9 +554,9 @@ export const CollegeDetailPage: React.FC = () => {
                   {college.streams.map((s, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold capitalize"
+                      className="px-3 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold"
                     >
-                      {s}
+                      {formatTaxonomyLabel(s, s)}
                     </span>
                   ))}
                 </div>

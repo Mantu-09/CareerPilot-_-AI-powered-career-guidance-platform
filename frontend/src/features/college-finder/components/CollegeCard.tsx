@@ -269,9 +269,9 @@ export const CollegeCard: React.FC<CollegeCardProps> = ({
             {college.streams.slice(0, 4).map((str, idx) => (
               <span
                 key={idx}
-                className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 capitalize"
+                className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300"
               >
-                {str}
+                {formatTaxonomyLabel(str, str)}
               </span>
             ))}
             {college.streams.length > 4 && (
