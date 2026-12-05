@@ -1,14 +1,814 @@
 {
-  "generatedAt": "2026-12-05T18:50:29.079Z",
-  "phase": "Phase 2 Complete (Local + Vercel-Emulation Verified; Awaiting Owner Deploy Authorization)",
+  "generatedAt": "2026-12-05T19:04:09.511Z",
+  "phase": "Phase 2 & Live Vercel Preview Complete (Awaiting Owner Production Merge Authorization)",
   "branch": "remediation/gsc-indexing-2026-12",
   "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
-  "phase1Commit": "b8163ecb773a139e1f87061d0d250730089409eb",
-  "note": "All secrets, keys, and tokens omitted/mocked strictly for local offline verification. gsc-actual-data/ kept strictly outside Git and build artifacts.",
-  "vercelCliPreviewStatus": {
-    "cliVersion": "50.28.0",
-    "remoteDeployExecuted": false,
-    "reason": "vercel whoami reported \"No existing credentials found\" and remote production deployment/merge requires explicit owner authorization. Local Vercel-emulation server parsed real frontend/vercel.json redirects, headers, has-query rewrites, and serverless API functions."
+  "phase1Commit": "b2af2210847d1af1b847e3e36962a43f1e619c31",
+  "consolidatedCodeCommit": "daff15a2d7ab5f8884c13e0f8e7a062a7ceb9c5b",
+  "latestHeadCommit": "daff15a2d7ab5f8884c13e0f8e7a062a7ceb9c5b",
+  "note": "All secrets, keys, and tokens omitted/mocked strictly for offline checks; live preview tests hit real Supabase upstream cleanly while aborting 3rd-party ad scripts before request (0 artificial ad impressions). gsc-actual-data/ kept strictly outside Git and build artifacts.",
+  "vercelPreviewDeployment": {
+    "triggeredVia": "GitHub-Vercel Authorized Integration (branch remediation/gsc-indexing-2026-12, commit daff15a2d7ab5f8884c13e0f8e7a062a7ceb9c5b)",
+    "githubDeploymentId": 8314153516,
+    "previewUrl": "https://career-pilot-ai-powered-career-guidance-platform-ed2zg5ny7.vercel.app",
+    "productionDomainTouched": false,
+    "mainBranchTouched": false,
+    "passed": 107,
+    "totalChecks": 107,
+    "sitemapUrlsPassed": "54/54",
+    "abortedThirdPartyAdRequests": 0,
+    "failures": [],
+    "checks": [
+      {
+        "name": "Root preview returns 200",
+        "pass": true,
+        "detail": "status=200, x-robots-tag=noindex"
+      },
+      {
+        "name": "Root HTML canonical = prod self",
+        "pass": true,
+        "detail": "[\"https://careerpilot.software/\"]"
+      },
+      {
+        "name": "Root verification tags preserved",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "/ads.txt 200 & publisher ID",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "/robots.txt 200 & allows /ai-chat",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "/sitemap.xml 200 & 54 URLs",
+        "pass": true,
+        "detail": "status=200, count=54"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /colleges",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /colleges/predictor/methodology",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/predictor/methodology\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /colleges/transparency",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/transparency\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /papers",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/papers\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /jobs",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/jobs\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exam-calendar",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exam-calendar\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/jee-main",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/jee-main\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/neet-ug",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/neet-ug\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/gate",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/gate\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/cat",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/cat\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/upsc-cse",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/upsc-cse\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/jee-advanced",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/jee-advanced\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/cuet-ug",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/cuet-ug\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/clat",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/clat\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/bitsat",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/bitsat\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /exams/wbjee",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/exams/wbjee\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /ai-chat",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/ai-chat\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /about",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/about\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /contact",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/contact\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /privacy-policy",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/privacy-policy\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /terms",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/terms\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /disclaimer",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/disclaimer\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /cookie-policy",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/cookie-policy\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /copyright",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/copyright\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /notes",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/notes\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /changelog",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/changelog\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /press",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/press\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /methodology",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/methodology\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /editorial-policy",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/editorial-policy\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /corrections",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/corrections\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /career-roadmaps",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/career-roadmaps\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /papers/jee-main-2024",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/papers/jee-main-2024\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /tools/rank-predictor",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/tools/rank-predictor\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /tools/stream-selector",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/tools/stream-selector\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/campus-placement-preparation-plan",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/campus-placement-preparation-plan\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/choose-stream-after-class-10",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/choose-stream-after-class-10\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/college-placement-statistics-reality",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/college-placement-statistics-reality\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/commerce-careers-after-12th",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/commerce-careers-after-12th\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/fresher-resume-guide-india",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/fresher-resume-guide-india\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/getting-first-internship",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/getting-first-internship\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/how-to-choose-college-india",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/how-to-choose-college-india\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/josaa-round-wise-cutoff-trends",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/josaa-round-wise-cutoff-trends\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/linkedin-profile-guide-students",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/linkedin-profile-guide-students\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/neet-ug-counselling-state-vs-all-india-quota",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/neet-ug-counselling-state-vs-all-india-quota\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/pcm-vs-pcb-vs-pcmb",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/pcm-vs-pcb-vs-pcmb\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /guides/understanding-nirf-rankings",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/guides/understanding-nirf-rankings\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /careers/software-engineer",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/careers/software-engineer\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /careers/data-scientist",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/careers/data-scientist\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /careers/doctor",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/careers/doctor\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /careers/civil-services",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/careers/civil-services\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /careers/chartered-accountant",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/careers/chartered-accountant\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "Sitemap 200+canonical+indexable /careers/commercial-lawyer",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/careers/commercial-lawyer\"], robots=[\"index, follow\"]"
+      },
+      {
+        "name": "All 54 sitemap titles unique",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "Redirect /privacy -> /privacy-policy",
+        "pass": true,
+        "detail": "status=301, location=/privacy-policy"
+      },
+      {
+        "name": "Redirect /careers -> /career-roadmaps",
+        "pass": true,
+        "detail": "status=301, location=/career-roadmaps"
+      },
+      {
+        "name": "Redirect /chatbot -> /ai-chat",
+        "pass": true,
+        "detail": "status=301, location=/ai-chat"
+      },
+      {
+        "name": "Redirect /roommates -> /rentmate/discover",
+        "pass": true,
+        "detail": "status=301, location=/rentmate/discover"
+      },
+      {
+        "name": "Redirect /guides/category/college%20selection -> /guides/category/college-selection",
+        "pass": true,
+        "detail": "status=301, location=/guides/category/college-selection"
+      },
+      {
+        "name": "Redirect /guides/category/choosing%20a%20stream%20and%20career -> /guides/category/choosing-a-stream-and-career",
+        "pass": true,
+        "detail": "status=301, location=/guides/category/choosing-a-stream-and-career"
+      },
+      {
+        "name": "Redirect /guides/category/job%20search%20%26%20career%20launch -> /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "status=301, location=/guides/category/job-search-and-career-launch"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/uttar-pradesh/management\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/rajasthan/medical",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/rajasthan/medical\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/tamil-nadu\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/tamil-nadu/commerce",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/tamil-nadu/commerce\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/jharkhand/medical",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/jharkhand/medical\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/manipur/engineering",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/manipur/engineering\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/bihar/engineering",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/bihar/engineering\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/himachal-pradesh/commerce",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/state/himachal-pradesh/commerce\"], robots=[\"noindex, follow\"]"
+      },
+      {
+        "name": "Valid college profile /colleges/indian-institute-of-technology-bombay",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/indian-institute-of-technology-bombay\"], robots=[\"noindex, follow\"], ads=false"
+      },
+      {
+        "name": "Valid college profile /colleges/indian-institute-of-information-technology-sonipat",
+        "pass": true,
+        "detail": "status=200, canon=[\"https://careerpilot.software/colleges/indian-institute-of-information-technology-sonipat\"], robots=[\"noindex, follow\"], ads=false"
+      },
+      {
+        "name": "Invalid college returns real 404 without canonical",
+        "pass": true,
+        "detail": "status=404, canon=[]"
+      },
+      {
+        "name": "Valid notes stream /notes/engineeringcse 200+self-canonical+noindex",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Invalid notes stream returns real 404 without canonical",
+        "pass": true,
+        "detail": "status=404"
+      },
+      {
+        "name": "Dynamic Supabase college /colleges/gargi-college",
+        "pass": true,
+        "detail": "status=200, title=\"Gargi College | CareerPilot College Directory\", canon=[\"https://careerpilot.software/colleges/gargi-college\"], ads=false"
+      },
+      {
+        "name": "Dynamic Supabase college /colleges/daulat-ram-college",
+        "pass": true,
+        "detail": "status=200, title=\"Daulat Ram College | CareerPilot College Directory\", canon=[\"https://careerpilot.software/colleges/daulat-ram-college\"], ads=false"
+      },
+      {
+        "name": "/exam-calendar?category=engineering canonicalizes to base",
+        "pass": true,
+        "detail": "[\"https://careerpilot.software/exam-calendar\"]"
+      },
+      {
+        "name": "/colleges/state/maharashtra?page=2 200 & noindex",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Preview /colleges raw HTML indexable self-canonical",
+        "pass": true,
+        "detail": "preview x-robots-tag header=noindex"
+      },
+      {
+        "name": "Preview /colleges?stream=Engineering HTML+header noindex & 0 adsense",
+        "pass": true,
+        "detail": "status=200, x-robots=noindex, follow, ads=false"
+      },
+      {
+        "name": "CUET-UG preview raw HTML has 13 languages, 23 domain subjects, 1 General Aptitude Test (and no 27 domain)",
+        "pass": true,
+        "detail": "desc=CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility."
+      },
+      {
+        "name": "Preview DOM /",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/\"],\"robots\":[\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /exams/gate",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/exams/gate\"],\"robots\":[\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /exams/cat",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/exams/cat\"],\"robots\":[\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /exams/cuet-ug",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/exams/cuet-ug\"],\"robots\":[\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /careers/software-engineer",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/careers/software-engineer\"],\"robots\":[\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /ai-chat",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/ai-chat\"],\"robots\":[\"index, follow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /colleges",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/colleges\"],\"robots\":[\"index, follow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/colleges\"],\"robots\":[\"noindex, follow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /colleges/data-and-methods",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/colleges/data-and-methods\"],\"robots\":[\"noindex, follow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /guides/category/college-selection",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/guides/category/college-selection\"],\"robots\":[\"noindex, follow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /privacy-policy",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/privacy-policy\"],\"robots\":[\"index, follow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /login",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/login\"],\"robots\":[\"noindex, nofollow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /dashboard",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/login\"],\"robots\":[\"noindex, nofollow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview DOM /profile",
+        "pass": true,
+        "detail": "{\"canon\":[\"https://careerpilot.software/login\"],\"robots\":[\"noindex, nofollow\"],\"h1Count\":1,\"adScripts\":0}"
+      },
+      {
+        "name": "Preview Home renders substantive UI, internal links & consent/privacy controls",
+        "pass": true,
+        "detail": "{\"bodyLen\":8662,\"hasBrand\":true,\"internalLinksCount\":132,\"hasConsentOrPrivacyText\":true}"
+      },
+      {
+        "name": "Consent Essential-Only click persisted cleanly",
+        "pass": true,
+        "detail": "clicked"
+      },
+      {
+        "name": "Preview /terms preserves minor 16+ eligibility safeguard",
+        "pass": true,
+        "detail": "len=9677"
+      },
+      {
+        "name": "Preview SPA nav / -> /papers/jee-main-2024",
+        "pass": true,
+        "detail": "{\"path\":\"/papers/jee-main-2024\",\"canonicals\":[\"https://careerpilot.software/papers/jee-main-2024\"],\"robots\":[\"index, follow\"]}"
+      },
+      {
+        "name": "Preview /colleges interactive UI search & filters respond cleanly",
+        "pass": true,
+        "detail": "len=5197"
+      }
+    ],
+    "domSummary": [
+      {
+        "route": "/",
+        "pathname": "/",
+        "title": "CareerPilot: Career Guidance, Exams & Colleges for Students",
+        "canonicals": [
+          "https://careerpilot.software/"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "AI career guidance for Indian students: compare colleges, explore JEE, NEET, GATE & CAT guides, practice papers, and plan career paths on CareerPilot."
+        ],
+        "h1Count": 1,
+        "h1Text": "Find Your Path. Land Your Dream Career.",
+        "adScripts": 0,
+        "bodyLen": 8662
+      },
+      {
+        "route": "/exams/gate",
+        "pathname": "/exams/gate",
+        "title": "GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/exams/gate"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope."
+        ],
+        "h1Count": 1,
+        "h1Text": "GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy",
+        "adScripts": 0,
+        "bodyLen": 20093
+      },
+      {
+        "route": "/exams/cat",
+        "pathname": "/exams/cat",
+        "title": "IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/exams/cat"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & TITA rules, recent 204-mark (68-Q) format & IIM criteria."
+        ],
+        "h1Count": 1,
+        "h1Text": "CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy",
+        "adScripts": 0,
+        "bodyLen": 19590
+      },
+      {
+        "route": "/exams/cuet-ug",
+        "pathname": "/exams/cuet-ug",
+        "title": "CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/exams/cuet-ug"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility."
+        ],
+        "h1Count": 1,
+        "h1Text": "CUET-UG: Complete Exam Pattern, Eligibility, Syllabus & Strategy",
+        "adScripts": 0,
+        "bodyLen": 20103
+      },
+      {
+        "route": "/careers/software-engineer",
+        "pathname": "/careers/software-engineer",
+        "title": "Software Engineer Career: Skills, Path & Scope | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/careers/software-engineer"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "Software Engineer roadmap for students: what software engineers do, required CS & coding skills, B.Tech/GATE entry paths, roles & top recruiters."
+        ],
+        "h1Count": 1,
+        "h1Text": "Software Engineer: Complete Career Roadmap for Indian Students",
+        "adScripts": 0,
+        "bodyLen": 15938
+      },
+      {
+        "route": "/ai-chat",
+        "pathname": "/ai-chat",
+        "title": "AI Career Guide | Personalized Answers 24x7",
+        "canonicals": [
+          "https://careerpilot.software/ai-chat"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Ask career questions and get instant AI guidance on streams, courses, exams, and job paths tailored to your profile."
+        ],
+        "h1Count": 1,
+        "h1Text": "AI Career Guide for Indian Students",
+        "adScripts": 0,
+        "bodyLen": 4954
+      },
+      {
+        "route": "/colleges",
+        "pathname": "/colleges",
+        "title": "College Finder — 71,000+ AISHE Colleges in India | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Explore 71,000+ AISHE-indexed colleges, universities, and standalone institutions in India with NIRF rankings and statutory recognition checks."
+        ],
+        "h1Count": 1,
+        "h1Text": "Discover Colleges in India",
+        "adScripts": 0,
+        "bodyLen": 5316
+      },
+      {
+        "route": "/colleges?stream=Engineering",
+        "pathname": "/colleges",
+        "title": "Engineering Colleges | Rankings & Directory | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Explore Engineering colleges across India from the official AISHE directory with NIRF rankings where available."
+        ],
+        "h1Count": 1,
+        "h1Text": "Discover Colleges in India",
+        "adScripts": 0,
+        "bodyLen": 5363
+      },
+      {
+        "route": "/colleges/data-and-methods",
+        "pathname": "/colleges/data-and-methods",
+        "title": "Data Sources & Methodology | CareerPilot College Finder",
+        "canonicals": [
+          "https://careerpilot.software/colleges/data-and-methods"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification."
+        ],
+        "h1Count": 1,
+        "h1Text": "Data Sources, Methods & Neutrality Charter",
+        "adScripts": 0,
+        "bodyLen": 5861
+      },
+      {
+        "route": "/guides/category/college-selection",
+        "pathname": "/guides/category/college-selection",
+        "title": "College Selection Guides | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/guides/category/college-selection"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Guides on NIRF rankings, campus placement reality, JoSAA cutoff trends, NEET counselling quotas, and shortlisting Indian colleges."
+        ],
+        "h1Count": 1,
+        "h1Text": "College Selection",
+        "adScripts": 0,
+        "bodyLen": 3628
+      },
+      {
+        "route": "/privacy-policy",
+        "pathname": "/privacy-policy",
+        "title": "Privacy Policy | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/privacy-policy"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Read CareerPilot's privacy policy to understand how we collect, use, and protect your personal data."
+        ],
+        "h1Count": 1,
+        "h1Text": "Privacy Policy",
+        "adScripts": 0,
+        "bodyLen": 14339
+      },
+      {
+        "route": "/login",
+        "pathname": "/login",
+        "title": "Login - CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/login"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "descriptions": [
+          "Sign in to your CareerPilot account to access personalized career guidance, assessments, and saved recommendations."
+        ],
+        "h1Count": 1,
+        "h1Text": "Sign In",
+        "adScripts": 0,
+        "bodyLen": 823
+      },
+      {
+        "route": "/dashboard",
+        "pathname": "/login",
+        "title": "Login - CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/login"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "descriptions": [
+          "Sign in to your CareerPilot account to access personalized career guidance, assessments, and saved recommendations."
+        ],
+        "h1Count": 1,
+        "h1Text": "Sign In",
+        "adScripts": 0,
+        "bodyLen": 823
+      },
+      {
+        "route": "/profile",
+        "pathname": "/login",
+        "title": "Login - CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/login"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "descriptions": [
+          "Sign in to your CareerPilot account to access personalized career guidance, assessments, and saved recommendations."
+        ],
+        "h1Count": 1,
+        "h1Text": "Sign In",
+        "adScripts": 0,
+        "bodyLen": 823
+      }
+    ]
   },
   "typescriptCheck": {
     "command": "cd frontend && npx tsc --noEmit",
