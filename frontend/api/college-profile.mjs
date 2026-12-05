@@ -83,6 +83,8 @@ export default async function collegeProfile(req, res) {
   let status = 404;
   let lookupSource = 'notfound'; // 'supabase' | 'fallback' | 'notfound'
   let lookupReason = 'not-found'; // 'no-anon-key' | 'supabase-http-<status>' | 'supabase-network-error' | 'upstream-error' | 'ok' | 'not-found'
+  let canonicalSlug = slug;
+  let collegeName = '';
 
   if (typeof slug === 'string' && slug.length <= 300 && !/[/\\\x00-\x1f]/.test(slug) && slug.trim()) {
     let resolved = false;
@@ -118,6 +120,12 @@ export default async function collegeProfile(req, res) {
             const rows = await sbRes.json();
             if (Array.isArray(rows) && rows.length > 0) {
               status = 200; // College exists in DB
+              if (rows[0]?.slug) {
+                canonicalSlug = String(rows[0].slug).trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+              }
+              if (rows[0]?.name) {
+                collegeName = String(rows[0].name).trim();
+              }
               lookupSource = 'supabase';
               lookupReason = 'ok';
               resolved = true;
@@ -153,6 +161,12 @@ export default async function collegeProfile(req, res) {
           const body = await upstream.json();
           if (body.success && body.data?.id) {
             status = 200;
+            if (body.data?.slug) {
+              canonicalSlug = String(body.data.slug).trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+            }
+            if (body.data?.name) {
+              collegeName = String(body.data.name).trim();
+            }
             lookupSource = 'fallback';
             lookupReason = 'ok';
           } else {
@@ -189,12 +203,50 @@ export default async function collegeProfile(req, res) {
 
   // 503 -> SPA shell (200 response, noindex header above); 404 -> 404 page; 200 -> SPA shell
   const htmlFile = status === 404 ? '404.html' : 'spa-noindex.html';
+  const escapeHtmlAttr = (s) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  const formatSlugLabel = (s) =>
+    String(s || '')
+      .split('-')
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ');
+  const resolvedTitle = collegeName
+    ? `${escapeHtmlAttr(collegeName)} | CareerPilot College Directory`
+    : canonicalSlug
+      ? `${escapeHtmlAttr(formatSlugLabel(canonicalSlug))} | CareerPilot College Directory`
+      : 'College Profile | CareerPilot College Directory';
+  const canonicalUrl = canonicalSlug
+    ? `https://careerpilot.software/colleges/${encodeURIComponent(canonicalSlug).replace(/%2F/gi, '/')}`
+    : '';
+
   let html = '';
   try {
     html = await shell(htmlFile);
   } catch {
-    html = status === 404 ? '<!DOCTYPE html><html><head><title>404 Not Found</title></head><body><h1>404 Not Found</h1></body></html>' : '<!DOCTYPE html><html><head><title>College Profile</title><meta name="robots" content="noindex, follow" /></head><body></body></html>';
+    html = status === 404
+      ? '<!DOCTYPE html><html><head><title>404 Not Found</title><meta name="robots" content="noindex,nofollow" /></head><body><h1>404 Not Found</h1></body></html>'
+      : `<!DOCTYPE html><html><head><title>${resolvedTitle}</title><meta name="robots" content="noindex, follow" />${canonicalUrl ? `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />` : ''}</head><body></body></html>`;
   }
+
+  if (status === 404) {
+    html = html.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
+  } else {
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${resolvedTitle}</title>`);
+    if (canonicalUrl) {
+      const canonicalTag = `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`;
+      if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) {
+        html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
+      } else {
+        html = html.replace(/<\/head>/i, `  ${canonicalTag}\n</head>`);
+      }
+    }
+  }
+
   // For 503: return 200 with noindex (not 503) so Googlebot doesn't penalise temporarily unavailable colleges
   const httpStatus = status === 503 ? 200 : status;
   return res.status(httpStatus).end(req.method === 'HEAD' ? undefined : html);

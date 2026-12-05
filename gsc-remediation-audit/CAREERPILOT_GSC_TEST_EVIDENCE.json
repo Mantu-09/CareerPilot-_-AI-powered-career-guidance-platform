@@ -1,0 +1,734 @@
+{
+  "generatedAt": "2026-12-05T17:23:19.679Z",
+  "note": "All secrets, keys, and tokens omitted/mocked strictly for local offline verification.",
+  "typescriptCheck": {
+    "command": "cd frontend && npx tsc --noEmit",
+    "exitCode": 0
+  },
+  "vitestSuite": {
+    "command": "cd frontend && npx vitest run --reporter=dot",
+    "testFilesPassed": 30,
+    "testFilesFailed": 0,
+    "testsPassed": 183,
+    "testsFailed": 0,
+    "skipped": 0
+  },
+  "backendAccommodationUnitTest": {
+    "command": "cd backend/accommodation-service && npx tsx --test src/__tests__/r1Accommodation.test.ts",
+    "testsPassed": 4,
+    "testsFailed": 0,
+    "skipped": 0
+  },
+  "productionBuildAndSeoSuite": {
+    "command": "cd frontend && npm run build:nocheck && node scripts/verify-seo-suite.cjs",
+    "exitCode": 0,
+    "sitemapUrlsVerified": 54,
+    "singlePageSeoChecksPassed": "54/54",
+    "uniqueTitles": "54/54",
+    "ineligibleEventAndJobPostingSchemas": 0,
+    "staticHtmlFilesScanned": 760
+  },
+  "playwrightLocalVercelEmulation": {
+    "passed": 89,
+    "totalChecks": 89,
+    "blockedAdRequestsDuringRun": 0,
+    "checks": [
+      {
+        "name": "301 /privacy",
+        "pass": true,
+        "detail": "status=301, loc=/privacy-policy"
+      },
+      {
+        "name": "301 /careers",
+        "pass": true,
+        "detail": "status=301, loc=/career-roadmaps"
+      },
+      {
+        "name": "301 /guides/category/college%20selection",
+        "pass": true,
+        "detail": "status=301, loc=/guides/category/college-selection"
+      },
+      {
+        "name": "301 /guides/category/choosing%20a%20stream%20and%20career",
+        "pass": true,
+        "detail": "status=301, loc=/guides/category/choosing-a-stream-and-career"
+      },
+      {
+        "name": "301 /guides/category/job%20search%20%26%20career%20launch",
+        "pass": true,
+        "detail": "status=301, loc=/guides/category/job-search-and-career-launch"
+      },
+      {
+        "name": "404 /non-existent-route-xyz",
+        "pass": true,
+        "detail": "status=404"
+      },
+      {
+        "name": "404 /notes/bogus-stream-999",
+        "pass": true,
+        "detail": "status=404"
+      },
+      {
+        "name": "404 /colleges/state/atlantis",
+        "pass": true,
+        "detail": "status=404"
+      },
+      {
+        "name": "/colleges raw 200 indexable",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "/colleges?stream=Engineering noindex & no adsense",
+        "pass": true,
+        "detail": "status=200, xRobots=noindex, follow"
+      },
+      {
+        "name": "/colleges/iitb 200 normalized canonical",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "DOM single canonical /",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/\"]"
+      },
+      {
+        "name": "DOM single description /",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /",
+        "pass": true,
+        "detail": "got [\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"]"
+      },
+      {
+        "name": "DOM robots parity /",
+        "pass": true,
+        "detail": "robots=index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "name": "DOM single H1 /",
+        "pass": true,
+        "detail": "h1Count=1 text=Find Your Path. Land Your Dream Career."
+      },
+      {
+        "name": "DOM single canonical /papers/jee-main-2024",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/papers/jee-main-2024\"]"
+      },
+      {
+        "name": "DOM single description /papers/jee-main-2024",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /papers/jee-main-2024",
+        "pass": true,
+        "detail": "got [\"index, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /papers/jee-main-2024",
+        "pass": true,
+        "detail": "robots=index, follow"
+      },
+      {
+        "name": "DOM single H1 /papers/jee-main-2024",
+        "pass": true,
+        "detail": "h1Count=1 text=JEE Main 2024 Papers and Official NTA Answer Keys"
+      },
+      {
+        "name": "DOM single canonical /guides",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/guides\"]"
+      },
+      {
+        "name": "DOM single description /guides",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /guides",
+        "pass": true,
+        "detail": "got [\"index, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /guides",
+        "pass": true,
+        "detail": "robots=index, follow"
+      },
+      {
+        "name": "DOM single H1 /guides",
+        "pass": true,
+        "detail": "h1Count=1 text=Career Guides for Indian Students"
+      },
+      {
+        "name": "DOM single canonical /guides/category/college-selection",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/guides/category/college-selection\"]"
+      },
+      {
+        "name": "DOM single description /guides/category/college-selection",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /guides/category/college-selection",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /guides/category/college-selection",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /guides/category/college-selection",
+        "pass": true,
+        "detail": "h1Count=1 text=College Selection"
+      },
+      {
+        "name": "DOM zero AdSense script /guides/category/college-selection",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/guides/category/job-search-and-career-launch\"]"
+      },
+      {
+        "name": "DOM single description /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "h1Count=1 text=Job Search & Career Launch"
+      },
+      {
+        "name": "DOM zero AdSense script /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /guides/fresher-resume-guide-india",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/guides/fresher-resume-guide-india\"]"
+      },
+      {
+        "name": "DOM single description /guides/fresher-resume-guide-india",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /guides/fresher-resume-guide-india",
+        "pass": true,
+        "detail": "got [\"index, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /guides/fresher-resume-guide-india",
+        "pass": true,
+        "detail": "robots=index, follow"
+      },
+      {
+        "name": "DOM single H1 /guides/fresher-resume-guide-india",
+        "pass": true,
+        "detail": "h1Count=1 text=How to Write a Fresher Resume in India: Format, Content, and Common Mistakes"
+      },
+      {
+        "name": "DOM single canonical /colleges",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges\"]"
+      },
+      {
+        "name": "DOM single description /colleges",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges",
+        "pass": true,
+        "detail": "got [\"index, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges",
+        "pass": true,
+        "detail": "robots=index, follow"
+      },
+      {
+        "name": "DOM single H1 /colleges",
+        "pass": true,
+        "detail": "h1Count=1 text=Discover Colleges in India"
+      },
+      {
+        "name": "DOM single canonical /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges\"]"
+      },
+      {
+        "name": "DOM single description /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "h1Count=1 text=Discover Colleges in India"
+      },
+      {
+        "name": "DOM zero AdSense script /colleges?stream=Engineering",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /colleges/data-and-methods",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges/data-and-methods\"]"
+      },
+      {
+        "name": "DOM single description /colleges/data-and-methods",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges/data-and-methods",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges/data-and-methods",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /colleges/data-and-methods",
+        "pass": true,
+        "detail": "h1Count=1 text=Data Sources, Methods & Neutrality Charter"
+      },
+      {
+        "name": "DOM zero AdSense script /colleges/data-and-methods",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges/state/assam/engineering\"]"
+      },
+      {
+        "name": "DOM single description /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "h1Count=1 text=Engineering Colleges in Assam"
+      },
+      {
+        "name": "DOM zero AdSense script /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /jobs",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/jobs\"]"
+      },
+      {
+        "name": "DOM single description /jobs",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /jobs",
+        "pass": true,
+        "detail": "got [\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"]"
+      },
+      {
+        "name": "DOM robots parity /jobs",
+        "pass": true,
+        "detail": "robots=index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "name": "DOM single H1 /jobs",
+        "pass": true,
+        "detail": "h1Count=1 text=Internships & Entry-Level Jobs for Students"
+      },
+      {
+        "name": "DOM single canonical /privacy-policy",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/privacy-policy\"]"
+      },
+      {
+        "name": "DOM single description /privacy-policy",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /privacy-policy",
+        "pass": true,
+        "detail": "got [\"index, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /privacy-policy",
+        "pass": true,
+        "detail": "robots=index, follow"
+      },
+      {
+        "name": "DOM single H1 /privacy-policy",
+        "pass": true,
+        "detail": "h1Count=1 text=Privacy Policy"
+      },
+      {
+        "name": "DOM zero AdSense script /privacy-policy",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /login",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/login\"]"
+      },
+      {
+        "name": "DOM single description /login",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /login",
+        "pass": true,
+        "detail": "got [\"noindex, nofollow\"]"
+      },
+      {
+        "name": "DOM robots parity /login",
+        "pass": true,
+        "detail": "robots=noindex, nofollow"
+      },
+      {
+        "name": "DOM single H1 /login",
+        "pass": true,
+        "detail": "h1Count=1 text=Sign In"
+      },
+      {
+        "name": "DOM zero AdSense script /login",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "/jobs H1 aligned",
+        "pass": true,
+        "detail": "h1=Internships & Entry-Level Jobs for Students"
+      },
+      {
+        "name": "SPA nav / -> /papers/jee-main-2024",
+        "pass": true,
+        "detail": "{\"pathname\":\"/papers/jee-main-2024\",\"title\":\"JEE Main 2024 Question Papers & Final Answer Keys | Caree...\",\"canonicals\":[\"https://careerpilot.software/papers/jee-main-2024\"],\"robots\":[\"index, follow\"]}"
+      },
+      {
+        "name": "Reload /papers/jee-main-2024",
+        "pass": true,
+        "detail": "{\"canonicals\":[\"https://careerpilot.software/papers/jee-main-2024\"],\"robots\":[\"index, follow\"]}"
+      },
+      {
+        "name": "SPA nav /guides -> /guides/category/job-search-and-career-launch",
+        "pass": true,
+        "detail": "{\"pathname\":\"/guides/category/job-search-and-career-launch\",\"canonicals\":[\"https://careerpilot.software/guides/category/job-search-and-career-launch\"],\"robots\":[\"noindex, follow\"]}"
+      },
+      {
+        "name": "Back button restores /guides metadata",
+        "pass": true,
+        "detail": "{\"pathname\":\"/guides\",\"canonicals\":[\"https://careerpilot.software/guides\"],\"robots\":[\"index, follow\"]}"
+      },
+      {
+        "name": "Forward button restores category canonical",
+        "pass": true,
+        "detail": "{\"pathname\":\"/guides/category/job-search-and-career-launch\",\"canonicals\":[\"https://careerpilot.software/guides/category/job-search-and-career-launch\"]}"
+      }
+    ],
+    "domSummary": [
+      {
+        "route": "/",
+        "pathname": "/",
+        "title": "CareerPilot: AI Career Guidance for Indian Students",
+        "canonicals": [
+          "https://careerpilot.software/"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot."
+        ],
+        "h1Count": 1,
+        "h1Text": "Find Your Path. Land Your Dream Career.",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/papers/jee-main-2024",
+        "pathname": "/papers/jee-main-2024",
+        "title": "JEE Main 2024 Question Papers & Final Answer Keys | Caree...",
+        "canonicals": [
+          "https://careerpilot.software/papers/jee-main-2024"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Access official JEE Main 2024 Session 1 & Session 2 question papers and final answer keys released by the National Testing Agency (NTA)."
+        ],
+        "h1Count": 1,
+        "h1Text": "JEE Main 2024 Papers and Official NTA Answer Keys",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/guides",
+        "pathname": "/guides",
+        "title": "Career, Stream & College Selection Guides | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/guides"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Read 12 editorial guides for Indian students covering stream choice after Class 10, NIRF rankings, JoSAA & NEET counselling, resumes, and placements."
+        ],
+        "h1Count": 1,
+        "h1Text": "Career Guides for Indian Students",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/guides/category/college-selection",
+        "pathname": "/guides/category/college-selection",
+        "title": "College Selection Guides | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/guides/category/college-selection"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Guides on NIRF rankings, campus placement reality, JoSAA cutoff trends, NEET counselling quotas, and shortlisting Indian colleges."
+        ],
+        "h1Count": 1,
+        "h1Text": "College Selection",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/guides/category/job-search-and-career-launch",
+        "pathname": "/guides/category/job-search-and-career-launch",
+        "title": "Job Search & Career Launch Guides | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/guides/category/job-search-and-career-launch"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Guides on fresher resumes, LinkedIn profiles, first internships, and structured campus placement preparation."
+        ],
+        "h1Count": 1,
+        "h1Text": "Job Search & Career Launch",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/guides/fresher-resume-guide-india",
+        "pathname": "/guides/fresher-resume-guide-india",
+        "title": "Fresher Resume Guide for India | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/guides/fresher-resume-guide-india"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Practical guide for Indian students and freshers to write a resume that gets shortlisted — covering format, sections, action verbs, and ATS optimisation."
+        ],
+        "h1Count": 1,
+        "h1Text": "How to Write a Fresher Resume in India: Format, Content, and Common Mistakes",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/colleges",
+        "pathname": "/colleges",
+        "title": "College Finder — 71,000+ AISHE Colleges in India | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Explore 71,000+ AISHE-indexed colleges, universities, and standalone institutions in India with NIRF rankings and statutory recognition checks."
+        ],
+        "h1Count": 1,
+        "h1Text": "Discover Colleges in India",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/colleges?stream=Engineering",
+        "pathname": "/colleges",
+        "title": "Engineering Colleges | Rankings & Directory | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Explore Engineering colleges across India from the official AISHE directory with NIRF rankings where available."
+        ],
+        "h1Count": 1,
+        "h1Text": "Discover Colleges in India",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/colleges/data-and-methods",
+        "pathname": "/colleges/data-and-methods",
+        "title": "Data Sources & Methodology | CareerPilot College Finder",
+        "canonicals": [
+          "https://careerpilot.software/colleges/data-and-methods"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification."
+        ],
+        "h1Count": 1,
+        "h1Text": "Data Sources, Methods & Neutrality Charter",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/colleges/state/assam/engineering",
+        "pathname": "/colleges/state/assam/engineering",
+        "title": "Engineering Colleges in Assam | Institutional Directory | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges/state/assam/engineering"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Browse 0 AISHE-listed Engineering colleges in Assam with available NIRF rankings and verified details where published."
+        ],
+        "h1Count": 1,
+        "h1Text": "Engineering Colleges in Assam",
+        "ldCount": 2,
+        "adsScripts": 0
+      },
+      {
+        "route": "/jobs",
+        "pathname": "/jobs",
+        "title": "Jobs & Internships for Freshers India 2026 | Apply Now",
+        "canonicals": [
+          "https://careerpilot.software/jobs"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "Find entry-level fresher jobs, internships, and government roles in India. Explore opportunities across tech, finance, and marketing."
+        ],
+        "h1Count": 1,
+        "h1Text": "Internships & Entry-Level Jobs for Students",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/privacy-policy",
+        "pathname": "/privacy-policy",
+        "title": "Privacy Policy | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/privacy-policy"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Read CareerPilot's privacy policy to understand how we collect, use, and protect your personal data."
+        ],
+        "h1Count": 1,
+        "h1Text": "Privacy Policy",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/login",
+        "pathname": "/login",
+        "title": "Login - CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/login"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "descriptions": [
+          "Sign in to your CareerPilot account to access personalized career guidance, assessments, and saved recommendations."
+        ],
+        "h1Count": 1,
+        "h1Text": "Sign In",
+        "ldCount": 0,
+        "adsScripts": 0
+      }
+    ]
+  },
+  "guideInboundStaticLinks": {
+    "/guides/campus-placement-preparation-plan": 7,
+    "/guides/choose-stream-after-class-10": 11,
+    "/guides/college-placement-statistics-reality": 5,
+    "/guides/commerce-careers-after-12th": 8,
+    "/guides/fresher-resume-guide-india": 8,
+    "/guides/getting-first-internship": 5,
+    "/guides/how-to-choose-college-india": 11,
+    "/guides/josaa-round-wise-cutoff-trends": 9,
+    "/guides/linkedin-profile-guide-students": 5,
+    "/guides/neet-ug-counselling-state-vs-all-india-quota": 5,
+    "/guides/pcm-vs-pcb-vs-pcmb": 6,
+    "/guides/understanding-nirf-rankings": 5
+  },
+  "minInboundStaticLinksAcross54SitemapUrls": 2
+}

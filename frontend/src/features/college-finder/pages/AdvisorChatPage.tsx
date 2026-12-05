@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import {
   Bot,
   Send,
@@ -328,15 +327,6 @@ export const AdvisorChatPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex flex-col">
-      <Helmet>
-        <title>AI College Advisor &amp; Admissions Counselor | CareerPilot</title>
-        <meta
-          name="description"
-          content="Chat with CareerPilot's AI College Advisor. Compare universities, verify NIRF rankings, evaluate fee schedules, and get grounded admission guidance."
-        />
-        <link rel="canonical" href="https://careerpilot.software/colleges/advisor" />
-      </Helmet>
-
       {/* Header Bar */}
       <header className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-sm sticky top-16 z-20">
         <div className="flex items-center gap-3">

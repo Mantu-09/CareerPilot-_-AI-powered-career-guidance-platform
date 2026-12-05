@@ -417,7 +417,8 @@ export const CollegesPage: React.FC = () => {
         <title>{hubTitle}</title>
         <meta name="description" content={hubDesc} />
         <link rel="canonical" href={hubCanonical} />
-        {hasActiveQueryFilters && <meta name="robots" content="noindex, follow" />}
+        <meta name="robots" content={hasActiveQueryFilters ? 'noindex, follow' : 'index, follow'} />
+        <meta name="googlebot" content={hasActiveQueryFilters ? 'noindex, follow' : 'index, follow'} />
         {/* Gap 3: dynamic OG for filtered URLs */}
         <meta property="og:title" content={hubTitle} />
         <meta property="og:description" content={hubDesc} />

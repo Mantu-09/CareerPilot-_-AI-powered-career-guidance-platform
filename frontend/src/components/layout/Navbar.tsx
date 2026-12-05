@@ -126,7 +126,7 @@ const menuConfig = {
         items: [
           { to: '/careers/software-engineer',   icon: Code,         label: 'Software Engineer',  description: 'Full roadmap, tech stacks & salary', badge: 'HOT' },
           { to: '/careers/data-scientist',      icon: Database,     label: 'Data Scientist',     description: 'ML, AI, math & industry trajectory', badge: 'HOT' },
-          { to: '/careers',                     icon: Compass,      label: 'All Career Roadmaps',description: 'Browse 6 comprehensive career hubs', badge: null },
+          { to: '/career-roadmaps',             icon: Compass,      label: 'All Career Roadmaps',description: 'Browse 6 comprehensive career hubs', badge: null },
         ],
       },
       {

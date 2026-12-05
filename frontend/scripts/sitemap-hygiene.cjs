@@ -51,7 +51,9 @@ function verifySitemaps(dir) {
         }
         if (checked.has(loc)) continue;
         checked.add(loc);
-        const htmlFile = path.join(dir, url.pathname, 'index.html');
+        const htmlFile = url.pathname === '/colleges'
+          ? path.join(dir, '_prerendered', 'colleges.html')
+          : path.join(dir, url.pathname, 'index.html');
         if (redirects.includes(url.pathname) || !fs.existsSync(htmlFile)) throw new Error('Missing direct HTML for ' + loc);
         for (const agent of [
           '*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user',

@@ -112,7 +112,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'Can I find my ideal college on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Yes! CareerPilot\'s College Finder database includes top colleges across India. You can filter by location, courses offered, fees, placement records, and entrance exam cutoffs. Each college profile includes contact information and links to admission portals.'
+          'text': 'Yes! CareerPilot\'s College Finder covers AISHE-listed colleges and published NIRF rankings across India, with verified admissions portal links, institutional attributes, and transparent provenance notes.'
         }
       },
       {
@@ -125,10 +125,10 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
       },
       {
         '@type': 'Question',
-        'name': 'Can I find home tutors and coaching institutes on CareerPilot?',
+        'name': 'Can I find coaching institutes and academic mentors on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Yes, CareerPilot has a comprehensive Teacher Directory and Home Tuition Finder. Browse qualified tutors and coaching institutes filtered by subject, location, qualifications, and student reviews. Connect directly for tuition sessions.'
+          'text': 'CareerPilot hosts coaching directory listings alongside mentor and home-tutor onboarding programme notices as verified regional mentor records are added.'
         }
       },
       {
@@ -136,15 +136,15 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'Does CareerPilot help with entrance exam preparation?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Yes! CareerPilot provides resources for JEE, NEET, CUET, GATE, CAT, and UPSC preparation. Features include previous year question papers, study planners, coaching institute finder, and personalized preparation strategies through the AI Career Guide.'
+          'text': 'Yes! CareerPilot provides resources for JEE, NEET, CUET, GATE, CAT, and UPSC preparation. Features include previous year question papers, exam hubs, study planners, and personalized preparation strategies.'
         }
       },
       {
         '@type': 'Question',
-        'name': 'How can I find student accommodation on CareerPilot?',
+        'name': 'How does CareerPilot support student accommodation and roommate discovery?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'CareerPilot\'s FindPG feature helps you find student accommodation, hostels, and paying guest options across India. Filter by price, amenities, location, and read reviews from other students before booking.'
+          'text': 'CareerPilot provides RentMate compatibility profile matching for students alongside accommodation programme notices while verified student housing listings are onboarded.'
         }
       },
       {
@@ -554,13 +554,13 @@ export function getSoftwareApplicationSchema() {
     'screenshot': 'https://careerpilot.software/og-image-default.png',
     'featureList': [
       'AI Career Guidance',
-      'College Finder',
+      'AISHE & NIRF College Finder',
       'Psychometric Assessment',
       'Jobs and Internships',
       'Previous Year Papers',
-      'Home Tutor Finder',
-      'Career Guidance',
-      'Student Accommodation Finder'
+      'National Exam Guides',
+      'Career Roadmaps',
+      'Smart Study Planner'
     ]
   };
 }

@@ -18,6 +18,14 @@ let isAdsEnabledFromEnv = () => false;
 let buildStaticAdsenseScriptTag = () => '';
 let isReversibleNoindex = () => false;
 let getReversibleRobotsDirective = () => 'index, follow';
+function slugifyGuideCategory(category) {
+  return String(category || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 const ADSENSE_SCRIPT_TAG_RE =
   /<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi;
@@ -2946,7 +2954,7 @@ if (fs.existsSync(guidesArticlesDir)) {
     
     for (const cat of guideCategories) {
       PUBLIC_ROUTES.push({
-        path: '/guides/category/' + encodeURIComponent(cat.toLowerCase()),
+        path: '/guides/category/' + slugifyGuideCategory(cat),
         noindex: true,
         robots: 'noindex, follow',
         title: cat + ' Guides | CareerPilot',
@@ -4034,9 +4042,20 @@ const STATIC_LINKS = {
     { href: '/careers/civil-services', text: 'Civil services IAS career roadmap India' },
     { href: '/careers/chartered-accountant', text: 'Chartered accountant CA career roadmap India' },
     { href: '/careers/commercial-lawyer', text: 'Commercial lawyer career roadmap India' },
+    { href: '/career-roadmaps', text: 'Browse all career roadmaps' },
     { href: '/papers',         text: 'Explore previous year question papers' },
+    { href: '/papers/jee-main-2024', text: 'JEE Main 2024 official question papers and keys' },
+    { href: '/tools/rank-predictor', text: 'JEE Main rank & percentile estimator' },
+    { href: '/tools/stream-selector', text: 'Class 10 stream selector tool' },
     { href: '/paper-requests', text: 'Community paper request board' },
     { href: '/guides',         text: 'Career planning and college guides' },
+    { href: '/guides/understanding-nirf-rankings', text: 'Understanding NIRF rankings for college selection' },
+    { href: '/guides/college-placement-statistics-reality', text: 'How to read college placement statistics' },
+    { href: '/guides/josaa-round-wise-cutoff-trends', text: 'JoSAA round-wise cutoff trends guide' },
+    { href: '/guides/neet-ug-counselling-state-vs-all-india-quota', text: 'NEET UG state vs all-India quota counselling guide' },
+    { href: '/guides/fresher-resume-guide-india', text: 'Fresher resume guide for Indian students' },
+    { href: '/guides/linkedin-profile-guide-students', text: 'LinkedIn profile guide for college students' },
+    { href: '/guides/getting-first-internship', text: 'How to get your first college internship' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact CareerPilot support' },
@@ -4063,12 +4082,21 @@ const STATIC_LINKS = {
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     { href: '/papers',         text: 'Practice with previous year papers' },
     { href: '/jobs',           text: 'Explore internships for college students' },
+    { href: '/guides/understanding-nirf-rankings', text: 'Understanding NIRF college rankings' },
+    { href: '/guides/college-placement-statistics-reality', text: 'Interpreting campus placement statistics' },
+    { href: '/guides/josaa-round-wise-cutoff-trends', text: 'JoSAA round-wise cutoff trends' },
+    { href: '/guides/neet-ug-counselling-state-vs-all-india-quota', text: 'NEET UG state vs AIQ counselling' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Talk to a career counselor online' },
       { href: '/accommodation',  text: 'Find PG near your shortlisted college' },
     ] : []),
   ],
   '/papers': [
+    { href: '/papers/jee-main-2024',     text: 'JEE Main 2024 Question Papers & Keys' },
+    { href: '/papers/jee-advanced-2024', text: 'JEE Advanced 2024 Official Papers' },
+    { href: '/papers/gate-cs-2025',      text: 'GATE 2025 Computer Science Papers' },
+    { href: '/papers/upsc-prelims-2025', text: 'UPSC Prelims 2025 GS & CSAT Papers' },
+    { href: '/papers/neet-ug-2025',      text: 'NEET UG 2025 Official Papers & Keys' },
     { href: '/exams/jee-main',     text: 'JEE Main exam pattern and syllabus guide' },
     { href: '/exams/jee-advanced', text: 'JEE Advanced IIT entrance blueprint' },
     { href: '/exams/neet-ug',      text: 'NEET UG 720-mark pattern and marking scheme' },
@@ -4117,6 +4145,10 @@ const STATIC_LINKS = {
   '/jobs': [
     { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
+    { href: '/guides/fresher-resume-guide-india', text: 'Fresher resume guide for Indian graduates' },
+    { href: '/guides/linkedin-profile-guide-students', text: 'Student LinkedIn profile optimization guide' },
+    { href: '/guides/getting-first-internship', text: 'Step-by-step internship preparation guide' },
+    { href: '/guides/campus-placement-preparation-plan', text: 'Campus placement preparation plan' },
     { href: '/about',          text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Get career guidance from experienced counselors' },
@@ -4596,18 +4628,49 @@ async function prerenderAll() {
     console.warn('\n⚠️  SSR bundle not found at', ssrEntryMjs);
   }
 
+  // Skip routes owned by permanent 301 redirects (e.g. /privacy -> /privacy-policy)
+  const redirects = new Set(require('./vercel.json').redirects.filter(r => !r.has).map(r => r.source));
+  const stalePrivacyDir = path.join(buildDir, 'privacy');
+  if (fs.existsSync(stalePrivacyDir)) {
+    fs.rmSync(stalePrivacyDir, { recursive: true, force: true });
+  }
+
   // Generate public route HTML files
   for (const route of PUBLIC_ROUTES) {
-    if (route.path === '/') continue; // root handled below
-    const routeDir = path.join(buildDir, route.path);
-    fs.mkdirSync(routeDir, { recursive: true });
-    
+    if (route.path === '/' || redirects.has(route.path)) continue; // root & 301-redirected paths handled separately
+
     // Check if SSR rendered body is available for this route
     const ssrBody = ssrPagesMap.get(route.path);
     const dynamicMeta = getSEOMetadata ? getSEOMetadata(route.path) : null;
     const effectiveRoute = (dynamicMeta && dynamicMeta.schema && (route.path.startsWith('/exams/') || route.path.startsWith('/careers/')))
       ? { ...route, schema: dynamicMeta.schema }
       : route;
+
+    if (route.path === '/colleges') {
+      // Serve /colleges via _prerendered/colleges.html (+ _prerendered/colleges-noindex.html for query filters)
+      // so Vercel query-parameter rewrites are never bypassed by build/colleges/index.html on disk.
+      const prerenderedDir = path.join(buildDir, '_prerendered');
+      fs.mkdirSync(prerenderedDir, { recursive: true });
+      const collegesIndexableHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
+      const collegesNoindexHtml = buildRouteHtml(
+        baseHtml,
+        { ...effectiveRoute, robots: 'noindex, follow', noindex: true },
+        true,
+        ssrBody
+      );
+      fs.writeFileSync(path.join(prerenderedDir, 'colleges.html'), collegesIndexableHtml);
+      fs.writeFileSync(path.join(prerenderedDir, 'colleges-noindex.html'), collegesNoindexHtml);
+      const legacyCollegesIndex = path.join(buildDir, 'colleges', 'index.html');
+      if (fs.existsSync(legacyCollegesIndex)) {
+        fs.unlinkSync(legacyCollegesIndex);
+      }
+      const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      console.log(`  ✅ Generated: build/_prerendered/colleges.html + colleges-noindex.html (${wordCount} words)`);
+      continue;
+    }
+
+    const routeDir = path.join(buildDir, route.path);
+    fs.mkdirSync(routeDir, { recursive: true });
     const routeHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
     fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
     const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -4655,15 +4718,95 @@ async function prerenderAll() {
   const rootWords = (rootSsrBody || rootRoute.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   console.log(`  ✅ Updated root: build/index.html (${rootWords} words)   "${rootRoute.title}"`);
 
-  // Condition 1: Generate build/spa-noindex.html for non-prerendered /colleges/:slug rewrites
+  // Condition 1: Generate build/spa-noindex.html for non-prerendered rewrites (never emit hardcoded homepage canonical)
   const spaNoindexPath = path.join(buildDir, 'spa-noindex.html');
   let spaNoindexHtml = baseHtml;
   spaNoindexHtml = stripAdsenseScripts(spaNoindexHtml);
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+property=["']og:url["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<title>[^<]*<\/title>/, '<title>CareerPilot Resource Directory</title>');
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
   spaNoindexHtml = spaNoindexHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
   fs.writeFileSync(spaNoindexPath, spaNoindexHtml, 'utf8');
-  console.log('  🔒 Generated fallback: build/spa-noindex.html (noindex,follow in raw HTML for non-prerendered rewrites)');
+  console.log('  🔒 Generated fallback: build/spa-noindex.html (noindex,follow, no homepage canonical)');
+
+  // Pre-render all 36 Indian States/UTs + 6 popular streams (252 noindex, follow files)
+  const INDIAN_STATES_UTS_LIST = [
+    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar',
+    'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana',
+    'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala',
+    'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya',
+    'Mizoram', 'Nagaland', 'Odisha', 'Punjab',
+    'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana',
+    'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
+    'Andaman and Nicobar Islands', 'Chandigarh',
+    'Dadra and Nagar Haveli and Daman and Diu',
+    'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry',
+  ];
+  const POPULAR_STREAMS_LIST = [
+    { label: 'Engineering', slug: 'engineering' },
+    { label: 'Medical', slug: 'medical' },
+    { label: 'Management', slug: 'management' },
+    { label: 'Arts & Science', slug: 'arts-and-science' },
+    { label: 'Sciences', slug: 'sciences' },
+    { label: 'Commerce', slug: 'commerce' },
+  ];
+  const existingPublicPaths = new Set(PUBLIC_ROUTES.map(r => r.path));
+  let stateStreamFilesGenerated = 0;
+  for (const stateLabel of INDIAN_STATES_UTS_LIST) {
+    const stateSlug = stateLabel.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const statePath = `/colleges/state/${stateSlug}`;
+    if (!existingPublicPaths.has(statePath)) {
+      const stateDir = path.join(buildDir, 'colleges', 'state', stateSlug);
+      fs.mkdirSync(stateDir, { recursive: true });
+      const stateRoute = {
+        path: statePath,
+        title: `Colleges in ${stateLabel} | CareerPilot`,
+        description: `Browse AISHE-listed colleges and universities in ${stateLabel} with available NIRF rankings on CareerPilot.`,
+        h1: `Colleges & Universities in ${stateLabel}`,
+        robots: 'noindex, follow',
+        noindex: true,
+        renderPublicBody: true,
+        bodyContent: `<p>Explore AISHE-listed higher education institutions across ${stateLabel}. Verified fee, cutoff, and placement details appear wherever published by statutory portals.</p><p><a href="/colleges">Back to All-India College Finder</a></p>`
+      };
+      fs.writeFileSync(path.join(stateDir, 'index.html'), buildRouteHtml(baseHtml, stateRoute, true));
+      stateStreamFilesGenerated++;
+    }
+    for (const streamItem of POPULAR_STREAMS_LIST) {
+      const streamPath = `/colleges/state/${stateSlug}/${streamItem.slug}`;
+      const streamDir = path.join(buildDir, 'colleges', 'state', stateSlug, streamItem.slug);
+      fs.mkdirSync(streamDir, { recursive: true });
+      const streamRoute = {
+        path: streamPath,
+        title: `${streamItem.label} Colleges in ${stateLabel} | CareerPilot`,
+        description: `Browse AISHE-listed ${streamItem.label} colleges in ${stateLabel} with available NIRF rankings on CareerPilot.`,
+        h1: `${streamItem.label} Colleges in ${stateLabel}`,
+        robots: 'noindex, follow',
+        noindex: true,
+        renderPublicBody: true,
+        bodyContent: `<p>Explore AISHE-listed ${streamItem.label} colleges in ${stateLabel}. Fee, cutoff, and placement records are displayed wherever verified.</p><p><a href="${statePath}">All colleges in ${stateLabel}</a> &bull; <a href="/colleges">All-India College Finder</a></p>`
+      };
+      fs.writeFileSync(path.join(streamDir, 'index.html'), buildRouteHtml(baseHtml, streamRoute, true));
+      stateStreamFilesGenerated++;
+    }
+  }
+  console.log(`  🏫 Generated ${stateStreamFilesGenerated} state/stream directory shells (36 states x 6 streams, noindex, follow)`);
+
+  // Ensure /notes/engineeringcse also has a static noindex, follow HTML shell
+  const cseNotesDir = path.join(buildDir, 'notes', 'engineeringcse');
+  fs.mkdirSync(cseNotesDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(cseNotesDir, 'index.html'),
+    buildRouteHtml(baseHtml, {
+      path: '/notes/engineeringcse',
+      title: 'Engineering & CSE Handwritten Notes | CareerPilot',
+      description: 'Browse Engineering and Computer Science (CSE) handwritten notes shared by students on CareerPilot.',
+      robots: 'noindex, follow',
+      noindex: true
+    }, true)
+  );
 
   const { publishedCollege } = await import('./src/seo/collegePublication.mjs');
   const colleges = require('./src/data/indexable-colleges.json');
@@ -4770,12 +4913,15 @@ async function prerenderAll() {
   const explicitChangeDate = process.env.CONTENT_CHANGE_DATE || null;
 
   function computeRootHash(routePath) {
-    const htmlFile = path.join(buildDir, routePath === '/' ? 'index.html' : path.join(routePath.slice(1), 'index.html'));
+    const htmlFile = routePath === '/'
+      ? path.join(buildDir, 'index.html')
+      : routePath === '/colleges'
+        ? path.join(buildDir, '_prerendered', 'colleges.html')
+        : path.join(buildDir, routePath.slice(1), 'index.html');
     if (!fs.existsSync(htmlFile)) return null;
     return computeRootHashFromHtml(fs.readFileSync(htmlFile, 'utf8'));
   }
 
-  const redirects = new Set(require('./vercel.json').redirects.filter(r => !r.has).map(r => r.source));
   const entries = [];
   let hashChangedCount = 0;
   for (const route of PUBLIC_ROUTES) {
@@ -5037,7 +5183,7 @@ function buildGuideHtml(baseHtml, opts) {
     'datePublished': datePublished || '',
     'dateModified': dateModified || datePublished || '',
     'author': { '@type': 'Organization', 'name': author || 'CareerPilot Editorial Team', 'url': BASE_URL },
-    'publisher': { '@type': 'Organization', 'name': 'CareerPilot', 'url': BASE_URL, 'logo': { '@type': 'ImageObject', 'url': `${BASE_URL}/android-chrome-192x192.png` } },
+    'publisher': { '@type': 'Organization', 'name': 'CareerPilot', 'url': BASE_URL, 'logo': { '@type': 'ImageObject', 'url': `${BASE_URL}/logo192.png` } },
     'mainEntityOfPage': { '@type': 'WebPage', '@id': canonical },
     'image': ogImage,
   } : {
@@ -5054,7 +5200,7 @@ function buildGuideHtml(baseHtml, opts) {
     'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE_URL + '/' },
       { '@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': BASE_URL + '/guides' },
-      ...(category ? [{ '@type': 'ListItem', 'position': 3, 'name': category, 'item': `${BASE_URL}/guides/category/${category.toLowerCase().replace(/\s+/g, '-')}` }] : []),
+      ...(category ? [{ '@type': 'ListItem', 'position': 3, 'name': category, 'item': `${BASE_URL}/guides/category/${slugifyGuideCategory(category)}` }] : []),
       ...(schemaType === 'Article' ? [{ '@type': 'ListItem', 'position': category ? 4 : 3, 'name': title, 'item': canonical }] : []),
     ],
   };
@@ -5107,12 +5253,14 @@ function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
       fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml);
       console.log(`  ✅ SSR hub: build/guides/index.html`);
 
-      // Published articles
+      // Published articles & category pages
       const articleFiles = fs.readdirSync(ARTICLES_SRC_DIR).filter(f => f.endsWith('.ts')).sort();
+      const ssrCategories = new Set();
       let artCount = 0;
       for (const file of articleFiles) {
         const data = extractArticleTs(path.join(ARTICLES_SRC_DIR, file));
         if (!data || !data.slug) continue;
+        if (data.category) ssrCategories.add(data.category);
         const artPath = `/guides/${data.slug}`;
         const ssrArtBody = ssrPagesMap.get(artPath) || markdownToHtml(data.content);
         const artDir = path.join(buildDir, 'guides', data.slug);
@@ -5144,7 +5292,27 @@ function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
         console.log(`  ✅ SSR art: build${artPath}/index.html (~${wc} words)`);
         artCount++;
       }
-      console.log(`\n✅ Guide SSR complete: ${artCount} articles + 1 hub.\n`);
+
+      for (const catName of ssrCategories) {
+        const catSlug = slugifyGuideCategory(catName);
+        const catPath = `/guides/category/${catSlug}`;
+        const catDir = path.join(buildDir, 'guides', 'category', catSlug);
+        fs.mkdirSync(catDir, { recursive: true });
+        const catSeo = getSEOMetadata ? getSEOMetadata(catPath) : null;
+        const catHtml = buildGuideHtml(baseHtml, {
+          routePath: catPath,
+          title: catSeo?.title || `${catName} Guides | CareerPilot`,
+          description: catSeo?.description || `Read our student guides on ${catName}.`,
+          bodyHtml: ssrPagesMap.get(catPath) || `<p>Explore ${catName} guides on CareerPilot.</p>`,
+          schemaType: 'WebPage',
+          robots: 'noindex, follow',
+          customSchemas: catSeo?.schema,
+        });
+        fs.writeFileSync(path.join(catDir, 'index.html'), catHtml);
+        console.log(`  ✅ SSR cat: build${catPath}/index.html (noindex, follow)`);
+      }
+
+      console.log(`\n✅ Guide SSR complete: ${artCount} articles + ${ssrCategories.size} categories + 1 hub.\n`);
       return;
     } catch (ssrErr) {
       console.error('❌ SSR guide writing failed:', ssrErr.message);
@@ -5250,7 +5418,7 @@ function runMarkdownFallback(baseHtml) {
 
   // Generate category pages
   for (const [cat, catArticles] of Object.entries(catMap)) {
-    const catSlug = cat.toLowerCase().replace(/\s+/g, '-');
+    const catSlug = slugifyGuideCategory(cat);
     const catDir = path.join(buildDir, 'guides', 'category', catSlug);
     fs.mkdirSync(catDir, { recursive: true });
     const catDesc = categoryDescriptions[cat] || `Explore all guides in the ${cat} category.`;
@@ -5288,7 +5456,7 @@ function runMarkdownFallback(baseHtml) {
     const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
     // Article header (breadcrumb + meta)
-    const catSlug = art.category.toLowerCase().replace(/\s+/g, '-');
+    const catSlug = slugifyGuideCategory(art.category);
     const articleBody = `
 <nav aria-label="breadcrumb" style="font-size:13px;color:#64748b;margin-bottom:16px">
   <a href="/" style="color:#6366f1">Home</a> &rsaquo;

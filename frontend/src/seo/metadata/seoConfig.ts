@@ -24,6 +24,7 @@ import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
 import { getGuideBySlug } from '../../content/guides';
 import { getReversibleRobotsDirective } from '../noindexOverrides';
+import { resolveGuideCategory, slugifyGuideCategory } from '../guideCategorySlug.shared.mjs';
 
 export interface SEOMetadata {
   title: string;
@@ -223,7 +224,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
-    canonicalUrl: `${BASE_URL}/colleges/transparency`,
+    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
     onPage: {
       h1: 'Data Sources, Provenance & Neutrality Charter',
       h2: [
@@ -1779,6 +1780,34 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         authorName: 'CareerPilot Editorial Team'
       })
     ]
+  },
+  '/guides': {
+    title: 'Career, Stream & College Selection Guides | CareerPilot',
+    description: 'Read 12 editorial guides for Indian students covering stream choice after Class 10, NIRF rankings, JoSAA & NEET counselling, resumes, and placements.',
+    keywords: [
+      'career guides india',
+      'stream selection after 10th',
+      'college selection guide india',
+      'josaa neet counselling guide',
+      'campus placement guide'
+    ],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/guides`,
+    robots: 'index, follow',
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Career Guides', url: `${BASE_URL}/guides` }
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'CareerPilot Career & Exam Guides',
+        url: `${BASE_URL}/guides`,
+        description: 'Editorial career, college selection, counselling, and job search guides for Indian students.'
+      }
+    ]
   }
 };
 
@@ -1866,7 +1895,8 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       keywords: ['teacher profile', 'tutor profile', 'home tuition'],
       ogImage: `${BASE_URL}/og-image-default.png`,
       ogType: 'website',
-      canonicalUrl: `${BASE_URL}${cleanPath}`
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, follow'
     };
   }
 
@@ -1877,7 +1907,8 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       keywords: ['pg detail', 'hostel detail', 'student accommodation'],
       ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
-      canonicalUrl: `${BASE_URL}${cleanPath}`
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, follow'
     };
   }
 
@@ -1943,6 +1974,34 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     return getCareerHubMetadata(careerSlug);
   }
 
+  // Guide Category hub pages (/guides/category/:categorySlug)
+  if (pathForLookup.startsWith('/guides/category/') && pathForLookup.split('/').length >= 4) {
+    const rawCatSlug = pathForLookup.split('/')[3];
+    const resolvedCategory = resolveGuideCategory(rawCatSlug);
+    const catName = resolvedCategory?.name || decodeURIComponent(rawCatSlug || 'Career Guides');
+    const canonicalCatSlug = resolvedCategory?.slug || slugifyGuideCategory(catName);
+    const canonicalUrl = `${BASE_URL}/guides/category/${canonicalCatSlug}`;
+    const catDescription =
+      resolvedCategory?.description ||
+      `Explore structured student guides on ${catName} on CareerPilot.`;
+    return {
+      title: `${catName} Guides | CareerPilot`,
+      description: catDescription,
+      keywords: [catName.toLowerCase(), 'career guides india', 'careerpilot guides'],
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      canonicalUrl,
+      robots: 'noindex, follow',
+      schema: [
+        getBreadcrumbSchema([
+          { name: 'Home', url: `${BASE_URL}/` },
+          { name: 'Career Guides', url: `${BASE_URL}/guides` },
+          { name: catName, url: canonicalUrl }
+        ])
+      ]
+    };
+  }
+
   // Career Guides article pages (/guides/:slug)
   if (
     pathForLookup.startsWith('/guides/') &&
@@ -1954,7 +2013,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     if (guide) {
       const fm = guide.frontmatter;
       const canonicalUrl = `${BASE_URL}/guides/${fm.slug}`;
-      const catSlug = encodeURIComponent(fm.category.toLowerCase());
+      const catSlug = slugifyGuideCategory(fm.category);
       const artTitle = (fm.metaTitle ? `${fm.metaTitle} | CareerPilot` : `${fm.title} | CareerPilot`).slice(0, 65);
       const schemas: any[] = [
         getBreadcrumbSchema([
@@ -1984,50 +2043,14 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
         keywords: fm.tags?.length ? fm.tags : [fm.category.toLowerCase(), 'career guide india'],
         ogImage: DEFAULT_OG_IMAGE,
         ogType: 'article',
+        robots: 'index, follow',
         canonicalUrl,
         schema: schemas
       };
     }
   }
 
-  // Papers category pages (e.g. /papers/jee-main) — NOT group or exam sub-routes
-  if (pathForLookup.startsWith('/papers/') && !pathForLookup.includes('/exam/') && !pathForLookup.includes('/group/')) {
-    const category = pathForLookup.split('/')[2];
-    const examName = category ? category.replace(/-/g, ' ').toUpperCase() : 'Exam';
-    return {
-      title: `${examName} Previous Year Papers & Patterns | CareerPilot`,
-      description: `View ${examName} paper listings, exam patterns, and syllabus structures on CareerPilot. Session PDFs are currently being added.`,
-      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} exam archives`],
-      ogImage: `${BASE_URL}/og-image-default.png`,
-      ogType: 'website',
-      canonicalUrl: `${BASE_URL}${cleanPath}`
-    };
-  }
-
-  // Shared roadmap pages
-  if (pathForLookup.startsWith('/plan/')) {
-    return {
-      title: 'Career Roadmap | Shared by CareerPilot User',
-      description: 'View a personalized AI-generated career roadmap shared from CareerPilot. Explore study plans, college choices, and career paths.',
-      keywords: ['career roadmap', 'career plan india', 'study roadmap'],
-      ogImage: DEFAULT_OG_IMAGE,
-      ogType: 'website',
-      canonicalUrl: `${BASE_URL}${cleanPath}`
-    };
-  }
-
-  // Counselor profiles
-  if (pathForLookup.startsWith('/counselors/') && pathForLookup.split('/').length >= 3) {
-    return {
-      title: 'Career Counselor Profile - CareerPilot',
-      description: 'View career counselor qualifications, session fees, reviews, and book an online career guidance session on CareerPilot.',
-      keywords: ['career counselor', 'book counselor', 'online career counseling'],
-      ogImage: `${BASE_URL}/og-image-default.png`,
-      ogType: 'website',
-      canonicalUrl: `${BASE_URL}${cleanPath}`
-    };
-  }
-
+  // Runtime-gated college routes & exact SEO_CONFIG routes MUST take precedence over wildcards
   if (
     pathForLookup === '/colleges/counselling' ||
     pathForLookup.startsWith('/colleges/counselling/') ||
@@ -2051,6 +2074,84 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       robots: toolRobots,
     };
   }
+
+  if (pathForLookup === '/colleges/predictor') {
+    return {
+      ...SEO_CONFIG['/colleges/predictor'],
+      robots: process.env.CF_PREDICTOR_DATA_READY === 'true' ? 'index, follow' : 'noindex, follow',
+    };
+  }
+
+  if (pathForLookup === '/colleges/shortlist') {
+    return {
+      title: 'College Shortlist & Comparison Workspace | CareerPilot',
+      description: 'Manage your shortlisted Indian colleges and compare verified institutional attributes on CareerPilot.',
+      keywords: ['college shortlist', 'compare colleges india'],
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}/colleges/shortlist`,
+      robots: 'noindex, follow'
+    };
+  }
+
+  if (SEO_CONFIG[pathForLookup]) {
+    return SEO_CONFIG[pathForLookup];
+  }
+
+  // Papers category pages (e.g. /papers/jee-main) — NOT exact study-resource pages in SEO_CONFIG
+  if (pathForLookup.startsWith('/papers/') && !pathForLookup.includes('/exam/') && !pathForLookup.includes('/group/')) {
+    const category = pathForLookup.split('/')[2];
+    const examName = category ? category.replace(/-/g, ' ').toUpperCase() : 'Exam';
+    return {
+      title: `${examName} Previous Year Papers & Patterns | CareerPilot`,
+      description: `View ${examName} paper listings, exam patterns, and syllabus structures on CareerPilot. Session PDFs are currently being added.`,
+      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} exam archives`],
+      ogImage: `${BASE_URL}/og-image-default.png`,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, follow'
+    };
+  }
+
+  // Shared roadmap pages
+  if (pathForLookup.startsWith('/plan/')) {
+    return {
+      title: 'Career Roadmap | Shared by CareerPilot User',
+      description: 'View a personalized AI-generated career roadmap shared from CareerPilot. Explore study plans, college choices, and career paths.',
+      keywords: ['career roadmap', 'career plan india', 'study roadmap'],
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, follow'
+    };
+  }
+
+  // Shared study group invite pages
+  if (pathForLookup.startsWith('/join/')) {
+    return {
+      title: 'Join Study Group | CareerPilot',
+      description: 'Join a peer study group invite on CareerPilot.',
+      keywords: ['study group invite', 'careerpilot study group'],
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, nofollow'
+    };
+  }
+
+  // Counselor profiles
+  if (pathForLookup.startsWith('/counselors/') && pathForLookup.split('/').length >= 3) {
+    return {
+      title: 'Career Counselor Profile - CareerPilot',
+      description: 'View career counselor qualifications, session fees, reviews, and book an online career guidance session on CareerPilot.',
+      keywords: ['career counselor', 'book counselor', 'online career counseling'],
+      ogImage: `${BASE_URL}/og-image-default.png`,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`,
+      robots: 'noindex, follow'
+    };
+  }
+
   if (!SEO_CONFIG[pathForLookup] && /^\/colleges\/[^/]+$/.test(pathForLookup)) {
     const reviewed = publishedCollege(pathForLookup.split('/')[2], process.env.CF_INDEX_COLLEGES === 'true');
     return {
@@ -2060,20 +2161,14 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       canonicalUrl: BASE_URL + pathForLookup, robots: reviewed ? 'index, follow' : 'noindex, follow'
     };
   }
-  if (pathForLookup === '/colleges/predictor') {
-    return {
-      ...SEO_CONFIG['/colleges/predictor'],
-      robots: process.env.CF_PREDICTOR_DATA_READY === 'true' ? 'index, follow' : 'noindex, follow',
-    };
-  }
-  return SEO_CONFIG[pathForLookup] || {
+
+  return {
     title: 'CareerPilot - AI Career Guidance Platform for Students',
     description: 'Get AI-powered career guidance, find colleges, prepare for exams, and plan your future with CareerPilot.',
     keywords: ['career guidance', 'college finder', 'career planning', 'exam preparation'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}${cleanPath}`
-
   };
 }
 

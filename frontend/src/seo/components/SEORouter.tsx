@@ -1,11 +1,39 @@
 import React, { useEffect, useRef } from 'react';
 import { NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import SEOHead from './SEOHead';
-import { getSEOMetadata } from '../metadata/seoConfig';
+import { SEO_CONFIG, getSEOMetadata } from '../metadata/seoConfig';
 import { isAdAllowedPath } from '../adAllowList';
 
 const HASH_SCROLL_RETRY_TIMEOUT_MS = 2000;
 const HASH_SCROLL_POLL_INTERVAL_MS = 50;
+
+const STATIC_DUPLICATE_HEAD_SELECTORS = [
+  'head link[rel="canonical"]:not([data-rh])',
+  'head meta[name="robots"]:not([data-rh])',
+  'head meta[name="googlebot"]:not([data-rh])',
+  'head meta[name="description"]:not([data-rh])',
+  'head meta[name="keywords"]:not([data-rh])',
+  'head meta[property^="og:"]:not([data-rh])',
+  'head meta[name^="twitter:"]:not([data-rh])',
+  'head script[type="application/ld+json"]:not([data-rh])',
+];
+
+function isPageManagedRoute(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/colleges' || clean === '/universities') return true;
+  if (clean.startsWith('/colleges/state/')) return true;
+  if (/^\/colleges\/[^/]+$/.test(clean) && !(clean in SEO_CONFIG)) return true;
+  if (clean.startsWith('/notes/') && clean !== '/notes/upload') return true;
+  if (
+    clean.startsWith('/papers/') &&
+    !clean.includes('/exam/') &&
+    !clean.includes('/group/') &&
+    !(clean in SEO_CONFIG)
+  ) {
+    return true;
+  }
+  return false;
+}
 
 /** Known application route patterns — unknown paths receive noindex,nofollow instead of default indexable meta */
 const KNOWN_PUBLIC_OR_APP_PATH_PREFIXES = [
@@ -37,6 +65,7 @@ const SEORouter: React.FC = () => {
 
   const metadata = getSEOMetadata(location.pathname);
   const isUnknown404 = !isKnownRoutePath(location.pathname);
+  const pageManaged = !isUnknown404 && isPageManagedRoute(location.pathname);
   const effectiveRobots =
     isUnknown404
       ? 'noindex, nofollow'
@@ -44,19 +73,33 @@ const SEORouter: React.FC = () => {
         ? 'noindex, follow'
         : metadata.robots;
 
-  // F-01 & F-12: Synchronize static <head> canonical/robots tags (those baked by index.html/postbuild
-  // without data-rh) AND isolate AdSense Auto Ads away from disallowed SPA transitions.
+  // F-01 & F-12: Remove static non-Helmet SEO tags once React Helmet owns <head> so
+  // canonical/robots/description/JSON-LD never duplicate, and isolate AdSense Auto Ads
+  // away from disallowed SPA transitions. Never touch verification or AdSense meta tags.
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      const staticCanonicals = document.querySelectorAll('head link[rel="canonical"]:not([data-rh])');
-      staticCanonicals.forEach((el) => {
-        if (metadata.canonicalUrl) el.setAttribute('href', metadata.canonicalUrl);
-      });
-      const staticRobots = document.querySelectorAll('head meta[name="robots"]:not([data-rh])');
-      if (effectiveRobots) {
-        staticRobots.forEach((el) => el.setAttribute('content', effectiveRobots));
+    let cancelled = false;
+    let rafId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+
+    const cleanupStaticDuplicates = () => {
+      if (cancelled || typeof document === 'undefined') return;
+      if (isUnknown404) {
+        document.querySelectorAll('head link[rel="canonical"]').forEach((el) => el.remove());
       }
+      if (document.head?.querySelector('[data-rh]')) {
+        STATIC_DUPLICATE_HEAD_SELECTORS.forEach((selector) => {
+          document.querySelectorAll(selector).forEach((el) => el.remove());
+        });
+      }
+    };
+
+    cleanupStaticDuplicates();
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafId = window.requestAnimationFrame(() => {
+        cleanupStaticDuplicates();
+      });
     }
+    timerId = setTimeout(cleanupStaticDuplicates, 0);
 
     const fullPath = `${location.pathname}${location.search}`;
     const adAllowed = isAdAllowedPath(fullPath, {
@@ -90,7 +133,17 @@ const SEORouter: React.FC = () => {
         return;
       }
     }
-  }, [location.pathname, location.search, location.hash, metadata.canonicalUrl, effectiveRobots, isUnknown404]);
+
+    return () => {
+      cancelled = true;
+      if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafId);
+      }
+      if (timerId !== null) {
+        clearTimeout(timerId);
+      }
+    };
+  }, [location.pathname, location.search, location.hash, metadata.canonicalUrl, effectiveRobots, isUnknown404, pageManaged]);
 
   useEffect(() => {
     const isFirstMount = !hasMountedRef.current;
@@ -197,6 +250,21 @@ const SEORouter: React.FC = () => {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, [location.pathname, location.hash, location.key, navigationType]);
+
+  if (pageManaged) {
+    return null;
+  }
+
+  if (isUnknown404) {
+    return (
+      <SEOHead
+        title="Page Not Found (404) | CareerPilot"
+        description="The requested page could not be found on CareerPilot."
+        canonicalUrl=""
+        robots="noindex, nofollow"
+      />
+    );
+  }
 
   return (
     <SEOHead

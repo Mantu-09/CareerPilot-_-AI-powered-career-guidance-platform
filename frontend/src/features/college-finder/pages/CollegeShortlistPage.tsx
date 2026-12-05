@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import {
   Bookmark,
   Trash2,
@@ -123,15 +122,6 @@ export const CollegeShortlistPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
-      <Helmet>
-        <title>My College Shortlist &amp; Bookmarks | CareerPilot</title>
-        <meta
-          name="description"
-          content="View and organize your bookmarked universities, add custom notes, compare selected colleges side-by-side, and ask AI to help you choose."
-        />
-        <link rel="canonical" href="https://careerpilot.software/colleges/shortlist" />
-      </Helmet>
-
       {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 px-4 sm:px-6 py-6 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">

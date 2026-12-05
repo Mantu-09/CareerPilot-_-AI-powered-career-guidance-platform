@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import {
   Brain,
   Search,
@@ -408,19 +407,6 @@ export const CollegePredictorPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
-      <Helmet>
-        <title>Calibrated College Predictor &amp; Cutoff Probability Engine | CareerPilot</title>
-        <meta
-          name="description"
-          content="Calibrated admission probability predictor based on 5 years of official JoSAA and MCC counselling data with Bayesian shrinkage."
-        />
-        <meta
-          name="robots"
-          content={process.env.CF_PREDICTOR_DATA_READY === 'true' ? 'index, follow' : 'noindex, follow'}
-        />
-        <link rel="canonical" href="https://careerpilot.software/colleges/predictor" />
-      </Helmet>
-
       {/* Header */}
       <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white px-4 sm:px-6 py-10 shadow-sm">
         <div className="max-w-7xl mx-auto space-y-4">

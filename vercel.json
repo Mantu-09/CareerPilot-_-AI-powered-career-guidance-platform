@@ -43,11 +43,6 @@
       "statusCode": 301
     },
     {
-      "source": "/roommates",
-      "destination": "/rentmate/discover",
-      "statusCode": 301
-    },
-    {
       "source": "/internships",
       "destination": "/jobs",
       "statusCode": 301
@@ -73,18 +68,23 @@
       "statusCode": 301
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    },
+    {
       "source": "/dmca",
       "destination": "/copyright",
       "statusCode": 301
     },
     {
-      "source": "/terms-of-service",
-      "destination": "/terms",
+      "source": "/roommates",
+      "destination": "/rentmate/discover",
       "statusCode": 301
     },
     {
-      "source": "/privacy",
-      "destination": "/privacy-policy",
+      "source": "/terms-of-service",
+      "destination": "/terms",
       "statusCode": 301
     },
     {
@@ -97,97 +97,445 @@
       "destination": "/career-roadmaps",
       "statusCode": 301
     },
-    {"source": "/exams", "destination": "/exam-calendar", "statusCode": 301},
-    {"source": "/reviews", "destination": "/feedback", "statusCode": 301},
-    {"source": "/roommate/search", "destination": "/rentmate/discover", "statusCode": 301},
-    {"source": "/roommate/matches", "destination": "/rentmate/matches", "statusCode": 301},
-    {"source": "/colleges/indian-institute-of-management-ahmedabad-u-1016", "destination": "/colleges/indian-institute-of-management-ahmedabad", "statusCode": 301},
-    {"source": "/colleges/national-institute-of-electronics-and-information-technology-nielit-c-8301", "destination": "/colleges/national-institute-of-electronics-and-information-technology-nielit", "statusCode": 301}
+    {
+      "source": "/exams",
+      "destination": "/exam-calendar",
+      "statusCode": 301
+    },
+    {
+      "source": "/reviews",
+      "destination": "/feedback",
+      "statusCode": 301
+    },
+    {
+      "source": "/roommate/search",
+      "destination": "/rentmate/discover",
+      "statusCode": 301
+    },
+    {
+      "source": "/roommate/matches",
+      "destination": "/rentmate/matches",
+      "statusCode": 301
+    },
+    {
+      "source": "/colleges/indian-institute-of-management-ahmedabad-u-1016",
+      "destination": "/colleges/indian-institute-of-management-ahmedabad",
+      "statusCode": 301
+    },
+    {
+      "source": "/colleges/national-institute-of-electronics-and-information-technology-nielit-c-8301",
+      "destination": "/colleges/national-institute-of-electronics-and-information-technology-nielit",
+      "statusCode": 301
+    },
+    {
+      "source": "/signin",
+      "destination": "/login",
+      "statusCode": 301
+    },
+    {
+      "source": "/colleges/profile-fit",
+      "destination": "/colleges/management/profile-fit",
+      "statusCode": 301
+    },
+    {
+      "source": "/rentmate/notifications",
+      "destination": "/rentmate/requests",
+      "statusCode": 301
+    },
+    {
+      "source": "/papers/category/engineering",
+      "destination": "/papers/jee",
+      "statusCode": 301
+    },
+    {
+      "source": "/papers/category/medical",
+      "destination": "/papers/neet",
+      "statusCode": 301
+    },
+    {
+      "source": "/papers/category/upsc",
+      "destination": "/papers/upsc",
+      "statusCode": 301
+    },
+    {
+      "source": "/papers/category/board-exams",
+      "destination": "/papers/school",
+      "statusCode": 301
+    },
+    {
+      "source": "/papers/category/commerce",
+      "destination": "/papers/cat",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/college%20selection",
+      "destination": "/guides/category/college-selection",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/college selection",
+      "destination": "/guides/category/college-selection",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/choosing%20a%20stream%20and%20career",
+      "destination": "/guides/category/choosing-a-stream-and-career",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/choosing a stream and career",
+      "destination": "/guides/category/choosing-a-stream-and-career",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/job%20search%20%26%20career%20launch",
+      "destination": "/guides/category/job-search-and-career-launch",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/job search & career launch",
+      "destination": "/guides/category/job-search-and-career-launch",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/category/job-search-&-career-launch",
+      "destination": "/guides/category/job-search-and-career-launch",
+      "statusCode": 301
+    }
   ],
   "rewrites": [
-    {"source": "/admin", "destination": "/spa-noindex.html"},
-    {"source": "/admin/users", "destination": "/spa-noindex.html"},
-    {"source": "/admin/employees", "destination": "/spa-noindex.html"},
-    {"source": "/admin/content", "destination": "/spa-noindex.html"},
-    {"source": "/admin/papers", "destination": "/spa-noindex.html"},
-    {"source": "/admin/papers/new", "destination": "/spa-noindex.html"},
-    {"source": "/admin/papers/:id/edit", "destination": "/spa-noindex.html"},
-    {"source": "/admin/papers/:paperId/questions", "destination": "/spa-noindex.html"},
-    {"source": "/admin/notes-mgmt", "destination": "/spa-noindex.html"},
-    {"source": "/admin/notes-settings", "destination": "/spa-noindex.html"},
-    {"source": "/admin/notes-analytics", "destination": "/spa-noindex.html"},
-    {"source": "/admin/jobs", "destination": "/spa-noindex.html"},
-    {"source": "/admin/colleges", "destination": "/spa-noindex.html"},
-    {"source": "/admin/coaching", "destination": "/spa-noindex.html"},
-    {"source": "/admin/accommodation", "destination": "/spa-noindex.html"},
-    {"source": "/admin/chatbot", "destination": "/spa-noindex.html"},
-    {"source": "/admin/study-planner", "destination": "/spa-noindex.html"},
-    {"source": "/admin/teachers", "destination": "/spa-noindex.html"},
-    {"source": "/admin/counselors", "destination": "/spa-noindex.html"},
-    {"source": "/admin/pg-owners", "destination": "/spa-noindex.html"},
-    {"source": "/admin/home-tutors", "destination": "/spa-noindex.html"},
-    {"source": "/admin/support", "destination": "/spa-noindex.html"},
-    {"source": "/admin/bookings", "destination": "/spa-noindex.html"},
-    {"source": "/admin/financials", "destination": "/spa-noindex.html"},
-    {"source": "/admin/system-health", "destination": "/spa-noindex.html"},
-    {"source": "/admin/analytics", "destination": "/spa-noindex.html"},
-    {"source": "/admin/reports", "destination": "/spa-noindex.html"},
-    {"source": "/admin/audit-logs", "destination": "/spa-noindex.html"},
-    {"source": "/admin/roles", "destination": "/spa-noindex.html"},
-    {"source": "/admin/system", "destination": "/spa-noindex.html"},
-    {"source": "/admin/settings", "destination": "/spa-noindex.html"},
-    {"source": "/teacher", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/onboarding", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/students", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/classes", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/batches", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/promotions", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/schedule", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/bookings", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/earnings", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/analytics", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/profile", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/settings", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/messages", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/reviews", "destination": "/spa-noindex.html"},
-    {"source": "/teacher/materials", "destination": "/spa-noindex.html"},
-    {"source": "/counselor", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/dashboard", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/clients", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/appointments", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/schedule", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/sessions", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/earnings", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/analytics", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/resources", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/messages", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/reviews", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/profile", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/settings", "destination": "/spa-noindex.html"},
-    {"source": "/counselor/onboarding", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/properties", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/properties/new", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/properties/:propertyId/edit", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/inquiries", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/bookings", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/reviews", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/settings", "destination": "/spa-noindex.html"},
-    {"source": "/pg-owner/onboarding", "destination": "/spa-noindex.html"},
-    {"source": "/admin/cf/:path*", "destination": "/spa-noindex.html"},
-    {"source": "/admin/college-finder/:path*", "destination": "/spa-noindex.html"},
-    {"source": "/roommate/onboarding", "destination": "/spa-noindex.html"},
-    {"source": "/roommate/my-profile", "destination": "/spa-noindex.html"},
-    {"source": "/roommate/profile/:id", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/discover", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/matches", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/requests", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/chat", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/chat/:convId", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/profile/:id", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/my-profile", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/edit-profile", "destination": "/spa-noindex.html"},
-    {"source": "/rentmate/onboarding", "destination": "/spa-noindex.html"},
+    {
+      "source": "/admin",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/users",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/employees",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/content",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/papers",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/papers/new",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/papers/:id/edit",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/papers/:paperId/questions",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/notes-mgmt",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/notes-settings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/notes-analytics",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/jobs",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/colleges",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/coaching",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/accommodation",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/chatbot",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/study-planner",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/teachers",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/counselors",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/pg-owners",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/home-tutors",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/support",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/bookings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/financials",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/system-health",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/analytics",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/reports",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/audit-logs",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/roles",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/system",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/settings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/onboarding",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/students",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/classes",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/batches",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/promotions",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/schedule",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/bookings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/earnings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/analytics",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/profile",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/settings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/messages",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/reviews",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/teacher/materials",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/clients",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/appointments",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/schedule",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/sessions",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/earnings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/analytics",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/resources",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/messages",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/reviews",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/profile",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/settings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/counselor/onboarding",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/properties",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/properties/new",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/properties/:propertyId/edit",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/inquiries",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/bookings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/reviews",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/settings",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/pg-owner/onboarding",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/cf/:path*",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/admin/college-finder/:path*",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/plan/:shareId",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/join/:inviteCode",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/roommate/onboarding",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/roommate/my-profile",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/roommate/profile/:id",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/matches",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/requests",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/chat",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/chat/:convId",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/profile/:id",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/my-profile",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/edit-profile",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/rentmate/onboarding",
+      "destination": "/spa-noindex.html"
+    },
     {
       "source": "/.well-known/:path*",
       "destination": "/.well-known/:path*"
@@ -195,10 +543,6 @@
     {
       "source": "/sitemap.xml",
       "destination": "/sitemap.xml"
-    },
-    {
-      "source": "/sitemap-jobs.xml",
-      "destination": "/sitemap-jobs.xml"
     },
     {
       "source": "/sitemap-colleges.xml",
@@ -225,8 +569,16 @@
       "destination": "/ads.txt"
     },
     {
+      "source": "/opensearch.xml",
+      "destination": "/opensearch.xml"
+    },
+    {
       "source": "/manifest.json",
       "destination": "/manifest.json"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.ico"
     },
     {
       "source": "/sw.mjs",
@@ -237,8 +589,226 @@
       "destination": "/sw.js"
     },
     {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/feedback/index.html"
+    },
+    {
+      "source": "/changelog",
+      "destination": "/changelog/index.html"
+    },
+    {
+      "source": "/press",
+      "destination": "/press/index.html"
+    },
+    {
+      "source": "/methodology",
+      "destination": "/methodology/index.html"
+    },
+    {
+      "source": "/editorial-policy",
+      "destination": "/editorial-policy/index.html"
+    },
+    {
+      "source": "/corrections",
+      "destination": "/corrections/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer/index.html"
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/cookie-policy/index.html"
+    },
+    {
+      "source": "/copyright",
+      "destination": "/copyright/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/guides/category/:categorySlug",
+      "destination": "/guides/category/:categorySlug/index.html"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/guides/:slug/index.html"
+    },
+    {
       "source": "/colleges",
-      "destination": "/colleges/index.html"
+      "has": [
+        {
+          "type": "query",
+          "key": "stream"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "state"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "city"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "district"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "search"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "branch"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "management"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "nirf_ranked"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "aicte_approved"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "naac_accredited"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "nba_accredited"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "sort"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "page"
+        }
+      ],
+      "destination": "/_prerendered/colleges-noindex.html"
+    },
+    {
+      "source": "/colleges",
+      "destination": "/_prerendered/colleges.html"
     },
     {
       "source": "/colleges/predictor",
@@ -277,8 +847,16 @@
       "destination": "/colleges/advisor/index.html"
     },
     {
+      "source": "/colleges/state/:state",
+      "destination": "/colleges/state/:state/index.html"
+    },
+    {
+      "source": "/colleges/state/:state/:stream",
+      "destination": "/colleges/state/:state/:stream/index.html"
+    },
+    {
       "source": "/colleges/state/:path*",
-      "destination": "/spa-noindex.html"
+      "destination": "/404.html"
     },
     {
       "source": "/colleges/counselling/:path*",
@@ -302,11 +880,7 @@
     },
     {
       "source": "/teachers/:id",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/home-tutors",
-      "destination": "/home-tutors/index.html"
+      "destination": "/teachers/index.html"
     },
     {
       "source": "/counselors",
@@ -314,19 +888,19 @@
     },
     {
       "source": "/counselors/:id",
-      "destination": "/index.html"
+      "destination": "/counselors/index.html"
     },
     {
-      "source": "/papers",
-      "destination": "/papers/index.html"
+      "source": "/home-tutors",
+      "destination": "/home-tutors/index.html"
     },
     {
-      "source": "/papers/(school|college|competitive|jee|neet|upsc|gate|cat|cuet|ssc|clat)",
-      "destination": "/index.html"
+      "source": "/home-tutors/register",
+      "destination": "/home-tutors/register/index.html"
     },
     {
-      "source": "/papers/(group|exam)/:path*",
-      "destination": "/index.html"
+      "source": "/home-tutors/my-profile",
+      "destination": "/home-tutors/my-profile/index.html"
     },
     {
       "source": "/accommodation",
@@ -334,11 +908,7 @@
     },
     {
       "source": "/accommodation/my-inquiries",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/accommodation/:id",
-      "destination": "/index.html"
+      "destination": "/accommodation/my-inquiries/index.html"
     },
     {
       "source": "/jobs",
@@ -353,80 +923,124 @@
       "destination": "/exam-calendar/index.html"
     },
     {
-      "source": "/paper-requests",
-      "destination": "/paper-requests/index.html"
+      "source": "/papers",
+      "destination": "/papers/index.html"
+    },
+    {
+      "source": "/papers/school",
+      "destination": "/papers/school/index.html"
+    },
+    {
+      "source": "/papers/college",
+      "destination": "/papers/college/index.html"
+    },
+    {
+      "source": "/papers/competitive",
+      "destination": "/papers/competitive/index.html"
+    },
+    {
+      "source": "/papers/cat",
+      "destination": "/papers/cat/index.html"
+    },
+    {
+      "source": "/papers/clat",
+      "destination": "/papers/clat/index.html"
+    },
+    {
+      "source": "/papers/cuet",
+      "destination": "/papers/cuet/index.html"
+    },
+    {
+      "source": "/papers/gate",
+      "destination": "/papers/gate/index.html"
+    },
+    {
+      "source": "/papers/jee",
+      "destination": "/papers/jee/index.html"
+    },
+    {
+      "source": "/papers/neet",
+      "destination": "/papers/neet/index.html"
+    },
+    {
+      "source": "/papers/ssc",
+      "destination": "/papers/ssc/index.html"
+    },
+    {
+      "source": "/papers/upsc",
+      "destination": "/papers/upsc/index.html"
+    },
+    {
+      "source": "/papers/group/create",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/papers/group/:id",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/papers/exam/:attemptId",
+      "destination": "/spa-noindex.html"
+    },
+    {
+      "source": "/papers/exam/:attemptId/result",
+      "destination": "/spa-noindex.html"
     },
     {
       "source": "/notes",
       "destination": "/notes/index.html"
     },
     {
+      "source": "/notes/upload",
+      "destination": "/notes/upload/index.html"
+    },
+    {
+      "source": "/notes/cbse",
+      "destination": "/notes/cbse/index.html"
+    },
+    {
+      "source": "/notes/engineeringcse",
+      "destination": "/notes/engineeringcse/index.html"
+    },
+    {
+      "source": "/notes/gate",
+      "destination": "/notes/gate/index.html"
+    },
+    {
+      "source": "/notes/jee",
+      "destination": "/notes/jee/index.html"
+    },
+    {
+      "source": "/notes/neet",
+      "destination": "/notes/neet/index.html"
+    },
+    {
+      "source": "/notes/upsc",
+      "destination": "/notes/upsc/index.html"
+    },
+    {
       "source": "/notes/:slug",
-      "destination": "/index.html"
+      "destination": "/api/notes-stream?slug=:slug"
     },
     {
       "source": "/notes/:slug/:id",
-      "destination": "/index.html"
+      "destination": "/spa-noindex.html"
     },
     {
-      "source": "/about",
-      "destination": "/about/index.html"
+      "source": "/paper-requests",
+      "destination": "/paper-requests/index.html"
     },
     {
-      "source": "/contact",
-      "destination": "/contact/index.html"
+      "source": "/assessment",
+      "destination": "/assessment/index.html"
     },
     {
-      "source": "/changelog",
-      "destination": "/changelog/index.html"
+      "source": "/assessment/take",
+      "destination": "/assessment/take/index.html"
     },
     {
-      "source": "/press",
-      "destination": "/press/index.html"
-    },
-    {
-      "source": "/methodology",
-      "destination": "/methodology/index.html"
-    },
-    {
-      "source": "/editorial-policy",
-      "destination": "/editorial-policy/index.html"
-    },
-    {
-      "source": "/corrections",
-      "destination": "/corrections/index.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/privacy/index.html"
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/privacy-policy/index.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms/index.html"
-    },
-    {
-      "source": "/disclaimer",
-      "destination": "/disclaimer/index.html"
-    },
-    {
-      "source": "/cookie-policy",
-      "destination": "/cookie-policy/index.html"
-    },
-    {
-      "source": "/copyright",
-      "destination": "/copyright/index.html"
-    },
-    {
-      "source": "/feedback",
-      "destination": "/feedback/index.html"
-    },
-    {
-      "source": "/reviews",
-      "destination": "/feedback/index.html"
+      "source": "/assessment/results",
+      "destination": "/assessment/results/index.html"
     },
     {
       "source": "/login",
@@ -438,11 +1052,11 @@
     },
     {
       "source": "/forgot-password",
-      "destination": "/index.html"
+      "destination": "/forgot-password/index.html"
     },
     {
       "source": "/reset-password",
-      "destination": "/index.html"
+      "destination": "/reset-password/index.html"
     },
     {
       "source": "/dashboard",
@@ -454,11 +1068,11 @@
     },
     {
       "source": "/profile/complete",
-      "destination": "/index.html"
+      "destination": "/profile/complete/index.html"
     },
     {
       "source": "/settings",
-      "destination": "/index.html"
+      "destination": "/settings/index.html"
     },
     {
       "source": "/study-planner",
@@ -469,94 +1083,283 @@
       "destination": "/ai-chat/index.html"
     },
     {
-      "source": "/assessment",
-      "destination": "/assessment/index.html"
+      "source": "/rentmate/discover",
+      "destination": "/rentmate/discover/index.html"
     },
     {
-      "source": "/assessment/take",
-      "destination": "/index.html"
+      "source": "/roommates",
+      "destination": "/roommates/index.html"
     },
     {
-      "source": "/assessment/results",
-      "destination": "/index.html"
+      "source": "/roommate/:id",
+      "destination": "/spa-noindex.html"
     },
     {
-      "source": "/plan/:shareId",
-      "destination": "/index.html"
+      "source": "/admin/dashboard",
+      "destination": "/admin/dashboard/index.html"
     },
     {
-      "source": "/join/:inviteCode",
-      "destination": "/index.html"
+      "source": "/teacher/dashboard",
+      "destination": "/teacher/dashboard/index.html"
     },
     {
-      "source": "/home-tutors/register",
-      "destination": "/index.html"
+      "source": "/counselor/dashboard",
+      "destination": "/counselor/dashboard/index.html"
     },
     {
-      "source": "/home-tutors/my-profile",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/roommates/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/rentmate/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/teacher/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/counselor/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/pg-owner/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/:path*.js",
-      "destination": "/:path*.js"
-    },
-    {
-      "source": "/:path*.css",
-      "destination": "/:path*.css"
-    },
-    {
-      "source": "/:path*.png",
-      "destination": "/:path*.png"
-    },
-    {
-      "source": "/:path*.ico",
-      "destination": "/:path*.ico"
-    },
-    {
-      "source": "/:path*.webp",
-      "destination": "/:path*.webp"
-    },
-    {
-      "source": "/:path*.svg",
-      "destination": "/:path*.svg"
-    },
-    {
-      "source": "/:path*.woff2",
-      "destination": "/:path*.woff2"
-    },
-    {
-      "source": "/:path*.json",
-      "destination": "/:path*.json"
+      "source": "/pg-owner/dashboard",
+      "destination": "/pg-owner/dashboard/index.html"
     }
   ],
   "functions": {
-    "api/college-profile.mjs": { "includeFiles": "frontend/build/{404,spa-noindex}.html" }
+    "api/college-profile.mjs": {
+      "includeFiles": "frontend/build/{404,spa-noindex}.html"
+    },
+    "api/notes-stream.mjs": {
+      "includeFiles": "frontend/build/{404,spa-noindex}.html"
+    }
   },
   "headers": [
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "stream"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "state"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "city"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "search"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "district"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "branch"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "management"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "nirf_ranked"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "aicte_approved"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "naac_accredited"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "nba_accredited"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "sort"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/colleges",
+      "has": [
+        {
+          "type": "query",
+          "key": "page"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_source"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
     {
       "source": "/sw.mjs",
       "headers": [
@@ -575,11 +1378,54 @@
       ]
     },
     {
+      "source": "/static/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept-Encoding"
+        }
+      ]
+    },
+    {
       "source": "/:path*.(js|css|woff2|woff)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept-Encoding"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        },
+        {
+          "key": "Content-Type",
+          "value": "image/x-icon"
+        }
+      ]
+    },
+    {
+      "source": "/:path*.(png|jpg|jpeg|webp|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept-Encoding"
         }
       ]
     },
@@ -597,7 +1443,7 @@
       ]
     },
     {
-      "source": "/ads.txt",
+      "source": "/robots.txt",
       "headers": [
         {
           "key": "Content-Type",
@@ -605,20 +1451,41 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600"
+          "value": "public, max-age=3600, s-maxage=86400"
         }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://maps.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com; img-src 'self' data: blob: https://res.cloudinary.com https://maps.googleapis.com https://maps.gstatic.com https://lh3.googleusercontent.com https://www.googletagmanager.com; connect-src 'self' https://careerpilot-apii.onrender.com https://www.google-analytics.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://www.google.com https://googleads.g.doubleclick.net; report-uri /api/csp-report" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://fundingchoicesmessages.google.com https://apis.google.com https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.mapbox.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://careerpilot-apii.onrender.com https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://api.mapbox.com https://events.mapbox.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com https://accounts.google.com https://api.razorpay.com; object-src 'none'; base-uri 'self'"
+        }
       ]
     }
   ]

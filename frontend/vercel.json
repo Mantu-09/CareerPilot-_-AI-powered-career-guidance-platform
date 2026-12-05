@@ -46,7 +46,14 @@
     { "source": "/papers/category/medical", "destination": "/papers/neet", "statusCode": 301 },
     { "source": "/papers/category/upsc", "destination": "/papers/upsc", "statusCode": 301 },
     { "source": "/papers/category/board-exams", "destination": "/papers/school", "statusCode": 301 },
-    { "source": "/papers/category/commerce", "destination": "/papers/cat", "statusCode": 301 }
+    { "source": "/papers/category/commerce", "destination": "/papers/cat", "statusCode": 301 },
+    { "source": "/guides/category/college%20selection", "destination": "/guides/category/college-selection", "statusCode": 301 },
+    { "source": "/guides/category/college selection", "destination": "/guides/category/college-selection", "statusCode": 301 },
+    { "source": "/guides/category/choosing%20a%20stream%20and%20career", "destination": "/guides/category/choosing-a-stream-and-career", "statusCode": 301 },
+    { "source": "/guides/category/choosing a stream and career", "destination": "/guides/category/choosing-a-stream-and-career", "statusCode": 301 },
+    { "source": "/guides/category/job%20search%20%26%20career%20launch", "destination": "/guides/category/job-search-and-career-launch", "statusCode": 301 },
+    { "source": "/guides/category/job search & career launch", "destination": "/guides/category/job-search-and-career-launch", "statusCode": 301 },
+    { "source": "/guides/category/job-search-&-career-launch", "destination": "/guides/category/job-search-and-career-launch", "statusCode": 301 }
   ],
   "rewrites": [
     {"source": "/admin", "destination": "/spa-noindex.html"},
@@ -167,14 +174,22 @@
     { "source": "/guides/category/:categorySlug", "destination": "/guides/category/:categorySlug/index.html" },
     { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
 
-    { "source": "/colleges", "has": [{ "type": "query", "key": "stream" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "has": [{ "type": "query", "key": "state" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "has": [{ "type": "query", "key": "city" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "has": [{ "type": "query", "key": "district" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "has": [{ "type": "query", "key": "q" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "has": [{ "type": "query", "key": "search" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "has": [{ "type": "query", "key": "category" }], "destination": "/spa-noindex.html" },
-    { "source": "/colleges", "destination": "/colleges/index.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "stream" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "state" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "city" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "district" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "q" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "search" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "category" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "branch" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "management" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "nirf_ranked" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "aicte_approved" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "naac_accredited" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "nba_accredited" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "sort" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "has": [{ "type": "query", "key": "page" }], "destination": "/_prerendered/colleges-noindex.html" },
+    { "source": "/colleges", "destination": "/_prerendered/colleges.html" },
     { "source": "/colleges/predictor", "destination": "/colleges/predictor/index.html" },
     { "source": "/colleges/predictor/methodology", "destination": "/colleges/predictor/methodology/index.html" },
     { "source": "/colleges/counselling", "destination": "/colleges/counselling/index.html" },
@@ -184,10 +199,9 @@
     { "source": "/colleges/compare", "destination": "/colleges/compare/index.html" },
     { "source": "/colleges/verify", "destination": "/colleges/verify/index.html" },
     { "source": "/colleges/advisor", "destination": "/colleges/advisor/index.html" },
-    { "source": "/colleges/state/maharashtra", "destination": "/colleges/state/maharashtra/index.html" },
-    { "source": "/colleges/state/karnataka", "destination": "/colleges/state/karnataka/index.html" },
-    { "source": "/colleges/state/delhi", "destination": "/colleges/state/delhi/index.html" },
-    { "source": "/colleges/state/:path*", "destination": "/spa-noindex.html" },
+    { "source": "/colleges/state/:state", "destination": "/colleges/state/:state/index.html" },
+    { "source": "/colleges/state/:state/:stream", "destination": "/colleges/state/:state/:stream/index.html" },
+    { "source": "/colleges/state/:path*", "destination": "/404.html" },
     { "source": "/colleges/counselling/:path*", "destination": "/spa-noindex.html" },
     { "source": "/colleges/shortlist", "destination": "/spa-noindex.html" },
     { "source": "/colleges/:slug", "destination": "/api/college-profile?slug=:slug" },
@@ -223,11 +237,12 @@
     { "source": "/notes", "destination": "/notes/index.html" },
     { "source": "/notes/upload", "destination": "/notes/upload/index.html" },
     { "source": "/notes/cbse", "destination": "/notes/cbse/index.html" },
+    { "source": "/notes/engineeringcse", "destination": "/notes/engineeringcse/index.html" },
     { "source": "/notes/gate", "destination": "/notes/gate/index.html" },
     { "source": "/notes/jee", "destination": "/notes/jee/index.html" },
     { "source": "/notes/neet", "destination": "/notes/neet/index.html" },
     { "source": "/notes/upsc", "destination": "/notes/upsc/index.html" },
-    { "source": "/notes/:slug", "destination": "/spa-noindex.html" },
+    { "source": "/notes/:slug", "destination": "/api/notes-stream?slug=:slug" },
     { "source": "/notes/:slug/:id", "destination": "/spa-noindex.html" },
     { "source": "/paper-requests", "destination": "/paper-requests/index.html" },
 
@@ -248,7 +263,7 @@
 
     { "source": "/rentmate/discover", "destination": "/rentmate/discover/index.html" },
     { "source": "/roommates", "destination": "/roommates/index.html" },
-    { "source": "/roommate/:id", "destination": "/rooms/index.html" },
+    { "source": "/roommate/:id", "destination": "/spa-noindex.html" },
 
     { "source": "/admin/dashboard", "destination": "/admin/dashboard/index.html" },
     { "source": "/teacher/dashboard", "destination": "/teacher/dashboard/index.html" },
@@ -256,7 +271,8 @@
     { "source": "/pg-owner/dashboard", "destination": "/pg-owner/dashboard/index.html" }
   ],
   "functions": {
-    "api/college-profile.mjs": { "includeFiles": "build/{404,spa-noindex}.html" }
+    "api/college-profile.mjs": { "includeFiles": "build/{404,spa-noindex}.html" },
+    "api/notes-stream.mjs": { "includeFiles": "build/{404,spa-noindex}.html" }
   },
   "headers": [
     {
@@ -292,6 +308,46 @@
     {
       "source": "/colleges",
       "has": [{ "type": "query", "key": "category" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "branch" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "management" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "nirf_ranked" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "aicte_approved" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "naac_accredited" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "nba_accredited" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "sort" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/colleges",
+      "has": [{ "type": "query", "key": "page" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {

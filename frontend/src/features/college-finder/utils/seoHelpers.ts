@@ -156,7 +156,7 @@ export function generateDeterministicStateIntro(
       `Discover ${stats.total.toLocaleString()} AISHE-listed ${stream} colleges and universities in ${state}. ` +
       `Features ${stats.nirfCount.toLocaleString()} institutions ranked by the Ministry of Education's National Institutional Ranking Framework (NIRF).` +
       topNames +
-      ` Compare statutory-sourced annual fees, NIRF rank history, median placement packages, and entrance exam cutoffs below.`
+      ` Review AISHE institutional profiles and published NIRF rankings below; fee, cutoff, and placement datasets appear wherever verified.`
     );
   }
 
@@ -164,7 +164,7 @@ export function generateDeterministicStateIntro(
     `Explore ${stats.total.toLocaleString()} AISHE-listed higher education institutions in ${state}, ` +
     `including ${stats.nirfCount.toLocaleString()} institutions recognized in official NIRF rankings.` +
     topNames +
-    ` Access statutory AISHE details, approved programmes, tuition fees, and graduate placement data.`
+    ` Access statutory AISHE institutional profiles and published NIRF rankings below; fee, cutoff, and placement records are displayed wherever verified.`
   );
 }
 

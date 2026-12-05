@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import {
   Briefcase,
   GraduationCap,
@@ -80,14 +79,6 @@ export const ManagementProfileFitPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
-      <Helmet>
-        <title>MBA &amp; B-School Profile-Fit Analyzer | CareerPilot</title>
-        <meta
-          name="description"
-          content="Compare your CAT / XAT percentile, work experience, and academic diversity against published IIM class profiles and shortlisting thresholds."
-        />
-      </Helmet>
-
       {/* Header */}
       <div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white px-4 sm:px-6 py-10 shadow-sm">
         <div className="max-w-7xl mx-auto space-y-4">

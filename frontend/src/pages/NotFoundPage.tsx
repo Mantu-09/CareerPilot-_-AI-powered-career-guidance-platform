@@ -16,7 +16,7 @@ export const NotFoundPage: React.FC = () => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center px-4 py-20 text-center">
       <Helmet>
         <title>Page Not Found (404) | CareerPilot</title>
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="noindex, nofollow" />
         <meta name="description" content="The page you requested could not be found on CareerPilot. Explore our entrance exam hubs, college predictor, or previous papers." />
       </Helmet>
 
