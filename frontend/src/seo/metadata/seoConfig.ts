@@ -49,8 +49,8 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // HOME PAGE
   '/': {
-    title: 'CareerPilot: AI Career Guidance for Indian Students',
-    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
+    title: 'CareerPilot: Career Guidance, Exams & Colleges for Students',
+    description: 'AI career guidance for Indian students: compare colleges, explore JEE, NEET, GATE & CAT guides, practice papers, and plan career paths on CareerPilot.',
     keywords: [
       'career guidance for students',
       'career planning after 12th',
@@ -1943,7 +1943,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     const hub = getExamHubBySlug(slug);
     if (hub) {
       return {
-        title: `${hub.name} Guide: Pattern & Strategy | CareerPilot`,
+        title: hub.metaTitle || `${hub.name} Guide: Pattern & Strategy | CareerPilot`,
         description: hub.metaDescription,
         keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`],
         ogImage: `${BASE_URL}/og-image-default.png`,
@@ -2435,12 +2435,13 @@ export function getCareerHubMetadata(slug: string): SEOMetadata {
       keywords: ['career roadmap india', 'career path after 12th', 'career guidance india'],
       ogImage: `${BASE_URL}/og-image-default.png`,
       ogType: 'website',
-      canonicalUrl: `${BASE_URL}/careers`,
+      canonicalUrl: `${BASE_URL}/career-roadmaps`,
+      robots: 'noindex, follow',
     };
   }
   const canonicalUrl = `${BASE_URL}/careers/${career.slug}`;
   return {
-    title: `${career.name} Career Roadmap in India | CareerPilot`,
+    title: career.metaTitle || `${career.name} Career Roadmap in India | CareerPilot`,
     description: career.metaDescription,
     keywords: [
       career.primaryTargetKeyword,

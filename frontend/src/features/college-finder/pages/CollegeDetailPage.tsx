@@ -211,7 +211,14 @@ export const CollegeDetailPage: React.FC = () => {
   const canonicalUrl = `https://careerpilot.software/colleges/${canonicalSlug}`;
   const reference = college.aisheCode || canonicalSlug;
   const seoTitle = `${college.name} · ${reference} | CareerPilot`;
-  const location = [college.district || college.city, college.state].filter(Boolean).join(', ');
+  const titleCaseLabel = (s?: string | null) =>
+    String(s || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+  const location = [college.district || college.city, titleCaseLabel(college.state)].filter(Boolean).join(', ');
   const seoDesc = `${college.name} in ${location}. Directory reference ${reference}. View institutional facts and data sources.`;
 
   const collegeJsonLd = generateCollegeJsonLd(college);

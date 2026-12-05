@@ -99,9 +99,9 @@ export default async function notesStream(req, res) {
   if (status === 503) res.setHeader('Retry-After', '60');
 
   const htmlFile = status === 404 ? '404.html' : 'spa-noindex.html';
-  const resolvedTitle = streamName
-    ? `${escapeHtml(streamName)} Handwritten Notes | CareerPilot`
-    : `${escapeHtml(canonicalSlug.replace(/[-_]+/g, ' '))} Handwritten Notes | CareerPilot`;
+  const displayStream = streamName || canonicalSlug.replace(/[-_]+/g, ' ');
+  const resolvedTitle = `${escapeHtml(displayStream)} Handwritten Notes | CareerPilot`;
+  const resolvedDesc = `Browse student handwritten study notes and summaries for ${escapeHtml(displayStream)} on CareerPilot.`;
   const canonicalUrl = canonicalSlug
     ? `https://careerpilot.software/notes/${encodeURIComponent(canonicalSlug)}`
     : '';
@@ -112,19 +112,36 @@ export default async function notesStream(req, res) {
   } catch {
     html = status === 404
       ? '<!DOCTYPE html><html><head><title>404 Not Found</title><meta name="robots" content="noindex, nofollow" /></head><body><h1>404 Not Found</h1></body></html>'
-      : `<!DOCTYPE html><html><head><title>${resolvedTitle}</title><meta name="robots" content="noindex, follow" />${canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : ''}</head><body></body></html>`;
+      : `<!DOCTYPE html><html><head><title>${resolvedTitle}</title><meta name="description" content="${resolvedDesc}" /><meta name="robots" content="noindex, follow" />${canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : ''}</head><body></body></html>`;
   }
 
   if (status === 404) {
     html = html.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
   } else {
     html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${resolvedTitle}</title>`);
+    const descTag = `<meta name="description" content="${resolvedDesc}" />`;
+    if (/<meta\s+name=["']description["'][^>]*>/i.test(html)) {
+      html = html.replace(/<meta\s+name=["']description["'][^>]*>/i, descTag);
+    } else {
+      html = html.replace(/<\/head>/i, `  ${descTag}\n</head>`);
+    }
+    html = html.replace(/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${resolvedTitle}" />`);
+    html = html.replace(/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${resolvedDesc}" />`);
+    html = html.replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${resolvedTitle}" />`);
+    html = html.replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${resolvedDesc}" />`);
     if (canonicalUrl) {
-      const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`;
+      const escapedCanonical = escapeHtml(canonicalUrl);
+      const canonicalTag = `<link rel="canonical" href="${escapedCanonical}" />`;
+      const ogUrlTag = `<meta property="og:url" content="${escapedCanonical}" />`;
       if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) {
         html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
       } else {
         html = html.replace(/<\/head>/i, `  ${canonicalTag}\n</head>`);
+      }
+      if (/<meta\s+property=["']og:url["'][^>]*>/i.test(html)) {
+        html = html.replace(/<meta\s+property=["']og:url["'][^>]*>/i, ogUrlTag);
+      } else {
+        html = html.replace(/<\/head>/i, `  ${ogUrlTag}\n</head>`);
       }
     }
   }

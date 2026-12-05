@@ -215,11 +215,9 @@ export default async function collegeProfile(req, res) {
       .filter(Boolean)
       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
       .join(' ');
-  const resolvedTitle = collegeName
-    ? `${escapeHtmlAttr(collegeName)} | CareerPilot College Directory`
-    : canonicalSlug
-      ? `${escapeHtmlAttr(formatSlugLabel(canonicalSlug))} | CareerPilot College Directory`
-      : 'College Profile | CareerPilot College Directory';
+  const displayLabel = collegeName || (canonicalSlug ? formatSlugLabel(canonicalSlug) : 'College Directory Record');
+  const resolvedTitle = `${escapeHtmlAttr(displayLabel)} | CareerPilot College Directory`;
+  const resolvedDesc = `${escapeHtmlAttr(displayLabel)} institutional profile and directory reference on CareerPilot. Verified admission and statutory details appear where published.`;
   const canonicalUrl = canonicalSlug
     ? `https://careerpilot.software/colleges/${encodeURIComponent(canonicalSlug).replace(/%2F/gi, '/')}`
     : '';
@@ -230,19 +228,40 @@ export default async function collegeProfile(req, res) {
   } catch {
     html = status === 404
       ? '<!DOCTYPE html><html><head><title>404 Not Found</title><meta name="robots" content="noindex,nofollow" /></head><body><h1>404 Not Found</h1></body></html>'
-      : `<!DOCTYPE html><html><head><title>${resolvedTitle}</title><meta name="robots" content="noindex, follow" />${canonicalUrl ? `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />` : ''}</head><body></body></html>`;
+      : `<!DOCTYPE html><html><head><title>${resolvedTitle}</title><meta name="description" content="${resolvedDesc}" /><meta name="robots" content="noindex, follow" />${canonicalUrl ? `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />` : ''}</head><body></body></html>`;
   }
 
   if (status === 404) {
     html = html.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
   } else {
     html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${resolvedTitle}</title>`);
+    const descTag = `<meta name="description" content="${resolvedDesc}" />`;
+    if (/<meta\s+name=["']description["'][^>]*>/i.test(html)) {
+      html = html.replace(/<meta\s+name=["']description["'][^>]*>/i, descTag);
+    } else {
+      html = html.replace(/<\/head>/i, `  ${descTag}\n</head>`);
+    }
+    const ogTitleTag = `<meta property="og:title" content="${resolvedTitle}" />`;
+    const ogDescTag = `<meta property="og:description" content="${resolvedDesc}" />`;
+    const twTitleTag = `<meta name="twitter:title" content="${resolvedTitle}" />`;
+    const twDescTag = `<meta name="twitter:description" content="${resolvedDesc}" />`;
+    html = html.replace(/<meta\s+property=["']og:title["'][^>]*>/i, ogTitleTag);
+    html = html.replace(/<meta\s+property=["']og:description["'][^>]*>/i, ogDescTag);
+    html = html.replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, twTitleTag);
+    html = html.replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, twDescTag);
     if (canonicalUrl) {
-      const canonicalTag = `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`;
+      const escapedCanonical = escapeHtmlAttr(canonicalUrl);
+      const canonicalTag = `<link rel="canonical" href="${escapedCanonical}" />`;
+      const ogUrlTag = `<meta property="og:url" content="${escapedCanonical}" />`;
       if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) {
         html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
       } else {
         html = html.replace(/<\/head>/i, `  ${canonicalTag}\n</head>`);
+      }
+      if (/<meta\s+property=["']og:url["'][^>]*>/i.test(html)) {
+        html = html.replace(/<meta\s+property=["']og:url["'][^>]*>/i, ogUrlTag);
+      } else {
+        html = html.replace(/<\/head>/i, `  ${ogUrlTag}\n</head>`);
       }
     }
   }

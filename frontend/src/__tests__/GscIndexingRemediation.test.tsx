@@ -193,6 +193,34 @@ describe('GSC & Technical SEO Remediation Regression Tests', () => {
     await collegeProfile(req, res);
     expect(res.statusCode).toBe(200);
     expect(res.getBody()).toContain('https://careerpilot.software/colleges/indian-institute-of-technology-bombay');
+    expect(res.getBody()).toMatch(/<meta\s+name="description"\s+content="[^"]*Indian Institute of Technology/i);
+    expect(res.getBody()).toContain('property="og:url" content="https://careerpilot.software/colleges/indian-institute-of-technology-bombay"');
+  });
+
+  it('P2-1: Phase 2 CTR titles (<=60 chars), descriptions (<=155 chars), and unknown career fallback', () => {
+    const ctrPaths = [
+      '/',
+      '/exams/gate',
+      '/exams/cat',
+      '/exams/bitsat',
+      '/exams/cuet-ug',
+      '/careers/software-engineer',
+      '/careers/data-scientist',
+      '/careers/chartered-accountant',
+    ];
+    for (const p of ctrPaths) {
+      const m = getSEOMetadata(p);
+      expect(m.title.length, `${p} title length`).toBeLessThanOrEqual(60);
+      expect(m.description.length, `${p} desc length`).toBeLessThanOrEqual(155);
+      expect(m.robots ?? 'index, follow').toBe('index, follow');
+    }
+
+    expect(getSEOMetadata('/exams/gate').title).toContain('GATE');
+    expect(getSEOMetadata('/careers/software-engineer').title).toContain('Software Engineer');
+
+    const unknownCareer = getSEOMetadata('/careers/nonexistent-role-xyz');
+    expect(unknownCareer.canonicalUrl).toBe('https://careerpilot.software/career-roadmaps');
+    expect(unknownCareer.robots).toBe('noindex, follow');
   });
 
   it('P1-1b: api/notes-stream.mjs returns 200 on valid stream and real 404 on unknown stream', async () => {

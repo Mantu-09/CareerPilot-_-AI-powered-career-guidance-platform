@@ -158,8 +158,8 @@ const CF_COLLEGE_TOOLS_READY = process.env.CF_COLLEGE_TOOLS_READY === 'true';
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'CareerPilot: AI Career Guidance for Indian Students',
-    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
+    title: 'CareerPilot: Career Guidance, Exams & Colleges for Students',
+    description: 'AI career guidance for Indian students: compare colleges, explore JEE, NEET, GATE & CAT guides, practice papers, and plan career paths on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
     bodyContent: `
@@ -423,7 +423,7 @@ const PUBLIC_ROUTES = [
     path: '/colleges/data-and-methods',
     noindex: isReversibleNoindex('/colleges/data-and-methods'),
     robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
-    canonicalUrl: `${BASE_URL}/colleges/transparency`,
+    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
     renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
     description: 'Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification.',
@@ -1001,8 +1001,8 @@ bodyContent: `
   },
   {
     path: '/exams/gate',
-    title: 'GATE Exam Guide: Pattern, PSUs & Strategy | CareerPilot',
-    description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
+    title: 'GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot',
+    description: 'What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope.',
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
@@ -1141,8 +1141,8 @@ bodyContent: `
   },
   {
     path: '/exams/cat',
-    title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
-    description: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
+    title: 'IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot',
+    description: 'IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria.',
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
@@ -1553,8 +1553,8 @@ bodyContent: `
   },
   {
     "path": "/exams/cuet-ug",
-    "title": "CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot",
-    "description": "Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.",
+    "title": "CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot",
+    "description": "CUET-UG guide for central university admissions (DU, BHU, JNU): Languages, 27 domain subjects, General Test, +5/-1 NTA marking & college eligibility.",
     "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "CUET-UG: Complete Exam Pattern, Domain Subjects, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common University Entrance Test (Undergraduate) — Statutory Mandate</h2>\n        <p>The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.</p>\n        <p>CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Marking Rules &amp; CBT Standardization</h2>\n        <p>Under the updated NTA guidelines (2025 onwards), CUET-UG is administered uniformly in Computer-Based Test (CBT) mode with 60 minutes per test paper:</p>\n        <ul>\n          <li><strong>Section IA &amp; IB (Languages):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Tests factual, narrative, and literary reading comprehension, vocabulary, and literary aptitude.</li>\n          <li><strong>Section II (Domain-Specific Subjects):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Strictly covers Class 12 NCERT curriculum across all domain subjects without optional question skipping.</li>\n          <li><strong>Section III (General Aptitude Test):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Evaluates General Knowledge, Current Affairs, Mental Ability, Quantitative Reasoning, and Logical Reasoning.</li>\n          <li><strong>Marking Scheme:</strong> +5 marks are awarded for every correct answer; -1 mark is deducted for every incorrect response; 0 marks for unattempted questions. Raw marks are normalized via the equipercentile method when examinations span multiple shifts.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Statutory Eligibility &amp; University Subject-Mapping Norms</h2>\n        <p>To register and appear for CUET-UG, candidates must have passed the Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). There is no statutory upper age limit. However, individual participating universities establish program-specific eligibility criteria:</p>\n        <ul>\n          <li><strong>Delhi University Subject-Mapping Rule:</strong> The University of Delhi strictly mandates that candidates MUST appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.</li>\n          <li><strong>B.Com (Hons) Combination at DU:</strong> Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects (evaluated out of 800 normalized marks).</li>\n          <li><strong>B.A. (Hons) Economics Combination:</strong> Any 1 Language + Mathematics + Any 2 Domain Subjects. Mathematics is strictly compulsory in Class 12 and in CUET.</li>\n          <li><strong>B.Sc. (Hons) Science Programs:</strong> Physics + Chemistry + Mathematics/Biology with a minimum 30% qualifying score in any 1 Language.</li>\n          <li><strong>Statutory Reservations:</strong> Central reservations apply strictly: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD reservation.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>High-Yield Domain Syllabi &amp; Preparation Strategy</h2>\n        <p>The CUET-UG syllabus is strictly restricted to Class 12 NCERT textbooks (unlike JEE or NEET which span both Class 11 and 12). Preparation requires systematic mastery across four structured stages:</p>\n        <ul>\n          <li><strong>Phase 1 (Board Integration &amp; Syllabus Mapping):</strong> Align Class 12 board preparations directly with NTA subject-wise syllabus guidelines. Master in-text illustrations, summary points, and NCERT exercises.</li>\n          <li><strong>Phase 2 (Speed Building &amp; MCQ Conversion):</strong> Solve 40-question domain sets under strict 45-minute timers. Build rapid quantitative calculation shortcuts for Section III.</li>\n          <li><strong>Phase 3 (Full-Length Multi-Subject Simulation):</strong> Take full mock test days simulating actual test windows (Language + 2 Domains + General Test) to build physical and mental endurance.</li>\n          <li><strong>Phase 4 (CSAS Counseling Preparation &amp; Revision):</strong> Analyze historical opening-closing percentiles across Delhi University North Campus, South Campus, and Off-Campus colleges to formulate optimal CSAS preference lists.</li>\n        </ul>\n      </section>",
@@ -1783,8 +1783,8 @@ bodyContent: `
   },
   {
     "path": "/exams/bitsat",
-    "title": "BITSAT Guide: Exam Pattern & Cutoffs | CareerPilot",
-    "description": "Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.",
+    "title": "BITSAT Exam: Pattern, 130 Qs & BITS Cutoffs | CareerPilot",
+    "description": "BITSAT entrance guide for BITS Pilani, Goa & Hyderabad B.E.: 130-question CBT, 3 hours, +3/-1 marking, 12 bonus questions, eligibility & cutoffs.",
     "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "BITSAT: Complete Exam Pattern, 12 Bonus Questions, Eligibility & Strategy",
     "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>BITS Admission Test (BITSAT) — Institutional Overview</h2>\n        <p>The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.</p>\n        <p>BITSAT is the exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS in Computer Science (CSE), Electrical &amp; Electronics (EEE), Electronics &amp; Communication (ECE), Mechanical, and Chemical Engineering, as well as flexible M.Sc. dual-degree programs and B.Pharm.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 130 Questions &amp; 12 Bonus Questions Mechanics</h2>\n        <p>BITSAT is conducted as a 3-hour (180 minutes) Computer Based Test without any sectional time limits across 130 objective multiple-choice questions for 390 total marks:</p>\n        <ul>\n          <li><strong>Part I (Physics):</strong> 30 questions (90 marks) testing Class 11 and 12 mechanics, electrodynamics, optics, and modern physics.</li>\n          <li><strong>Part II (Chemistry):</strong> 30 questions (90 marks) covering physical stoichiometry, organic mechanisms, and inorganic trends based on NCERT.</li>\n          <li><strong>Part III (English Proficiency &amp; Logical Reasoning):</strong> 30 questions (90 marks) divided into English Proficiency (10 questions) and Logical Reasoning (20 questions).</li>\n          <li><strong>Part IV (Mathematics / Biology for B.Pharm):</strong> 40 questions (120 marks) covering calculus, coordinate geometry, algebra, vectors, and 3D geometry.</li>\n          <li><strong>Marking Scheme:</strong> +3 marks for every correct answer; -1 mark deduction for every incorrect answer; 0 marks for unattempted questions.</li>\n          <li><strong>The 12 Bonus Questions Feature:</strong> If a candidate answers all 130 regular questions before the 3-hour timer expires, they can unlock 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Math/Bio, 3 Logic) for up to 36 extra marks. However, once unlocked, the candidate CANNOT return to edit any of the previous 130 questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; The Mandatory 75% Board Rule</h2>\n        <p>Candidates must have passed Class 12 with Physics, Chemistry, and Mathematics (or Biology for B.Pharm) with adequate English proficiency. BITS enforces two non-negotiable board percentage requirements:</p>\n        <ul>\n          <li><strong>75% PCM Aggregate:</strong> Minimum 75% aggregate marks in Physics, Chemistry, and Mathematics (or PCB for B.Pharm) in the Class 12 board examination.</li>\n          <li><strong>60% Per-Subject Minimum:</strong> Minimum 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately).</li>\n          <li><strong>Passing Year Limit:</strong> Only candidates appearing in Class 12 in the current admission year or who passed in the immediately preceding year are eligible (maximum 2 consecutive years).</li>\n          <li><strong>Zero Reservation Policy:</strong> BITS Pilani enforces zero reservation quotas for SC, ST, OBC, or EWS categories. All-India Board Toppers scheme applicants are considered for direct admission under the official BITS Pilani Board Toppers rules.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Speed-Accuracy Strategy</h2>\n        <p>Securing Computer Science at BITS Pilani typically requires a score of 325+ out of 390 marks (averaging under 83 seconds per question):</p>\n        <ul>\n          <li><strong>Phase 1 (Syllabus Synchronization &amp; Speed Arithmetic):</strong> Master formula memorization so standard results are recalled instantly without derivation. Practice mental calculations and shortcut tables.</li>\n          <li><strong>Phase 2 (Question Volume &amp; Accuracy Refinement):</strong> Solve 100+ MCQs daily under countdown timers. Practice English and Logical Reasoning tests to aim for 25+ correct out of 30.</li>\n          <li><strong>Phase 3 (CBT Platform Mocks &amp; Bonus Decisions):</strong> Take 15–20 full-length CBT mocks. Establish a strict bonus question decision rule (only unlock if all 130 are attempted with 20+ minutes left).</li>\n          <li><strong>Phase 4 (Revision Tapering &amp; Test-Day Peak):</strong> Consolidate formula handbooks, review error logs, and ensure psychological readiness for rapid problem solving.</li>\n        </ul>\n      </section>",
@@ -2973,8 +2973,8 @@ if (fs.existsSync(guidesArticlesDir)) {
 const CAREER_HUBS_ROUTES = [
   {
     path: '/careers/software-engineer',
-    title: 'Software Engineer Career Roadmap in India | CareerPilot',
-    description: "Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.",
+    title: 'Software Engineer Career: Skills, Path & Scope | CareerPilot',
+    description: "Software Engineer roadmap for students: what software engineers do, required CS & coding skills, B.Tech/GATE entry paths, roles & top recruiters.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Software Engineer: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3144,8 +3144,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/data-scientist',
-    title: 'Data Scientist Career Roadmap in India | CareerPilot',
-    description: "Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.",
+    title: 'Data Scientist Career: Skills, Degree & Scope | CareerPilot',
+    description: "Data Scientist career roadmap for students: statistics, Python & ML skills, B.Tech/M.Tech/GATE DA entry paths, AI roles, and top recruiters.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Data Scientist: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3650,8 +3650,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/chartered-accountant',
-    title: 'Chartered Accountant (CA) Roadmap in India | CareerPilot',
-    description: "Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.",
+    title: 'Chartered Accountant (CA): ICAI Path & Scope | CareerPilot',
+    description: "Chartered Accountant (CA) career roadmap in India: ICAI Foundation, Intermediate & Final stages, 2-year articleship rules, Big 4 & corporate finance roles.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Chartered Accountant (CA): Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -4079,6 +4079,8 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/colleges': [
+    { href: '/colleges/predictor/methodology', text: 'College Predictor Mathematical & Empirical Methodology' },
+    { href: '/colleges/advisor', text: 'AI College Admissions Advisor' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     { href: '/papers',         text: 'Practice with previous year papers' },
     { href: '/jobs',           text: 'Explore internships for college students' },
@@ -4724,7 +4726,9 @@ async function prerenderAll() {
   spaNoindexHtml = stripAdsenseScripts(spaNoindexHtml);
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
   spaNoindexHtml = spaNoindexHtml.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
-  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+property=["']og:url["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name=["']description["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+property=["']og:(?:title|description|url)["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name=["']twitter:(?:title|description)["'][^>]*>\s*/gi, '');
   spaNoindexHtml = spaNoindexHtml.replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>\s*/gi, '');
   spaNoindexHtml = spaNoindexHtml.replace(/<title>[^<]*<\/title>/, '<title>CareerPilot Resource Directory</title>');
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
@@ -4825,7 +4829,10 @@ async function prerenderAll() {
     const routePath = '/colleges/' + slug;
     const name = directory ? college.name : 'College directory record';
     const reference = directory?.aishe_code || slug;
-    const location = directory && [directory.district, directory.state].filter(Boolean).join(', ');
+    const formattedState = directory?.state
+      ? directory.state.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+      : '';
+    const location = directory && [directory.district, formattedState].filter(Boolean).join(', ');
     const facts = directory ? [
       ['AISHE code', reference], ['Institution category', directory.institution_category],
       ['District and state', location], ['Year established', directory.year_established],

@@ -54,6 +54,7 @@ export interface ExamHubDetail {
   officialPortal: string;
   category: 'Engineering' | 'Medical' | 'Management' | 'Civil Services' | 'Central Universities' | 'Law' | 'State Engineering';
   tagline: string;
+  metaTitle?: string;
   metaDescription: string;
   primaryTargetKeyword: string;
   lastUpdated: string;
@@ -763,7 +764,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     officialPortal: 'https://gate.iitr.ac.in',
     category: 'Engineering',
     tagline: 'Comprehensive guide to GATE pattern, 65-question structure, PSU recruitment cutoffs, and M.Tech admissions.',
-    metaDescription: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
+    metaTitle: 'GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot',
+    metaDescription: 'What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope.',
     primaryTargetKeyword: 'gate exam pattern and syllabus',
     lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
@@ -786,7 +788,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Question Types', value: 'MCQ, MSQ, and NAT' }
       ],
       detailedDescription: [
-        'Administered on rotation by IISc Bengaluru and seven zonal IITs (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee), GATE is a single-paper computer-based test conducted in designated test centers across India and select international cities. The examination assesses both foundational mathematical and engineering aptitude and deep discipline-specific competence across 30 distinct test papers. Candidates are permitted to appear in either one or up to two approved paper combinations (such as Computer Science and Data Science/AI, or Mechanical Engineering and Production).',
+        'What is the GATE exam? The Graduate Aptitude Test in Engineering (GATE) is India\'s national-level postgraduate engineering and science entrance examination for M.Tech/Ph.D. admissions at IITs, NITs, and IISc as well as PSU recruitment. Conducted as a 3-hour (180-minute) single-paper computer-based test of 65 questions totaling 100 marks, GATE is administered on rotation by IISc Bengaluru and seven zonal IITs (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee). Candidates can appear in one or up to two approved paper combinations across 30 disciplines.',
         'Unlike undergraduate entrance examinations where raw percentiles determine ranks, GATE assigns a normalized GATE Score ranging up to 1000 alongside an All India Rank. For PSU recruitment, public sector enterprises establish their individual shortlist cutoffs based strictly on current-year GATE scores, conducting subsequent personal interviews and group discussions for lucrative technical career placements.'
       ]
     },
@@ -1056,7 +1058,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     officialPortal: 'https://iimcat.ac.in',
     category: 'Management',
     tagline: 'Complete breakdown of CAT pattern, 3-section structure, IIM composite score criteria, and percentile strategy.',
-    metaDescription: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
+    metaTitle: 'IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot',
+    metaDescription: 'IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria.',
     primaryTargetKeyword: 'cat exam pattern and syllabus',
     lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
@@ -1932,7 +1935,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   officialPortal: 'https://cuet.nta.nic.in',
   category: 'Central Universities',
   tagline: 'Comprehensive guide to CUET-UG: Section IA & IB languages, 27 domain subjects, General Test, NTA +5/-1 marking, and Central University cutoffs.',
-  metaDescription: 'Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.',
+  metaTitle: 'CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot',
+  metaDescription: 'CUET-UG guide for central university admissions (DU, BHU, JNU): Languages, 27 domain subjects, General Test, +5/-1 NTA marking & college eligibility.',
   primaryTargetKeyword: 'cuet ug exam pattern and syllabus',
   lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',
@@ -2536,7 +2540,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   officialPortal: 'https://www.bits-pilani.ac.in/admissions/',
   category: 'Engineering',
   tagline: 'Comprehensive guide to BITSAT: 130-question CBT pattern, 12 extra bonus questions, +3/-1 marking, 75% PCM board eligibility, and BITS cutoffs.',
-  metaDescription: 'Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.',
+  metaTitle: 'BITSAT Exam: Pattern, 130 Qs & BITS Cutoffs | CareerPilot',
+  metaDescription: 'BITSAT entrance guide for BITS Pilani, Goa & Hyderabad B.E.: 130-question CBT, 3 hours, +3/-1 marking, 12 bonus questions, eligibility & cutoffs.',
   primaryTargetKeyword: 'bitsat exam pattern and syllabus',
   lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',

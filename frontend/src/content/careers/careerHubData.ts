@@ -54,6 +54,7 @@ export interface CareerHubDetail {
   sector: string;
   officialTitle: string;
   tagline: string;
+  metaTitle?: string;
   metaDescription: string;
   primaryTargetKeyword: string;
   lastUpdated: string;
@@ -107,7 +108,8 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     sector: 'Technology',
     officialTitle: 'Software Engineer / Software Developer',
     tagline: 'From JEE to FAANG: the complete Indian roadmap to a software engineering career.',
-    metaDescription: 'Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.',
+    metaTitle: 'Software Engineer Career: Skills, Path & Scope | CareerPilot',
+    metaDescription: 'Software Engineer roadmap for students: what software engineers do, required CS & coding skills, B.Tech/GATE entry paths, roles & top recruiters.',
     primaryTargetKeyword: 'software engineer career path india',
     lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
@@ -358,7 +360,8 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     sector: 'Technology / Analytics',
     officialTitle: 'Data Scientist / Machine Learning Engineer',
     tagline: 'Statistics, ML, and domain expertise: the complete Indian roadmap to a data science career.',
-    metaDescription: 'Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.',
+    metaTitle: 'Data Scientist Career: Skills, Degree & Scope | CareerPilot',
+    metaDescription: 'Data Scientist career roadmap for students: statistics, Python & ML skills, B.Tech/M.Tech/GATE DA entry paths, AI roles, and top recruiters.',
     primaryTargetKeyword: 'data scientist career path india',
     lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',
@@ -1071,7 +1074,8 @@ export const CAREER_HUBS: Record<string, CareerHubDetail> = {
     sector: 'Finance & Accounting',
     officialTitle: 'Chartered Accountant (CA) — Regulated by ICAI',
     tagline: 'From CPT/Foundation to FCA: India\'s most respected finance credential roadmap.',
-    metaDescription: 'Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.',
+    metaTitle: 'Chartered Accountant (CA): ICAI Path & Scope | CareerPilot',
+    metaDescription: 'Chartered Accountant (CA) career roadmap in India: ICAI Foundation, Intermediate & Final stages, 2-year articleship rules, Big 4 & corporate finance roles.',
     primaryTargetKeyword: 'how to become chartered accountant india ca',
     lastUpdated: '2026-11-25',
     datePublished: '2026-11-24',

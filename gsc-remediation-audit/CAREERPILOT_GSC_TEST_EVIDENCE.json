@@ -1,6 +1,15 @@
 {
-  "generatedAt": "2026-12-05T17:23:19.679Z",
-  "note": "All secrets, keys, and tokens omitted/mocked strictly for local offline verification.",
+  "generatedAt": "2026-12-05T18:31:51.245Z",
+  "phase": "Phase 2 Complete (Local + Vercel-Emulation Verified; Awaiting Owner Deploy Authorization)",
+  "branch": "remediation/gsc-indexing-2026-12",
+  "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
+  "phase1Commit": "b2af2210847d1af1b847e3e36962a43f1e619c31",
+  "note": "All secrets, keys, and tokens omitted/mocked strictly for local offline verification. gsc-actual-data/ kept strictly outside Git and build artifacts.",
+  "vercelCliPreviewStatus": {
+    "cliVersion": "50.28.0",
+    "remoteDeployExecuted": false,
+    "reason": "vercel whoami reported \"No existing credentials found\" and remote production deployment/merge requires explicit owner authorization. Local Vercel-emulation server parsed real frontend/vercel.json redirects, headers, has-query rewrites, and serverless API functions."
+  },
   "typescriptCheck": {
     "command": "cd frontend && npx tsc --noEmit",
     "exitCode": 0
@@ -9,7 +18,7 @@
     "command": "cd frontend && npx vitest run --reporter=dot",
     "testFilesPassed": 30,
     "testFilesFailed": 0,
-    "testsPassed": 183,
+    "testsPassed": 184,
     "testsFailed": 0,
     "skipped": 0
   },
@@ -28,9 +37,83 @@
     "ineligibleEventAndJobPostingSchemas": 0,
     "staticHtmlFilesScanned": 760
   },
+  "phase2CtrMetadataVerification": [
+    {
+      "route": "/",
+      "title": "CareerPilot: Career Guidance, Exams & Colleges for Students",
+      "titleLength": 59,
+      "description": "AI career guidance for Indian students: compare colleges, explore JEE, NEET, GATE & CAT guides, practice papers, and plan career paths on CareerPilot.",
+      "descriptionLength": 150,
+      "canonical": "https://careerpilot.software/",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/exams/gate",
+      "title": "GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot",
+      "titleLength": 59,
+      "description": "What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope.",
+      "descriptionLength": 149,
+      "canonical": "https://careerpilot.software/exams/gate",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/exams/cat",
+      "title": "IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot",
+      "titleLength": 57,
+      "description": "IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria.",
+      "descriptionLength": 148,
+      "canonical": "https://careerpilot.software/exams/cat",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/exams/bitsat",
+      "title": "BITSAT Exam: Pattern, 130 Qs & BITS Cutoffs | CareerPilot",
+      "titleLength": 57,
+      "description": "BITSAT entrance guide for BITS Pilani, Goa & Hyderabad B.E.: 130-question CBT, 3 hours, +3/-1 marking, 12 bonus questions, eligibility & cutoffs.",
+      "descriptionLength": 145,
+      "canonical": "https://careerpilot.software/exams/bitsat",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/careers/software-engineer",
+      "title": "Software Engineer Career: Skills, Path & Scope | CareerPilot",
+      "titleLength": 60,
+      "description": "Software Engineer roadmap for students: what software engineers do, required CS & coding skills, B.Tech/GATE entry paths, roles & top recruiters.",
+      "descriptionLength": 145,
+      "canonical": "https://careerpilot.software/careers/software-engineer",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/careers/chartered-accountant",
+      "title": "Chartered Accountant (CA): ICAI Path & Scope | CareerPilot",
+      "titleLength": 58,
+      "description": "Chartered Accountant (CA) career roadmap in India: ICAI Foundation, Intermediate & Final stages, 2-year articleship rules, Big 4 & corporate finance roles.",
+      "descriptionLength": 155,
+      "canonical": "https://careerpilot.software/careers/chartered-accountant",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/careers/data-scientist",
+      "title": "Data Scientist Career: Skills, Degree & Scope | CareerPilot",
+      "titleLength": 59,
+      "description": "Data Scientist career roadmap for students: statistics, Python & ML skills, B.Tech/M.Tech/GATE DA entry paths, AI roles, and top recruiters.",
+      "descriptionLength": 140,
+      "canonical": "https://careerpilot.software/careers/data-scientist",
+      "robots": "index, follow"
+    },
+    {
+      "route": "/exams/cuet-ug",
+      "title": "CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot",
+      "titleLength": 58,
+      "description": "CUET-UG guide for central university admissions (DU, BHU, JNU): Languages, 27 domain subjects, General Test, +5/-1 NTA marking & college eligibility.",
+      "descriptionLength": 149,
+      "canonical": "https://careerpilot.software/exams/cuet-ug",
+      "robots": "index, follow"
+    }
+  ],
   "playwrightLocalVercelEmulation": {
-    "passed": 89,
-    "totalChecks": 89,
+    "passed": 135,
+    "totalChecks": 135,
     "blockedAdRequestsDuringRun": 0,
     "checks": [
       {
@@ -89,6 +172,51 @@
         "detail": ""
       },
       {
+        "name": "/sitemap.xml 200 with 54 URLs",
+        "pass": true,
+        "detail": "status=200, urls=54"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/rajasthan/medical",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/tamil-nadu/commerce",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/jharkhand/medical",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/manipur/engineering",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/bihar/engineering",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Historical 404 resolved /colleges/state/himachal-pradesh/commerce",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
         "name": "DOM single canonical /",
         "pass": true,
         "detail": "got [\"https://careerpilot.software/\"]"
@@ -112,6 +240,106 @@
         "name": "DOM single H1 /",
         "pass": true,
         "detail": "h1Count=1 text=Find Your Path. Land Your Dream Career."
+      },
+      {
+        "name": "DOM single canonical /exams/gate",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/exams/gate\"]"
+      },
+      {
+        "name": "DOM single description /exams/gate",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /exams/gate",
+        "pass": true,
+        "detail": "got [\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"]"
+      },
+      {
+        "name": "DOM robots parity /exams/gate",
+        "pass": true,
+        "detail": "robots=index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "name": "DOM single H1 /exams/gate",
+        "pass": true,
+        "detail": "h1Count=1 text=GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy"
+      },
+      {
+        "name": "DOM single canonical /exams/cat",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/exams/cat\"]"
+      },
+      {
+        "name": "DOM single description /exams/cat",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /exams/cat",
+        "pass": true,
+        "detail": "got [\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"]"
+      },
+      {
+        "name": "DOM robots parity /exams/cat",
+        "pass": true,
+        "detail": "robots=index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "name": "DOM single H1 /exams/cat",
+        "pass": true,
+        "detail": "h1Count=1 text=CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy"
+      },
+      {
+        "name": "DOM single canonical /careers/software-engineer",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/careers/software-engineer\"]"
+      },
+      {
+        "name": "DOM single description /careers/software-engineer",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /careers/software-engineer",
+        "pass": true,
+        "detail": "got [\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"]"
+      },
+      {
+        "name": "DOM robots parity /careers/software-engineer",
+        "pass": true,
+        "detail": "robots=index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "name": "DOM single H1 /careers/software-engineer",
+        "pass": true,
+        "detail": "h1Count=1 text=Software Engineer: Complete Career Roadmap for Indian Students"
+      },
+      {
+        "name": "DOM single canonical /ai-chat",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/ai-chat\"]"
+      },
+      {
+        "name": "DOM single description /ai-chat",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /ai-chat",
+        "pass": true,
+        "detail": "got [\"index, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /ai-chat",
+        "pass": true,
+        "detail": "robots=index, follow"
+      },
+      {
+        "name": "DOM single H1 /ai-chat",
+        "pass": true,
+        "detail": "h1Count=1 text=AI Career Guide for Indian Students"
       },
       {
         "name": "DOM single canonical /papers/jee-main-2024",
@@ -334,6 +562,31 @@
         "detail": "adsScripts=0"
       },
       {
+        "name": "DOM single canonical /colleges/predictor/methodology",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges/predictor/methodology\"]"
+      },
+      {
+        "name": "DOM single description /colleges/predictor/methodology",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges/predictor/methodology",
+        "pass": true,
+        "detail": "got [\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges/predictor/methodology",
+        "pass": true,
+        "detail": "robots=index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+      },
+      {
+        "name": "DOM single H1 /colleges/predictor/methodology",
+        "pass": true,
+        "detail": "h1Count=1 text=How Our Admission Predictor Works"
+      },
+      {
         "name": "DOM single canonical /colleges/state/assam/engineering",
         "pass": true,
         "detail": "got [\"https://careerpilot.software/colleges/state/assam/engineering\"]"
@@ -360,6 +613,66 @@
       },
       {
         "name": "DOM zero AdSense script /colleges/state/assam/engineering",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges/state/tamil-nadu\"]"
+      },
+      {
+        "name": "DOM single description /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "h1Count=1 text=Colleges & Universities in Tamil Nadu"
+      },
+      {
+        "name": "DOM zero AdSense script /colleges/state/tamil-nadu",
+        "pass": true,
+        "detail": "adsScripts=0"
+      },
+      {
+        "name": "DOM single canonical /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "got [\"https://careerpilot.software/colleges/state/uttar-pradesh/management\"]"
+      },
+      {
+        "name": "DOM single description /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "DOM single robots /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "got [\"noindex, follow\"]"
+      },
+      {
+        "name": "DOM robots parity /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "robots=noindex, follow"
+      },
+      {
+        "name": "DOM single H1 /colleges/state/uttar-pradesh/management",
+        "pass": true,
+        "detail": "h1Count=1 text=Management Colleges in Uttar Pradesh"
+      },
+      {
+        "name": "DOM zero AdSense script /colleges/state/uttar-pradesh/management",
         "pass": true,
         "detail": "adsScripts=0"
       },
@@ -483,7 +796,7 @@
       {
         "route": "/",
         "pathname": "/",
-        "title": "CareerPilot: AI Career Guidance for Indian Students",
+        "title": "CareerPilot: Career Guidance, Exams & Colleges for Students",
         "canonicals": [
           "https://careerpilot.software/"
         ],
@@ -491,10 +804,82 @@
           "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
         ],
         "descriptions": [
-          "AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot."
+          "AI career guidance for Indian students: compare colleges, explore JEE, NEET, GATE & CAT guides, practice papers, and plan career paths on CareerPilot."
         ],
         "h1Count": 1,
         "h1Text": "Find Your Path. Land Your Dream Career.",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/exams/gate",
+        "pathname": "/exams/gate",
+        "title": "GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/exams/gate"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope."
+        ],
+        "h1Count": 1,
+        "h1Text": "GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/exams/cat",
+        "pathname": "/exams/cat",
+        "title": "IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/exams/cat"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria."
+        ],
+        "h1Count": 1,
+        "h1Text": "CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/careers/software-engineer",
+        "pathname": "/careers/software-engineer",
+        "title": "Software Engineer Career: Skills, Path & Scope | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/careers/software-engineer"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "Software Engineer roadmap for students: what software engineers do, required CS & coding skills, B.Tech/GATE entry paths, roles & top recruiters."
+        ],
+        "h1Count": 1,
+        "h1Text": "Software Engineer: Complete Career Roadmap for Indian Students",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
+        "route": "/ai-chat",
+        "pathname": "/ai-chat",
+        "title": "AI Career Guide | Personalized Answers 24x7",
+        "canonicals": [
+          "https://careerpilot.software/ai-chat"
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "descriptions": [
+          "Ask career questions and get instant AI guidance on streams, courses, exams, and job paths tailored to your profile."
+        ],
+        "h1Count": 1,
+        "h1Text": "AI Career Guide for Indian Students",
         "ldCount": 1,
         "adsScripts": 0
       },
@@ -643,6 +1028,24 @@
         "adsScripts": 0
       },
       {
+        "route": "/colleges/predictor/methodology",
+        "pathname": "/colleges/predictor/methodology",
+        "title": "Predictor Methodology & Calibration | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges/predictor/methodology"
+        ],
+        "robots": [
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+        ],
+        "descriptions": [
+          "Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation."
+        ],
+        "h1Count": 1,
+        "h1Text": "How Our Admission Predictor Works",
+        "ldCount": 1,
+        "adsScripts": 0
+      },
+      {
         "route": "/colleges/state/assam/engineering",
         "pathname": "/colleges/state/assam/engineering",
         "title": "Engineering Colleges in Assam | Institutional Directory | CareerPilot",
@@ -657,6 +1060,42 @@
         ],
         "h1Count": 1,
         "h1Text": "Engineering Colleges in Assam",
+        "ldCount": 2,
+        "adsScripts": 0
+      },
+      {
+        "route": "/colleges/state/tamil-nadu",
+        "pathname": "/colleges/state/tamil-nadu",
+        "title": "Colleges in Tamil Nadu | Institutional Directory | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges/state/tamil-nadu"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Explore 0 colleges and universities in Tamil Nadu with available NIRF rankings and verified details where published."
+        ],
+        "h1Count": 1,
+        "h1Text": "Colleges & Universities in Tamil Nadu",
+        "ldCount": 2,
+        "adsScripts": 0
+      },
+      {
+        "route": "/colleges/state/uttar-pradesh/management",
+        "pathname": "/colleges/state/uttar-pradesh/management",
+        "title": "Management Colleges in Uttar Pradesh | Institutional Directory | CareerPilot",
+        "canonicals": [
+          "https://careerpilot.software/colleges/state/uttar-pradesh/management"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "descriptions": [
+          "Browse 0 AISHE-listed Management colleges in Uttar Pradesh with available NIRF rankings and verified details where published."
+        ],
+        "h1Count": 1,
+        "h1Text": "Management Colleges in Uttar Pradesh",
         "ldCount": 2,
         "adsScripts": 0
       },
@@ -716,19 +1155,42 @@
       }
     ]
   },
-  "guideInboundStaticLinks": {
-    "/guides/campus-placement-preparation-plan": 7,
-    "/guides/choose-stream-after-class-10": 11,
-    "/guides/college-placement-statistics-reality": 5,
-    "/guides/commerce-careers-after-12th": 8,
-    "/guides/fresher-resume-guide-india": 8,
-    "/guides/getting-first-internship": 5,
-    "/guides/how-to-choose-college-india": 11,
-    "/guides/josaa-round-wise-cutoff-trends": 9,
-    "/guides/linkedin-profile-guide-students": 5,
-    "/guides/neet-ug-counselling-state-vs-all-india-quota": 5,
-    "/guides/pcm-vs-pcb-vs-pcmb": 6,
-    "/guides/understanding-nirf-rankings": 5
-  },
-  "minInboundStaticLinksAcross54SitemapUrls": 2
+  "gsc126ResolutionSummary": {
+    "totalNonIndexedAnalyzed": 126,
+    "canonicalConflictsAnalyzed": 44,
+    "byReason": [
+      {
+        "reason": "Excluded by ‘noindex’ tag",
+        "count": 49
+      },
+      {
+        "reason": "Duplicate, Google chose different canonical than user",
+        "count": 44
+      },
+      {
+        "reason": "Discovered - currently not indexed",
+        "count": 15
+      },
+      {
+        "reason": "Not found (404)",
+        "count": 8
+      },
+      {
+        "reason": "Blocked by robots.txt",
+        "count": 6
+      },
+      {
+        "reason": "Alternate page with proper canonical tag",
+        "count": 2
+      },
+      {
+        "reason": "Crawled - currently not indexed",
+        "count": 1
+      },
+      {
+        "reason": "Page with redirect",
+        "count": 1
+      }
+    ]
+  }
 }
