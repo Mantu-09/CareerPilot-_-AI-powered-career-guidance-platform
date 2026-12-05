@@ -617,15 +617,29 @@ export const logout = async (req: Request, res: Response, next: NextFunction) =>
  *   - If new user → create account + profile → log them in
  * Returns our own JWT (not Firebase token) so the rest of the app works unchanged.
  */
-export const googleSignIn = async (req: Request, res: Response, next: NextFunction) => {
+export interface GoogleSignInDeps {
+  isConfigured?: () => boolean;
+  verifyToken?: (idToken: string) => Promise<any>;
+  ensureDb?: () => Promise<void>;
+}
+
+export const handleGoogleSignIn = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+  deps: GoogleSignInDeps = {}
+) => {
   try {
-    const { idToken } = req.body;
+    const checkFirebase = deps.isConfigured ?? isFirebaseConfigured;
+    const verifyTokenFn = deps.verifyToken ?? verifyFirebaseToken;
+    const ensureDbFn = deps.ensureDb ?? ensureConnection;
+    const { idToken, ageConfirmed, over16 } = req.body;
 
     if (!idToken) {
       return res.status(400).json({ success: false, message: 'Firebase ID token is required' });
     }
 
-    if (!isFirebaseConfigured()) {
+    if (!checkFirebase()) {
       logger.error('[GoogleSignIn] FIREBASE ADMIN NOT CONFIGURED — FIREBASE_SERVICE_ACCOUNT_BASE64 or FIREBASE_SERVICE_ACCOUNT_PATH is missing or invalid.');
       return res.status(503).json({
         success: false,
@@ -636,7 +650,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     // Verify the Firebase ID token
     const tokenPreview = idToken.substring(0, 20) + '...';
     logger.info(`[GoogleSignIn] Verifying Firebase ID token (starts with: ${tokenPreview})`);
-    const decoded = await verifyFirebaseToken(idToken);
+    const decoded = await verifyTokenFn(idToken);
     if (!decoded) {
       logger.error(`[GoogleSignIn] Token verification returned null for token starting with: ${tokenPreview}`);
       return res.status(401).json({
@@ -662,7 +676,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     logger.info(`[GoogleSignIn] Firebase token verified for: ${normalizedEmail}`);
 
     // Ensure DB connection is alive (handles Render cold-start stale pools)
-    await ensureConnection();
+    await ensureDbFn();
     logger.info('[GoogleSignIn] DB connection confirmed');
 
     let user = await User.findOne({ where: { email: normalizedEmail } });
@@ -687,7 +701,20 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
       user.lastLoginAt = new Date();
       await user.save();
     } else {
-      // ── New user: auto-register ──
+      // ── New user: enforce explicit 16+ age confirmation before account creation ──
+      const hasAgeConfirmation =
+        ageConfirmed === true || ageConfirmed === 'true' || over16 === true || over16 === 'true';
+      if (!hasAgeConfirmation) {
+        logger.info(`[GoogleSignIn] New Google account requires 16+ confirmation before creation: ${normalizedEmail}`);
+        return res.status(403).json({
+          success: false,
+          code: 'AGE_CONFIRMATION_REQUIRED',
+          requiresAgeConfirmation: true,
+          message: 'Please confirm that you are 16 years of age or older and agree to the Terms & Privacy Policy before creating an account.',
+        });
+      }
+
+      // ── New user: auto-register after age confirmation ──
       isNewUser = true;
       logger.info(`[GoogleSignIn] Creating new user for: ${normalizedEmail}`);
 
@@ -783,6 +810,9 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     next(error);
   }
 };
+
+export const googleSignIn = (req: Request, res: Response, next: NextFunction) =>
+  handleGoogleSignIn(req, res, next);
 
 /**
  * Submit Teacher Application for Verification

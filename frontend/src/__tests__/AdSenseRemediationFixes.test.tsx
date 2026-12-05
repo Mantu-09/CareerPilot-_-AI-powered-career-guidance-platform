@@ -11,8 +11,20 @@ import RegisterPage from '../pages/RegisterPage';
 import { sanitizeExternalJobUrl, getSafeJobApplyUrl } from '../utils/jobDisplayHelpers';
 import { getOfficialPaperSource } from '../utils/paperSourceUrl';
 import { hasAcceptedCookieConsent, setUserData, trackEvent } from '../utils/analytics';
+import CookieConsentBanner from '../components/CookieConsentBanner';
+import AssessmentPage from '../pages/AssessmentPage';
+import ContactPage from '../pages/ContactPage';
 
 const mockRegister = vi.fn();
+
+if (typeof globalThis.IntersectionObserver === 'undefined') {
+  globalThis.IntersectionObserver = class IntersectionObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() { return []; }
+  } as any;
+}
 
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({
@@ -88,5 +100,96 @@ describe('AdSense Remediation Regression Suite (Frontend)', () => {
     setUserData({ email: 'student@example.com' });
     trackEvent('test_event', { foo: 'bar' });
     expect(calls).toHaveLength(2);
+  });
+
+  it('Task 1 & 3: CookieConsentBanner shows immediately without delay, prevents stacking on cmpuishown, and syncs TCF v2.3 acceptance & withdrawal', () => {
+    const gtagCalls: any[] = [];
+    const events: string[] = [];
+    (window as any).gtag = (...args: any[]) => gtagCalls.push(args);
+    window.addEventListener('careerpilot:consent-accepted', () => events.push('accepted'));
+    window.addEventListener('careerpilot:consent-essential', () => events.push('essential'));
+
+    // 1) Custom banner renders immediately when no storage preference exists
+    const { unmount } = render(
+      <MemoryRouter>
+        <CookieConsentBanner />
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('cookie-consent-banner')).toBeInTheDocument();
+    unmount();
+
+    // 2) TCF v2.3 CMP sync test
+    localStorage.clear();
+    let tcfCb: ((data: any, ok: boolean) => void) | null = null;
+    (window as any).__tcfapi = (cmd: string, _ver: number, cb: (data: any, ok: boolean) => void) => {
+      if (cmd === 'addEventListener') tcfCb = cb;
+    };
+
+    render(
+      <MemoryRouter>
+        <CookieConsentBanner />
+      </MemoryRouter>
+    );
+
+    // cmpuishown hides custom banner so two banners never stack
+    tcfCb?.({ eventStatus: 'cmpuishown', gdprApplies: true }, true);
+    expect(screen.queryByTestId('cookie-consent-banner')).toBeNull();
+
+    // useractioncomplete granting purposes 1, 3, 4 and Google vendor 755 syncs gtag + events
+    tcfCb?.(
+      {
+        eventStatus: 'useractioncomplete',
+        gdprApplies: true,
+        tcString: 'CPxxxx',
+        purpose: { consents: { 1: true, 3: true, 4: true } },
+        vendor: { consents: { 755: true } },
+      },
+      true
+    );
+    expect(localStorage.getItem('careerpilot_cookie_consent')).toBe('accepted');
+    expect(events).toContain('accepted');
+    expect(gtagCalls.some((c) => c[0] === 'consent' && c[1] === 'update' && c[2]?.ad_personalization === 'granted')).toBe(true);
+
+    // Consent withdrawal via TCF update disables ad personalization & fires essential event
+    tcfCb?.(
+      {
+        eventStatus: 'useractioncomplete',
+        gdprApplies: true,
+        tcString: 'CPyyyy',
+        purpose: { consents: { 1: true, 3: false, 4: false } },
+        vendor: { consents: { 755: false } },
+      },
+      true
+    );
+    expect(localStorage.getItem('careerpilot_cookie_consent')).toBe('essential');
+    expect(events).toContain('essential');
+    expect(gtagCalls.some((c) => c[0] === 'consent' && c[1] === 'update' && c[2]?.ad_personalization === 'denied')).toBe(true);
+
+    delete (window as any).__tcfapi;
+  });
+
+  it('Task 4 & 6: AssessmentPage and ContactPage remove unsupported marketing claims and align H1', () => {
+    const aRender = render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <AssessmentPage />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+    expect(aRender.container.textContent).not.toContain('100,000 students');
+    expect(aRender.container.textContent).not.toContain('999');
+    expect(aRender.container.textContent).not.toContain('Success Stories');
+    aRender.unmount();
+
+    const cRender = render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <ContactPage />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Contact CareerPilot');
+    expect(cRender.container.textContent).not.toContain('Live Chat Support');
+    cRender.unmount();
   });
 });

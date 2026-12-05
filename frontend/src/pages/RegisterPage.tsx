@@ -276,7 +276,7 @@ const RegisterPage: React.FC = () => {
                 setIsGoogleLoading(true);
                 setErrors({});
                 try {
-                  const result = await googleLogin();
+                  const result = await googleLogin({ ageConfirmed: formData.over16 });
                   if (result.success) {
                     if (result.isNewUser) {
                       sessionStorage.setItem('google_age_confirmed', 'true');

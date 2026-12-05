@@ -9,6 +9,8 @@ import { API_BASE_URL } from '../config/apiBaseUrl';
 export interface GoogleLoginResult {
   success: boolean;
   error?: string;
+  requiresAgeConfirmation?: boolean;
+  pendingIdToken?: string;
   data?: {
     token: string;
     refreshToken: string;
@@ -17,20 +19,25 @@ export interface GoogleLoginResult {
   };
 }
 
-async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginResult> {
-  const firebaseUser = credential.user;
-  console.log('[GoogleAuth] Step 3: Got Firebase user, getting ID token...');
-  const idToken = await firebaseUser.getIdToken(true);
+export async function exchangeFirebaseIdToken(
+  idToken: string,
+  options?: { ageConfirmed?: boolean }
+): Promise<GoogleLoginResult> {
   console.log('[GoogleAuth] Step 4: Got ID token, sending to backend...');
 
   const url = `${API_BASE_URL}/api/v1/auth/google`;
   console.log('[GoogleAuth] Backend URL:', url);
 
+  const payload: { idToken: string; ageConfirmed?: boolean } = { idToken };
+  if (options?.ageConfirmed) {
+    payload.ageConfirmed = true;
+  }
+
   const response = await fetch(url, {
     method: 'POST',
     credentials: 'include',                        // required for HttpOnly cookie defense-in-depth
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ idToken }),
+    body: JSON.stringify(payload),
   });
 
   const data = await response.json();
@@ -52,11 +59,33 @@ async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginR
     };
   }
 
+  if (data?.requiresAgeConfirmation || data?.code === 'AGE_CONFIRMATION_REQUIRED') {
+    return {
+      success: false,
+      requiresAgeConfirmation: true,
+      pendingIdToken: idToken,
+      error: data.message || 'Please confirm you are 16 years of age or older to create an account.',
+    };
+  }
+
   return { success: false, error: `Backend error (${response.status}): ${data.message || 'Unknown'}` };
 }
 
-export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
+async function exchangeFirebaseCredential(
+  credential: any,
+  options?: { ageConfirmed?: boolean }
+): Promise<GoogleLoginResult> {
+  const firebaseUser = credential.user;
+  console.log('[GoogleAuth] Step 3: Got Firebase user, getting ID token...');
+  const idToken = await firebaseUser.getIdToken(true);
+  return exchangeFirebaseIdToken(idToken, options);
+}
+
+export const signInWithGoogle = async (options?: { ageConfirmed?: boolean; pendingIdToken?: string }): Promise<GoogleLoginResult> => {
   try {
+    if (options?.pendingIdToken) {
+      return await exchangeFirebaseIdToken(options.pendingIdToken, { ageConfirmed: options.ageConfirmed });
+    }
     console.log('[GoogleAuth] Step 1: Loading Firebase...');
     const { auth } = await getFirebaseAuth();
     const googleProvider = await getGoogleProvider();
@@ -68,7 +97,7 @@ export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
     const result = await signInWithPopup(auth, googleProvider);
     console.log('[GoogleAuth] Step 2b: Popup returned, user:', result.user?.email);
     
-    return await exchangeFirebaseCredential(result);
+    return await exchangeFirebaseCredential(result, options);
   } catch (err: any) {
     const code = err.code || 'NO_CODE';
     const msg = err.message || 'NO_MESSAGE';

@@ -179,7 +179,12 @@
         window.__careerpilotLoadAdSense = function(clientId) {
           if (!isPrimaryProductionHost()) return false;
           if (!hasAcceptedConsent()) return false;
-          if (window.__careerpilotAdsLoaded || document.querySelector('script[src*="adsbygoogle.js"]')) {
+          try {
+            window.adsbygoogle = window.adsbygoogle || [];
+            window.adsbygoogle.pauseAdRequests = 0;
+            window.adsbygoogle.requestNonPersonalizedAds = 0;
+          } catch (e) {}
+          if (window.__careerpilotAdsLoaded && document.querySelector('script[src*="adsbygoogle.js"]')) {
             return true;
           }
           var cid = clientId || 'ca-pub-4743582274674079';
@@ -190,6 +195,19 @@
           a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cid);
           document.head.appendChild(a);
           return true;
+        };
+        window.__careerpilotTeardownAdSense = function() {
+          window.__careerpilotAdsLoaded = false;
+          try {
+            window.adsbygoogle = window.adsbygoogle || [];
+            window.adsbygoogle.pauseAdRequests = 1;
+            window.adsbygoogle.requestNonPersonalizedAds = 1;
+          } catch (e) {}
+          try {
+            document.querySelectorAll('ins.adsbygoogle, .adsbygoogle-noablate, script[src*="adsbygoogle.js"]').forEach(function(node) {
+              node.remove();
+            });
+          } catch (e) {}
         };
         window.addEventListener('load', function() {
           setTimeout(loadGA4, 1500);
@@ -210,6 +228,7 @@
             ad_personalization: 'denied',
             analytics_storage: 'denied'
           });
+          window.__careerpilotTeardownAdSense();
         });
       })();
     </script>

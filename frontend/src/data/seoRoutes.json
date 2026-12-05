@@ -4,14 +4,14 @@
     "title": "CareerPilot | AI Career Guidance for Students",
     "description": "Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.",
     "h1": "AI-Powered Career Guidance for Indian Students",
-    "bodyContent": "\n      <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>\n      <h2>What You Can Do on CareerPilot</h2>\n      <ul>\n        <li><a href=\"/colleges\">Explore colleges</a> by course, fees, location, and placements</li>\n        <li><a href=\"/counselors\">Explore career counseling</a> for personalised guidance</li>\n        <li><a href=\"/exam-calendar\">Track exam dates</a> for JEE, NEET, CAT, GATE, UPSC, and 50+ exams</li>\n        <li><a href=\"/papers\">Download previous year question papers</a> for major Indian exams</li>\n        <li><a href=\"/teachers\">Browse academic resources</a> by subject and class</li>\n        <li><a href=\"/accommodation\">Search student PGs and hostels</a> near your college</li>\n        <li><a href=\"/jobs\">Explore internships and entry-level jobs</a> for freshers</li>\n        <li><a href=\"/coaching\">Compare coaching institutes</a> for JEE, NEET, UPSC, CAT, SSC</li>\n      </ul>"
+    "bodyContent": "\n      <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage — from stream selection after Class 10, to college discovery, exam preparation, and first job applications.</p>\n      <h2>What You Can Do on CareerPilot</h2>\n      <ul>\n        <li><a href=\"/colleges\">Explore 71,000+ AISHE-listed colleges</a> by state, stream, management type, and published NIRF standings</li>\n        <li><a href=\"/counselors\">Browse counselor guidance resources</a></li>\n        <li><a href=\"/exam-calendar\">Access official entrance exam portals</a> and syllabus guidance</li>\n        <li><a href=\"/papers\">Browse previous year question paper archives</a> and conducting-body links</li>\n        <li><a href=\"/teachers\">Browse academic resources</a> by subject and class</li>\n        <li><a href=\"/accommodation\">Search student PGs and hostels</a> where listed</li>\n        <li><a href=\"/jobs\">Explore internships and entry-level jobs</a> for freshers</li>\n        <li><a href=\"/coaching\">Browse coaching institute directory</a></li>\n      </ul>"
   },
   {
     "path": "/colleges",
-    "title": "College Finder India | Compare Top Colleges",
-    "description": "Search and compare Top Colleges in India by course, fees, location, placements, and admissions.",
+    "title": "College Finder India | AISHE Institutional Directory",
+    "description": "Search 71,000+ AISHE-listed Indian colleges by state, stream, management type, and official NIRF rankings where published. Unpopulated child datasets are clearly labeled unavailable.",
     "h1": "Find and Compare Colleges in India",
-    "bodyContent": "\n      <p>Search from Top Colleges across India. Filter by course (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>\n      <h2>Popular College Categories</h2>\n      <ul>\n        <li>IITs, NITs, and IIITs for engineering</li>\n        <li>AIIMS, JIPMER, and medical colleges for NEET qualifiers</li>\n        <li>IIMs, XLRI, and top MBA colleges for CAT/XAT scores</li>\n        <li>NLUs and law colleges for CLAT qualifiers</li>\n        <li>Central and state universities for arts and science</li>\n      </ul>"
+    "bodyContent": "\n      <p>Search 71,000+ AISHE-indexed institutions across India by state, district, stream, and institutional management type, alongside official NIRF rankings where published. Any institution-specific fee, cutoff, or placement dataset that is not yet verified is marked as unavailable.</p>\n      <h2>Popular College Categories</h2>\n      <ul>\n        <li>IITs, NITs, and IIITs for engineering</li>\n        <li>AIIMS and medical institutions for NEET qualifiers</li>\n        <li>IIMs and management institutions for CAT/XAT qualifiers</li>\n        <li>NLUs and law schools for CLAT qualifiers</li>\n        <li>Central and state universities for arts, commerce, and science</li>\n      </ul>"
   },
   {
     "path": "/teachers",
@@ -37,10 +37,10 @@
   },
   {
     "path": "/papers",
-    "title": "Previous Year Papers | JEE, NEET, CUET, UPSC",
-    "description": "Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.",
-    "h1": "Download Previous Year Question Papers",
-    "bodyContent": "\n      <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download free PDFs with solutions and answer keys.</p>\n      <h2>Available Papers</h2>\n      <ul>\n        <li>JEE Main and Advanced (2010–2024)</li>\n        <li>NEET UG (2010–2024) with detailed solutions</li>\n        <li>CUET UG and PG entrance papers</li>\n        <li>GATE papers for all 29 branches</li>\n        <li>CAT, XAT, SNAP, NMAT management entrance papers</li>\n        <li>UPSC Civil Services Prelims and Mains papers</li>\n        <li>CBSE, ICSE, and state board Class 10 and 12 papers</li>\n      </ul>"
+    "title": "Previous Year Papers & Exam Patterns | JEE, NEET, UPSC",
+    "description": "Explore previous year paper archives, exam patterns, and official conducting-body links for JEE, NEET, CUET, UPSC, and board exams.",
+    "h1": "Previous Year Papers & Exam Patterns",
+    "bodyContent": "\n      <p>Explore CareerPilot's examination directory with exam pattern overviews and links to official conducting-body repositories for Indian entrance and board exams.</p>\n      <h2>Covered Exam Categories</h2>\n      <ul>\n        <li>JEE Main and JEE Advanced (NTA / IIT JAB)</li>\n        <li>NEET UG medical entrance archive and notices</li>\n        <li>CUET UG and PG entrance resources</li>\n        <li>GATE engineering and science resources</li>\n        <li>CAT, XAT, and management entrance archives</li>\n        <li>UPSC Civil Services and SSC examination portals</li>\n        <li>CBSE, ICSE, and state board Class 10 and 12 resources</li>\n      </ul>"
   },
   {
     "path": "/accommodation",
@@ -146,9 +146,9 @@
   {
     "path": "/feedback",
     "title": "Student Reviews & Ratings - CareerPilot",
-    "description": "Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.",
+    "description": "Share student feedback and ratings on CareerPilot tools, study notes, exam archives, and career guides.",
     "h1": "Student Reviews & Ratings — CareerPilot",
-    "bodyContent": "<p>CareerPilot has helped students across India explore career paths through structured career roadmaps, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>\n<p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>\n<p>Share your experience with CareerPilot and help other students make informed career choices.</p>",
+    "bodyContent": "<p>Explore student feedback or submit a moderated review of CareerPilot's career tools, study guides, and institutional resources.</p>\n<p>Verified submissions undergo automated moderation checks before publication.</p>",
     "robots": "noindex, follow"
   }
 ]

@@ -20,7 +20,7 @@ let isReversibleNoindex = () => false;
 let getReversibleRobotsDirective = () => 'index, follow';
 
 const ADSENSE_SCRIPT_TAG_RE =
-  /<script\b(?:(?!<\/script>)[\s\S])*?pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi;
+  /<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi;
 
 function stripAdsenseScripts(html) {
   return html.replace(ADSENSE_SCRIPT_TAG_RE, '');
@@ -3990,8 +3990,8 @@ PUBLIC_ROUTES.push(...CAREER_HUBS_ROUTES);
  * Routes that must have noindex  Googlebot should be blocked from indexing these.
  */
 const NOINDEX_ROUTES = [
-  { path: '/login',                      title: 'Login - CareerPilot' },
-  { path: '/register',                   title: 'Sign Up - CareerPilot' },
+  { path: '/login',                      title: 'Login - CareerPilot', robots: 'noindex, nofollow' },
+  { path: '/register',                   title: 'Sign Up - CareerPilot', robots: 'noindex, nofollow' },
   { path: '/forgot-password',            title: 'Forgot Password - CareerPilot' },
   { path: '/reset-password',             title: 'Reset Password - CareerPilot' },
   { path: '/dashboard',                  title: 'Dashboard - CareerPilot' },

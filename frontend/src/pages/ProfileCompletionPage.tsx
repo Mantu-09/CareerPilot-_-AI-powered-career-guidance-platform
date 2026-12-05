@@ -94,6 +94,9 @@ const ProfileCompletionPage: React.FC = () => {
   }, [fetchProfileStatus]);
 
   const handleComplete = () => {
+    if (needsAgeConfirm && !ageConfirmChecked) {
+      return;
+    }
     setCompleted(true);
     // Redirect after animation
     setTimeout(() => {
@@ -102,6 +105,9 @@ const ProfileCompletionPage: React.FC = () => {
   };
 
   const handleSkip = () => {
+    if (needsAgeConfirm && !ageConfirmChecked) {
+      return;
+    }
     navigate('/dashboard');
   };
 

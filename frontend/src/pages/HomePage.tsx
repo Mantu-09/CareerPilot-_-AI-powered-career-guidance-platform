@@ -108,7 +108,7 @@ const HomePage: React.FC = () => {
     {
       icon: Building2,
       title: 'College Finder',
-      description: 'Explore top colleges in India and worldwide. Filter by rank, fees, location and cut-offs.',
+      description: 'Explore 71,000+ AISHE-listed Indian colleges by state, stream, management type, and official NIRF standings where published.',
       link: '/colleges',
     },
     {
@@ -688,7 +688,7 @@ const HomePage: React.FC = () => {
             Your career clarity starts today.
           </h2>
           <p className="text-lg text-slate-500 dark:text-slate-400 mb-8 max-w-xl mx-auto leading-relaxed">
-            Join thousands of Indian students who've discovered their path with CareerPilot — completely free.
+            Explore free career assessments, verified guides, and exam resources built for Indian students.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 mb-10">

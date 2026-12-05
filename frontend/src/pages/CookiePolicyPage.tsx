@@ -61,7 +61,7 @@ const CookiePolicyPage: React.FC = () => {
         { name: '_gid', purpose: 'Google Analytics — distinguishes users', expires: '24 hours', type: 'Cookie' },
       ],
       description:
-        'Set by Google Analytics (GA4) with measurement ID G-BMRTGJ05V0. These cookies help us understand how visitors interact with CareerPilot — which pages are popular, how users navigate, and where errors occur. The data is aggregated and does not identify you personally. Loaded 3 seconds after page load to minimise performance impact.',
+        'Set by Google Analytics (GA4) with measurement ID G-BMRTGJ05V0 only after you explicitly accept non-essential cookies (Consent Mode v2 analytics_storage remains denied by default). Data is aggregated and CareerPilot never transmits student contact details, assessment answers, or AI chat transcripts to GA4.',
     },
     {
       icon: Megaphone,
@@ -74,7 +74,7 @@ const CookiePolicyPage: React.FC = () => {
         { name: 'DSID', purpose: 'Google — ad delivery across Google Display Network', expires: '2 weeks', type: 'Cookie' },
       ],
       description:
-        'Set by Google AdSense (publisher ID ca-pub-4743582274674079) when you accept cookies. These are used to serve relevant advertisements and measure ad performance. Google may use these to personalise ads based on your browsing activity across other websites. You can opt out of personalised advertising at any time without loss of platform features.',
+        'Set by Google AdSense (publisher ID ca-pub-4743582274674079) strictly after explicit consent on eligible public editorial pages, and governed by Consent Mode v2 and Google\'s certified IAB TCF v2.3 CMP (effective March 1, 2026) in the EEA, UK, and Switzerland. You may withdraw consent at any time using "Reset consent" above to pause ad requests and remove ad containers immediately.',
     },
     {
       icon: Settings,

@@ -82,28 +82,28 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // COLLEGE FINDER PAGE
   '/colleges': {
-    title: 'College Finder India | Compare Top Colleges',
-    description: 'Search and compare Top Colleges in India by course, fees, location, placements, and admissions.',
+    title: 'College Finder India | AISHE Institutional Directory',
+    description: 'Search 71,000+ AISHE-listed Indian colleges by state, stream, management type, and official NIRF rankings where published. Unpopulated child datasets are clearly labeled unavailable.',
     keywords: [
       'college finder india',
-      'best colleges in india',
+      'AISHE colleges india',
       'college admission guidance',
-      'compare college fees',
+      'NIRF ranked colleges india',
       'top engineering colleges india',
-      'best medical colleges india',
-      'top mba colleges india',
-      'college fees in india',
-      'private college admission'
+      'medical colleges india',
+      'management colleges india',
+      'indian university directory',
+      'statutory college records'
     ],
     ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges`,
     onPage: {
-      h1: 'Find and Compare Colleges Across India',
+      h1: 'Discover Colleges in India',
       h2: [
-        'Filter Colleges by Course, Location, and Fees',
-        'Check Placements, Cutoffs, and Reviews',
-        'Shortlist and Apply with Confidence'
+        'Explore Colleges by State, Stream, and Management',
+        'Review Published NIRF Standings and Data Completeness',
+        'Shortlist and Compare Institutional Profiles'
       ],
       primaryKeyword: 'college finder india',
       lsiKeywords: ['best colleges in india', 'college admission guidance', 'compare college fees']
@@ -1333,7 +1333,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/login`,
-    robots: 'noindex,nofollow'
+    robots: 'noindex, nofollow'
   },
 
   // REGISTER PAGE — noindex: sign-up pages have no SEO value and duplicate login
@@ -1344,7 +1344,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/register`,
-    robots: 'noindex,nofollow'
+    robots: 'noindex, nofollow'
   },
 
   // HANDWRITTEN NOTES PAGE
@@ -1843,7 +1843,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`,
-      robots: 'noindex,nofollow'
+      robots: 'noindex, nofollow'
     };
   }
 
@@ -1855,7 +1855,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`,
-      robots: 'noindex,nofollow'
+      robots: 'noindex, nofollow'
     };
   }
 

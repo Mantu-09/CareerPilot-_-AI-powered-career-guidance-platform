@@ -94,7 +94,7 @@ const ContactPage: React.FC = () => {
     },
     {
       question: 'How does CareerPilot evaluate colleges and rankings?',
-      answer: 'We analyze official National Institutional Ranking Framework data, accredited placement audits, and regulatory approvals to provide realistic guidance.'
+      answer: 'We index official AISHE directory records and National Institutional Ranking Framework (NIRF) standings where published, and clearly mark institution child records (fees, cutoffs, placements) as unavailable unless verified primary datasets exist.'
     },
     {
       question: 'What is CareerPilot operating identity?',
@@ -126,7 +126,7 @@ const ContactPage: React.FC = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center text-white">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Get in Touch
+              Contact CareerPilot
             </h1>
             <p className="text-xl text-white/80 max-w-2xl mx-auto">
               Have questions? We'd love to hear from you. Send us a message 
@@ -390,13 +390,13 @@ const ContactPage: React.FC = () => {
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center">
               <MessageCircle className="w-12 h-12 mx-auto text-primary-600 dark:text-primary-400 mb-4" />
-              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Live Chat Support</h3>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">AI Career Assistant</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Chat with our support team for instant help
+                Ask questions about career roadmaps, entrance exams, and Indian courses
               </p>
-              <button className="btn-primary">
-                Start Chat
-              </button>
+              <Link to="/ai-chat" className="btn-primary inline-flex items-center justify-center">
+                Open AI Career Guide
+              </Link>
             </div>
 
             <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center">

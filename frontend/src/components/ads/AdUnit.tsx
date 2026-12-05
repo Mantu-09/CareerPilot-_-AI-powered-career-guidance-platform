@@ -22,8 +22,10 @@ interface AdUnitProps {
 declare global {
   interface Window {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    adsbygoogle: any[];
+    adsbygoogle: any;
     __careerpilotLoadAdSense?: (clientId?: string) => boolean;
+    __careerpilotTeardownAdSense?: () => void;
+    __careerpilotAdsLoaded?: boolean;
   }
 }
 
@@ -46,9 +48,11 @@ const AdUnitSlot: React.FC<AdUnitProps> = ({
         if (typeof window.__careerpilotLoadAdSense === 'function') {
           window.__careerpilotLoadAdSense(ADSENSE_CLIENT);
         }
-        if (window.adsbygoogle) {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        }
+        window.adsbygoogle = window.adsbygoogle || [];
+        try {
+          window.adsbygoogle.pauseAdRequests = 0;
+        } catch {}
+        window.adsbygoogle.push({});
       }
     } catch {
       // AdSense blocked by ad blocker — fail silently
@@ -96,7 +100,22 @@ const AdUnit: React.FC<AdUnitProps> = (props) => {
 
   useEffect(() => {
     const onAccepted = () => setConsented(true);
-    const onEssential = () => setConsented(false);
+    const onEssential = () => {
+      setConsented(false);
+      if (typeof window !== 'undefined') {
+        if (typeof window.__careerpilotTeardownAdSense === 'function') {
+          window.__careerpilotTeardownAdSense();
+        } else {
+          window.__careerpilotAdsLoaded = false;
+          try {
+            window.adsbygoogle = window.adsbygoogle || [];
+            window.adsbygoogle.pauseAdRequests = 1;
+            window.adsbygoogle.requestNonPersonalizedAds = 1;
+            document.querySelectorAll('ins.adsbygoogle, .adsbygoogle-noablate, script[src*="adsbygoogle.js"]').forEach((n) => n.remove());
+          } catch {}
+        }
+      }
+    };
     window.addEventListener('careerpilot:consent-accepted', onAccepted);
     window.addEventListener('careerpilot:consent-essential', onEssential);
     return () => {

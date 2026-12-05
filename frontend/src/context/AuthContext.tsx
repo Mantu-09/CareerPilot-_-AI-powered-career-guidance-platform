@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
-import { setUserData, clearUserData, hasAcceptedCookieConsent } from '../utils/analytics';
+import { clearUserData } from '../utils/analytics';
 
 interface User {
   id: string;
@@ -29,7 +29,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   register: (data: RegisterData) => Promise<{ success: boolean; error?: string }>;
-  googleLogin: () => Promise<{ success: boolean; error?: string; isNewUser?: boolean }>;
+  googleLogin: (options?: { ageConfirmed?: boolean; pendingIdToken?: string }) => Promise<{ success: boolean; error?: string; isNewUser?: boolean; requiresAgeConfirmation?: boolean; pendingIdToken?: string }>;
   logout: () => Promise<void>;
   updateUser: (user: User) => void;
 }
@@ -413,16 +413,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
-        // ── GA4 UPD: send user-provided data strictly with accepted consent ──
-        if (hasAcceptedCookieConsent()) {
-          setUserData({
-            email:     u.email,
-            phone:     u.phone,
-            firstName: u.firstName,
-            lastName:  u.lastName,
-          });
-        }
-        // Register FCM token for push notifications (fire-and-forget, non-fatal)
+        // Student privacy guard: never transmit user contact/profile fields to analytics or ad personalization
         import('../services/pushNotifications').then(({ registerFCMToken }) => {
           registerFCMToken(at).catch(() => {});
         }).catch(() => {});
@@ -459,15 +450,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             sessionActiveRef.current = true;
             scheduleTokenRefresh(at);
             startInactivityWatchdog();
-            // ── GA4 UPD: send user-provided data strictly with accepted consent ──
-            if (hasAcceptedCookieConsent()) {
-              setUserData({
-                email:     u.email,
-                phone:     u.phone,
-                firstName: u.firstName,
-                lastName:  u.lastName,
-              });
-            }
+            // Student privacy guard: personal user data is not sent for analytics/ad personalization
           }
           return { success: true };
         }
@@ -483,10 +466,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   // ─── Google Login ─────────────────────────────────────────────────────────
-  const googleLogin = async (): Promise<{ success: boolean; error?: string; isNewUser?: boolean }> => {
+  const googleLogin = async (options?: {
+    ageConfirmed?: boolean;
+    pendingIdToken?: string;
+  }): Promise<{ success: boolean; error?: string; isNewUser?: boolean; requiresAgeConfirmation?: boolean; pendingIdToken?: string }> => {
     try {
       const { signInWithGoogle } = await import('../services/googleAuth');
-      const result = await signInWithGoogle();
+      const result = await signInWithGoogle(options);
+
+      if (result.requiresAgeConfirmation) {
+        return {
+          success: false,
+          requiresAgeConfirmation: true,
+          pendingIdToken: result.pendingIdToken,
+          error: result.error,
+        };
+      }
 
       if (result.success && result.data) {
         const { token: at, refreshToken: rt, user: u, isNewUser } = result.data;
@@ -497,16 +492,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
-        // ── GA4 UPD: send user-provided data strictly with accepted consent ──
-        if (hasAcceptedCookieConsent()) {
-          setUserData({
-            email:     u.email,
-            phone:     u.phone,
-            firstName: u.firstName,
-            lastName:  u.lastName,
-          });
-        }
-        // Register FCM token for push notifications (fire-and-forget, non-fatal)
         import('../services/pushNotifications').then(({ registerFCMToken }) => {
           registerFCMToken(at).catch(() => {});
         }).catch(() => {});

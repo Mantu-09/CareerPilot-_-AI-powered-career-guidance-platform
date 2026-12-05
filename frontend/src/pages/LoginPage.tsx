@@ -35,6 +35,9 @@ const LoginPage: React.FC = () => {
   });
   const [error, setError] = useState('');
   const [authMessage, setAuthMessage] = useState('');
+  const [pendingGoogleToken, setPendingGoogleToken] = useState<string | null>(null);
+  const [googleOver16, setGoogleOver16] = useState(false);
+  const [googleAgreeTerms, setGoogleAgreeTerms] = useState(false);
 
   // Show session-expired message if redirected from forceLogout
   useEffect(() => {
@@ -293,10 +296,13 @@ const LoginPage: React.FC = () => {
                       setError('');
                       try {
                         const result = await googleLogin();
-                        if (result.success) {
+                        if (result.requiresAgeConfirmation && result.pendingIdToken) {
+                          setPendingGoogleToken(result.pendingIdToken);
+                          setError('');
+                        } else if (result.success) {
                           if (result.isNewUser) {
-                            sessionStorage.setItem('google_needs_age_confirm', 'true');
-                            navigate('/profile/complete?confirmAge=1');
+                            sessionStorage.setItem('google_age_confirmed', 'true');
+                            navigate('/profile/complete');
                           } else {
                             navigate(redirectTo);
                           }
@@ -339,6 +345,69 @@ const LoginPage: React.FC = () => {
                   Sign up for free
                 </Link>
               </p>
+
+              {pendingGoogleToken && (
+                <div
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Age confirmation for new Google account"
+                >
+                  <div className="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700 space-y-4">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">Confirm Age &amp; Terms to Create Account</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                      CareerPilot accounts require users to be at least 16 years old. Please confirm before creating your account with Google.
+                    </p>
+                    <label className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={googleAgreeTerms}
+                        onChange={(e) => setGoogleAgreeTerms(e.target.checked)}
+                        className="mt-0.5 w-4 h-4 rounded border-gray-300 text-primary-600"
+                      />
+                      <span>I agree to the Terms &amp; Privacy Policy.</span>
+                    </label>
+                    <label className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={googleOver16}
+                        onChange={(e) => setGoogleOver16(e.target.checked)}
+                        className="mt-0.5 w-4 h-4 rounded border-gray-300 text-primary-600"
+                      />
+                      <span>I confirm that I am 16 years of age or older.</span>
+                    </label>
+                    <div className="flex items-center justify-end gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => { setPendingGoogleToken(null); setGoogleOver16(false); setGoogleAgreeTerms(false); }}
+                        className="px-4 py-2 text-sm rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!googleOver16 || !googleAgreeTerms || isGoogleLoading}
+                        onClick={async () => {
+                          setIsGoogleLoading(true);
+                          const confirmRes = await googleLogin({ ageConfirmed: true, pendingIdToken: pendingGoogleToken });
+                          setIsGoogleLoading(false);
+                          if (confirmRes.success) {
+                            sessionStorage.setItem('google_age_confirmed', 'true');
+                            setPendingGoogleToken(null);
+                            navigate(confirmRes.isNewUser ? '/profile/complete' : redirectTo);
+                          } else {
+                            setPendingGoogleToken(null);
+                            setError(confirmRes.error || 'Google registration failed');
+                          }
+                        }}
+                        className="px-4 py-2 text-sm rounded-xl bg-primary-600 text-white font-semibold disabled:opacity-50"
+                      >
+                        Create Account
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
 
 
             </div>

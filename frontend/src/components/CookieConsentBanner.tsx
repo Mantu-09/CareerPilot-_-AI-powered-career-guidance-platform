@@ -9,64 +9,98 @@ const CookieConsentBanner: React.FC = () => {
   const [visible, setVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
 
+  const syncConsentSignals = (granted: boolean, { notify }: { notify: boolean }) => {
+    const val = granted ? 'accepted' : 'essential';
+    try {
+      localStorage.setItem(COOKIE_CONSENT_KEY, val);
+    } catch {}
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: granted ? 'granted' : 'denied',
+        ad_user_data: granted ? 'granted' : 'denied',
+        ad_personalization: granted ? 'granted' : 'denied',
+        analytics_storage: granted ? 'granted' : 'denied',
+      });
+    }
+    if (notify && typeof window !== 'undefined') {
+      window.dispatchEvent(new Event(granted ? 'careerpilot:consent-accepted' : 'careerpilot:consent-essential'));
+    }
+  };
+
   useEffect(() => {
     try {
-      // If a Google-certified IAB TCF v2.2 CMP (e.g., Google Funding Choices in EEA/UK/CH)
-      // is active on the page, defer UI prompting to the certified CMP instead of stacking banners.
+      const checkCustomFallback = () => {
+        try {
+          const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+          setVisible(!consent);
+        } catch {
+          setVisible(false);
+        }
+      };
+
+      // If a Google-certified IAB TCF v2.3 CMP (effective March 1, 2026) is loaded,
+      // avoid stacking banners while the CMP UI is active and synchronize purpose + Google
+      // vendor (755) consent state directly with gtag and CareerPilot runtime events.
       if (typeof window !== 'undefined' && typeof (window as any).__tcfapi === 'function') {
+        let listenerId: number | undefined;
         (window as any).__tcfapi('addEventListener', 2, (tcData: any, success: boolean) => {
-          if (!success || !tcData) return;
+          if (!success || !tcData) {
+            checkCustomFallback();
+            return;
+          }
+          if (typeof tcData.listenerId === 'number') {
+            listenerId = tcData.listenerId;
+          }
+          if (tcData.eventStatus === 'cmpuishown') {
+            setVisible(false);
+            return;
+          }
+          if (tcData.gdprApplies === false) {
+            checkCustomFallback();
+            return;
+          }
           if (tcData.eventStatus === 'useractioncomplete' || tcData.eventStatus === 'tcloaded') {
             const purposes = tcData?.purpose?.consents || {};
-            const granted = Boolean(purposes[1] && purposes[3] && purposes[4]);
-            try {
-              localStorage.setItem(COOKIE_CONSENT_KEY, granted ? 'accepted' : 'essential');
-            } catch {}
+            const vendorConsents = tcData?.vendor?.consents || {};
+            const hasGoogleVendor = vendorConsents[755] !== false && vendorConsents['755'] !== false;
+            const granted = Boolean(
+              tcData.tcString &&
+                purposes[1] &&
+                purposes[3] &&
+                purposes[4] &&
+                hasGoogleVendor
+            );
+            syncConsentSignals(granted, { notify: true });
             setVisible(false);
           }
         });
-        return;
+        return () => {
+          if (typeof listenerId === 'number' && typeof (window as any).__tcfapi === 'function') {
+            try {
+              (window as any).__tcfapi('removeEventListener', 2, () => {}, listenerId);
+            } catch {}
+          }
+        };
       }
-      const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
-      if (!consent) {
-        const timer = setTimeout(() => setVisible(true), 1200);
-        return () => clearTimeout(timer);
-      }
+
+      checkCustomFallback();
+
+      const onOpenSettings = () => setVisible(true);
+      window.addEventListener('careerpilot:open-cookie-settings', onOpenSettings);
+      return () => window.removeEventListener('careerpilot:open-cookie-settings', onOpenSettings);
     } catch {
       // Ignore storage access restrictions
     }
   }, []);
 
   const acceptAll = () => {
-    try {
-      localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
-    } catch {}
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-        analytics_storage: 'granted',
-      });
-    }
+    syncConsentSignals(true, { notify: true });
     setVisible(false);
-    window.dispatchEvent(new Event('careerpilot:consent-accepted'));
   };
 
   const acceptEssential = () => {
-    try {
-      localStorage.setItem(COOKIE_CONSENT_KEY, 'essential');
-    } catch {}
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-      });
-    }
+    syncConsentSignals(false, { notify: true });
     setVisible(false);
-    window.dispatchEvent(new Event('careerpilot:consent-essential'));
   };
 
   if (!visible) return null;

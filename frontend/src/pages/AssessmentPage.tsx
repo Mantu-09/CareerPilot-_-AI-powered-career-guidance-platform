@@ -268,35 +268,35 @@ const AssessmentPage: React.FC = () => {
           >
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-sm mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-full text-sm mb-4">
                   <Sparkles className="w-4 h-4" />
-                  Best Value
+                  Free Self-Assessment
                 </div>
-                <h3 className="text-2xl md:text-3xl font-bold mb-3">Complete Career Assessment Package</h3>
-                <p className="text-white/80 mb-4 max-w-lg">
-                  Take all three assessments and get a comprehensive career report with 
-                  personalized recommendations and a free counseling session.
+                <h3 className="text-2xl md:text-3xl font-bold mb-3">Complete 4-Part Self-Assessment Suite</h3>
+                <p className="text-white/90 mb-4 max-w-lg">
+                  Complete Interests (RIASEC), Aptitude Snapshot, Learning Style, and Work Values in one
+                  guided session and receive an immediate Career DNA report — no sign-up required.
                 </p>
                 <ul className="flex flex-wrap gap-4 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" />
-                    All 3 Assessments
+                    All 4 Dimensions
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" />
-                    Detailed Report
+                    Instant Career DNA Report
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" />
-                    Free Counseling
+                    100% Free Access
                   </li>
                 </ul>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">â‚¹999</div>
-                <div className="text-white/60 line-through text-sm mb-4">â‚¹1,499</div>
-                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
-                  Get Complete Package
+                <div className="text-3xl font-bold mb-2">Free</div>
+                <div className="text-white/80 text-sm mb-4">No credit card or fee required</div>
+                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-gray-700 touch-manipulation">
+                  Start 4-Part Assessment
                 </Link>
               </div>
             </div>
@@ -343,7 +343,8 @@ const AssessmentPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Testimonials (rendered only when verified entries exist) */}
+      {testimonials.length > 0 && (
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -388,6 +389,7 @@ const AssessmentPage: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-accent-600 to-purple-600">
@@ -402,7 +404,7 @@ const AssessmentPage: React.FC = () => {
               Ready to Discover Your Career Path?
             </h2>
             <p className="text-xl text-white/80 mb-8">
-              Join over 100,000 students who have found clarity in their career journey
+              Complete our structured 4-part career assessment and receive instant educational pathway insights.
             </p>
             <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center touch-manipulation">
               Start Free Assessment

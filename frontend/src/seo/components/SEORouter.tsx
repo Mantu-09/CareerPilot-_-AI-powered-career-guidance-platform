@@ -70,12 +70,17 @@ const SEORouter: React.FC = () => {
         existingAdsScripts.length > 0 || Boolean((window as any).__careerpilotAdsLoaded);
 
       // Tear down any ad slots/Auto Ads containers immediately
-      document.querySelectorAll('ins.adsbygoogle, .adsbygoogle-noablate').forEach((node) => node.remove());
-      existingAdsScripts.forEach((node) => node.remove());
-      if (Array.isArray((window as any).adsbygoogle) || (window as any).adsbygoogle) {
-        try {
-          (window as any).adsbygoogle.pauseAdRequests = 1;
-        } catch {}
+      if (typeof (window as any).__careerpilotTeardownAdSense === 'function') {
+        (window as any).__careerpilotTeardownAdSense();
+      } else {
+        (window as any).__careerpilotAdsLoaded = false;
+        document.querySelectorAll('ins.adsbygoogle, .adsbygoogle-noablate').forEach((node) => node.remove());
+        existingAdsScripts.forEach((node) => node.remove());
+        if (Array.isArray((window as any).adsbygoogle) || (window as any).adsbygoogle) {
+          try {
+            (window as any).adsbygoogle.pauseAdRequests = 1;
+          } catch {}
+        }
       }
 
       // If adsbygoogle.js already initialized Auto Ads in this JS heap, force a clean
