@@ -1,15 +1,11 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { getSEOMetadata, useSEO } from '../seo';
 import { SITE_CONFIG } from '../config/siteConfig';
 import TrustAuthorBox from '../components/TrustAuthorBox';
 
 const LAST_UPDATED = '2026-11-27';
 
 const CorrectionsPage: React.FC = () => {
-  const seo = getSEOMetadata('/corrections');
-  useSEO(seo);
   const [searchParams] = useSearchParams();
   const reportType = searchParams.get('type');
   const reportSource = searchParams.get('source');
@@ -24,15 +20,6 @@ const CorrectionsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-24 pb-16">
-      <Helmet>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        <link rel="canonical" href={seo.canonicalUrl} />
-        {seo.schema && Array.isArray(seo.schema) && seo.schema.map((s: any, idx: number) => (
-          <script key={idx} type="application/ld+json">{JSON.stringify(s)}</script>
-        ))}
-      </Helmet>
-
       <article className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
         <nav aria-label="Breadcrumb" className="text-sm text-gray-500 dark:text-gray-400">
           <Link to="/" className="hover:text-primary-600">Home</Link>

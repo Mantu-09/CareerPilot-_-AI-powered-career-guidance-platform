@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   BookOpen,
@@ -24,16 +24,10 @@ import {
   Building2
 } from 'lucide-react';
 import { getCareerHubBySlug, getAllCareerHubs } from '../content/careers/careerHubData';
-import { getSEOMetadata, useSEO } from '../seo';
 
 const CareerHubPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const career = getCareerHubBySlug(slug || '');
-
-  // SEO Hook
-  const seoPath = career ? `/careers/${career.slug}` : '/careers';
-  const seo = getSEOMetadata(seoPath);
-  useSEO(seo);
 
   // Local state for FAQ and roadmap accordions (expanded by default for full SSR visibility)
   const [closedFaqIndices, setClosedFaqIndices] = useState<Set<number>>(() => new Set());
@@ -45,7 +39,7 @@ const CareerHubPage: React.FC = () => {
         <Helmet>
           <title>Career Hub Not Found | CareerPilot</title>
           <meta name="description" content="Explore career roadmaps for software engineering, data science, medicine, civil services, law, and chartered accountancy on CareerPilot." />
-          <link rel="canonical" href="https://careerpilot.software/careers" />
+          <meta name="robots" content="noindex, follow" />
         </Helmet>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
           <div className="w-16 h-16 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
@@ -94,17 +88,6 @@ const CareerHubPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-20 pb-16 selection:bg-primary-500 selection:text-white">
-      <Helmet>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        <link rel="canonical" href={seo.canonicalUrl} />
-        {seo.schema && Array.isArray(seo.schema) && seo.schema.map((s, idx) => (
-          <script key={idx} type="application/ld+json">
-            {JSON.stringify(s)}
-          </script>
-        ))}
-      </Helmet>
-
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
         <ol className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">

@@ -18,6 +18,14 @@ let isAdsEnabledFromEnv = () => false;
 let buildStaticAdsenseScriptTag = () => '';
 let isReversibleNoindex = () => false;
 let getReversibleRobotsDirective = () => 'index, follow';
+function slugifyGuideCategory(category) {
+  return String(category || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 const ADSENSE_SCRIPT_TAG_RE =
   /<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi;
@@ -150,8 +158,8 @@ const CF_COLLEGE_TOOLS_READY = process.env.CF_COLLEGE_TOOLS_READY === 'true';
 const PUBLIC_ROUTES = [
   {
     path: '/',
-    title: 'CareerPilot: AI Career Guidance for Indian Students',
-    description: 'AI career guidance for Indian students. Access college finder, JEE & NEET papers, exam calendar, study roadmaps, and AI mock interviews on CareerPilot.',
+    title: 'CareerPilot: Career Guidance, Exams & Colleges for Students',
+    description: 'AI career guidance for Indian students: compare colleges, explore JEE, NEET, GATE & CAT guides, practice papers, and plan career paths on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
     bodyContent: `
@@ -415,7 +423,7 @@ const PUBLIC_ROUTES = [
     path: '/colleges/data-and-methods',
     noindex: isReversibleNoindex('/colleges/data-and-methods'),
     robots: getReversibleRobotsDirective('/colleges/data-and-methods'),
-    canonicalUrl: `${BASE_URL}/colleges/transparency`,
+    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
     renderPublicBody: true,
     title: 'Data Sources & Methodology | CareerPilot College Finder',
     description: 'Open provenance documentation for CareerPilot College Finder: live AISHE & NIRF coverage, neutrality standards, and planned cutoff verification.',
@@ -993,8 +1001,8 @@ bodyContent: `
   },
   {
     path: '/exams/gate',
-    title: 'GATE Exam Guide: Pattern, PSUs & Strategy | CareerPilot',
-    description: 'Complete GATE guide: 100-mark CBT pattern, negative marking rules, PSU recruitment cutoffs, eligibility criteria, and preparation roadmap.',
+    title: 'GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot',
+    description: 'What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope.',
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'GATE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
@@ -1006,7 +1014,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>Exam Pattern, Question Types &amp; Virtual Calculator Rules</h2>
-        <p>The GATE examination is a single-paper Computer Based Test (CBT) lasting 3 hours (180 minutes) with 65 questions totaling 100 marks. The paper features three distinct question types across all 30 test disciplines:</p>
+        <p>The GATE examination is a single-paper Computer Based Test (CBT) lasting 3 hours (180 minutes) with 65 questions totaling 100 marks (30 test disciplines in recent cycles; verify active papers on the official GATE portal). The paper features three distinct question types:</p>
         <ul>
           <li><strong>General Aptitude (GA):</strong> 10 mandatory questions (5 questions of 1-mark and 5 questions of 2-marks) totaling 15 marks, testing verbal ability and numerical reasoning.</li>
           <li><strong>Core Discipline &amp; Engineering Mathematics:</strong> 55 questions (25 questions of 1-mark and 30 questions of 2-marks) totaling 85 marks.</li>
@@ -1133,8 +1141,8 @@ bodyContent: `
   },
   {
     path: '/exams/cat',
-    title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
-    description: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
+    title: 'IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot',
+    description: 'IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & TITA rules, recent 204-mark (68-Q) format & IIM criteria.',
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `
@@ -1146,7 +1154,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>Exam Pattern, Strict Sectional Limits &amp; TITA Format</h2>
-        <p>The CAT examination comprises 68 questions for 204 total marks over a duration of 2 hours (120 minutes) in recent cycles (66 questions / 198 marks in earlier cycles):</p>
+        <p>In recent cycles, the CAT examination comprises 68 questions for 204 total marks over 2 hours (120 minutes; 66 questions / 198 marks in earlier cycles — verify annual updates on iimcat.ac.in):</p>
         <ul>
           <li><strong>Sectional Time Allocation:</strong> Exactly 40 minutes per section in an unalterable sequence: VARC (minutes 0 to 40), DILR (minutes 40 to 80), and QA (minutes 80 to 120). Unused time cannot be carried over, and section switching is disabled.</li>
           <li><strong>Verbal Ability &amp; Reading Comprehension (VARC):</strong> ~24 questions totaling 72 marks.</li>
@@ -1545,11 +1553,11 @@ bodyContent: `
   },
   {
     "path": "/exams/cuet-ug",
-    "title": "CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot",
-    "description": "Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.",
+    "title": "CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot",
+    "description": "CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility.",
     "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "CUET-UG: Complete Exam Pattern, Domain Subjects, Eligibility & Strategy",
-    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common University Entrance Test (Undergraduate) — Statutory Mandate</h2>\n        <p>The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.</p>\n        <p>CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Marking Rules &amp; CBT Standardization</h2>\n        <p>Under the updated NTA guidelines (2025 onwards), CUET-UG is administered uniformly in Computer-Based Test (CBT) mode with 60 minutes per test paper:</p>\n        <ul>\n          <li><strong>Section IA &amp; IB (Languages):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Tests factual, narrative, and literary reading comprehension, vocabulary, and literary aptitude.</li>\n          <li><strong>Section II (Domain-Specific Subjects):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Strictly covers Class 12 NCERT curriculum across all domain subjects without optional question skipping.</li>\n          <li><strong>Section III (General Aptitude Test):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks). Evaluates General Knowledge, Current Affairs, Mental Ability, Quantitative Reasoning, and Logical Reasoning.</li>\n          <li><strong>Marking Scheme:</strong> +5 marks are awarded for every correct answer; -1 mark is deducted for every incorrect response; 0 marks for unattempted questions. Raw marks are normalized via the equipercentile method when examinations span multiple shifts.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Statutory Eligibility &amp; University Subject-Mapping Norms</h2>\n        <p>To register and appear for CUET-UG, candidates must have passed the Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). There is no statutory upper age limit. However, individual participating universities establish program-specific eligibility criteria:</p>\n        <ul>\n          <li><strong>Delhi University Subject-Mapping Rule:</strong> The University of Delhi strictly mandates that candidates MUST appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.</li>\n          <li><strong>B.Com (Hons) Combination at DU:</strong> Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects (evaluated out of 800 normalized marks).</li>\n          <li><strong>B.A. (Hons) Economics Combination:</strong> Any 1 Language + Mathematics + Any 2 Domain Subjects. Mathematics is strictly compulsory in Class 12 and in CUET.</li>\n          <li><strong>B.Sc. (Hons) Science Programs:</strong> Physics + Chemistry + Mathematics/Biology with a minimum 30% qualifying score in any 1 Language.</li>\n          <li><strong>Statutory Reservations:</strong> Central reservations apply strictly: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD reservation.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>High-Yield Domain Syllabi &amp; Preparation Strategy</h2>\n        <p>The CUET-UG syllabus is strictly restricted to Class 12 NCERT textbooks (unlike JEE or NEET which span both Class 11 and 12). Preparation requires systematic mastery across four structured stages:</p>\n        <ul>\n          <li><strong>Phase 1 (Board Integration &amp; Syllabus Mapping):</strong> Align Class 12 board preparations directly with NTA subject-wise syllabus guidelines. Master in-text illustrations, summary points, and NCERT exercises.</li>\n          <li><strong>Phase 2 (Speed Building &amp; MCQ Conversion):</strong> Solve 40-question domain sets under strict 45-minute timers. Build rapid quantitative calculation shortcuts for Section III.</li>\n          <li><strong>Phase 3 (Full-Length Multi-Subject Simulation):</strong> Take full mock test days simulating actual test windows (Language + 2 Domains + General Test) to build physical and mental endurance.</li>\n          <li><strong>Phase 4 (CSAS Counseling Preparation &amp; Revision):</strong> Analyze historical opening-closing percentiles across Delhi University North Campus, South Campus, and Off-Campus colleges to formulate optimal CSAS preference lists.</li>\n        </ul>\n      </section>",
+    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>Common University Entrance Test (Undergraduate) — Statutory Mandate</h2>\n        <p>The Common University Entrance Test (Undergraduate), known nationally as CUET-UG, is India’s standardized national screening assessment for undergraduate admissions into all 45+ Central Universities, over 35 participating state universities, and dozens of premier private and deemed higher education institutions. Administered by the National Testing Agency (NTA) under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC), CUET-UG eliminates unequal board exam scaling disparities by providing a single, standardized benchmark for higher education admissions across arts, humanities, commerce, sciences, and vocational streams.</p>\n        <p>CUET-UG represents a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, Marking Rules &amp; CBT Standardization</h2>\n        <p>Per the official CUET-UG 2026 syllabus (<a href=\"https://cuet.nta.nic.in/cuetug-2026-syllabus/\">cuet.nta.nic.in</a>), CUET-UG covers <strong>37 subjects</strong> (<strong>13 Languages</strong>, <strong>23 Domain-Specific Subjects</strong>, and <strong>1 General Aptitude Test</strong>) administered in Computer-Based Test (CBT) mode (60 minutes and 50 compulsory questions per test paper in recent NTA cycles; verify annual updates in the active bulletin):</p>\n        <ul>\n          <li><strong>Section I (13 Languages):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks) in recent cycles. Tests factual, narrative, and literary reading comprehension, vocabulary, and literary aptitude.</li>\n          <li><strong>Section II (23 Domain-Specific Subjects):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks) in recent cycles. Strictly covers Class 12 NCERT curriculum across the 23 notified domain subjects.</li>\n          <li><strong>Section III (1 General Aptitude Test):</strong> 50 compulsory questions within 60 minutes (maximum 250 marks) in recent cycles. Evaluates General Knowledge, Current Affairs, Mental Ability, Quantitative Reasoning, and Logical Reasoning.</li>\n          <li><strong>Marking Scheme:</strong> +5 marks are awarded for every correct answer; -1 mark is deducted for every incorrect response; 0 marks for unattempted questions. Raw marks are normalized via the equipercentile method when examinations span multiple shifts.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Statutory Eligibility &amp; University Subject-Mapping Norms</h2>\n        <p>To register and appear for CUET-UG, candidates must have passed the Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). There is no statutory upper age limit. However, individual participating universities establish program-specific eligibility criteria:</p>\n        <ul>\n          <li><strong>Delhi University Subject-Mapping Rule:</strong> The University of Delhi strictly mandates that candidates MUST appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.</li>\n          <li><strong>B.Com (Hons) Combination at DU:</strong> Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects (evaluated per normalized DU CSAS rules; verify the current CSAS bulletin).</li>\n          <li><strong>B.A. (Hons) Economics Combination:</strong> Any 1 Language + Mathematics + Any 2 Domain Subjects. Mathematics is strictly compulsory in Class 12 and in CUET.</li>\n          <li><strong>B.Sc. (Hons) Science Programs:</strong> Physics + Chemistry + Mathematics/Biology with a minimum 30% qualifying score in any 1 Language.</li>\n          <li><strong>Statutory Reservations:</strong> Central reservations apply strictly: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% horizontal PwD reservation.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>High-Yield Domain Syllabi &amp; Preparation Strategy</h2>\n        <p>The CUET-UG syllabus is strictly restricted to Class 12 NCERT textbooks (unlike JEE or NEET which span both Class 11 and 12). Preparation requires systematic mastery across four structured stages:</p>\n        <ul>\n          <li><strong>Phase 1 (Board Integration &amp; Syllabus Mapping):</strong> Align Class 12 board preparations directly with NTA subject-wise syllabus guidelines. Master in-text illustrations, summary points, and NCERT exercises.</li>\n          <li><strong>Phase 2 (Speed Building &amp; MCQ Conversion):</strong> Solve 50-question domain sets under strict 60-minute timers. Build rapid quantitative calculation shortcuts for Section III (General Aptitude Test).</li>\n          <li><strong>Phase 3 (Full-Length Multi-Subject Simulation):</strong> Take full mock test days simulating actual test windows (Language + Domains + General Aptitude Test) to build endurance.</li>\n          <li><strong>Phase 4 (CSAS Counseling Preparation &amp; Revision):</strong> Analyze historical opening-closing percentiles across Delhi University North Campus, South Campus, and Off-Campus colleges to formulate optimal CSAS preference lists.</li>\n        </ul>\n      </section>",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1611,7 +1619,7 @@ bodyContent: `
             "name": "Can candidates choose any domain subject regardless of their Class 12 stream?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "While the NTA allows candidates to select any of the 27 domain subjects, individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling."
+              "text": "While NTA allows candidates to choose from 23 domain subjects (alongside 13 languages and 1 General Aptitude Test in the 37-subject CUET-UG structure), individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling."
             }
           },
           {
@@ -1619,15 +1627,15 @@ bodyContent: `
             "name": "What is the marking scheme and time limit for CUET-UG domain papers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. Under the standardized CUET-UG 2025 pattern, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper)."
+              "text": "In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. In recent NTA CBT cycles, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper; verify annual bulletin updates on cuet.nta.nic.in)."
             }
           },
           {
             "@type": "Question",
-            "name": "Is the General Test (Section III) compulsory for all undergraduate courses?",
+            "name": "Is the General Aptitude Test (Section III) compulsory for all undergraduate courses?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The General Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations."
+              "text": "No. The General Aptitude Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations."
             }
           },
           {
@@ -1635,7 +1643,7 @@ bodyContent: `
             "name": "How does the University of Delhi (DU) calculate merit scores from CUET percentiles/normalized marks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (out of a total of 800 marks). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts."
+              "text": "Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (e.g., 1000 marks total under 250-mark papers, or check the current DU CSAS bulletin). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts."
             }
           },
           {
@@ -1643,7 +1651,7 @@ bodyContent: `
             "name": "How many subjects can a candidate select in CUET-UG?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Candidates can choose up to 5 test papers across Languages, Domain Subjects, and the General Aptitude Test under recent NTA rules. Always verify exact subject limits on cuet.nta.nic.in."
+              "text": "Candidates can choose up to 5 test papers across the 13 Languages, 23 Domain Subjects, and 1 General Aptitude Test under recent NTA rules. Always verify exact subject limits on cuet.nta.nic.in."
             }
           },
           {
@@ -1651,7 +1659,7 @@ bodyContent: `
             "name": "Is NCERT sufficient for scoring 100 percentile in CUET domain subjects?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is entirely sufficient to score full marks (200/200). Practicing high-speed MCQ questions and previous year question papers is essential to master the 45-minute time constraint."
+              "text": "Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is the foundation for top percentiles. Practicing high-speed MCQ questions and previous year question papers is essential to master the 60-minute pace across 50 questions."
             }
           }
         ]
@@ -1775,11 +1783,11 @@ bodyContent: `
   },
   {
     "path": "/exams/bitsat",
-    "title": "BITSAT Guide: Exam Pattern & Cutoffs | CareerPilot",
-    "description": "Complete BITSAT guide: 130-question CBT pattern, +3/-1 marking, 12 bonus questions, BITS Pilani 75% eligibility, cutoff trends & preparation plan.",
+    "title": "BITSAT Exam: Pattern, 130 Qs & BITS Cutoffs | CareerPilot",
+    "description": "BITSAT entrance guide for BITS Pilani, Goa & Hyderabad B.E.: 130-question CBT, 3 hours, +3/-1 marking, 12 bonus questions, eligibility & cutoffs.",
     "ogImage": `${BASE_URL}/og-image-default.png`,
     "h1": "BITSAT: Complete Exam Pattern, 12 Bonus Questions, Eligibility & Strategy",
-    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>BITS Admission Test (BITSAT) — Institutional Overview</h2>\n        <p>The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.</p>\n        <p>BITSAT is the exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS in Computer Science (CSE), Electrical &amp; Electronics (EEE), Electronics &amp; Communication (ECE), Mechanical, and Chemical Engineering, as well as flexible M.Sc. dual-degree programs and B.Pharm.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 130 Questions &amp; 12 Bonus Questions Mechanics</h2>\n        <p>BITSAT is conducted as a 3-hour (180 minutes) Computer Based Test without any sectional time limits across 130 objective multiple-choice questions for 390 total marks:</p>\n        <ul>\n          <li><strong>Part I (Physics):</strong> 30 questions (90 marks) testing Class 11 and 12 mechanics, electrodynamics, optics, and modern physics.</li>\n          <li><strong>Part II (Chemistry):</strong> 30 questions (90 marks) covering physical stoichiometry, organic mechanisms, and inorganic trends based on NCERT.</li>\n          <li><strong>Part III (English Proficiency &amp; Logical Reasoning):</strong> 30 questions (90 marks) divided into English Proficiency (10 questions) and Logical Reasoning (20 questions).</li>\n          <li><strong>Part IV (Mathematics / Biology for B.Pharm):</strong> 40 questions (120 marks) covering calculus, coordinate geometry, algebra, vectors, and 3D geometry.</li>\n          <li><strong>Marking Scheme:</strong> +3 marks for every correct answer; -1 mark deduction for every incorrect answer; 0 marks for unattempted questions.</li>\n          <li><strong>The 12 Bonus Questions Feature:</strong> If a candidate answers all 130 regular questions before the 3-hour timer expires, they can unlock 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Math/Bio, 3 Logic) for up to 36 extra marks. However, once unlocked, the candidate CANNOT return to edit any of the previous 130 questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; The Mandatory 75% Board Rule</h2>\n        <p>Candidates must have passed Class 12 with Physics, Chemistry, and Mathematics (or Biology for B.Pharm) with adequate English proficiency. BITS enforces two non-negotiable board percentage requirements:</p>\n        <ul>\n          <li><strong>75% PCM Aggregate:</strong> Minimum 75% aggregate marks in Physics, Chemistry, and Mathematics (or PCB for B.Pharm) in the Class 12 board examination.</li>\n          <li><strong>60% Per-Subject Minimum:</strong> Minimum 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately).</li>\n          <li><strong>Passing Year Limit:</strong> Only candidates appearing in Class 12 in the current admission year or who passed in the immediately preceding year are eligible (maximum 2 consecutive years).</li>\n          <li><strong>Zero Reservation Policy:</strong> BITS Pilani enforces zero reservation quotas for SC, ST, OBC, or EWS categories. All-India Board Toppers scheme applicants are considered for direct admission under the official BITS Pilani Board Toppers rules.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Speed-Accuracy Strategy</h2>\n        <p>Securing Computer Science at BITS Pilani typically requires a score of 325+ out of 390 marks (averaging under 83 seconds per question):</p>\n        <ul>\n          <li><strong>Phase 1 (Syllabus Synchronization &amp; Speed Arithmetic):</strong> Master formula memorization so standard results are recalled instantly without derivation. Practice mental calculations and shortcut tables.</li>\n          <li><strong>Phase 2 (Question Volume &amp; Accuracy Refinement):</strong> Solve 100+ MCQs daily under countdown timers. Practice English and Logical Reasoning tests to aim for 25+ correct out of 30.</li>\n          <li><strong>Phase 3 (CBT Platform Mocks &amp; Bonus Decisions):</strong> Take 15–20 full-length CBT mocks. Establish a strict bonus question decision rule (only unlock if all 130 are attempted with 20+ minutes left).</li>\n          <li><strong>Phase 4 (Revision Tapering &amp; Test-Day Peak):</strong> Consolidate formula handbooks, review error logs, and ensure psychological readiness for rapid problem solving.</li>\n        </ul>\n      </section>",
+    "bodyContent": "\n      <section style=\"margin-bottom:28px\">\n        <h2>BITS Admission Test (BITSAT) — Institutional Overview</h2>\n        <p>The BITS Admission Test (BITSAT) is an elite computer-based national entrance examination conducted by the Birla Institute of Technology and Science (BITS Pilani) for admission to its integrated first-degree engineering, science, and pharmacy programs across its three Indian campuses in Pilani (Rajasthan), Goa, and Hyderabad (Telangana). Recognized as an Institution of Eminence (IoE) by the Government of India, BITS Pilani operates a strictly merit-based admission policy with zero reservations, evaluating candidates through a high-speed, high-accuracy testing format.</p>\n        <p>BITSAT is the exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS in Computer Science (CSE), Electrical &amp; Electronics (EEE), Electronics &amp; Communication (ECE), Mechanical, and Chemical Engineering, as well as flexible M.Sc. dual-degree programs and B.Pharm.</p>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Exam Pattern, 130 Questions &amp; 12 Bonus Questions Mechanics</h2>\n        <p>Per recent BITSAT bulletins (verify annual updates on bitsadmission.com), BITSAT is conducted as a 3-hour (180 minutes) Computer Based Test without sectional time limits across 130 objective MCQs (390 base marks):</p>\n        <ul>\n          <li><strong>Part I (Physics):</strong> 30 questions (90 marks) testing Class 11 and 12 mechanics, electrodynamics, optics, and modern physics.</li>\n          <li><strong>Part II (Chemistry):</strong> 30 questions (90 marks) covering physical stoichiometry, organic mechanisms, and inorganic trends based on NCERT.</li>\n          <li><strong>Part III (English Proficiency &amp; Logical Reasoning):</strong> 30 questions (90 marks) divided into English Proficiency (10 questions) and Logical Reasoning (20 questions).</li>\n          <li><strong>Part IV (Mathematics / Biology for B.Pharm):</strong> 40 questions (120 marks) covering calculus, coordinate geometry, algebra, vectors, and 3D geometry.</li>\n          <li><strong>Marking Scheme:</strong> +3 marks for every correct answer; -1 mark deduction for every incorrect answer; 0 marks for unattempted questions.</li>\n          <li><strong>The 12 Bonus Questions Feature:</strong> If a candidate answers all 130 regular questions before the 3-hour timer expires, they can unlock 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Math/Bio, 3 Logic) for up to 36 extra marks. However, once unlocked, the candidate CANNOT return to edit any of the previous 130 questions.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Eligibility Criteria &amp; The Mandatory 75% Board Rule</h2>\n        <p>Candidates must have passed Class 12 with Physics, Chemistry, and Mathematics (or Biology for B.Pharm) with adequate English proficiency. BITS enforces two non-negotiable board percentage requirements:</p>\n        <ul>\n          <li><strong>75% PCM Aggregate:</strong> Minimum 75% aggregate marks in Physics, Chemistry, and Mathematics (or PCB for B.Pharm) in the Class 12 board examination.</li>\n          <li><strong>60% Per-Subject Minimum:</strong> Minimum 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately).</li>\n          <li><strong>Passing Year Limit:</strong> Only candidates appearing in Class 12 in the current admission year or who passed in the immediately preceding year are eligible (maximum 2 consecutive years).</li>\n          <li><strong>Zero Reservation Policy:</strong> BITS Pilani enforces zero reservation quotas for SC, ST, OBC, or EWS categories. All-India Board Toppers scheme applicants are considered for direct admission under the official BITS Pilani Board Toppers rules.</li>\n        </ul>\n      </section>\n\n      <section style=\"margin-bottom:28px\">\n        <h2>Preparation Roadmap &amp; Speed-Accuracy Strategy</h2>\n        <p>Securing Computer Science at BITS Pilani typically requires a score of 325+ out of 390 marks (averaging under 83 seconds per question):</p>\n        <ul>\n          <li><strong>Phase 1 (Syllabus Synchronization &amp; Speed Arithmetic):</strong> Master formula memorization so standard results are recalled instantly without derivation. Practice mental calculations and shortcut tables.</li>\n          <li><strong>Phase 2 (Question Volume &amp; Accuracy Refinement):</strong> Solve 100+ MCQs daily under countdown timers. Practice English and Logical Reasoning tests to aim for 25+ correct out of 30.</li>\n          <li><strong>Phase 3 (CBT Platform Mocks &amp; Bonus Decisions):</strong> Take 15–20 full-length CBT mocks. Establish a strict bonus question decision rule (only unlock if all 130 are attempted with 20+ minutes left).</li>\n          <li><strong>Phase 4 (Revision Tapering &amp; Test-Day Peak):</strong> Consolidate formula handbooks, review error logs, and ensure psychological readiness for rapid problem solving.</li>\n        </ul>\n      </section>",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -2946,7 +2954,7 @@ if (fs.existsSync(guidesArticlesDir)) {
     
     for (const cat of guideCategories) {
       PUBLIC_ROUTES.push({
-        path: '/guides/category/' + encodeURIComponent(cat.toLowerCase()),
+        path: '/guides/category/' + slugifyGuideCategory(cat),
         noindex: true,
         robots: 'noindex, follow',
         title: cat + ' Guides | CareerPilot',
@@ -2965,8 +2973,8 @@ if (fs.existsSync(guidesArticlesDir)) {
 const CAREER_HUBS_ROUTES = [
   {
     path: '/careers/software-engineer',
-    title: 'Software Engineer Career Roadmap in India | CareerPilot',
-    description: "Software engineering career roadmap for Indian students: B.Tech pathways, salary benchmarks, and progression from fresher to lead.",
+    title: 'Software Engineer Career: Skills, Path & Scope | CareerPilot',
+    description: "Software Engineer roadmap for students: what software engineers do, required CS & coding skills, B.Tech/GATE entry paths, roles & top recruiters.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Software Engineer: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3136,8 +3144,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/data-scientist',
-    title: 'Data Scientist Career Roadmap in India | CareerPilot',
-    description: "Data science career roadmap for Indian students: education paths, salary benchmarks, ML skills, and progression from analyst to AI lead.",
+    title: 'Data Scientist Career: Skills, Degree & Scope | CareerPilot',
+    description: "Data Scientist career roadmap for students: statistics, Python & ML skills, B.Tech/M.Tech/GATE DA entry paths, AI roles, and top recruiters.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Data Scientist: Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -3642,8 +3650,8 @@ const CAREER_HUBS_ROUTES = [
   },
   {
     path: '/careers/chartered-accountant',
-    title: 'Chartered Accountant (CA) Roadmap in India | CareerPilot',
-    description: "Chartered Accountant roadmap for Indian students: ICAI Foundation to Final, articleship, salary benchmarks, and Big 4 finance careers.",
+    title: 'Chartered Accountant (CA): ICAI Path & Scope | CareerPilot',
+    description: "Chartered Accountant (CA) career roadmap in India: ICAI Foundation, Intermediate & Final stages, 2-year articleship rules, Big 4 & corporate finance roles.",
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Chartered Accountant (CA): Complete Career Roadmap for Indian Students',
     bodyContent: `<section style="margin-bottom:28px">
@@ -4034,9 +4042,20 @@ const STATIC_LINKS = {
     { href: '/careers/civil-services', text: 'Civil services IAS career roadmap India' },
     { href: '/careers/chartered-accountant', text: 'Chartered accountant CA career roadmap India' },
     { href: '/careers/commercial-lawyer', text: 'Commercial lawyer career roadmap India' },
+    { href: '/career-roadmaps', text: 'Browse all career roadmaps' },
     { href: '/papers',         text: 'Explore previous year question papers' },
+    { href: '/papers/jee-main-2024', text: 'JEE Main 2024 official question papers and keys' },
+    { href: '/tools/rank-predictor', text: 'JEE Main rank & percentile estimator' },
+    { href: '/tools/stream-selector', text: 'Class 10 stream selector tool' },
     { href: '/paper-requests', text: 'Community paper request board' },
     { href: '/guides',         text: 'Career planning and college guides' },
+    { href: '/guides/understanding-nirf-rankings', text: 'Understanding NIRF rankings for college selection' },
+    { href: '/guides/college-placement-statistics-reality', text: 'How to read college placement statistics' },
+    { href: '/guides/josaa-round-wise-cutoff-trends', text: 'JoSAA round-wise cutoff trends guide' },
+    { href: '/guides/neet-ug-counselling-state-vs-all-india-quota', text: 'NEET UG state vs all-India quota counselling guide' },
+    { href: '/guides/fresher-resume-guide-india', text: 'Fresher resume guide for Indian students' },
+    { href: '/guides/linkedin-profile-guide-students', text: 'LinkedIn profile guide for college students' },
+    { href: '/guides/getting-first-internship', text: 'How to get your first college internship' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact CareerPilot support' },
@@ -4060,15 +4079,26 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/colleges': [
+    { href: '/colleges/predictor/methodology', text: 'College Predictor Mathematical & Empirical Methodology' },
+    { href: '/colleges/advisor', text: 'AI College Admissions Advisor' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     { href: '/papers',         text: 'Practice with previous year papers' },
     { href: '/jobs',           text: 'Explore internships for college students' },
+    { href: '/guides/understanding-nirf-rankings', text: 'Understanding NIRF college rankings' },
+    { href: '/guides/college-placement-statistics-reality', text: 'Interpreting campus placement statistics' },
+    { href: '/guides/josaa-round-wise-cutoff-trends', text: 'JoSAA round-wise cutoff trends' },
+    { href: '/guides/neet-ug-counselling-state-vs-all-india-quota', text: 'NEET UG state vs AIQ counselling' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Talk to a career counselor online' },
       { href: '/accommodation',  text: 'Find PG near your shortlisted college' },
     ] : []),
   ],
   '/papers': [
+    { href: '/papers/jee-main-2024',     text: 'JEE Main 2024 Question Papers & Keys' },
+    { href: '/papers/jee-advanced-2024', text: 'JEE Advanced 2024 Official Papers' },
+    { href: '/papers/gate-cs-2025',      text: 'GATE 2025 Computer Science Papers' },
+    { href: '/papers/upsc-prelims-2025', text: 'UPSC Prelims 2025 GS & CSAT Papers' },
+    { href: '/papers/neet-ug-2025',      text: 'NEET UG 2025 Official Papers & Keys' },
     { href: '/exams/jee-main',     text: 'JEE Main exam pattern and syllabus guide' },
     { href: '/exams/jee-advanced', text: 'JEE Advanced IIT entrance blueprint' },
     { href: '/exams/neet-ug',      text: 'NEET UG 720-mark pattern and marking scheme' },
@@ -4117,6 +4147,10 @@ const STATIC_LINKS = {
   '/jobs': [
     { href: '/papers',         text: 'Explore previous year question papers' },
     { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
+    { href: '/guides/fresher-resume-guide-india', text: 'Fresher resume guide for Indian graduates' },
+    { href: '/guides/linkedin-profile-guide-students', text: 'Student LinkedIn profile optimization guide' },
+    { href: '/guides/getting-first-internship', text: 'Step-by-step internship preparation guide' },
+    { href: '/guides/campus-placement-preparation-plan', text: 'Campus placement preparation plan' },
     { href: '/about',          text: 'About CareerPilot' },
     ...(SHOW_EMPTY_NAV ? [
       { href: '/counselors',     text: 'Get career guidance from experienced counselors' },
@@ -4596,18 +4630,49 @@ async function prerenderAll() {
     console.warn('\n⚠️  SSR bundle not found at', ssrEntryMjs);
   }
 
+  // Skip routes owned by permanent 301 redirects (e.g. /privacy -> /privacy-policy)
+  const redirects = new Set(require('./vercel.json').redirects.filter(r => !r.has).map(r => r.source));
+  const stalePrivacyDir = path.join(buildDir, 'privacy');
+  if (fs.existsSync(stalePrivacyDir)) {
+    fs.rmSync(stalePrivacyDir, { recursive: true, force: true });
+  }
+
   // Generate public route HTML files
   for (const route of PUBLIC_ROUTES) {
-    if (route.path === '/') continue; // root handled below
-    const routeDir = path.join(buildDir, route.path);
-    fs.mkdirSync(routeDir, { recursive: true });
-    
+    if (route.path === '/' || redirects.has(route.path)) continue; // root & 301-redirected paths handled separately
+
     // Check if SSR rendered body is available for this route
     const ssrBody = ssrPagesMap.get(route.path);
     const dynamicMeta = getSEOMetadata ? getSEOMetadata(route.path) : null;
     const effectiveRoute = (dynamicMeta && dynamicMeta.schema && (route.path.startsWith('/exams/') || route.path.startsWith('/careers/')))
       ? { ...route, schema: dynamicMeta.schema }
       : route;
+
+    if (route.path === '/colleges') {
+      // Serve /colleges via _prerendered/colleges.html (+ _prerendered/colleges-noindex.html for query filters)
+      // so Vercel query-parameter rewrites are never bypassed by build/colleges/index.html on disk.
+      const prerenderedDir = path.join(buildDir, '_prerendered');
+      fs.mkdirSync(prerenderedDir, { recursive: true });
+      const collegesIndexableHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
+      const collegesNoindexHtml = buildRouteHtml(
+        baseHtml,
+        { ...effectiveRoute, robots: 'noindex, follow', noindex: true },
+        true,
+        ssrBody
+      );
+      fs.writeFileSync(path.join(prerenderedDir, 'colleges.html'), collegesIndexableHtml);
+      fs.writeFileSync(path.join(prerenderedDir, 'colleges-noindex.html'), collegesNoindexHtml);
+      const legacyCollegesIndex = path.join(buildDir, 'colleges', 'index.html');
+      if (fs.existsSync(legacyCollegesIndex)) {
+        fs.unlinkSync(legacyCollegesIndex);
+      }
+      const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      console.log(`  ✅ Generated: build/_prerendered/colleges.html + colleges-noindex.html (${wordCount} words)`);
+      continue;
+    }
+
+    const routeDir = path.join(buildDir, route.path);
+    fs.mkdirSync(routeDir, { recursive: true });
     const routeHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
     fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
     const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -4655,15 +4720,97 @@ async function prerenderAll() {
   const rootWords = (rootSsrBody || rootRoute.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   console.log(`  ✅ Updated root: build/index.html (${rootWords} words)   "${rootRoute.title}"`);
 
-  // Condition 1: Generate build/spa-noindex.html for non-prerendered /colleges/:slug rewrites
+  // Condition 1: Generate build/spa-noindex.html for non-prerendered rewrites (never emit hardcoded homepage canonical)
   const spaNoindexPath = path.join(buildDir, 'spa-noindex.html');
   let spaNoindexHtml = baseHtml;
   spaNoindexHtml = stripAdsenseScripts(spaNoindexHtml);
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name=["']description["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+property=["']og:(?:title|description|url)["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name=["']twitter:(?:title|description)["'][^>]*>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>\s*/gi, '');
+  spaNoindexHtml = spaNoindexHtml.replace(/<title>[^<]*<\/title>/, '<title>CareerPilot Resource Directory</title>');
   spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
   spaNoindexHtml = spaNoindexHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
   fs.writeFileSync(spaNoindexPath, spaNoindexHtml, 'utf8');
-  console.log('  🔒 Generated fallback: build/spa-noindex.html (noindex,follow in raw HTML for non-prerendered rewrites)');
+  console.log('  🔒 Generated fallback: build/spa-noindex.html (noindex,follow, no homepage canonical)');
+
+  // Pre-render all 36 Indian States/UTs + 6 popular streams (252 noindex, follow files)
+  const INDIAN_STATES_UTS_LIST = [
+    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar',
+    'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana',
+    'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala',
+    'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya',
+    'Mizoram', 'Nagaland', 'Odisha', 'Punjab',
+    'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana',
+    'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
+    'Andaman and Nicobar Islands', 'Chandigarh',
+    'Dadra and Nagar Haveli and Daman and Diu',
+    'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry',
+  ];
+  const POPULAR_STREAMS_LIST = [
+    { label: 'Engineering', slug: 'engineering' },
+    { label: 'Medical', slug: 'medical' },
+    { label: 'Management', slug: 'management' },
+    { label: 'Arts & Science', slug: 'arts-and-science' },
+    { label: 'Sciences', slug: 'sciences' },
+    { label: 'Commerce', slug: 'commerce' },
+  ];
+  const existingPublicPaths = new Set(PUBLIC_ROUTES.map(r => r.path));
+  let stateStreamFilesGenerated = 0;
+  for (const stateLabel of INDIAN_STATES_UTS_LIST) {
+    const stateSlug = stateLabel.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const statePath = `/colleges/state/${stateSlug}`;
+    if (!existingPublicPaths.has(statePath)) {
+      const stateDir = path.join(buildDir, 'colleges', 'state', stateSlug);
+      fs.mkdirSync(stateDir, { recursive: true });
+      const stateRoute = {
+        path: statePath,
+        title: `Colleges in ${stateLabel} | CareerPilot`,
+        description: `Browse AISHE-listed colleges and universities in ${stateLabel} with available NIRF rankings on CareerPilot.`,
+        h1: `Colleges & Universities in ${stateLabel}`,
+        robots: 'noindex, follow',
+        noindex: true,
+        renderPublicBody: true,
+        bodyContent: `<p>Explore AISHE-listed higher education institutions across ${stateLabel}. Verified fee, cutoff, and placement details appear wherever published by statutory portals.</p><p><a href="/colleges">Back to All-India College Finder</a></p>`
+      };
+      fs.writeFileSync(path.join(stateDir, 'index.html'), buildRouteHtml(baseHtml, stateRoute, true));
+      stateStreamFilesGenerated++;
+    }
+    for (const streamItem of POPULAR_STREAMS_LIST) {
+      const streamPath = `/colleges/state/${stateSlug}/${streamItem.slug}`;
+      const streamDir = path.join(buildDir, 'colleges', 'state', stateSlug, streamItem.slug);
+      fs.mkdirSync(streamDir, { recursive: true });
+      const streamRoute = {
+        path: streamPath,
+        title: `${streamItem.label} Colleges in ${stateLabel} | CareerPilot`,
+        description: `Browse AISHE-listed ${streamItem.label} colleges in ${stateLabel} with available NIRF rankings on CareerPilot.`,
+        h1: `${streamItem.label} Colleges in ${stateLabel}`,
+        robots: 'noindex, follow',
+        noindex: true,
+        renderPublicBody: true,
+        bodyContent: `<p>Explore AISHE-listed ${streamItem.label} colleges in ${stateLabel}. Fee, cutoff, and placement records are displayed wherever verified.</p><p><a href="${statePath}">All colleges in ${stateLabel}</a> &bull; <a href="/colleges">All-India College Finder</a></p>`
+      };
+      fs.writeFileSync(path.join(streamDir, 'index.html'), buildRouteHtml(baseHtml, streamRoute, true));
+      stateStreamFilesGenerated++;
+    }
+  }
+  console.log(`  🏫 Generated ${stateStreamFilesGenerated} state/stream directory shells (36 states x 6 streams, noindex, follow)`);
+
+  // Ensure /notes/engineeringcse also has a static noindex, follow HTML shell
+  const cseNotesDir = path.join(buildDir, 'notes', 'engineeringcse');
+  fs.mkdirSync(cseNotesDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(cseNotesDir, 'index.html'),
+    buildRouteHtml(baseHtml, {
+      path: '/notes/engineeringcse',
+      title: 'Engineering & CSE Handwritten Notes | CareerPilot',
+      description: 'Browse Engineering and Computer Science (CSE) handwritten notes shared by students on CareerPilot.',
+      robots: 'noindex, follow',
+      noindex: true
+    }, true)
+  );
 
   const { publishedCollege } = await import('./src/seo/collegePublication.mjs');
   const colleges = require('./src/data/indexable-colleges.json');
@@ -4682,7 +4829,10 @@ async function prerenderAll() {
     const routePath = '/colleges/' + slug;
     const name = directory ? college.name : 'College directory record';
     const reference = directory?.aishe_code || slug;
-    const location = directory && [directory.district, directory.state].filter(Boolean).join(', ');
+    const formattedState = directory?.state
+      ? directory.state.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+      : '';
+    const location = directory && [directory.district, formattedState].filter(Boolean).join(', ');
     const facts = directory ? [
       ['AISHE code', reference], ['Institution category', directory.institution_category],
       ['District and state', location], ['Year established', directory.year_established],
@@ -4770,12 +4920,15 @@ async function prerenderAll() {
   const explicitChangeDate = process.env.CONTENT_CHANGE_DATE || null;
 
   function computeRootHash(routePath) {
-    const htmlFile = path.join(buildDir, routePath === '/' ? 'index.html' : path.join(routePath.slice(1), 'index.html'));
+    const htmlFile = routePath === '/'
+      ? path.join(buildDir, 'index.html')
+      : routePath === '/colleges'
+        ? path.join(buildDir, '_prerendered', 'colleges.html')
+        : path.join(buildDir, routePath.slice(1), 'index.html');
     if (!fs.existsSync(htmlFile)) return null;
     return computeRootHashFromHtml(fs.readFileSync(htmlFile, 'utf8'));
   }
 
-  const redirects = new Set(require('./vercel.json').redirects.filter(r => !r.has).map(r => r.source));
   const entries = [];
   let hashChangedCount = 0;
   for (const route of PUBLIC_ROUTES) {
@@ -5037,7 +5190,7 @@ function buildGuideHtml(baseHtml, opts) {
     'datePublished': datePublished || '',
     'dateModified': dateModified || datePublished || '',
     'author': { '@type': 'Organization', 'name': author || 'CareerPilot Editorial Team', 'url': BASE_URL },
-    'publisher': { '@type': 'Organization', 'name': 'CareerPilot', 'url': BASE_URL, 'logo': { '@type': 'ImageObject', 'url': `${BASE_URL}/android-chrome-192x192.png` } },
+    'publisher': { '@type': 'Organization', 'name': 'CareerPilot', 'url': BASE_URL, 'logo': { '@type': 'ImageObject', 'url': `${BASE_URL}/logo192.png` } },
     'mainEntityOfPage': { '@type': 'WebPage', '@id': canonical },
     'image': ogImage,
   } : {
@@ -5054,7 +5207,7 @@ function buildGuideHtml(baseHtml, opts) {
     'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE_URL + '/' },
       { '@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': BASE_URL + '/guides' },
-      ...(category ? [{ '@type': 'ListItem', 'position': 3, 'name': category, 'item': `${BASE_URL}/guides/category/${category.toLowerCase().replace(/\s+/g, '-')}` }] : []),
+      ...(category ? [{ '@type': 'ListItem', 'position': 3, 'name': category, 'item': `${BASE_URL}/guides/category/${slugifyGuideCategory(category)}` }] : []),
       ...(schemaType === 'Article' ? [{ '@type': 'ListItem', 'position': category ? 4 : 3, 'name': title, 'item': canonical }] : []),
     ],
   };
@@ -5107,12 +5260,14 @@ function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
       fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml);
       console.log(`  ✅ SSR hub: build/guides/index.html`);
 
-      // Published articles
+      // Published articles & category pages
       const articleFiles = fs.readdirSync(ARTICLES_SRC_DIR).filter(f => f.endsWith('.ts')).sort();
+      const ssrCategories = new Set();
       let artCount = 0;
       for (const file of articleFiles) {
         const data = extractArticleTs(path.join(ARTICLES_SRC_DIR, file));
         if (!data || !data.slug) continue;
+        if (data.category) ssrCategories.add(data.category);
         const artPath = `/guides/${data.slug}`;
         const ssrArtBody = ssrPagesMap.get(artPath) || markdownToHtml(data.content);
         const artDir = path.join(buildDir, 'guides', data.slug);
@@ -5144,7 +5299,27 @@ function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
         console.log(`  ✅ SSR art: build${artPath}/index.html (~${wc} words)`);
         artCount++;
       }
-      console.log(`\n✅ Guide SSR complete: ${artCount} articles + 1 hub.\n`);
+
+      for (const catName of ssrCategories) {
+        const catSlug = slugifyGuideCategory(catName);
+        const catPath = `/guides/category/${catSlug}`;
+        const catDir = path.join(buildDir, 'guides', 'category', catSlug);
+        fs.mkdirSync(catDir, { recursive: true });
+        const catSeo = getSEOMetadata ? getSEOMetadata(catPath) : null;
+        const catHtml = buildGuideHtml(baseHtml, {
+          routePath: catPath,
+          title: catSeo?.title || `${catName} Guides | CareerPilot`,
+          description: catSeo?.description || `Read our student guides on ${catName}.`,
+          bodyHtml: ssrPagesMap.get(catPath) || `<p>Explore ${catName} guides on CareerPilot.</p>`,
+          schemaType: 'WebPage',
+          robots: 'noindex, follow',
+          customSchemas: catSeo?.schema,
+        });
+        fs.writeFileSync(path.join(catDir, 'index.html'), catHtml);
+        console.log(`  ✅ SSR cat: build${catPath}/index.html (noindex, follow)`);
+      }
+
+      console.log(`\n✅ Guide SSR complete: ${artCount} articles + ${ssrCategories.size} categories + 1 hub.\n`);
       return;
     } catch (ssrErr) {
       console.error('❌ SSR guide writing failed:', ssrErr.message);
@@ -5250,7 +5425,7 @@ function runMarkdownFallback(baseHtml) {
 
   // Generate category pages
   for (const [cat, catArticles] of Object.entries(catMap)) {
-    const catSlug = cat.toLowerCase().replace(/\s+/g, '-');
+    const catSlug = slugifyGuideCategory(cat);
     const catDir = path.join(buildDir, 'guides', 'category', catSlug);
     fs.mkdirSync(catDir, { recursive: true });
     const catDesc = categoryDescriptions[cat] || `Explore all guides in the ${cat} category.`;
@@ -5288,7 +5463,7 @@ function runMarkdownFallback(baseHtml) {
     const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
     // Article header (breadcrumb + meta)
-    const catSlug = art.category.toLowerCase().replace(/\s+/g, '-');
+    const catSlug = slugifyGuideCategory(art.category);
     const articleBody = `
 <nav aria-label="breadcrumb" style="font-size:13px;color:#64748b;margin-bottom:16px">
   <a href="/" style="color:#6366f1">Home</a> &rsaquo;

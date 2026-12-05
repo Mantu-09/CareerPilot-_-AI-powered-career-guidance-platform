@@ -219,8 +219,8 @@ if (liveIdx !== -1) {
     { url: '/papers/fake-id-123', expect: 404 },
     // Notes — valid dynamic slug → 200 (client-side noindex when not found)
     { url: '/notes/engineering', expect: 200 },
-    // Notes — fake slug → 200 + client-side noindex (dynamic, cannot enumerate)
-    { url: '/notes/fake-slug', expect: 200 },
+    // Notes — fake slug → real 404 via /api/notes-stream
+    { url: '/notes/fake-slug', expect: 404 },
     // Dynamic routes — expect 200
     { url: '/guides/choose-stream-after-class-10', expect: 200 },
     { url: '/colleges/fake-test-id', expect: 200 }, // React renders not-found state

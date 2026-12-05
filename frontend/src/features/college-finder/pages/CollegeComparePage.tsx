@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import {
   Layers,
   ArrowLeft,
@@ -84,51 +83,8 @@ export const CollegeComparePage: React.FC = () => {
     return '₹' + Number(val).toLocaleString('en-IN');
   };
 
-  const collegeNames = data?.colleges?.map((c) => c.name) || [];
-  const dynamicTitle = collegeNames.length >= 2
-    ? `${collegeNames.join(' vs ')} Comparison (NIRF, Fees, Placements & Cutoffs) | CareerPilot`
-    : 'Side-by-Side College Comparison & Verified Metrics | CareerPilot';
-
-  const dynamicDesc = collegeNames.length >= 2
-    ? `Compare ${collegeNames.join(' and ')} side-by-side with statutory-verified data: official NIRF ranking, B.Tech/MBBS fees, placement CTC packages, and cutoff closing ranks.`
-    : 'Compare 2 to 4 Indian universities and engineering/medical colleges side-by-side across official NIRF rankings, annual fees, and median salary packages.';
-
-  const canonicalUrl = collegeNames.length >= 2 && data?.colleges
-    ? `https://careerpilot.software/colleges/compare?c1=${data.colleges[0].slug}&c2=${data.colleges[1].slug}`
-    : 'https://careerpilot.software/colleges/compare';
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
-      <Helmet>
-        <title>{dynamicTitle}</title>
-        <meta name="description" content={dynamicDesc} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content={dynamicTitle} />
-        <meta property="og:description" content={dynamicDesc} />
-        <meta property="og:url" content={canonicalUrl} />
-        {collegeNames.length >= 2 && (
-          <script type="application/ld+json">
-            {JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'ItemPage',
-              name: dynamicTitle,
-              description: dynamicDesc,
-              url: canonicalUrl,
-              mainEntity: {
-                '@type': 'ItemList',
-                itemListElement: data?.colleges.map((c, idx) => ({
-                  '@type': 'ListItem',
-                  position: idx + 1,
-                  name: c.name,
-                  url: `https://careerpilot.software/colleges/${c.slug}`,
-                })),
-              },
-            })}
-          </script>
-        )}
-      </Helmet>
-
       {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 px-4 sm:px-6 py-6 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">

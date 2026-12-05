@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { 
   ShieldCheck, 
   FileText, 
@@ -16,7 +15,6 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../../config/siteConfig';
 import { API_BASE_URL } from '../../../config/apiBaseUrl';
-import { isReversibleNoindex } from '../../../seo/noindexOverrides';
 
 interface TransparencyData {
   neutralityCharter: {
@@ -186,8 +184,6 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
 };
 
 export const TransparencyPage: React.FC = () => {
-  const location = useLocation();
-  const isAliasRoute = isReversibleNoindex(location.pathname);
   const [activeTab, setActiveTab] = useState<'charter' | 'sources' | 'methodology' | 'corrections' | 'dpdp'>('charter');
   const [data, setData] = useState<TransparencyData>(STATIC_TRANSPARENCY_FALLBACK);
   const [loading, setLoading] = useState<boolean>(false);
@@ -214,15 +210,6 @@ export const TransparencyPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
-      <Helmet>
-        <title>Data Sources, Methods &amp; Neutrality Charter | CareerPilot</title>
-        <meta
-          name="description"
-          content="Open provenance documentation for CareerPilot College Finder: live AISHE and NIRF coverage, neutrality standards, DPDP rights, and offline validation methodology."
-        />
-        <link rel="canonical" href="https://careerpilot.software/colleges/transparency" />
-        <meta name="robots" content={isAliasRoute ? 'noindex, follow' : 'index, follow'} />
-      </Helmet>
       <div className="max-w-6xl mx-auto">
         {/* Header Breadcrumbs */}
         <div className="mb-6 flex items-center gap-2 text-sm text-slate-500">

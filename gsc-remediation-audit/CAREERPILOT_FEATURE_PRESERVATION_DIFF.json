@@ -1,0 +1,39 @@
+{
+  "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
+  "remediationBranch": "remediation/gsc-indexing-2026-12",
+  "invariantsVerified": {
+    "frontendRouteDefinitionsCount": 126,
+    "baselineFrontendRouteDefinitionsCount": 126,
+    "routesPreserved100Percent": true,
+    "databaseMigrationsRun": 0,
+    "destructiveDatabaseChanges": false,
+    "collegeRecordsPreserved": "71,023 (untouched in PostgreSQL; 393 snapshot records untouched)",
+    "adSenseAllowListPages": 32,
+    "adAllowListExpanded": false,
+    "consentModeV2AndTcfPreserved": true,
+    "minorProtectionPreserved": true,
+    "adsTxtPreserved": true,
+    "verificationMetaTagsPreserved": [
+      "google-site-verification",
+      "msvalidate.01",
+      "google-adsense-account"
+    ],
+    "reversibleNoindexFlagsCount": 7,
+    "cfIndexCollegesFlag": "false (guarded off during AdSense review)",
+    "cfPredictorDataReadyFlag": "false",
+    "cfCollegeToolsReadyFlag": "false",
+    "stateAndStreamStaticShellsGenerated": 252
+  },
+  "modifiedTrackedFilesCount": 2,
+  "modifiedTrackedFiles": [
+    "gsc-remediation-audit/CAREERPILOT_GSC_FINAL_URL_INVENTORY.csv",
+    "gsc-remediation-audit/CAREERPILOT_GSC_SITEMAP_BEFORE_AFTER.json"
+  ],
+  "addedCodeFiles": [
+    "api/notes-stream.mjs",
+    "frontend/api/notes-stream.mjs",
+    "frontend/src/__tests__/GscIndexingRemediation.test.tsx",
+    "frontend/src/seo/guideCategorySlug.shared.d.mts",
+    "frontend/src/seo/guideCategorySlug.shared.mjs"
+  ]
+}

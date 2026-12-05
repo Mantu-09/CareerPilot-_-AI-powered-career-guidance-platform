@@ -54,6 +54,7 @@ import CollegeVerifyPage from './features/college-finder/pages/CollegeVerifyPage
 import CounsellingHubPage from './features/college-finder/pages/CounsellingHubPage';
 import CollegeProgrammaticListingPage from './features/college-finder/pages/CollegeProgrammaticListingPage';
 import studyResources from './content/studyResources.json';
+import { slugifyGuideCategory } from './seo/guideCategorySlug.shared.mjs';
 
 const mockThemeValue: any = {
   theme: 'light',
@@ -265,7 +266,7 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
 
   const categoryNames = Array.from(new Set(published.map(g => g.frontmatter.category)));
   for (const cat of categoryNames) {
-    const catSlug = encodeURIComponent(cat.toLowerCase());
+    const catSlug = slugifyGuideCategory(cat);
     pages.push({
       path: `/guides/category/${catSlug}`,
       bodyHtml: await renderPath(`/guides/category/${catSlug}`)

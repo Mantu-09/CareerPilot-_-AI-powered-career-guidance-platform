@@ -46,7 +46,11 @@ let passedUrlCount = 0;
 for (const loc of sitemapLocs) {
   const parsedLoc = new URL(loc);
   const r = parsedLoc.pathname || '/';
-  const htmlFile = r === '/' ? path.join(BUILD_DIR, 'index.html') : path.join(BUILD_DIR, r.replace(/^\/+/, ''), 'index.html');
+  const htmlFile = r === '/'
+    ? path.join(BUILD_DIR, 'index.html')
+    : r === '/colleges'
+      ? path.join(BUILD_DIR, '_prerendered', 'colleges.html')
+      : path.join(BUILD_DIR, r.replace(/^\/+/, ''), 'index.html');
   if (!fs.existsSync(htmlFile)) {
     check2Failures.push(`${r}: Missing static HTML file (${htmlFile})`);
     continue;
@@ -125,7 +129,11 @@ console.log('      Run `node scripts/live-parity.cjs <baseUrl>` against a deploy
 
 let integritySuccess = true;
 for (const r of sampleRoutes) {
-  const htmlFile = r === '/' ? path.join(BUILD_DIR, 'index.html') : path.join(BUILD_DIR, r, 'index.html');
+  const htmlFile = r === '/'
+    ? path.join(BUILD_DIR, 'index.html')
+    : r === '/colleges'
+      ? path.join(BUILD_DIR, '_prerendered', 'colleges.html')
+      : path.join(BUILD_DIR, r, 'index.html');
   if (!fs.existsSync(htmlFile)) {
     integritySuccess = false;
     console.error(`  Route ${r.padEnd(36)} MISSING static HTML`);

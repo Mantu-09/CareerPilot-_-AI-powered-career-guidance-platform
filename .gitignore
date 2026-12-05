@@ -200,3 +200,9 @@ backend/count_*.*
 # Remove legacy debug bundle
 
 # Local dev credential scripts - never commit
+
+# Google Search Console private exports and browser auth sessions
+gsc-actual-data/
+.careerpilot-gsc-browser/
+*gsc-cookies*
+*gsc-session*

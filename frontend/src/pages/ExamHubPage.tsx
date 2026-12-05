@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   BookOpen,
@@ -19,16 +19,10 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { getExamHubBySlug, getAllExamHubs } from '../content/exams/examHubData';
-import { getSEOMetadata, useSEO } from '../seo';
 
 const ExamHubPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const exam = getExamHubBySlug(slug || '');
-
-  // SEO Hook
-  const seoPath = exam ? `/exams/${exam.slug}` : '/exam-calendar';
-  const seo = getSEOMetadata(seoPath);
-  useSEO(seo);
 
   // Local state for active subject tab and FAQ accordion (all open by default so full FAQs render in SSR & HTML)
   const [activeSubjectIndex, setActiveSubjectIndex] = useState(0);
@@ -37,6 +31,10 @@ const ExamHubPage: React.FC = () => {
   if (!exam) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16">
+        <Helmet>
+          <title>Exam Hub Not Found | CareerPilot</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
           <div className="w-16 h-16 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <AlertTriangle className="w-8 h-8" />
@@ -80,17 +78,6 @@ const ExamHubPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-20 pb-16 selection:bg-primary-500 selection:text-white">
-      <Helmet>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        <link rel="canonical" href={seo.canonicalUrl} />
-        {seo.schema && Array.isArray(seo.schema) && seo.schema.map((s, idx) => (
-          <script key={idx} type="application/ld+json">
-            {JSON.stringify(s)}
-          </script>
-        ))}
-      </Helmet>
-
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
         <ol className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">

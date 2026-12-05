@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { 
   GitCommit, 
@@ -107,15 +106,6 @@ export const ChangelogPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-20 pb-16">
-      <Helmet>
-        <title>Changelog & Product Updates | CareerPilot</title>
-        <meta
-          name="description"
-          content="Explore the official release history, feature updates, and public product roadmap for CareerPilot — India's student-first career guidance platform."
-        />
-        <link rel="canonical" href="https://careerpilot.software/changelog" />
-      </Helmet>
-
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="text-center mb-12">

@@ -1,0 +1,347 @@
+{
+  "generatedAt": "2026-12-05T19:04:09.573Z",
+  "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
+  "comparedTo": "working-tree-on-remediation/gsc-indexing-2026-12",
+  "trackedDiffFromBaseline": [
+    {
+      "status": "M",
+      "file": ".gitignore"
+    },
+    {
+      "status": "A",
+      "file": "api/notes-stream.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/api/college-profile.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/api/notes-stream.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/postbuild.js"
+    },
+    {
+      "status": "M",
+      "file": "frontend/public/404.html"
+    },
+    {
+      "status": "M",
+      "file": "frontend/public/opensearch.xml"
+    },
+    {
+      "status": "M",
+      "file": "frontend/public/sitemap.xml"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/sitemap-hygiene.cjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/verify-routes.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/verify-seo-suite.cjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/__tests__/GscIndexingRemediation.test.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/components/layout/Navbar.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/content/careers/careerHubData.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/content/exams/examHubData.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/entry-server.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/AdvisorChatPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/CollegeComparePage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/CollegeDetailPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/CollegePredictorPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/CollegeProgrammaticListingPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/CollegeShortlistPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/ManagementProfileFitPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/PredictorMethodologyPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/pages/TransparencyPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/features/college-finder/utils/seoHelpers.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/CareerHubPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ChangelogPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/CollegesPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/CorrectionsPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/EditorialPolicyPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ExamHubPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/JobsPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/MethodologyPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/NotFoundPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/NotesUploadPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/PressPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/StudyResourcePage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/accommodation/AccommodationSearchPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/guides/GuideArticlePage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/guides/GuideCategoryPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/guides/GuidesIndexPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/seo/components/SEORouter.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/seo/content-dates.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/seo/guideCategorySlug.shared.d.mts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/seo/guideCategorySlug.shared.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/seo/metadata/seoConfig.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/seo/schemas/schemaGenerators.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/vercel.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_ADSENSE_REGRESSION_VERIFICATION.md"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_COLLEGE_SEO_EXPANSION_PLAN.md"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_FEATURE_PRESERVATION_DIFF.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_126_URL_RESOLUTION_MATRIX.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_CANONICAL_CONFLICT_ANALYSIS.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_CTR_OPTIMIZATION_PLAN.md"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_FINAL_URL_INVENTORY.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_FIX_VERIFICATION_MATRIX.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_FULL_GIT_DIFF.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_KEYWORD_OPPORTUNITIES.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_MANUAL_SUBMISSION_URLS.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_POST_FIX_REPORT.md"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_REGRESSION_TEST_REPORT.md"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_REMAINING_OWNER_ACTIONS.md"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_SITEMAP_BEFORE_AFTER.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_TEST_EVIDENCE.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_VALIDATION_ACTIONS.md"
+    },
+    {
+      "status": "M",
+      "file": "vercel.json"
+    }
+  ],
+  "untrackedToStage": [
+    "adsense-audit/CAREERPILOT_ADSENSE_AUDIT_RESULTS.json",
+    "adsense-audit/CAREERPILOT_ADSENSE_COMPREHENSIVE_AUDIT_REPORT.md",
+    "adsense-audit/CAREERPILOT_ADSENSE_COMPREHENSIVE_AUDIT_REPORT.pdf",
+    "adsense-audit/CAREERPILOT_ADSENSE_EXECUTIVE_SUMMARY.md",
+    "adsense-audit/CAREERPILOT_ADSENSE_FINDINGS.csv",
+    "adsense-audit/CAREERPILOT_ADSENSE_POLICY_COMPLIANCE_MATRIX.csv",
+    "adsense-audit/CAREERPILOT_ADSENSE_PRE_SUBMISSION_CHECKLIST.md",
+    "adsense-audit/CAREERPILOT_PAGE_LEVEL_ADS_ELIGIBILITY.csv",
+    "adsense-audit/evidence/http-seo-summary.json",
+    "adsense-audit/evidence/lighthouse-summary.json",
+    "adsense-audit/evidence/playwright-route-matrix.json",
+    "adsense-audit/evidence/preservation-inventory.json",
+    "adsense-audit/evidence/screenshots/01-home-desktop.png",
+    "adsense-audit/evidence/screenshots/02-guide-desktop.png",
+    "adsense-audit/evidence/screenshots/03-exam-jee-main-desktop.png",
+    "adsense-audit/evidence/screenshots/04-colleges-desktop.png",
+    "adsense-audit/evidence/screenshots/05-transparency-live-bug-desktop.png",
+    "adsense-audit/evidence/screenshots/06-college-detail-iisc-desktop.png",
+    "adsense-audit/evidence/screenshots/07-jobs-desktop.png",
+    "adsense-audit/evidence/screenshots/08-papers-desktop.png",
+    "adsense-audit/evidence/screenshots/09-ai-chat-desktop.png",
+    "adsense-audit/evidence/screenshots/10-study-planner-desktop.png",
+    "adsense-audit/evidence/screenshots/11-home-tutors-empty-desktop.png",
+    "adsense-audit/evidence/screenshots/12-accommodation-empty-desktop.png",
+    "adsense-audit/evidence/screenshots/13-teachers-404-desktop.png",
+    "adsense-audit/evidence/screenshots/14-counselors-404-desktop.png",
+    "adsense-audit/evidence/screenshots/15-register-desktop.png",
+    "adsense-audit/evidence/screenshots/16-cookie-banner-pre-consent.png",
+    "adsense-audit/evidence/screenshots/17-papers-competitive-live.png",
+    "adsense-audit/evidence/screenshots/18-home-mobile.png",
+    "adsense-audit/evidence/screenshots/19-colleges-mobile.png",
+    "adsense-audit/evidence/screenshots/20-transparency-dpdp-tab-desktop.png",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_FINAL_CHECKLIST.md",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_FINAL_TARGETED_RESULTS.json",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_FINAL_TARGETED_VERIFICATION.md",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_FIX_VERIFICATION_MATRIX.csv",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_OWNER_ACTIONS.md",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_POST_FIX_AUDIT_REPORT.md",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_POST_FIX_RESULTS.json",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_REGRESSION_TEST_REPORT.md",
+    "adsense-remediation-audit/CAREERPILOT_ADSENSE_REMAINING_OWNER_ACTIONS.md",
+    "adsense-remediation-audit/CAREERPILOT_FEATURE_PRESERVATION_DIFF.json",
+    "adsense-remediation-audit/evidence/lighthouse-post-fix-summary.json",
+    "adsense-remediation-audit/evidence/live-production-verification.json",
+    "adsense-remediation-audit/evidence/local-playwright-verification.json",
+    "adsense-remediation-audit/evidence/screenshots/desktop-accommodation-contrast.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-assessment-demo.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-college-detail-taxonomy.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-colleges-transparency-dpdp.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-colleges-transparency.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-feedback-avatars.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-home-navbar.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-jobs-listings-above-fold.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-papers-listings-above-fold.png",
+    "adsense-remediation-audit/evidence/screenshots/desktop-register-age-gate.png",
+    "adsense-remediation-audit/evidence/screenshots/live-production-home-preconsent.png",
+    "adsense-remediation-audit/evidence/screenshots/mobile-colleges.png",
+    "adsense-remediation-audit/evidence/screenshots/mobile-home.png",
+    "adsense-remediation-audit/evidence/screenshots/targeted-cookie-banner-immediate.png",
+    "adsense-remediation-audit/evidence/screenshots/targeted-post-consent-eligible-guide.png",
+    "adsense-remediation-audit/evidence/screenshots/targeted-tcf-withdrawal-clean.png",
+    "adsense-remediation-audit/evidence/targeted-lifecycle-and-tcf-verification.json",
+    "gsc-indexing-audit/CAREERPILOT_COMPLETE_URL_INVENTORY.csv",
+    "gsc-indexing-audit/CAREERPILOT_GSC_COMPREHENSIVE_AUDIT.md",
+    "gsc-indexing-audit/CAREERPILOT_GSC_OWNER_ACTIONS.md",
+    "gsc-indexing-audit/CAREERPILOT_GSC_REMEDIATION_PLAN.md",
+    "gsc-indexing-audit/CAREERPILOT_INDEXING_PRIORITY_LIST.csv",
+    "gsc-indexing-audit/CAREERPILOT_MISSING_SITEMAP_URLS.csv",
+    "gsc-indexing-audit/CAREERPILOT_SITEMAP_AUDIT.json"
+  ],
+  "gscActualDataIgnoredCheck": true
+}

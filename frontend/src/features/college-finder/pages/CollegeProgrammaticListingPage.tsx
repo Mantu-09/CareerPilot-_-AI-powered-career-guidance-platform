@@ -120,9 +120,10 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
   const isIndexable = isListingIndexable(totalCount, avgCompleteness);
 
   // SEO Meta
-  const canonicalUrl = streamSlug
+  const baseCanonicalUrl = streamSlug
     ? `https://careerpilot.software/colleges/state/${stateSlug}/${streamSlug}`
     : `https://careerpilot.software/colleges/state/${stateSlug}`;
+  const canonicalUrl = page > 1 ? `${baseCanonicalUrl}?page=${page}` : baseCanonicalUrl;
 
   const pageTitle = streamName
     ? `${streamName} Colleges in ${stateName} | Institutional Directory | CareerPilot`
@@ -182,7 +183,7 @@ export const CollegeProgrammaticListingPage: React.FC = () => {
 
   // Pagination canonical links (Gap 4)
   const { prev: paginationPrev, next: paginationNext } = buildRelCanonicalPagination(
-    canonicalUrl,
+    baseCanonicalUrl,
     page,
     totalPages
   );

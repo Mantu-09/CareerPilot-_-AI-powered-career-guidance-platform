@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import {
   Download,
@@ -34,15 +33,6 @@ export const PressPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-20 pb-16">
-      <Helmet>
-        <title>Press Kit & Brand Assets | CareerPilot</title>
-        <meta
-          name="description"
-          content="Official media kit, brand guidelines, downloadable high-resolution logos, and founder boilerplate for CareerPilot — India's student-first career guidance platform."
-        />
-        <link rel="canonical" href="https://careerpilot.software/press" />
-      </Helmet>
-
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="text-center mb-12">

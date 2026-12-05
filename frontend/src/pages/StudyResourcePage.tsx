@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import resources from '../content/studyResources.json';
 import { CAREER_HUBS } from '../content/careers/careerHubData';
-import { isReversibleNoindex } from '../seo/noindexOverrides';
 
 function RankEstimate() {
   const [percentile, setPercentile] = useState('');
@@ -55,14 +53,7 @@ export default function StudyResourcePage() {
   const page = resources.find(item => item.path === normalizedPath);
   if (!page) return null;
   const paper = page.path.startsWith('/papers/');
-  const isNoindex = isReversibleNoindex(page.path);
   return <article className="mx-auto max-w-3xl px-5 py-10 space-y-6 text-slate-900 dark:text-slate-100">
-    <Helmet>
-      <title>{`${page.title} | CareerPilot`}</title>
-      <meta name="description" content={page.description} />
-      <link rel="canonical" href={`https://careerpilot.software${page.path}`} />
-      <meta name="robots" content={isNoindex ? 'noindex, follow' : 'index, follow'} />
-    </Helmet>
     <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / {paper && <><Link to="/papers">Papers</Link> / </>}{page.title}</nav>
     <h1 className="text-3xl font-bold">{page.title}</h1><p>{page.description}</p>
     <p><time dateTime={page.updated}>Last updated: {page.updated}</time></p>

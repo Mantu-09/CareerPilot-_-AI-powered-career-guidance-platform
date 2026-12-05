@@ -927,7 +927,7 @@ const AccommodationSearchPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 -mt-6 relative z-10">
         <div>
           <Link
-            to="/roommate/search"
+            to="/rentmate/discover"
             className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl dark:shadow-gray-900/40 overflow-hidden hover:shadow-2xl transition-shadow"
           >
             <div className="flex items-center justify-between p-5 md:p-6">

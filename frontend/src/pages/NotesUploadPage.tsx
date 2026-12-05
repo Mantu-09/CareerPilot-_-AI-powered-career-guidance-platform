@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FileUp, ShieldCheck, CheckCircle2, LogIn, ArrowLeft, BookOpen } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { SEOHead } from '../seo';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 /**
@@ -14,13 +13,6 @@ const NotesUploadPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-900 py-14 px-4 sm:px-6 lg:px-8">
-      <SEOHead
-        title="Contribute Study Notes & Guidelines | CareerPilot"
-        description="Learn how Indian students can contribute original handwritten notes and study summaries to CareerPilot with clear authorship and copyright compliance."
-        canonicalUrl="https://careerpilot.software/notes/upload"
-        robots="noindex, follow"
-      />
-
       <div className="max-w-3xl mx-auto space-y-8">
         <div>
           <Link

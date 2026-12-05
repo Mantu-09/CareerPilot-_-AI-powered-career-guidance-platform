@@ -1,10 +1,9 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getGuideBySlug, getPublishedGuides } from '../../content/guides';
-import { getSEOMetadata } from '../../seo';
+import { slugifyGuideCategory } from '../../seo/guideCategorySlug.shared.mjs';
 
 const GuideArticlePage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -16,7 +15,15 @@ const GuideArticlePage: React.FC = () => {
   }
 
   const fm = guide.frontmatter;
-  const seo = getSEOMetadata(`/guides/${fm.slug}`);
+  const categorySlug = slugifyGuideCategory(fm.category);
+  const allPublished = getPublishedGuides();
+  const currentIdx = allPublished.findIndex(g => g.frontmatter.slug === fm.slug);
+  const rotatedGuides = currentIdx >= 0
+    ? [...allPublished.slice(currentIdx + 1), ...allPublished.slice(0, currentIdx)]
+    : allPublished.filter(g => g.frontmatter.slug !== fm.slug);
+  const sameCategoryRotated = rotatedGuides.filter(g => g.frontmatter.category === fm.category).slice(0, 2);
+  const crossCategoryRotated = rotatedGuides.filter(g => g.frontmatter.category !== fm.category);
+  const relatedGuides = [...sameCategoryRotated, ...crossCategoryRotated].slice(0, 3);
 
   let skippedFirstH1 = false;
   const normalizeHeading = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -43,24 +50,13 @@ const GuideArticlePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 pt-20 pb-12">
-      <Helmet>
-        <title>{(fm.metaTitle ? `${fm.metaTitle} | CareerPilot` : `${fm.title} | CareerPilot`).slice(0, 65)}</title>
-        <meta name="description" content={fm.description.slice(0, 155)} />
-        <link rel="canonical" href={seo.canonicalUrl || `https://careerpilot.software/guides/${fm.slug}`} />
-        {seo.schema && Array.isArray(seo.schema) && seo.schema.map((s, idx) => (
-          <script key={idx} type="application/ld+json">
-            {JSON.stringify(s)}
-          </script>
-        ))}
-      </Helmet>
-      
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="mb-6 text-sm text-gray-500">
           <Link to="/" className="hover:text-blue-600">Home</Link>
           <span className="mx-2">&rsaquo;</span>
           <Link to="/guides" className="hover:text-blue-600">Guides</Link>
           <span className="mx-2">&rsaquo;</span>
-          <Link to={`/guides/category/${encodeURIComponent(fm.category.toLowerCase())}`} className="hover:text-blue-600">{fm.category}</Link>
+          <Link to={`/guides/category/${categorySlug}`} className="hover:text-blue-600">{fm.category}</Link>
         </nav>
         
         <header className="mb-8">
@@ -132,10 +128,7 @@ const GuideArticlePage: React.FC = () => {
         <section className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Which Related Guides &amp; Resources Should You Read Next?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {getPublishedGuides()
-              .filter(g => g.frontmatter.slug !== fm.slug)
-              .slice(0, 3)
-              .map(rel => (
+            {relatedGuides.map(rel => (
                 <Link
                   key={rel.frontmatter.slug}
                   to={`/guides/${rel.frontmatter.slug}`}

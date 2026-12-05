@@ -530,7 +530,7 @@ const JobsPage: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Find Your Dream Career
+              Internships &amp; Entry-Level Jobs for Students
             </h1>
             <p className="text-xl text-indigo-200 mb-8">
               Discover internships and job opportunities from top companies

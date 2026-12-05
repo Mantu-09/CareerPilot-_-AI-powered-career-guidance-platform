@@ -1,7 +1,7 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { getPublishedGuides } from '../../content/guides';
+import { slugifyGuideCategory } from '../../seo/guideCategorySlug.shared.mjs';
 
 const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   'Choosing a Stream and Career':
@@ -18,10 +18,6 @@ const GuidesIndexPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-20 pb-12">
-      <Helmet>
-        <title>Career Guides for Indian Students | CareerPilot</title>
-        <meta name="description" content="Comprehensive career guides covering stream selection, college choice, resume writing, internships and placement preparation for Indian students." />
-      </Helmet>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <header className="mb-12 max-w-4xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
@@ -39,11 +35,11 @@ const GuidesIndexPage: React.FC = () => {
           <section key={cat} className="mb-14">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                <Link to={`/guides/category/${encodeURIComponent(cat.toLowerCase())}`} className="hover:text-primary-600 transition-colors">
+                <Link to={`/guides/category/${slugifyGuideCategory(cat)}`} className="hover:text-primary-600 transition-colors">
                   {cat}
                 </Link>
               </h2>
-              <Link to={`/guides/category/${encodeURIComponent(cat.toLowerCase())}`} className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
+              <Link to={`/guides/category/${slugifyGuideCategory(cat)}`} className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
                 View All &rarr;
               </Link>
             </div>

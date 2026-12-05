@@ -1,0 +1,329 @@
+{
+  "generatedAt": "2026-12-05T17:23:19.579Z",
+  "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
+  "remediationBranch": "remediation/gsc-indexing-2026-12",
+  "before": {
+    "mainSitemapUrlCount": 54,
+    "notes": "Uniform 2026-12-01 lastmods overwritten in content-dates.json for several unchanged pages; secondary sitemaps (colleges, jobs, teachers, accommodation, blog) empty 0-URL urlsets; legacy build/privacy/index.html present.",
+    "baselineAuditSummary": {
+      "totalSitemapUrls": 54
+    }
+  },
+  "after": {
+    "mainSitemapUrlCount": 54,
+    "preservedExact54Urls": true,
+    "allSinglePageSeoChecksPassed": "54/54 (title<=65, desc<=155, h1=1, canonical=self, unique titles, #rootWords>=150)",
+    "sourceRecordedLastmodDistribution": {
+      "2026-12-01": 18,
+      "2026-11-25": 27,
+      "2026-11-28": 5,
+      "2026-11-27": 2,
+      "2026-11-24": 2
+    },
+    "entries": [
+      {
+        "url": "https://careerpilot.software/",
+        "pathname": "/",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/colleges",
+        "pathname": "/colleges",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/colleges/predictor/methodology",
+        "pathname": "/colleges/predictor/methodology",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/colleges/transparency",
+        "pathname": "/colleges/transparency",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/papers",
+        "pathname": "/papers",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/jobs",
+        "pathname": "/jobs",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/exam-calendar",
+        "pathname": "/exam-calendar",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/exams/jee-main",
+        "pathname": "/exams/jee-main",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/neet-ug",
+        "pathname": "/exams/neet-ug",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/gate",
+        "pathname": "/exams/gate",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/cat",
+        "pathname": "/exams/cat",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/upsc-cse",
+        "pathname": "/exams/upsc-cse",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/jee-advanced",
+        "pathname": "/exams/jee-advanced",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/cuet-ug",
+        "pathname": "/exams/cuet-ug",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/clat",
+        "pathname": "/exams/clat",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/bitsat",
+        "pathname": "/exams/bitsat",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/exams/wbjee",
+        "pathname": "/exams/wbjee",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/ai-chat",
+        "pathname": "/ai-chat",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/about",
+        "pathname": "/about",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/contact",
+        "pathname": "/contact",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/privacy-policy",
+        "pathname": "/privacy-policy",
+        "lastmod": "2026-11-28"
+      },
+      {
+        "url": "https://careerpilot.software/terms",
+        "pathname": "/terms",
+        "lastmod": "2026-11-28"
+      },
+      {
+        "url": "https://careerpilot.software/disclaimer",
+        "pathname": "/disclaimer",
+        "lastmod": "2026-11-28"
+      },
+      {
+        "url": "https://careerpilot.software/cookie-policy",
+        "pathname": "/cookie-policy",
+        "lastmod": "2026-11-28"
+      },
+      {
+        "url": "https://careerpilot.software/copyright",
+        "pathname": "/copyright",
+        "lastmod": "2026-11-28"
+      },
+      {
+        "url": "https://careerpilot.software/notes",
+        "pathname": "/notes",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/changelog",
+        "pathname": "/changelog",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/press",
+        "pathname": "/press",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/methodology",
+        "pathname": "/methodology",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/editorial-policy",
+        "pathname": "/editorial-policy",
+        "lastmod": "2026-11-27"
+      },
+      {
+        "url": "https://careerpilot.software/corrections",
+        "pathname": "/corrections",
+        "lastmod": "2026-11-27"
+      },
+      {
+        "url": "https://careerpilot.software/career-roadmaps",
+        "pathname": "/career-roadmaps",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/papers/jee-main-2024",
+        "pathname": "/papers/jee-main-2024",
+        "lastmod": "2026-11-24"
+      },
+      {
+        "url": "https://careerpilot.software/tools/rank-predictor",
+        "pathname": "/tools/rank-predictor",
+        "lastmod": "2026-11-24"
+      },
+      {
+        "url": "https://careerpilot.software/tools/stream-selector",
+        "pathname": "/tools/stream-selector",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides",
+        "pathname": "/guides",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/guides/campus-placement-preparation-plan",
+        "pathname": "/guides/campus-placement-preparation-plan",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/guides/choose-stream-after-class-10",
+        "pathname": "/guides/choose-stream-after-class-10",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/college-placement-statistics-reality",
+        "pathname": "/guides/college-placement-statistics-reality",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/commerce-careers-after-12th",
+        "pathname": "/guides/commerce-careers-after-12th",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/fresher-resume-guide-india",
+        "pathname": "/guides/fresher-resume-guide-india",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/guides/getting-first-internship",
+        "pathname": "/guides/getting-first-internship",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/guides/how-to-choose-college-india",
+        "pathname": "/guides/how-to-choose-college-india",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/josaa-round-wise-cutoff-trends",
+        "pathname": "/guides/josaa-round-wise-cutoff-trends",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/linkedin-profile-guide-students",
+        "pathname": "/guides/linkedin-profile-guide-students",
+        "lastmod": "2026-12-01"
+      },
+      {
+        "url": "https://careerpilot.software/guides/neet-ug-counselling-state-vs-all-india-quota",
+        "pathname": "/guides/neet-ug-counselling-state-vs-all-india-quota",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/pcm-vs-pcb-vs-pcmb",
+        "pathname": "/guides/pcm-vs-pcb-vs-pcmb",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/guides/understanding-nirf-rankings",
+        "pathname": "/guides/understanding-nirf-rankings",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/careers/software-engineer",
+        "pathname": "/careers/software-engineer",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/careers/data-scientist",
+        "pathname": "/careers/data-scientist",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/careers/doctor",
+        "pathname": "/careers/doctor",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/careers/civil-services",
+        "pathname": "/careers/civil-services",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/careers/chartered-accountant",
+        "pathname": "/careers/chartered-accountant",
+        "lastmod": "2026-11-25"
+      },
+      {
+        "url": "https://careerpilot.software/careers/commercial-lawyer",
+        "pathname": "/careers/commercial-lawyer",
+        "lastmod": "2026-11-25"
+      }
+    ],
+    "secondarySitemaps": {
+      "sitemap-colleges.xml": "0 URLs (CF_INDEX_COLLEGES remains false during AdSense review; omitted from robots.txt)",
+      "sitemap-jobs.xml": "0 URLs (compatible empty shell; omitted from robots.txt)",
+      "sitemap-teachers.xml": "0 URLs (compatible empty shell; omitted from robots.txt)",
+      "sitemap-accommodation.xml": "0 URLs (compatible empty shell; omitted from robots.txt)",
+      "sitemap-blog.xml": "0 URLs (not submitted; omitted from robots.txt)"
+    },
+    "preparedPostAdSenseExpansion54to58": [
+      "/papers/jee-advanced-2024",
+      "/papers/gate-cs-2025",
+      "/papers/upsc-prelims-2025",
+      "/papers/neet-ug-2025"
+    ]
+  },
+  "reconciledCollegeCandidates29vs31": {
+    "snapshotTotal": 393,
+    "scoreGe60Total": 31,
+    "scoreGe60WithDirectory": 29,
+    "withoutDirectory": [
+      {
+        "slug": "all-india-institute-of-medical-sciences-delhi",
+        "data_completeness_score": 100,
+        "nirf": 1,
+        "note": "Duplicate of /colleges/all-india-institute-of-medical-sciences-new-delhi (present with directory); missing directory object -> excluded"
+      },
+      {
+        "slug": "indian-institute-of-management-ahmedabad-u-1016",
+        "data_completeness_score": 75,
+        "nirf": 1,
+        "note": "Legacy AISHE-suffixed slug already 301-redirected to /colleges/indian-institute-of-management-ahmedabad -> excluded"
+      }
+    ],
+    "explanation": "All 29 rows in CAREERPILOT_MISSING_SITEMAP_URLS.csv correspond to the 29 institutions having BOTH data_completeness_score >= 60 AND a populated directory object. The other 2 of 31 are non-canonical/missing-directory entries."
+  }
+}
