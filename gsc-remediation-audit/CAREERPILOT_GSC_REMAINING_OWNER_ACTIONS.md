@@ -14,21 +14,15 @@
 ---
 
 ## 2. Google Search Console Post-Deploy Actions (Manual — Owner Access Required)
-Because authenticated GSC access was unavailable during this remediation:
-1. Open **Google Search Console** for `https://careerpilot.software` (or Domain property `sc-domain:careerpilot.software`).
-2. **Submit / Resubmit** **only** `https://careerpilot.software/sitemap.xml` (`54` URLs, source-accurate `lastmod`s).
-   - **Do NOT submit** empty secondary sitemaps (`sitemap-colleges.xml`, `sitemap-jobs.xml`, `sitemap-teachers.xml`, `sitemap-accommodation.xml`, `sitemap-blog.xml`) while they contain `0` URLs.
-   - **Do NOT use Google's Indexing API** for ordinary articles, exam guides, career roadmaps, or college pages (Indexing API is restricted by Google to `JobPosting` and `BroadcastEvent` pages).
-3. **Run Manual URL Inspection** on the top URLs in `CAREERPILOT_GSC_MANUAL_SUBMISSION_URLS.csv`:
-   - Priority re-inspection / Request Indexing after deploy:
-     - `https://careerpilot.software/`
-     - `https://careerpilot.software/papers/jee-main-2024` (confirm `Article` + `BreadcrumbList` schema & `index, follow` recovery)
-     - `https://careerpilot.software/guides` and previously under-linked guides (`fresher-resume-guide-india`, `getting-first-internship`, `linkedin-profile-guide-students`, `understanding-nirf-rankings`, `college-placement-statistics-reality`, `josaa-round-wise-cutoff-trends`, `neet-ug-counselling-state-vs-all-india-quota`)
-   - Exclusion & Redirect Parity Inspection (inspect only — do **not** Request Indexing):
-     - `https://careerpilot.software/guides/category/college%20selection` (confirm 301 redirect recognized)
-     - `https://careerpilot.software/colleges?stream=Engineering` (confirm `noindex, follow` recognized cleanly)
-     - `https://careerpilot.software/papers/jee-advanced-2024` (confirm `noindex, follow` holds while gated)
-4. **Capture Real GSC Baseline Metrics** (Pages -> Indexed vs Not Indexed reasons, Sitemaps status, Core Web Vitals, Enhancements, Manual Actions, Security Issues).
+*(Superseded & expanded with the actual 126-URL GSC breakdown in `CAREERPILOT_GSC_VALIDATION_ACTIONS.md` after Phase 2 read-only GSC data collection.)*
+1. Open **Google Search Console** for **`https://careerpilot.software/`** (verified property; **do NOT validate until production deploys**).
+2. **Verify Sitemap:** Confirm `https://careerpilot.software/sitemap.xml` (`54` URLs) remains `Success`.
+   - **Do NOT submit** empty secondary sitemaps (`sitemap-colleges.xml`, `sitemap-jobs.xml`, etc.) while empty.
+   - **Do NOT use Google's Indexing API** for ordinary articles, exam guides, career roadmaps, or college pages.
+3. **Follow `CAREERPILOT_GSC_VALIDATION_ACTIONS.md`:**
+   - **Validate Fix** ONLY on `Not found (404)` (8), `Blocked by robots.txt` (6), and `Duplicate, Google chose different canonical` (44 — spot-inspect only, never `Request Indexing`).
+   - **Do NOT click `Validate Fix` on `Excluded by 'noindex' tag` (49)** (47 are intentionally `noindex`); instead run individual `URL Inspection -> Test Live URL -> Request Indexing` ONLY on `/colleges` and `/privacy-policy`.
+   - Run individual `URL Inspection -> Test Live URL -> Request Indexing` ONLY for genuinely eligible sitemap URLs (`/ai-chat`, the 14 eligible `Discovered` pages, and CTR-updated hubs).
 
 ---
 

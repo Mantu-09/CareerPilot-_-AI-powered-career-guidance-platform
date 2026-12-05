@@ -9,9 +9,9 @@
 
 ## 1. Executive Summary & Reconciled Baseline Discrepancies
 
-### 1.1 Sitemap Inclusion vs. Actual Google Indexing
-- Submitting a URL in `sitemap.xml` (`54` URLs) or observing HTTP `200` + `index, follow` in local/live builds **does not equate to Google Search indexing**.
-- Authenticated Google Search Console (GSC) access or exported GSC coverage CSVs were unavailable in this environment; accordingly, **zero Google-indexed URL counts, crawl stats, Core Web Vitals, manual actions, or GSC exclusion numbers are claimed or fabricated**.
+### 1.1 Sitemap Inclusion vs. Actual Google Indexing (Phase 2 Synchronized)
+- Submitting a URL in `sitemap.xml` (`54` URLs) or observing HTTP `200` + `index, follow` in local/preview builds **does not equate to Google Search indexing**.
+- Following Phase 1, actual Google Search Console exports were collected read-only (`https://careerpilot.software/`: `72` indexed, `126` non-indexed across `8` exclusion reasons; `54` submitted sitemap URLs, `41` submitted-indexed / `20` submitted-not-indexed; `223` clicks, `20,230` impressions over 3 months). Phase 2 mapped every non-indexed URL (`CAREERPILOT_GSC_126_URL_RESOLUTION_MATRIX.csv`), optimized high-impression/low-CTR pages, and corrected CUET-UG subject accuracy (`13` languages, `23` domain subjects, `1` General Aptitude Test per official NTA syllabus). Google-side resolution remains pending production deployment and post-deploy GSC validation.
 
 ### 1.2 Reconciliation of the `29` vs. `31` College Candidate Discrepancy
 - `frontend/src/data/indexable-colleges.json` (`393` records) contains **`31`** entries with `data_completeness_score >= 60`:

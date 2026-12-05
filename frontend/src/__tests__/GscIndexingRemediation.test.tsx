@@ -218,6 +218,12 @@ describe('GSC & Technical SEO Remediation Regression Tests', () => {
     expect(getSEOMetadata('/exams/gate').title).toContain('GATE');
     expect(getSEOMetadata('/careers/software-engineer').title).toContain('Software Engineer');
 
+    const cuetMeta = getSEOMetadata('/exams/cuet-ug');
+    expect(cuetMeta.description).toContain('13 languages');
+    expect(cuetMeta.description).toContain('23 domain subjects');
+    expect(cuetMeta.description).toContain('1 General Aptitude Test');
+    expect(cuetMeta.description).not.toContain('27 domain');
+
     const unknownCareer = getSEOMetadata('/careers/nonexistent-role-xyz');
     expect(unknownCareer.canonicalUrl).toBe('https://careerpilot.software/career-roadmaps');
     expect(unknownCareer.robots).toBe('noindex, follow');

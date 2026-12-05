@@ -957,7 +957,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // CAT EXAM HUB
   '/exams/cat': {
     title: 'CAT Exam Guide: Pattern, Syllabus & Strategy | CareerPilot',
-    description: 'Complete CAT guide: 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, IIM composite scoring, eligibility & strategy.',
+    description: 'Complete CAT guide: 2-hour CBT pattern (40-min sectional limits), +3/-1 MCQ & TITA rules, recent 204-mark format, IIM criteria & strategy.',
     keywords: [
       'cat exam pattern and syllabus',
       'cat exam pattern',
@@ -990,7 +990,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       ]),
       getArticleSchema({
         headline: 'CAT: Comprehensive Guide to Exam Pattern, Eligibility, Syllabus & Preparation',
-        description: 'Complete breakdown of CAT 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, and IIM scoring.',
+        description: 'Complete breakdown of recent CAT 204-mark (68-question) CBT pattern, strict 40-minute sectional limits, and IIM scoring.',
         url: `${BASE_URL}/exams/cat`,
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
@@ -1091,7 +1091,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   '/exams/cuet-ug': {
     title: 'CUET-UG Guide: Pattern, Domains & Cutoffs | CareerPilot',
-    description: 'Complete CUET-UG guide: section pattern (IA, IB, II, III), domain subjects, NTA marking scheme (+5/-1), central university eligibility & strategy.',
+    description: 'CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility.',
     keywords: [
       'cuet ug exam pattern',
       'cuet syllabus',
@@ -1124,7 +1124,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       ]),
       getArticleSchema({
         headline: 'CUET-UG: Comprehensive Guide to Exam Pattern, Domain Subjects, Eligibility & Preparation',
-        description: 'Complete breakdown of CUET-UG multi-section pattern, NTA marking (+5/-1), Central University cutoffs, and strategy.',
+        description: 'Complete breakdown of CUET-UG 37-subject structure (13 languages, 23 domains, 1 General Aptitude Test), NTA marking (+5/-1), and cutoffs.',
         url: `${BASE_URL}/exams/cuet-ug`,
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'

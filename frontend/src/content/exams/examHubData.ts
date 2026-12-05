@@ -788,7 +788,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Question Types', value: 'MCQ, MSQ, and NAT' }
       ],
       detailedDescription: [
-        'What is the GATE exam? The Graduate Aptitude Test in Engineering (GATE) is India\'s national-level postgraduate engineering and science entrance examination for M.Tech/Ph.D. admissions at IITs, NITs, and IISc as well as PSU recruitment. Conducted as a 3-hour (180-minute) single-paper computer-based test of 65 questions totaling 100 marks, GATE is administered on rotation by IISc Bengaluru and seven zonal IITs (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee). Candidates can appear in one or up to two approved paper combinations across 30 disciplines.',
+        'What is the GATE exam? The Graduate Aptitude Test in Engineering (GATE) is India\'s national-level postgraduate engineering and science entrance examination for M.Tech/Ph.D. admissions at IITs, NITs, and IISc as well as PSU recruitment. Conducted as a 3-hour (180-minute) single-paper computer-based test of 65 questions totaling 100 marks, GATE is administered on rotation by IISc Bengaluru and seven zonal IITs (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee). Candidates can appear in one or up to two approved paper combinations across 30 disciplines in recent cycles (verify active paper codes on the official organizing institute portal).',
         'Unlike undergraduate entrance examinations where raw percentiles determine ranks, GATE assigns a normalized GATE Score ranging up to 1000 alongside an All India Rank. For PSU recruitment, public sector enterprises establish their individual shortlist cutoffs based strictly on current-year GATE scores, conducting subsequent personal interviews and group discussions for lucrative technical career placements.'
       ]
     },
@@ -803,7 +803,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         incorrect: 'For 1-mark MCQs: -1/3 mark deducted; For 2-mark MCQs: -2/3 mark deducted. Zero negative marking for MSQs and NAT questions.',
         unattempted: '0 marks (no penalty for unanswered questions)'
       },
-      mediumOfPaper: 'English only across all 30 test disciplines',
+      mediumOfPaper: 'English only across active test disciplines (30 papers in recent cycles; verify current portal)',
       sections: [
         {
           subject: 'General Aptitude (GA)',
@@ -1059,7 +1059,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     category: 'Management',
     tagline: 'Complete breakdown of CAT pattern, 3-section structure, IIM composite score criteria, and percentile strategy.',
     metaTitle: 'IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot',
-    metaDescription: 'IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria.',
+    metaDescription: 'IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & TITA rules, recent 204-mark (68-Q) format & IIM criteria.',
     primaryTargetKeyword: 'cat exam pattern and syllabus',
     lastUpdated: '2026-11-25',
     datePublished: '2026-11-20',
@@ -1077,7 +1077,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Conducting Body', value: 'IIMs (Rotational)' },
         { label: 'Exam Mode', value: 'Computer Based Test (CBT)' },
         { label: 'Annual Aspirants', value: '3.3+ Lakh Candidates' },
-        { label: 'Total Marks', value: '204 Marks (68 Questions)' },
+        { label: 'Total Marks', value: '204 Marks (68 Questions) — Recent Cycle' },
         { label: 'Duration', value: '2 Hours (Strict 40m/sec)' },
         { label: 'Marking Rule', value: '+3 / -1 (MCQs)' }
       ],
@@ -1107,7 +1107,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         },
         {
           subject: 'Data Interpretation & Logical Reasoning (DILR)',
-          sectionA: 'Typically 4 to 5 problem sets/caselets (22 questions total in 2024–25)',
+          sectionA: 'Typically 4 to 5 problem sets/caselets (22 questions in recent 204-mark cycles)',
           sectionB: 'Comprises both MCQs and TITA format puzzle sets',
           totalMarks: 66
         },
@@ -1150,7 +1150,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     highYieldTopics: [
       {
         subject: 'Verbal Ability & Reading Comprehension (VARC)',
-        weightage: 'High (72 Marks — 36% of total score; highest return on critical reading habit)',
+        weightage: 'High (72 Marks in recent 204-mark cycle — ~35% of total score)',
         summary: 'VARC evaluates comprehension velocity, analytical synthesis of complex literary, philosophical, and economic arguments, and structural text coherence.',
         chapters: [
           { name: 'Reading Comprehension (RC)', focusAreas: 'Passages from sociology, philosophy, evolutionary biology, economics, and art history; central idea extraction, tone identification, inference questions, strengthen/weaken arguments' },
@@ -1160,7 +1160,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       },
       {
         subject: 'Data Interpretation & Logical Reasoning (DILR)',
-        weightage: 'High (60 Marks — 30% of total score; high differentiator section)',
+        weightage: 'High (66 Marks in recent 204-mark cycle — ~32% of total score; key differentiator)',
         summary: 'Tests unstructured puzzle solving and data extraction from multi-variable caselets. Cracking 2 to 3 complete sets with 100% accuracy typically yields 95+ percentile in DILR.',
         chapters: [
           { name: 'Arrangements & Matrix Matching', focusAreas: 'Linear and circular seating with multi-variable parameters, scheduling, conditional truth-teller and liar logic puzzles' },
@@ -1934,9 +1934,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   conductingAuthority: 'National Testing Agency (NTA)',
   officialPortal: 'https://cuet.nta.nic.in',
   category: 'Central Universities',
-  tagline: 'Comprehensive guide to CUET-UG: Section IA & IB languages, 27 domain subjects, General Test, NTA +5/-1 marking, and Central University cutoffs.',
+  tagline: 'Comprehensive guide to CUET-UG: 13 languages, 23 domain subjects, 1 General Aptitude Test, NTA +5/-1 marking, and university cutoffs.',
   metaTitle: 'CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot',
-  metaDescription: 'CUET-UG guide for central university admissions (DU, BHU, JNU): Languages, 27 domain subjects, General Test, +5/-1 NTA marking & college eligibility.',
+  metaDescription: 'CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility.',
   primaryTargetKeyword: 'cuet ug exam pattern and syllabus',
   lastUpdated: '2026-11-25',
   datePublished: '2026-11-20',
@@ -1954,7 +1954,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       { label: 'Conducting Body', value: 'National Testing Agency (NTA)' },
       { label: 'Exam Mode', value: 'Computer Based Test (CBT)' },
       { label: 'Annual Aspirants', value: '13.5+ Lakh Registered Students' },
-      { label: 'Sections Available', value: 'Languages, Domains & General Test' },
+      { label: 'Subjects (NTA 2026)', value: '13 Languages, 23 Domains & 1 GAT' },
       { label: 'Marking Rule', value: '+5 for Correct, -1 for Incorrect' },
       { label: 'Normalization', value: 'Equipercentile Method (Multi-Session)' }
     ],
@@ -1965,10 +1965,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   },
 
   pattern: {
-    mode: 'Computer Based Test (CBT) across NTA test centers (standardized CBT mode from CUET-UG 2025 onwards)',
-    duration: '60 Minutes uniformly per test paper across Languages, Domains, and General Aptitude Test',
+    mode: 'Computer Based Test (CBT) across NTA test centers (verify current-year bulletin on cuet.nta.nic.in)',
+    duration: '60 Minutes per test paper in recent NTA cycles (check current information bulletin)',
     totalMarks: 250,
-    totalQuestions: '50 Compulsory Questions per test paper (all compulsory; optional choices removed from 2025)',
+    totalQuestions: '50 Compulsory Questions per test paper in recent cycles (check current NTA bulletin)',
     markingScheme: {
       correct: '+5 marks awarded for each correct answer',
       incorrect: '-1 mark deducted for each incorrect answer (Negative Marking)',
@@ -1977,28 +1977,28 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     mediumOfPaper: '13 Languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu',
     sections: [
       {
-        subject: 'Section IA & IB: Languages',
+        subject: 'Section I: 13 Languages (101–113)',
         sectionA: 'Reading Comprehension (Factual, Narrative, Literary)',
-        sectionB: 'Vocabulary, Synonyms, Antonyms, Literary Aptitude (50 MCQs, 60 Mins)',
+        sectionB: 'Vocabulary, Synonyms, Antonyms, Literary Aptitude (50 MCQs, 60 Mins in recent cycles)',
         totalMarks: 250
       },
       {
-        subject: 'Section II: Domain-Specific Subjects',
+        subject: 'Section II: 23 Domain-Specific Subjects',
         sectionA: 'Class 12 NCERT Core Concepts & Applied MCQs',
-        sectionB: 'Case-Based, Assertion-Reason & Computational Problems (50 MCQs, 60 Mins)',
+        sectionB: 'Case-Based, Assertion-Reason & Computational Problems (50 MCQs, 60 Mins in recent cycles)',
         totalMarks: 250
       },
       {
-        subject: 'Section III: General Aptitude Test',
+        subject: 'Section III: 1 General Aptitude Test (501)',
         sectionA: 'General Knowledge, Current Affairs & Mental Ability',
-        sectionB: 'Numerical Ability, Quantitative & Logical Reasoning (50 MCQs, 60 Mins)',
+        sectionB: 'Numerical Ability, Quantitative & Logical Reasoning (50 MCQs, 60 Mins in recent cycles)',
         totalMarks: 250
       }
     ],
     patternHighlights: [
-      'From CUET-UG 2025 onwards, candidates can choose up to 5 subjects across Languages, Domain Subjects, and General Aptitude Test.',
-      'All test papers are standardized to 60 minutes duration in CBT mode.',
-      'Every paper features 50 compulsory questions with no internal choices (max 250 marks per test paper).',
+      'The official CUET-UG 2026 syllabus (cuet.nta.nic.in) comprises 37 subjects: 13 Languages, 23 Domain-Specific Subjects, and 1 General Aptitude Test.',
+      'In recent NTA cycles, candidates may choose up to 5 subjects across Languages, Domain Subjects, and the General Aptitude Test (verify annual limits on cuet.nta.nic.in).',
+      'All test papers are 60 minutes duration with 50 compulsory questions (250 marks per test paper) under recent NTA CBT guidelines.',
       'Raw marks are normalized using the equipercentile method when papers run across multiple shifts.'
     ]
   },
@@ -2061,7 +2061,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       ]
     },
     {
-      subject: 'General Test (Section III)',
+      subject: 'General Aptitude Test (Section III)',
       weightage: 'Essential for BMS, BBA-FIA, B.Voc, and multidisciplinary degree pathways',
       summary: 'Broad assessment of quantitative aptitude, logical reasoning, and current affairs.',
       chapters: [
@@ -2079,7 +2079,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       milestones: [
         'Download official NTA subject-wise syllabus PDFs for each chosen domain and language paper.',
         'Read Class 12 NCERT textbooks line-by-line, paying attention to topics deleted from board exams but retained in CUET.',
-        'Read daily national newspaper editorials (The Hindu or Indian Express) to build reading comprehension speed for Section IA.',
+        'Read daily national newspaper editorials (The Hindu or Indian Express) to build reading comprehension speed for Section I Languages.',
         'Map out target university program prerequisites (such as DU subject-mapping rules).'
       ],
       recommendedStrategy: 'Integrate board preparation directly with CUET objective question practice to build dual competency.'
@@ -2088,8 +2088,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       phase: 'Stage 2: Speed Building & MCQ Conversion',
       timeline: 'Months 4–5',
       milestones: [
-        'Practice 40-question domain sets under strict 45-minute countdown timers to adapt to time pressure.',
-        'Master calculation shortcuts (Vedic math squares, fraction-to-percentage conversions) for the General Test.',
+        'Practice 50-question domain sets under strict 60-minute countdown timers to adapt to recent NTA CBT pacing.',
+        'Master calculation shortcuts (Vedic math squares, fraction-to-percentage conversions) for the General Aptitude Test.',
         'Create concise formula sheets and flashcards for quick revision of dates, definitions, case laws, and scientific equations.',
         'Identify high-error topics in domain subjects and review NCERT theoretical summaries thoroughly.'
       ],
@@ -2099,7 +2099,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
       phase: 'Stage 3: Full-Length Multi-Subject Simulation',
       timeline: 'Month 6',
       milestones: [
-        'Take full-length mock examinations simulating the actual NTA test window (Language + 2 Domains + General Test in one day).',
+        'Take full-length mock examinations simulating the actual NTA test window (Language + Domains + General Aptitude Test in one day).',
         'Analyze score reports to enforce negative marking control: eliminate wild guessing where elimination yields no statistical advantage.',
         'Practice OMR bubbling speed for pen-and-paper subjects to avoid transfer errors on test day.',
         'Review official past-year CUET question papers to understand question phrasing and distractor options.'
@@ -2131,19 +2131,19 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   faqs: [
     {
       question: 'Can candidates choose any domain subject regardless of their Class 12 stream?',
-      answer: 'While the NTA allows candidates to select any of the 27 domain subjects, individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.'
+      answer: 'While NTA allows candidates to choose from 23 domain subjects (alongside 13 languages and 1 General Aptitude Test in the 37-subject CUET-UG structure), individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling.'
     },
     {
       question: 'What is the marking scheme and time limit for CUET-UG domain papers?',
-      answer: 'In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. Under the standardized CUET-UG 2025 pattern, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper).'
+      answer: 'In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. In recent NTA CBT cycles, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper; verify the current annual bulletin on cuet.nta.nic.in).'
     },
     {
-      question: 'Is the General Test (Section III) compulsory for all undergraduate courses?',
-      answer: 'No. The General Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations.'
+      question: 'Is the General Aptitude Test (Section III) compulsory for all undergraduate courses?',
+      answer: 'No. The General Aptitude Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations.'
     },
     {
       question: 'How does the University of Delhi (DU) calculate merit scores from CUET percentiles/normalized marks?',
-      answer: 'Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (out of a total of 1000 marks under 50-question 250-mark papers, or 800 marks under legacy cycles). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts.'
+      answer: 'Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (e.g., 1000 marks total under 250-mark papers, or check current DU CSAS rules). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts.'
     },
     {
       question: 'How many subjects can a candidate select in CUET-UG?',
@@ -2158,7 +2158,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   relatedPlatformTools: [
           {
                 "title": "CUET Papers & Formats",
-                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Test formats.",
+                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Aptitude Test formats.",
                 "href": "/papers/cuet",
                 "ctaText": "Practice CUET Papers"
           },
@@ -2170,7 +2170,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
           },
           {
                 "title": "Previous Year Papers & Formats",
-                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Test formats.",
+                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Aptitude Test formats.",
                 "href": "/papers/cuet",
                 "ctaText": "Explore Papers"
           },
@@ -2547,7 +2547,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   datePublished: '2026-11-20',
 
   overview: {
-    purpose: 'The BITS Admission Test (BITSAT) is a national computer-based entrance examination conducted by BITS Pilani (an Institution of Eminence) for integrated B.E., M.Sc., and B.Pharm programs across its Pilani, Goa, and Hyderabad campuses under a strictly merit-based admission policy with zero reservations.',
+    purpose: 'The BITS Admission Test (BITSAT) is a national computer-based entrance examination conducted by BITS Pilani (an Institution of Eminence) for integrated B.E., M.Sc., and B.Pharm programs across its Pilani, Goa, and Hyderabad campuses under a strictly merit-based admission policy with zero reservations (verify current-year dates & pattern on bitsadmission.com).',
     admissionScope: [
       'The exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS: Pilani Campus, K.K. Birla Goa Campus, and Hyderabad Campus.',
       'Governs entry into flagship engineering disciplines including Computer Science (CSE), Electrical & Electronics (EEE), Electronics & Communication (ECE), Mechanical, and Chemical Engineering.',

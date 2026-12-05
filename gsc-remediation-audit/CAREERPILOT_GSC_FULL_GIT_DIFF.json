@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:31:51.313Z",
+  "generatedAt": "2026-12-05T18:50:29.158Z",
   "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
   "comparedTo": "working-tree-on-remediation/gsc-indexing-2026-12",
   "trackedDiffFromBaseline": [
@@ -213,11 +213,31 @@
     },
     {
       "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_126_URL_RESOLUTION_MATRIX.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_CANONICAL_CONFLICT_ANALYSIS.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_CTR_OPTIMIZATION_PLAN.md"
+    },
+    {
+      "status": "A",
       "file": "gsc-remediation-audit/CAREERPILOT_GSC_FINAL_URL_INVENTORY.csv"
     },
     {
       "status": "A",
       "file": "gsc-remediation-audit/CAREERPILOT_GSC_FIX_VERIFICATION_MATRIX.csv"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_FULL_GIT_DIFF.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_KEYWORD_OPPORTUNITIES.csv"
     },
     {
       "status": "A",
@@ -242,6 +262,10 @@
     {
       "status": "A",
       "file": "gsc-remediation-audit/CAREERPILOT_GSC_TEST_EVIDENCE.json"
+    },
+    {
+      "status": "A",
+      "file": "gsc-remediation-audit/CAREERPILOT_GSC_VALIDATION_ACTIONS.md"
     },
     {
       "status": "M",
@@ -317,13 +341,7 @@
     "gsc-indexing-audit/CAREERPILOT_GSC_REMEDIATION_PLAN.md",
     "gsc-indexing-audit/CAREERPILOT_INDEXING_PRIORITY_LIST.csv",
     "gsc-indexing-audit/CAREERPILOT_MISSING_SITEMAP_URLS.csv",
-    "gsc-indexing-audit/CAREERPILOT_SITEMAP_AUDIT.json",
-    "gsc-remediation-audit/CAREERPILOT_GSC_126_URL_RESOLUTION_MATRIX.csv",
-    "gsc-remediation-audit/CAREERPILOT_GSC_CANONICAL_CONFLICT_ANALYSIS.csv",
-    "gsc-remediation-audit/CAREERPILOT_GSC_CTR_OPTIMIZATION_PLAN.md",
-    "gsc-remediation-audit/CAREERPILOT_GSC_FULL_GIT_DIFF.json",
-    "gsc-remediation-audit/CAREERPILOT_GSC_KEYWORD_OPPORTUNITIES.csv",
-    "gsc-remediation-audit/CAREERPILOT_GSC_VALIDATION_ACTIONS.md"
+    "gsc-indexing-audit/CAREERPILOT_SITEMAP_AUDIT.json"
   ],
   "gscActualDataIgnoredCheck": true
 }

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-05T18:31:51.245Z",
+  "generatedAt": "2026-12-05T18:50:29.079Z",
   "phase": "Phase 2 Complete (Local + Vercel-Emulation Verified; Awaiting Owner Deploy Authorization)",
   "branch": "remediation/gsc-indexing-2026-12",
   "baselineCommit": "b7ed5fb5488030a7cf1f32f447290fdd9d9ae5bc",
-  "phase1Commit": "b2af2210847d1af1b847e3e36962a43f1e619c31",
+  "phase1Commit": "b8163ecb773a139e1f87061d0d250730089409eb",
   "note": "All secrets, keys, and tokens omitted/mocked strictly for local offline verification. gsc-actual-data/ kept strictly outside Git and build artifacts.",
   "vercelCliPreviewStatus": {
     "cliVersion": "50.28.0",
@@ -60,8 +60,8 @@
       "route": "/exams/cat",
       "title": "IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot",
       "titleLength": 57,
-      "description": "IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria.",
-      "descriptionLength": 148,
+      "description": "IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & TITA rules, recent 204-mark (68-Q) format & IIM criteria.",
+      "descriptionLength": 138,
       "canonical": "https://careerpilot.software/exams/cat",
       "robots": "index, follow"
     },
@@ -105,8 +105,8 @@
       "route": "/exams/cuet-ug",
       "title": "CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot",
       "titleLength": 58,
-      "description": "CUET-UG guide for central university admissions (DU, BHU, JNU): Languages, 27 domain subjects, General Test, +5/-1 NTA marking & college eligibility.",
-      "descriptionLength": 149,
+      "description": "CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility.",
+      "descriptionLength": 143,
       "canonical": "https://careerpilot.software/exams/cuet-ug",
       "robots": "index, follow"
     }
@@ -840,7 +840,7 @@
           "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
         ],
         "descriptions": [
-          "IIM CAT exam guide for MBA admissions: 204 total marks (68 questions), 2-hour duration (40-min sections), +3/-1 marking & IIM shortlisting criteria."
+          "IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & TITA rules, recent 204-mark (68-Q) format & IIM criteria."
         ],
         "h1Count": 1,
         "h1Text": "CAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy",
