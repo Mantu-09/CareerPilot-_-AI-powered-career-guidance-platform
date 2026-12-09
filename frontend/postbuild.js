@@ -150,6 +150,29 @@ const CF_PREDICTOR_DATA_READY = process.env.CF_PREDICTOR_DATA_READY === 'true';
 // Gate API-dependent College Finder tool/listing/counselling routes out of sitemap until backend data is live.
 const CF_COLLEGE_TOOLS_READY = process.env.CF_COLLEGE_TOOLS_READY === 'true';
 
+const ALLOW_SITEMAP_EXPANSION = process.env.ALLOW_SITEMAP_EXPANSION === 'true';
+
+function syncRouteWithDynamicMeta(route, dynamicMeta) {
+  if (!dynamicMeta || dynamicMeta.canonicalUrl !== BASE_URL + route.path) {
+    return route;
+  }
+  const nextTitle =
+    dynamicMeta.title && dynamicMeta.title.length <= 65
+      ? dynamicMeta.title
+      : route.title;
+  const nextDescription =
+    dynamicMeta.description && dynamicMeta.description.length <= 155
+      ? dynamicMeta.description
+      : route.description;
+  return {
+    ...route,
+    title: nextTitle,
+    description: nextDescription,
+    ogType: dynamicMeta.ogType || route.ogType,
+    schema: dynamicMeta.schema || route.schema,
+  };
+}
+
 /**
  * All public indexable routes with their SEO metadata.
  * h1, bodyContent, and schema are injected into static HTML for Googlebot.
@@ -2010,6 +2033,56 @@ bodyContent: `
         ]
       }
     ]
+  },
+  {
+    path: '/exams/cuet-pg',
+    sitemapCandidateOnly: true,
+    title: 'CUET PG 2027: March Exam Dates & Pattern | CareerPilot',
+    description: 'Official CUET PG 2027 guide: NTA March 2–31, 2027 CBT schedule, 75-question (300 marks, +4/-1) pattern, eligibility, DU/JNU/BHU scope & study roadmap.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'CUET-PG: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>CUET-PG 2027 Overview &amp; NTA Schedule</h2><p>Official NTA examination calendar schedules CUET-PG 2027 in March 2027 across 75 compulsory domain-specific MCQs carrying 300 marks in 90 minutes (+4/-1).</p></section>`
+  },
+  {
+    path: '/exams/mht-cet',
+    sitemapCandidateOnly: true,
+    title: 'MHT CET 2027: Two-Attempt Dates, Pattern & CAP | CareerPilot',
+    description: 'MHT CET 2027 official schedule (Apr–May two attempts): 200 marks, zero negative marking, 20% Class 11 + 80% Class 12 syllabus, COEP/VJTI cutoffs & CAP.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'MHT-CET: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>MHT-CET 2027 Two-Attempt Schedule &amp; Marking</h2><p>Maharashtra State CET Cell conducts MHT-CET 2027 in April and May 2027 (PCM &amp; PCB two attempts) across 200 marks with zero negative marking.</p></section>`
+  },
+  {
+    path: '/exams/viteee',
+    sitemapCandidateOnly: true,
+    title: 'VITEEE 2027: Application Open, Dates & Pattern | CareerPilot',
+    description: 'VITEEE 2027 guide: active applications on viteee.vit.ac.in, Apr 27–May 2 CBT window, 125-Q CBT format, zero negative marking (verify brochure) & VIT fees.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'VITEEE: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>VITEEE 2027 Applications &amp; 125-MCQ Blueprint</h2><p>VITEEE 2027–28 B.Tech applications are live on viteee.vit.ac.in covering Vellore, Chennai, AP and Bhopal admissions.</p></section>`
+  },
+  {
+    path: '/exams/xat',
+    sitemapCandidateOnly: true,
+    title: 'XAT 2027: Jan 3 Date, DM & XLRI Cutoffs | CareerPilot',
+    description: 'XAT 2027 guide for XLRI MBA: Jan 3, 2027 CBT schedule, Decision Making strategy, +1/-0.25 negative marking, unattempted rules & 160+ B-school cutoffs.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'XAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>XAT 2027 Schedule &amp; Decision Making Pattern</h2><p>Scheduled January 3, 2027 via xatonline.in for XLRI Jamshedpur, XIMB, IMT and 160+ associate B-schools.</p></section>`
+  },
+  {
+    path: '/exams/cbse-boards',
+    sitemapCandidateOnly: true,
+    title: 'CBSE Board Exam 2027: Class 10 & 12 Date Sheet | CareerPilot',
+    description: 'Official CBSE Class 10 & 12 2027 Board Exam guide: exams begin Feb 16, 2027 at 10:30 AM (Mar 9 / Apr 9 close), 75% entrance link & stream roadmap.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'CBSE Boards: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>CBSE Class 10 &amp; 12 2027 Official Date Sheet</h2><p>CBSE Class 10 and Class 12 2027 board exams start February 16, 2027 at 10:30 AM IST and finish March 9 / April 9, 2027.</p></section>`
   },
   {
     path: '/ai-chat',
@@ -4030,12 +4103,12 @@ const SHOW_EMPTY_NAV = process.env.VITE_SHOW_EMPTY_NAV === 'true';
  */
 const STATIC_LINKS = {
   '/': [
-    { href: '/exam-calendar',  text: 'Track 2026 entrance exam directory and schedules' },
-    { href: '/exams/jee-main', text: 'JEE Main national engineering entrance guide' },
-    { href: '/exams/neet-ug',  text: 'NEET UG medical admissions blueprint' },
-    { href: '/exams/gate',     text: 'GATE postgraduate engineering exam guide' },
+    { href: '/exam-calendar',  text: 'Track 2027 entrance exam directory and official portals' },
+    { href: '/exams/jee-main', text: 'JEE Main 2027 engineering entrance guide' },
+    { href: '/exams/neet-ug',  text: 'NEET UG 2027 medical admissions blueprint' },
+    { href: '/exams/gate',     text: 'GATE 2027 postgraduate engineering & PSU guide' },
     { href: '/exams/cat',      text: 'CAT MBA management aptitude guide' },
-    { href: '/exams/upsc-cse', text: 'UPSC CSE Civil Services examination roadmap' },
+    { href: '/exams/upsc-cse', text: 'UPSC CSE 2027 Civil Services examination roadmap' },
     { href: '/careers/software-engineer', text: 'Software engineer career roadmap India' },
     { href: '/careers/data-scientist', text: 'Data scientist career roadmap India' },
     { href: '/careers/doctor', text: 'Doctor MBBS career roadmap India' },
@@ -4187,16 +4260,21 @@ const STATIC_LINKS = {
     ] : []),
   ],
   '/exam-calendar': [
-    { href: '/exams/jee-main',     text: 'JEE Main exam pattern and syllabus guide' },
-    { href: '/exams/jee-advanced', text: 'JEE Advanced IIT entrance pattern and eligibility' },
-    { href: '/exams/neet-ug',      text: 'NEET UG exam pattern and syllabus guide' },
-    { href: '/exams/gate',         text: 'GATE exam pattern, scoring and PSU eligibility' },
+    { href: '/exams/jee-main',     text: 'JEE Main 2027 exam dates, pattern and syllabus guide' },
+    { href: '/exams/jee-advanced', text: 'JEE Advanced 2027 IIT entrance pattern and eligibility' },
+    { href: '/exams/neet-ug',      text: 'NEET UG 2027 exam pattern and syllabus guide' },
+    { href: '/exams/gate',         text: 'GATE 2027 exam dates, scoring and PSU eligibility' },
     { href: '/exams/cat',          text: 'CAT exam pattern, IIM selection and percentile roadmap' },
-    { href: '/exams/upsc-cse',     text: 'UPSC CSE Civil Services pattern and prelims syllabus' },
-    { href: '/exams/cuet-ug',      text: 'CUET-UG exam pattern, domain subjects and central university cutoffs' },
-    { href: '/exams/clat',         text: 'CLAT law entrance pattern, legal reasoning and NLU closing ranks' },
-    { href: '/exams/bitsat',       text: 'BITSAT engineering CBT pattern, 12 bonus questions and BITS cutoffs' },
-    { href: '/exams/wbjee',        text: 'WBJEE engineering pattern, Category 1 2 3 marking and Jadavpur cutoffs' },
+    { href: '/exams/xat',          text: 'XAT 2027 XLRI date, Decision Making and MBA guide' },
+    { href: '/exams/upsc-cse',     text: 'UPSC CSE 2027 Civil Services pattern and prelims syllabus' },
+    { href: '/exams/cuet-ug',      text: 'CUET-UG 2027 pattern, domain subjects and central university cutoffs' },
+    { href: '/exams/cuet-pg',      text: 'CUET-PG 2027 March schedule and postgraduate central university guide' },
+    { href: '/exams/mht-cet',      text: 'MHT-CET 2027 two-attempt engineering & pharmacy guide' },
+    { href: '/exams/viteee',       text: 'VITEEE 2027 applications, pattern and VIT campus guide' },
+    { href: '/exams/cbse-boards',  text: 'CBSE Class 10 & 12 2027 official board exam date sheet guide' },
+    { href: '/exams/clat',         text: 'CLAT 2027 law entrance pattern, legal reasoning and NLU closing ranks' },
+    { href: '/exams/bitsat',       text: 'BITSAT 2027 engineering CBT pattern, 12 bonus questions and cutoffs' },
+    { href: '/exams/wbjee',        text: 'WBJEE 2027 engineering pattern, Category 1 2 3 marking and Jadavpur cutoffs' },
     { href: '/papers',             text: 'Explore previous year question papers' },
     { href: '/jobs',               text: 'Explore internships and entry-level jobs' },
     { href: '/about',              text: 'About CareerPilot' },
@@ -4221,7 +4299,6 @@ const STATIC_LINKS = {
     { href: '/exams/jee-main',     text: 'JEE Main qualifying pattern guide' },
     { href: '/exams/bitsat',       text: 'BITSAT engineering entrance guide' },
     { href: '/exams/wbjee',        text: 'WBJEE state engineering entrance guide' },
-    { href: '/papers/jee',                        text: 'Practice JEE Advanced Paper 1 and Paper 2 patterns' },
     { href: '/exam-calendar?category=engineering', text: 'Track official JEE Advanced portal and schedule' },
     { href: '/papers/jee',         text: 'Practice IIT JEE Advanced question paper patterns' },
     { href: '/guides/how-to-choose-college-india', text: 'How to choose the right engineering college' },
@@ -4231,7 +4308,7 @@ const STATIC_LINKS = {
   '/exams/neet-ug': [
     { href: '/exams/jee-main',     text: 'JEE Main entrance blueprint (PCMB candidates)' },
     { href: '/exams/cuet-ug',      text: 'CUET-UG central university science guide' },
-    { href: '/papers/neet',                        text: 'Practice NEET question paper patterns and answer keys' },
+    { href: '/exams/cbse-boards',  text: 'CBSE 2027 board exam schedule & NCERT alignment' },
     { href: '/exam-calendar?category=medical', text: 'Track official NTA NEET UG schedule' },
     { href: '/papers/neet',        text: 'Practice NEET question paper patterns' },
     { href: '/guides/pcm-vs-pcb-vs-pcmb', text: 'PCM vs PCB vs PCMB stream selection guide' },
@@ -4239,20 +4316,20 @@ const STATIC_LINKS = {
   ],
   '/exams/gate': [
     { href: '/exams/jee-main',     text: 'JEE Main undergraduate engineering guide' },
+    { href: '/exams/cuet-pg',      text: 'CUET-PG 2027 postgraduate central university guide' },
     { href: '/exams/cat',          text: 'CAT MBA management aptitude guide' },
-    { href: '/papers/gate',                        text: 'Practice GATE engineering question paper patterns' },
-    { href: '/exam-calendar?category=engineering', text: 'Track official GATE exam schedule and dates' },
-    { href: '/papers/gate',        text: 'Practice engineering question paper patterns' },
+    { href: '/exam-calendar?category=engineering', text: 'Track official GATE 2027 exam schedule and dates' },
+    { href: '/papers/gate',        text: 'Practice GATE engineering question paper patterns' },
     { href: '/guides/campus-placement-preparation-plan', text: 'Read campus placement and fresher resume guides' },
     { href: '/careers/software-engineer', text: 'Software engineer career roadmap — B.Tech to FAANG' },
     { href: '/careers/data-scientist',    text: 'Data scientist career roadmap — B.Tech CSE to ML engineer' },
   ],
   '/exams/cat': [
+    { href: '/exams/xat',          text: 'XAT 2027 XLRI & associate MBA guide' },
     { href: '/exams/gate',         text: 'GATE postgraduate aptitude guide' },
-    { href: '/exams/cuet-ug',      text: 'CUET-UG commerce and management guide' },
-    { href: '/papers/cat',                         text: 'Practice CAT management aptitude question paper patterns' },
+    { href: '/exams/cuet-pg',      text: 'CUET-PG 2027 management & general PG guide' },
     { href: '/exam-calendar?category=management', text: 'Track official IIM CAT registration and exam schedule' },
-    { href: '/papers/cat',         text: 'Practice management aptitude question paper patterns' },
+    { href: '/papers/cat',         text: 'Practice CAT management aptitude question paper patterns' },
     { href: '/guides/commerce-careers-after-12th', text: 'Read commerce and management career roadmaps' },
     { href: '/careers/chartered-accountant', text: 'Chartered accountant CA career roadmap India' },
   ],
@@ -4266,10 +4343,11 @@ const STATIC_LINKS = {
     { href: '/careers/civil-services', text: 'Civil services IAS/IPS career roadmap India' },
   ],
   '/exams/cuet-ug': [
+    { href: '/exams/cuet-pg',      text: 'CUET-PG 2027 postgraduate continuation guide' },
+    { href: '/exams/cbse-boards',  text: 'CBSE 2027 Board Exam schedule & NCERT bridge' },
     { href: '/exams/clat',         text: 'CLAT law entrance blueprint' },
     { href: '/exams/jee-main',     text: 'JEE Main engineering entrance guide' },
     { href: '/exams/neet-ug',      text: 'NEET UG medical entrance guide' },
-    { href: '/papers/cuet',                        text: 'Practice CUET domain subject question paper patterns' },
     { href: '/exam-calendar?category=management', text: 'Track official NTA CUET-UG exam dates' },
     { href: '/papers/cuet',        text: 'Practice CUET domain question papers' },
     { href: '/guides/choose-stream-after-class-10', text: 'Choose stream after class 10 guide' },
@@ -4277,29 +4355,64 @@ const STATIC_LINKS = {
   '/exams/clat': [
     { href: '/exams/cuet-ug',      text: 'CUET-UG central university guide' },
     { href: '/exams/upsc-cse',     text: 'UPSC Civil Services examination guide' },
-    { href: '/papers/clat',                        text: 'Practice CLAT legal reasoning and comprehension papers' },
     { href: '/exam-calendar?category=law', text: 'Track official Consortium of NLUs calendar' },
-    { href: '/papers/clat',        text: 'Practice CLAT legal reasoning papers' },
+    { href: '/papers/clat',        text: 'Practice CLAT legal reasoning and comprehension papers' },
     { href: '/guides/how-to-choose-college-india', text: 'How to choose the right law school' },
     { href: '/careers/commercial-lawyer', text: 'Commercial lawyer career roadmap India' },
   ],
   '/exams/bitsat': [
     { href: '/exams/jee-main',     text: 'JEE Main engineering entrance guide' },
+    { href: '/exams/viteee',       text: 'VITEEE 2027 private B.Tech entrance guide' },
+    { href: '/exams/mht-cet',      text: 'MHT-CET 2027 two-attempt engineering guide' },
     { href: '/exams/jee-advanced', text: 'JEE Advanced IIT entrance blueprint' },
     { href: '/exams/wbjee',        text: 'WBJEE state engineering guide' },
-    { href: '/papers/jee',                         text: 'Practice BITSAT CBT engineering question paper patterns' },
-    { href: '/exam-calendar?category=engineering', text: 'Track official BITSAT Session 1 & 2 dates' },
-    { href: '/papers/jee',         text: 'Practice engineering CBT question patterns' },
+    { href: '/exam-calendar?category=engineering', text: 'Track official BITSAT portal and schedule' },
+    { href: '/papers/jee',         text: 'Practice BITSAT CBT engineering question paper patterns' },
     { href: '/guides/how-to-choose-college-india', text: 'Read engineering degree comparison guides' },
   ],
   '/exams/wbjee': [
     { href: '/exams/jee-main',     text: 'JEE Main engineering entrance guide' },
+    { href: '/exams/mht-cet',      text: 'MHT-CET 2027 state engineering comparison' },
     { href: '/exams/jee-advanced', text: 'JEE Advanced IIT entrance blueprint' },
     { href: '/exams/bitsat',       text: 'BITSAT engineering CBT pattern guide' },
-    { href: '/papers/jee',                         text: 'Practice WBJEE Mathematics and Science paper patterns' },
     { href: '/exam-calendar?category=engineering', text: 'Track official WBJEEB exam schedule' },
     { href: '/papers/jee',         text: 'Practice WBJEE Mathematics and Science papers' },
     { href: '/guides/how-to-choose-college-india', text: 'Read state engineering college admission guides' },
+  ],
+  '/exams/cuet-pg': [
+    { href: '/exams/cuet-ug',      text: 'CUET-UG undergraduate blueprint' },
+    { href: '/exams/gate',         text: 'GATE postgraduate technical guide' },
+    { href: '/exams/cat',          text: 'CAT MBA admissions blueprint' },
+    { href: '/papers/cuet',        text: 'Review CUET question formats' },
+    { href: '/exam-calendar',      text: 'View 2027 official exam calendar' },
+  ],
+  '/exams/mht-cet': [
+    { href: '/exams/jee-main',     text: 'JEE Main 2027 engineering guide' },
+    { href: '/exams/bitsat',       text: 'BITSAT CBT speed pattern guide' },
+    { href: '/exams/wbjee',        text: 'WBJEE state engineering comparison' },
+    { href: '/colleges',           text: 'Explore Maharashtra engineering colleges' },
+    { href: '/exam-calendar?category=engineering', text: 'Track 2027 MHT-CET official dates' },
+  ],
+  '/exams/viteee': [
+    { href: '/exams/bitsat',       text: 'Compare BITSAT pattern and bonus rules' },
+    { href: '/exams/jee-main',     text: 'JEE Main 2027 engineering guide' },
+    { href: '/exams/mht-cet',      text: 'MHT-CET 2027 engineering guide' },
+    { href: '/papers/jee',         text: 'Practice engineering CBT patterns' },
+    { href: '/exam-calendar?category=engineering', text: 'Track 2027 engineering calendar' },
+  ],
+  '/exams/xat': [
+    { href: '/exams/cat',          text: 'CAT MBA entrance pattern guide' },
+    { href: '/exams/cuet-pg',      text: 'CUET-PG COQP12 MBA & general test' },
+    { href: '/papers/cat',         text: 'Review MBA question paper patterns' },
+    { href: '/careers/chartered-accountant', text: 'Finance & CA + MBA career roadmap' },
+    { href: '/exam-calendar?category=management', text: 'Track MBA exam calendar' },
+  ],
+  '/exams/cbse-boards': [
+    { href: '/tools/stream-selector', text: 'Class 10 stream selector tool' },
+    { href: '/guides/pcm-vs-pcb-vs-pcmb', text: 'PCM vs PCB vs PCMB stream guide' },
+    { href: '/exams/cuet-ug',      text: 'CUET-UG 2027 Class 12 NCERT continuation' },
+    { href: '/exams/jee-main',     text: 'JEE Main 2027 75% Class 12 criteria' },
+    { href: '/papers/school',      text: 'Review school board exam patterns' },
   ],
   '/paper-requests': [
     { href: '/papers',         text: 'Browse available question papers' },
@@ -4641,12 +4754,10 @@ async function prerenderAll() {
   for (const route of PUBLIC_ROUTES) {
     if (route.path === '/' || redirects.has(route.path)) continue; // root & 301-redirected paths handled separately
 
-    // Check if SSR rendered body is available for this route
+    // Sync title, description, ogType, and schema with seoConfig.ts where canonical matches
     const ssrBody = ssrPagesMap.get(route.path);
     const dynamicMeta = getSEOMetadata ? getSEOMetadata(route.path) : null;
-    const effectiveRoute = (dynamicMeta && dynamicMeta.schema && (route.path.startsWith('/exams/') || route.path.startsWith('/careers/')))
-      ? { ...route, schema: dynamicMeta.schema }
-      : route;
+    const effectiveRoute = syncRouteWithDynamicMeta(route, dynamicMeta);
 
     if (route.path === '/colleges') {
       // Serve /colleges via _prerendered/colleges.html (+ _prerendered/colleges-noindex.html for query filters)
@@ -4713,7 +4824,9 @@ async function prerenderAll() {
   }
 
   // Update root index.html
-  const rootRoute = PUBLIC_ROUTES.find(r => r.path === '/');
+  const rawRootRoute = PUBLIC_ROUTES.find(r => r.path === '/');
+  const rootMeta = getSEOMetadata ? getSEOMetadata('/') : null;
+  const rootRoute = syncRouteWithDynamicMeta(rawRootRoute, rootMeta);
   const rootSsrBody = ssrPagesMap.get('/');
   const rootHtml = buildRouteHtml(baseHtml, rootRoute, false, rootSsrBody);
   fs.writeFileSync(indexPath, rootHtml);
@@ -4933,7 +5046,12 @@ async function prerenderAll() {
   let hashChangedCount = 0;
   for (const route of PUBLIC_ROUTES) {
     const meta = getSEOMetadata(route.path);
-    if (redirects.has(route.path) || route.noindex || /noindex/.test(route.robots || '') || /noindex/.test(meta.robots || '')) continue;
+    if (
+      redirects.has(route.path) ||
+      route.noindex ||
+      /noindex/.test(route.robots || '') || /noindex/.test(meta.robots || '') ||
+      (route.sitemapCandidateOnly && !ALLOW_SITEMAP_EXPANSION)
+    ) continue;
     if (meta.canonicalUrl !== BASE_URL + route.path) continue;
     const currentHash = computeRootHash(route.path);
     const lastmod = resolveSitemapLastmod({
@@ -5250,12 +5368,14 @@ function prerenderGuides(baseHtml, ssrPagesMap, getSEOMetadata) {
       // Hub page
       const hubDir = path.join(buildDir, 'guides');
       fs.mkdirSync(hubDir, { recursive: true });
+      const guidesMeta = getSEOMetadata ? getSEOMetadata('/guides') : null;
       const hubHtml = buildGuideHtml(baseHtml, {
         routePath: '/guides',
-        title: 'Career Guides for Indian Students | CareerPilot',
-        description: 'Comprehensive career guides covering stream selection, college admissions, exams, and career planning for Indian students.',
+        title: (guidesMeta?.title && guidesMeta.title.length <= 65) ? guidesMeta.title : 'Career Guides for Indian Students | CareerPilot',
+        description: (guidesMeta?.description && guidesMeta.description.length <= 155) ? guidesMeta.description : 'Comprehensive career guides covering stream selection, college admissions, exams, and career planning for Indian students.',
         bodyHtml: ssrPagesMap.get('/guides'),
-        schemaType: 'WebPage'
+        schemaType: 'WebPage',
+        customSchemas: guidesMeta?.schema
       });
       fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml);
       console.log(`  ✅ SSR hub: build/guides/index.html`);

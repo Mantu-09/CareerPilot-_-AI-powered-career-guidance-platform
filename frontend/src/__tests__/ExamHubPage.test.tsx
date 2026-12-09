@@ -100,7 +100,7 @@ describe('ExamHubPage Component', () => {
 
     // Official portal link
     const officialLink = screen.getByRole('link', { name: /Official GATE Portal/i });
-    expect(officialLink).toHaveAttribute('href', 'https://gate.iitr.ac.in');
+    expect(officialLink).toHaveAttribute('href', 'https://gate2027.iitm.ac.in');
 
     // Sections
     expect(screen.getByText(/Admission Scope & National Regulatory Mandate/i)).toBeInTheDocument();
@@ -263,9 +263,9 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByRole('link', { name: /WBJEE Guide/i })).toHaveAttribute('href', '/exams/wbjee');
   });
 
-  it('verifies all 10 national and state exam hubs contain content that comfortably exceeds the 800-word quality threshold', () => {
+  it('verifies all 15 national, state and board exam hubs contain content that comfortably exceeds the 800-word quality threshold', () => {
     const allHubs = getAllExamHubs();
-    expect(allHubs.length).toBe(10);
+    expect(allHubs.length).toBe(15);
 
     const countWords = (obj: any): number => {
       const text = JSON.stringify(obj);
@@ -279,7 +279,7 @@ describe('ExamHubPage Component', () => {
   });
 
   it.each(getAllExamHubs())(
-    'renders Important dates checked on 2026-11-26 separately from Last updated for $slug',
+    'renders Important dates checked on 2026-12-09 separately from Last updated for $slug',
     hub => {
       const { unmount } = render(
         <HelmetProvider>
@@ -294,8 +294,8 @@ describe('ExamHubPage Component', () => {
       const datesSection = document.getElementById('important-dates');
       expect(datesSection).not.toBeNull();
       expect(screen.getByRole('heading', { name: new RegExp(`Important dates \\(${hub.importantDates.cycle}\\)`, 'i') })).toBeInTheDocument();
-      expect(screen.getByText(/Dates checked on 2026-11-26/i)).toBeInTheDocument();
-      expect(screen.getByText(new RegExp(`Last updated: ${hub.lastUpdated}`))).toBeInTheDocument();
+      expect(screen.getByText(/Dates checked on 2026-12-09/i)).toBeInTheDocument();
+      expect(screen.getByText(new RegExp(`By CareerPilot Editorial Team.*Last updated:\\s*${hub.lastUpdated}`))).toBeInTheDocument();
       const matchingPortalLinks = screen
         .getAllByRole('link', { name: new RegExp(hub.importantDates.officialUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })
         .filter(link => datesSection?.contains(link));

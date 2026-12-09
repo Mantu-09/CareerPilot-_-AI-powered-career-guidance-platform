@@ -1,0 +1,13 @@
+# Private audit & raw GSC/AdSense evidence directories
+seo-growth-exams-2027-audit/
+gsc-actual-data/
+gsc-indexing-audit/
+gsc-remediation-audit/
+adsense-audit/
+adsense-remediation-audit/
+
+# Local artifacts & logs
+*.log
+**/*.log
+playwright-report/
+test-results/

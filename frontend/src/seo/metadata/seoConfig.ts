@@ -84,7 +84,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // COLLEGE FINDER PAGE
   '/colleges': {
     title: 'College Finder India | AISHE Institutional Directory',
-    description: 'Search 71,000+ AISHE-listed Indian colleges by state, stream, management type, and official NIRF rankings where published. Unpopulated child datasets are clearly labeled unavailable.',
+    description: 'Search 71,000+ AISHE-listed Indian colleges by state, stream, management type, and official NIRF data where published. Complete source transparency.',
     keywords: [
       'college finder india',
       'AISHE colleges india',
@@ -734,7 +734,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // JOBS & INTERNSHIPS
   '/jobs': {
-    title: 'Jobs & Internships for Freshers India 2026 | Apply Now',
+    title: 'Jobs & Internships for Freshers India 2027 | Apply Now',
     description: 'Find entry-level fresher jobs, internships, and government roles in India. Explore opportunities across tech, finance, and marketing.',
     keywords: [
       'jobs for freshers india',
@@ -777,8 +777,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // EXAM CALENDAR
   '/exam-calendar': {
-    title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
-    description: 'Directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NDA. Official portal links and schedule tracking guidance.',
+    title: '2027 Entrance Exam Calendar & Official Portals | CareerPilot',
+    description: 'Verified 2027 Indian exam calendar & official portals: JEE Main, NEET UG, GATE, CAT, CUET UG/PG, CLAT, XAT, MHT CET, CBSE Boards & UPSC CSE.',
     keywords: [
       'exam calendar',
       'jee main official portal',
@@ -1942,13 +1942,16 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     const slug = pathForLookup.split('/')[2];
     const hub = getExamHubBySlug(slug);
     if (hub) {
-      return {
-        title: hub.metaTitle || `${hub.name} Guide: Pattern & Strategy | CareerPilot`,
-        description: hub.metaDescription,
-        keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`],
-        ogImage: `${BASE_URL}/og-image-default.png`,
-        ogType: 'article',
-        canonicalUrl: `${BASE_URL}/exams/${hub.slug}`,
+    const examTitle = hub.metaTitle || `${hub.name} Guide: Pattern & Strategy | CareerPilot`;
+    const safeExamTitle = examTitle.length > 60 ? `${examTitle.slice(0, 59)}`.trim() : examTitle;
+    return {
+      title: safeExamTitle,
+      description: hub.metaDescription,
+      keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`, `${hub.slug} 2027`],
+      ogImage: `${BASE_URL}/og-image-default.png`,
+      ogType: 'article',
+      robots: 'index, follow',
+      canonicalUrl: `${BASE_URL}/exams/${hub.slug}`,
         schema: [
           getBreadcrumbSchema([
             { name: 'Home', url: `${BASE_URL}/` },

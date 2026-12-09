@@ -45,6 +45,8 @@ export interface ExamImportantDates {
   events: ExamImportantDateRow[];
 }
 
+import { EXAM_HUBS_2027 } from './examHubs2027';
+
 export interface ExamHubDetail {
   slug: string;
   name: string;
@@ -52,7 +54,18 @@ export interface ExamHubDetail {
   officialTitle: string;
   conductingAuthority: string;
   officialPortal: string;
-  category: 'Engineering' | 'Medical' | 'Management' | 'Civil Services' | 'Central Universities' | 'Law' | 'State Engineering';
+  category:
+    | 'Engineering'
+    | 'Medical'
+    | 'Management'
+    | 'Civil Services'
+    | 'Central Universities'
+    | 'Postgraduate Admissions'
+    | 'Law'
+    | 'State Engineering'
+    | 'State Engineering & Pharmacy'
+    | 'Private Engineering Entrance'
+    | 'School Boards';
   tagline: string;
   metaTitle?: string;
   metaDescription: string;
@@ -121,10 +134,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     conductingAuthority: 'National Testing Agency (NTA)',
     officialPortal: 'https://jeemain.nta.nic.in',
     category: 'Engineering',
-    tagline: 'Complete syllabus breakdown, exam pattern, eligibility norms, and structured preparation roadmap.',
-    metaDescription: 'Complete JEE Main guide: exam pattern, marking scheme, eligibility (75% rule), syllabus breakdown, and preparation roadmap from CareerPilot.',
+    tagline: 'Definitive guide to JEE Main 2027 CBT pattern, 300-mark breakdown, 75% Class 12 criteria, and confirmed January/April NTA dates.',
+    metaTitle: 'JEE Main 2027: Exam Dates, Pattern & 75% Rule | CareerPilot',
+    metaDescription: 'JEE Main 2027 official schedule (Jan 20–28 & Apr 2–7): 75-question CBT pattern, +4/-1 marking, 75% board rule, syllabus & IIT/NIT plan.',
     primaryTargetKeyword: 'jee main exam pattern and syllabus',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-09',
     datePublished: '2026-11-20',
 
     overview: {
@@ -366,16 +380,22 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Explore Papers"
           },
           {
-                "title": "Student Guides & Strategy",
-                "description": "Read expert breakdowns on stream selection, college comparison, NIRF ranking methodologies, and campus placement realities.",
-                "href": "/guides/campus-placement-preparation-plan",
-                "ctaText": "Browse Guides"
+                "title": "JEE Main 2024 Official Papers",
+                "description": "Review Session 1 & Session 2 archived question papers and final NTA keys.",
+                "href": "/papers/jee-main-2024",
+                "ctaText": "Review 2024 Keys"
+          },
+          {
+                "title": "MHT CET 2027 State Option",
+                "description": "Compare Maharashtra two-attempt engineering CET dates and syllabus overlap.",
+                "href": "/exams/mht-cet",
+                "ctaText": "View MHT CET 2027"
           }
     ],
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://jeemain.nta.nic.in/",
         sourceNote: "Last updated: 2026-11-27. Source: jeemain.nta.nic.in (NTA Public Notice dated 24 October 2026 and JEE (Main) 2027 Information Bulletin). Session 2 April 2027 dates appear tentative in notices while the Information Bulletin lists session windows.",
         events: [
@@ -442,7 +462,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-advanced', 'bitsat', 'wbjee', 'gate']
+    relatedExamSlugs: ['jee-advanced', 'bitsat', 'mht-cet', 'wbjee', 'gate']
   },
 
   'neet-ug': {
@@ -453,10 +473,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     conductingAuthority: 'National Testing Agency (NTA)',
     officialPortal: 'https://neet.nta.nic.in',
     category: 'Medical',
-    tagline: 'Definitive guide to NEET UG pattern, 720-mark distribution, eligibility criteria, and NCERT-centric preparation strategy.',
-    metaDescription: 'Complete NEET UG guide: 720-mark pattern, negative marking (+4/-1), eligibility criteria, NCERT syllabus breakdown, and medical preparation plan.',
+    tagline: 'Definitive guide to NEET UG 2027 pattern, 720-mark distribution (180 compulsory questions), eligibility criteria, and NCERT-centric preparation strategy.',
+    metaTitle: 'NEET UG 2027: 720-Mark Pattern & Eligibility | CareerPilot',
+    metaDescription: 'NEET UG 2027 guide: 720-mark (180 compulsory Qs) pattern, +4/-1 marking, NCERT Biology syllabus, MBBS eligibility & AIQ/State counselling.',
     primaryTargetKeyword: 'neet ug exam pattern and syllabus',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-09',
     datePublished: '2026-11-20',
 
     overview: {
@@ -700,10 +721,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Schedule"
           },
           {
-                "title": "Previous Year Papers & Answer Keys",
-                "description": "Review previous year NEET UG question paper structures and sectional difficulty benchmarks.",
-                "href": "/papers/neet",
-                "ctaText": "Access Papers"
+                "title": "NEET Counselling Quota Guide",
+                "description": "Understand 15% MCC All India Quota vs 85% State Quota seat rules before counselling.",
+                "href": "/guides/neet-ug-counselling-state-vs-all-india-quota",
+                "ctaText": "Read Counselling Guide"
           },
           {
                 "title": "Medical Career Guides",
@@ -715,9 +736,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://neet.nta.nic.in/",
-        sourceNote: "Last updated: 2026-11-27. Source: neet.nta.nic.in and neet.nta.nic.in/public-notices/. Only NEET (UG) 2026 cycle notices appear published on the portal and no NEET (UG) 2027 dates have been announced.",
+        sourceNote: "Last updated: 2026-12-09. Source: neet.nta.nic.in and neet.nta.nic.in/public-notices/. No official NEET (UG) 2027 schedule has been published yet by NTA.",
         events: [
             {
                 event: "Registration Open",
@@ -752,7 +773,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-main', 'cuet-ug']
+    relatedExamSlugs: ['jee-main', 'cuet-ug', 'cbse-boards']
   },
 
   'gate': {
@@ -761,13 +782,13 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     shortName: 'GATE',
     officialTitle: 'Graduate Aptitude Test in Engineering',
     conductingAuthority: 'IITs & IISc (National Coordination Board - GATE)',
-    officialPortal: 'https://gate.iitr.ac.in',
+    officialPortal: 'https://gate2027.iitm.ac.in',
     category: 'Engineering',
-    tagline: 'Comprehensive guide to GATE pattern, 65-question structure, PSU recruitment cutoffs, and M.Tech admissions.',
-    metaTitle: 'GATE Exam Guide: What Is GATE, Pattern & PSUs | CareerPilot',
-    metaDescription: 'What is GATE exam? Complete details for engineers: 3-hour (180-min) 65-question CBT pattern, 100 marks, M.Tech IIT/NIT admissions, and PSU job scope.',
+    tagline: 'GATE 2027 guide (IIT Madras): what is GATE used for, 65-question CBT pattern, M.Tech IIT/NIT admissions, PSU job scope & Feb 2027 schedule.',
+    metaTitle: 'GATE 2027: Exam Dates, What Is GATE & PSUs | CareerPilot',
+    metaDescription: 'What is GATE exam? GATE 2027 (IIT Madras, Feb 6–21): 100-mark 65-Q CBT pattern, M.Tech IIT/NIT admissions, PSU jobs & score validity.',
     primaryTargetKeyword: 'gate exam pattern and syllabus',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-09',
     datePublished: '2026-11-20',
 
     overview: {
@@ -994,10 +1015,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Schedule"
           },
           {
-                "title": "Previous Year Papers & Analysis",
-                "description": "Examine official GATE question paper structures, section distributions, NAT marking, and discipline-specific blueprints.",
-                "href": "/papers/gate",
-                "ctaText": "Review Papers"
+                "title": "Software Engineer Career Roadmap",
+                "description": "Map GATE M.Tech CSE and software engineering pathways after graduation.",
+                "href": "/careers/software-engineer",
+                "ctaText": "Explore SDE Path"
           },
           {
                 "title": "Placement & Career Guides",
@@ -1009,9 +1030,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://gate2027.iitm.ac.in/important_dates",
-        sourceNote: "Last updated: 2026-11-27. Source: gate2027.iitm.ac.in/important_dates (linked from gate.iitr.ac.in). The official table lists Admit Card as TBA and schedules City Allotment notification for 4 January 2027.",
+        sourceNote: "Last updated: 2026-12-09. Source: gate2027.iitm.ac.in (IIT Madras, organizing institute for GATE 2027). City Allotment is scheduled January 4, 2027; exams run February 6–21, 2027; results March 19, 2027.",
         events: [
             {
                 event: "Registration Open (GOAPS)",
@@ -1046,7 +1067,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-main', 'cat']
+    relatedExamSlugs: ['cuet-pg', 'jee-main', 'cat']
   },
 
   'cat': {
@@ -1057,11 +1078,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     conductingAuthority: 'Indian Institutes of Management (IIMs)',
     officialPortal: 'https://iimcat.ac.in',
     category: 'Management',
-    tagline: 'Complete breakdown of CAT pattern, 3-section structure, IIM composite score criteria, and percentile strategy.',
-    metaTitle: 'IIM CAT Exam: Total Marks, Pattern & Cutoff | CareerPilot',
-    metaDescription: 'IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & TITA rules, recent 204-mark (68-Q) format & IIM criteria.',
+    tagline: 'Complete breakdown of CAT total marks (204), 2-hour 3-section structure, IIM composite score criteria, CAT 2026 completed status & 2027 cycle guide.',
+    metaTitle: 'CAT Exam 2027: Total Marks, Pattern & Cutoffs | CareerPilot',
+    metaDescription: 'IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & zero-negative TITA rules, 204-mark (68-Q) format & IIM criteria.',
     primaryTargetKeyword: 'cat exam pattern and syllabus',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-09',
     datePublished: '2026-11-20',
 
     overview: {
@@ -1290,10 +1311,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "Track Deadlines"
           },
           {
-                "title": "Previous Year Papers & Patterns",
-                "description": "Review past CAT slot distributions across VARC, DILR, and QA to master non-MCQ TITA and negative marking dynamics.",
-                "href": "/papers/cat",
-                "ctaText": "Review Exam Patterns"
+                "title": "XAT 2027 Companion Exam",
+                "description": "Prepare for XLRI Jamshedpur & 160+ MBA institutes on January 3, 2027 alongside CAT.",
+                "href": "/exams/xat",
+                "ctaText": "View XAT 2027 Guide"
           },
           {
                 "title": "Management Career Roadmaps",
@@ -1304,10 +1325,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     ],
 
     importantDates: {
-        cycle: "2026 Cycle",
-        checkedDate: "2026-11-26",
+        cycle: "2026 Completed / 2027 Expected Cycle",
+        checkedDate: "2026-12-09",
         officialUrl: "https://iimcat.ac.in/",
-        sourceNote: "Last updated: 2026-11-27. Source: iimcat.ac.in and IIM Indore CAT 2026 media releases. The 26 July 2026 Information Bulletin V2 initially listed 4 November 2026 for admit cards before the 4 November 2026 Media Release set 6–29 November 2026.",
+        sourceNote: "Last updated: 2026-12-09. Source: iimcat.ac.in confirms CAT 2026 was held on 29 November 2026 (results awaiting). Official CAT 2027 notification is typically released around July–August 2027.",
         events: [
             {
                 event: "Registration Open",
@@ -1342,7 +1363,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['gate', 'cuet-ug']
+    relatedExamSlugs: ['xat', 'cuet-pg', 'gate']
   },
 
   'upsc-cse': {
@@ -1353,10 +1374,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     conductingAuthority: 'Union Public Service Commission (UPSC)',
     officialPortal: 'https://www.upsc.gov.in',
     category: 'Civil Services',
-    tagline: 'Comprehensive guide to UPSC Civil Services: 3-stage structure, CSAT qualifying criteria, Mains 1750-mark syllabus, and interview plan.',
-    metaDescription: 'Complete UPSC CSE guide: 3-stage exam pattern, Prelims CSAT rules, Mains 1750-mark syllabus, optional subjects, and civil services roadmap.',
+    tagline: 'UPSC Civil Services 2027 guide: May 23 Prelims & August 20 Mains calendar, 3-stage structure, CSAT rules, Mains 1750-mark syllabus & interview plan.',
+    metaTitle: 'UPSC CSE 2027: Prelims Date, Pattern & Stages | CareerPilot',
+    metaDescription: 'UPSC CSE 2027 official calendar (May 23 Prelims, Aug 20 Mains): 3-stage pattern, CSAT rules, 1750-mark Mains syllabus & IAS roadmap.',
     primaryTargetKeyword: 'upsc cse exam pattern and syllabus',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-09',
     datePublished: '2026-11-20',
 
     overview: {
@@ -1593,9 +1615,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://www.upsc.gov.in/examination-calendar/",
-        sourceNote: "Last updated: 2026-11-27. Source: upsc.gov.in/examination-calendar/ and the UPSC Annual Calendar 2027 PDF dated 20 May 2026.",
+        sourceNote: "Last updated: 2026-12-09. Source: upsc.gov.in/examination-calendar/ and the UPSC Annual Calendar 2027 PDF.",
         events: [
             {
                 event: "Prelims Registration Open (Notification)",
@@ -1641,10 +1663,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
     conductingAuthority: 'Indian Institutes of Technology (IITs / Joint Admission Board)',
     officialPortal: 'https://jeeadv.ac.in',
     category: 'Engineering',
-    tagline: 'Comprehensive guide to JEE Advanced: Two-paper mandatory CBT, partial marking strategies, IIT eligibility, and analytical roadmap.',
-    metaDescription: 'Complete JEE Advanced guide: two mandatory papers, multi-correct partial marking, top 2.5 lakh screening, IIT eligibility, and preparation roadmap.',
+    tagline: 'JEE Advanced 2027 guide (IIT Delhi, May 23): two-paper mandatory CBT, partial marking strategies, IIT eligibility, and analytical roadmap.',
+    metaTitle: 'JEE Advanced 2027: May 23 Date, IITs & Pattern | CareerPilot',
+    metaDescription: 'JEE Advanced 2027 (IIT Delhi, May 23): Paper 1 & Paper 2 pattern, partial marking rules, top 2.5 lakh JEE Main criteria & IIT strategy.',
     primaryTargetKeyword: 'jee advanced exam pattern and syllabus',
-    lastUpdated: '2026-11-25',
+    lastUpdated: '2026-12-09',
     datePublished: '2026-11-20',
 
     overview: {
@@ -1869,10 +1892,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Calendar"
           },
           {
-                "title": "Previous Year Papers & Patterns",
-                "description": "Inspect past JEE Advanced Paper 1 and Paper 2 question formats, partial marking schemes, and section-by-section difficulty benchmarks.",
-                "href": "/papers/jee",
-                "ctaText": "Explore Papers"
+                "title": "Rank & Percentile Estimator",
+                "description": "Benchmark JEE Main percentile scores against top 2.5 lakh Advanced qualification.",
+                "href": "/tools/rank-predictor",
+                "ctaText": "Estimate Your Rank"
           },
           {
                 "title": "Student Guides & Strategy",
@@ -1884,9 +1907,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://jeeadv.ac.in/",
-        sourceNote: "Last updated: 2026-11-27. Source: jeeadv.ac.in (IIT Delhi), which published the 23 May 2027 exam date notice on 13 November 2026 (17:00 IST). Application, admit card, and result dates remain to be announced.",
+        sourceNote: "Last updated: 2026-12-09. Source: jeeadv.ac.in (IIT Delhi), confirming JEE (Advanced) 2027 examination on May 23, 2027 (Sunday). Registration and admit card dates await further IIT Delhi notification.",
         events: [
             {
                 event: "Registration Open",
@@ -1934,11 +1957,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   conductingAuthority: 'National Testing Agency (NTA)',
   officialPortal: 'https://cuet.nta.nic.in',
   category: 'Central Universities',
-  tagline: 'Comprehensive guide to CUET-UG: 13 languages, 23 domain subjects, 1 General Aptitude Test, NTA +5/-1 marking, and university cutoffs.',
-  metaTitle: 'CUET-UG Exam: Subjects, Pattern & DU Cutoffs | CareerPilot',
-  metaDescription: 'CUET-UG guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & college eligibility.',
+  tagline: 'CUET-UG 2027 guide: 13 languages, 23 domain subjects, 1 General Aptitude Test, NTA +5/-1 marking, DU CSAS eligibility, and central university cutoffs.',
+  metaTitle: 'CUET-UG 2027: Subjects, Pattern & DU Cutoffs | CareerPilot',
+  metaDescription: 'CUET-UG 2027 guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & eligibility.',
   primaryTargetKeyword: 'cuet ug exam pattern and syllabus',
-  lastUpdated: '2026-11-25',
+  lastUpdated: '2026-12-09',
   datePublished: '2026-11-20',
 
   overview: {
@@ -2169,10 +2192,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Calendar"
           },
           {
-                "title": "Previous Year Papers & Formats",
-                "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Aptitude Test formats.",
-                "href": "/papers/cuet",
-                "ctaText": "Explore Papers"
+                "title": "CUET-PG 2027 Hub",
+                "description": "Compare NTA postgraduate CUET-PG March 2027 CBT schedule and central university PG admissions.",
+                "href": "/exams/cuet-pg",
+                "ctaText": "View CUET-PG 2027"
           },
           {
                 "title": "Student Guides & Strategy",
@@ -2184,9 +2207,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://cuet.nta.nic.in/",
-        sourceNote: "Last updated: 2026-11-27. Source: cuet.nta.nic.in. Only CUET (UG) 2026 notices appear on the portal and no CUET (UG) 2027 schedule has been announced.",
+        sourceNote: "Last updated: 2026-12-09. Source: cuet.nta.nic.in and nta.ac.in. Official CUET (UG) 2027 registration dates and bulletin await NTA publication.",
         events: [
             {
                 event: "Registration Open",
@@ -2221,7 +2244,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['clat', 'jee-main', 'neet-ug']
+    relatedExamSlugs: ['cuet-pg', 'clat', 'cbse-boards', 'jee-main']
 },
 
   'clat': {
@@ -2232,10 +2255,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   conductingAuthority: 'Consortium of National Law Universities (Consortium of NLUs)',
   officialPortal: 'https://consortiumofnlus.ac.in',
   category: 'Law',
-  tagline: 'Comprehensive guide to CLAT UG: 120-question passage-based pattern, legal reasoning, +1/-0.25 marking, NLU cutoffs, and reading speed strategy.',
-  metaDescription: 'Complete CLAT guide: 120-question comprehension pattern, legal reasoning, Consortium of NLUs marking (+1/-0.25), cutoff trends & 4-phase strategy.',
+  tagline: 'CLAT 2027 UG law guide: 120-question passage pattern, Dec 6 test key status, +1/-0.25 marking, NLU passing cutoffs & strategy.',
+  metaTitle: 'CLAT 2027: NLU Cutoffs, Pattern & Key Status | CareerPilot',
+  metaDescription: 'CLAT 2027 UG law guide (26 NLUs): 120-question comprehension pattern, +1/-0.25 Consortium marking, Dec 6 test key status & NLU passing cutoffs.',
   primaryTargetKeyword: 'clat exam pattern and syllabus',
-  lastUpdated: '2026-11-25',
+  lastUpdated: '2026-12-09',
   datePublished: '2026-11-20',
 
   overview: {
@@ -2476,10 +2500,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Calendar"
           },
           {
-                "title": "Previous Year Papers & Patterns",
-                "description": "Inspect previous CLAT passage-based comprehension question structures, legal reasoning scenarios, and logical reasoning sets.",
-                "href": "/papers/clat",
-                "ctaText": "Explore Papers"
+                "title": "NLU & Law Colleges",
+                "description": "Search AISHE-listed law schools and National Law Universities nationwide.",
+                "href": "/colleges",
+                "ctaText": "Explore Law Schools"
           },
           {
                 "title": "Student Guides & Strategy",
@@ -2491,9 +2515,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
-        sourceNote: "Last updated: 2026-11-27. Source: consortiumofnlus.ac.in/clat-2027/ and Consortium of NLUs CLAT 2027 notification PDFs (extension notice dated 31 October 2026; admit card notice dated 21 November 2026).",
+        sourceNote: "Last updated: 2026-12-09. Source: consortiumofnlus.ac.in confirms CLAT 2027 examination concluded Dec 6, 2026 with Provisional Answer Key & objection window active Dec 9–11, 2026; results & NLU counselling await release.",
         events: [
             {
                 event: "Registration Open",
@@ -2514,13 +2538,13 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 status: "confirmed"
             },
             {
-                event: "Exam Date",
-                date: "6 December 2026 (Sunday, 2:00 PM to 4:00 PM)",
+                event: "Exam Date & Provisional Answer Key",
+                date: "Exam held 6 December 2026 | Provisional Key & Objection Window: 9–11 December 2026",
                 officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
                 status: "confirmed"
             },
             {
-                event: "Result",
+                event: "Result & Counselling",
                 date: "Not yet announced; check the official portal",
                 officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
                 status: "not yet announced"
@@ -2528,7 +2552,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['cuet-ug', 'upsc-cse']
+    relatedExamSlugs: ['cuet-ug', 'upsc-cse', 'xat']
 },
 
   'bitsat': {
@@ -2539,11 +2563,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   conductingAuthority: 'Birla Institute of Technology and Science (BITS Pilani)',
   officialPortal: 'https://www.bits-pilani.ac.in/admissions/',
   category: 'Engineering',
-  tagline: 'Comprehensive guide to BITSAT: 130-question CBT pattern, 12 extra bonus questions, +3/-1 marking, 75% PCM board eligibility, and BITS cutoffs.',
-  metaTitle: 'BITSAT Exam: Pattern, 130 Qs & BITS Cutoffs | CareerPilot',
-  metaDescription: 'BITSAT entrance guide for BITS Pilani, Goa & Hyderabad B.E.: 130-question CBT, 3 hours, +3/-1 marking, 12 bonus questions, eligibility & cutoffs.',
+  tagline: 'BITSAT 2027 & 2028 guide: 130-question CBT, 12 bonus questions, +3/-1 negative marking, 75% PCM eligibility, and Pilani/Goa/Hyderabad cutoffs.',
+  metaTitle: 'BITSAT 2027: +3/-1 Marking, Pattern & Cutoffs | CareerPilot',
+  metaDescription: 'BITSAT 2027 guide (Pilani, Goa, Hyderabad): 130-Q CBT (+12 bonus questions), +3/-1 marking, 75% PCM rule, syllabus & 2028 early plan.',
   primaryTargetKeyword: 'bitsat exam pattern and syllabus',
-  lastUpdated: '2026-11-25',
+  lastUpdated: '2026-12-09',
   datePublished: '2026-11-20',
 
   overview: {
@@ -2773,10 +2797,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Calendar"
           },
           {
-                "title": "Previous Year Papers & Patterns",
-                "description": "Inspect BITSAT CBT 130-question structures, Logical Reasoning & English formats, and 12-bonus question speed dynamics.",
-                "href": "/papers/jee",
-                "ctaText": "Explore Papers"
+                "title": "VITEEE 2027 Comparison",
+                "description": "Explore VITEEE 2027 B.Tech applications, April–May window & CBT structure.",
+                "href": "/exams/viteee",
+                "ctaText": "View VITEEE 2027"
           },
           {
                 "title": "Student Guides & Strategy",
@@ -2788,9 +2812,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://www.bits-pilani.ac.in/admissions/",
-        sourceNote: "Last updated: 2026-11-28. Source: bits-pilani.ac.in/admissions/ and admissions.bits-pilani.ac.in/FD/FD.html (AY 2026-2027 First Degree cycle closed; AY 2027-2028 dates not yet published).",
+        sourceNote: "Last updated: 2026-12-09. Source: bits-pilani.ac.in/admissions/ (AY 2027-2028 dates not yet officially published; legacy bitsadmission.com redirect host timed out during Dec 9 verification). Class 11 students targeting 2028 should benchmark the same 130-Q + 12 bonus NCERT syllabus.",
         events: [
             {
                 event: "Registration Open",
@@ -2825,7 +2849,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-main', 'jee-advanced', 'wbjee']
+    relatedExamSlugs: ['jee-main', 'jee-advanced', 'viteee', 'mht-cet']
 },
 
   'wbjee': {
@@ -2836,10 +2860,11 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
   conductingAuthority: 'West Bengal Joint Entrance Examinations Board (WBJEEB)',
   officialPortal: 'https://wbjeeb.nic.in',
   category: 'State Engineering',
-  tagline: 'Comprehensive guide to WBJEE: Category 1, 2, and 3 marking schemes, Jadavpur University cutoffs, West Bengal domicile rules, and preparation roadmap.',
-  metaDescription: 'Complete WBJEE guide: Category 1, 2, 3 marking scheme, 200 marks pattern, Jadavpur University cutoffs, domicile norms & engineering strategy.',
+  tagline: 'WBJEE 2027 guide: 200-mark Paper I & II total marks structure, Category 1/2/3 marking, Jadavpur University cutoffs, domicile rules & roadmap.',
+  metaTitle: 'WBJEE 2027: Pattern, 200 Marks & JU Cutoffs | CareerPilot',
+  metaDescription: 'WBJEE 2027 engineering guide: 200-mark (Math 100 + Phy/Chem 100) Category 1/2/3 marking, Jadavpur University cutoffs & domicile norms.',
   primaryTargetKeyword: 'wbjee exam pattern and syllabus',
-  lastUpdated: '2026-11-25',
+  lastUpdated: '2026-12-09',
   datePublished: '2026-11-20',
 
   overview: {
@@ -3055,10 +3080,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "ctaText": "View Exam Calendar"
           },
           {
-                "title": "Previous Year Papers & Formats",
-                "description": "Inspect previous WBJEE Paper 1 (Mathematics) and Paper 2 (Physics & Chemistry) papers across Category 1, 2, and 3 formats.",
-                "href": "/papers/jee",
-                "ctaText": "Explore Papers"
+                "title": "MHT CET 2027 State Benchmark",
+                "description": "Compare state-level zero-negative-marking engineering CET dates & preparation.",
+                "href": "/exams/mht-cet",
+                "ctaText": "View MHT CET 2027"
           },
           {
                 "title": "Student Guides & Career Articles",
@@ -3070,9 +3095,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-11-26",
+        checkedDate: "2026-12-09",
         officialUrl: "https://wbjeeb.nic.in/wbjee/",
-        sourceNote: "Last updated: 2026-11-27. Source: wbjeeb.nic.in and wbjeeb.nic.in/wbjee/. Only 2026 session notices appear on the official portal and no WBJEE 2027 schedule has been announced.",
+        sourceNote: "Last updated: 2026-12-09. Source: wbjeeb.nic.in and wbjeeb.nic.in/wbjee/. Official WBJEE 2027 schedule & information bulletin await WBJEEB publication.",
         events: [
             {
                 event: "Registration Open",
@@ -3107,8 +3132,10 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-main', 'jee-advanced', 'bitsat']
-}
+    relatedExamSlugs: ['jee-main', 'jee-advanced', 'bitsat', 'mht-cet']
+},
+
+  ...EXAM_HUBS_2027
 
 };
 

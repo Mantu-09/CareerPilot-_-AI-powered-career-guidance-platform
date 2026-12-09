@@ -599,7 +599,7 @@ const PapersPage: React.FC = () => {
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white">Upcoming Exam Dates</h3>
                 <Link to="/exam-calendar" className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-                  Full 2026 Calendar →
+                  Full 2027 Calendar →
                 </Link>
               </div>
               <ExamCalendar defaultCategory="competitive" />

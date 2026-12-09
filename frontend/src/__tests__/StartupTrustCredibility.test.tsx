@@ -49,7 +49,7 @@ describe('Phase 7: Startup Credibility, Trust Layer & Brand Provenance', () => {
       renderWithProviders(<AboutPage />);
 
       // Platform coverage stats
-      expect(screen.getAllByText('10').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('15').length).toBeGreaterThan(0);
       expect(screen.getByText(/National & State Exam Hubs/i)).toBeInTheDocument();
       expect(screen.getByText('6')).toBeInTheDocument();
       expect(screen.getAllByText(/Career Roadmaps/i).length).toBeGreaterThan(0);
@@ -58,7 +58,7 @@ describe('Phase 7: Startup Credibility, Trust Layer & Brand Provenance', () => {
 
       // What's live
       expect(screen.getByText(/What's Live on CareerPilot Today/i)).toBeInTheDocument();
-      expect(screen.getByText(/10 National Exam Intelligence Hubs/i)).toBeInTheDocument();
+      expect(screen.getByText(/15 National, State & Board Exam Hubs/i)).toBeInTheDocument();
       expect(screen.getByText(/Neutrality & Methodology Documentation/i)).toBeInTheDocument();
       expect(screen.getByText(/PYQs & Paper Request Board/i)).toBeInTheDocument();
     });

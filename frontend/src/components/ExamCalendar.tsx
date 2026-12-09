@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Calendar, ExternalLink, ChevronRight, Clock } from 'lucide-react';
+import { Calendar, ExternalLink, ChevronRight, Clock, BookOpen } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { ExamEvent, EXAM_CALENDAR } from '../data/examCalendar';
 
 type CategoryFilter = 'all' | 'competitive' | 'school' | 'college';
@@ -17,24 +18,31 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
-            <div>
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-tight">
-                {exam.name}
-              </h3>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-tight">
+                  {exam.name}
+                </h3>
+                {exam.verificationStatus && (
+                  <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">
+                    {exam.verificationStatus}
+                  </span>
+                )}
+              </div>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">{exam.description}</p>
             </div>
           </div>
 
           {/* Schedule status */}
-          <div className="flex items-center gap-3 mt-2">
-            <span className="flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 font-medium">
-              <Calendar size={11} />
-              Check official website for current schedule
+          <div className="flex items-start gap-1.5 mt-2">
+            <Calendar size={12} className="text-indigo-600 dark:text-indigo-400 flex-shrink-0 mt-0.5" />
+            <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium leading-snug">
+              {exam.scheduleSummary || 'Check official website for current schedule'}
             </span>
           </div>
 
           {/* Tags + link */}
-          <div className="flex items-center justify-between mt-2.5">
+          <div className="flex items-center justify-between gap-2 mt-2.5 flex-wrap">
             <div className="flex gap-1 flex-wrap">
               {exam.tags.slice(0, 3).map(t => (
                 <span key={t} className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded text-xs">
@@ -42,17 +50,27 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
                 </span>
               ))}
             </div>
-            {exam.website && (
-              <a
-                href={exam.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={e => e.stopPropagation()}
-                className="flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
-              >
-                Official Portal <ExternalLink size={10} />
-              </a>
-            )}
+            <div className="flex items-center gap-3">
+              {exam.guideSlug && (
+                <Link
+                  to={`/exams/${exam.guideSlug}`}
+                  className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                >
+                  <BookOpen size={10} /> Hub Guide
+                </Link>
+              )}
+              {exam.website && (
+                <a
+                  href={exam.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={e => e.stopPropagation()}
+                  className="flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  Official Portal <ExternalLink size={10} />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

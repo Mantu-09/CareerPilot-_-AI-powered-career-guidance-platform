@@ -18,6 +18,12 @@ import {
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
 
+import {
+  OFFICIAL_EXAM_REGISTRY,
+  LAST_REGISTRY_VERIFICATION,
+  ExamVerificationStatus,
+} from '../content/exams/examOfficialRegistry';
+
 export type ExamCategory =
   | 'engineering'
   | 'medical'
@@ -26,7 +32,8 @@ export type ExamCategory =
   | 'design'
   | 'defence'
   | 'civil'
-  | 'banking';
+  | 'banking'
+  | 'school';
 
 export interface Exam {
   id: string;
@@ -37,264 +44,39 @@ export interface Exam {
   website?: string;
   color: string;
   announcement?: string;
+  verificationStatus?: ExamVerificationStatus;
+  verifiedDate?: string;
   guideSlug?: string;
 }
 
-export const EXAM_DATA: Exam[] = [
-  // Engineering
-  {
-    id: 'jee-main-1',
-    name: 'JEE Main (Session 1)',
-    shortName: 'JEE Main 1',
-    category: 'engineering',
-    conductingBody: 'National Testing Agency (NTA)',
-    website: 'https://jeemain.nta.nic.in',
-    color: 'blue',
-    guideSlug: 'jee-main',
-  },
-  {
-    id: 'jee-main-2',
-    name: 'JEE Main (Session 2)',
-    shortName: 'JEE Main 2',
-    category: 'engineering',
-    conductingBody: 'National Testing Agency (NTA)',
-    website: 'https://jeemain.nta.nic.in',
-    color: 'blue',
-    guideSlug: 'jee-main',
-  },
-  {
-    id: 'jee-advanced',
-    name: 'JEE Advanced',
-    shortName: 'JEE Advanced',
-    category: 'engineering',
-    conductingBody: 'Indian Institutes of Technology (IITs)',
-    website: 'https://jeeadv.ac.in',
-    color: 'blue',
-    guideSlug: 'jee-advanced',
-  },
-  {
-    id: 'bitsat',
-    name: 'BITSAT',
-    shortName: 'BITSAT',
-    category: 'engineering',
-    conductingBody: 'Birla Institute of Technology and Science (BITS Pilani)',
-    website: 'https://www.bits-pilani.ac.in/admissions/',
-    color: 'blue',
-    guideSlug: 'bitsat',
-  },
-  {
-    id: 'wbjee',
-    name: 'WBJEE (West Bengal Joint Entrance Examination)',
-    shortName: 'WBJEE',
-    category: 'engineering',
-    conductingBody: 'West Bengal Joint Entrance Examinations Board (WBJEEB)',
-    website: 'https://wbjeeb.nic.in',
-    color: 'blue',
-    guideSlug: 'wbjee',
-  },
-  {
-    id: 'viteee',
-    name: 'VITEEE',
-    shortName: 'VITEEE',
-    category: 'engineering',
-    conductingBody: 'Vellore Institute of Technology (VIT)',
-    website: 'https://viteee.vit.ac.in',
-    color: 'blue',
-  },
-  {
-    id: 'gate',
-    name: 'GATE',
-    shortName: 'GATE',
-    category: 'engineering',
-    conductingBody: 'IITs & IISc (National Coordination Board)',
-    announcement: 'The organising institute and official website are announced for each cycle; check the official GATE announcements',
-    color: 'blue',
-    guideSlug: 'gate',
-  },
+export const EXAM_DATA: Exam[] = OFFICIAL_EXAM_REGISTRY.map((item) => ({
+  id: item.id,
+  name: item.name,
+  shortName: item.shortName,
+  category: item.calendarCategory,
+  conductingBody: item.conductingAuthority,
+  website: item.officialUrl,
+  color: item.color,
+  announcement: item.verifiedScheduleSummary,
+  verificationStatus: item.verificationStatus,
+  verifiedDate: item.lastVerified,
+  guideSlug: item.guideSlug,
+}));
 
-  // Medical
-  {
-    id: 'neet-ug',
-    name: 'NEET-UG',
-    shortName: 'NEET-UG',
-    category: 'medical',
-    conductingBody: 'National Testing Agency (NTA)',
-    website: 'https://neet.nta.nic.in',
-    color: 'green',
-    guideSlug: 'neet-ug',
-  },
-  {
-    id: 'aiims-pg',
-    name: 'INI-CET (AIIMS PG)',
-    shortName: 'INI-CET',
-    category: 'medical',
-    conductingBody: 'All India Institute of Medical Sciences (AIIMS New Delhi)',
-    website: 'https://www.aiimsexams.ac.in',
-    color: 'green',
-  },
-
-  // Management
-  {
-    id: 'cat',
-    name: 'CAT (Common Admission Test)',
-    shortName: 'CAT',
-    category: 'management',
-    conductingBody: 'Indian Institutes of Management (IIMs)',
-    website: 'https://iimcat.ac.in',
-    color: 'orange',
-    guideSlug: 'cat',
-  },
-  {
-    id: 'xat',
-    name: 'XAT (Xavier Aptitude Test)',
-    shortName: 'XAT',
-    category: 'management',
-    conductingBody: 'XLRI Jamshedpur',
-    website: 'https://xatonline.in',
-    color: 'orange',
-  },
-  {
-    id: 'snap',
-    name: 'SNAP',
-    shortName: 'SNAP',
-    category: 'management',
-    conductingBody: 'Symbiosis International University',
-    website: 'https://www.snaptest.org',
-    color: 'orange',
-  },
-  {
-    id: 'cuet-ug',
-    name: 'CUET-UG',
-    shortName: 'CUET-UG',
-    category: 'management',
-    conductingBody: 'National Testing Agency (NTA)',
-    website: 'https://cuet.nta.nic.in',
-    color: 'orange',
-    guideSlug: 'cuet-ug',
-  },
-
-  // Law
-  {
-    id: 'clat',
-    name: 'CLAT',
-    shortName: 'CLAT',
-    category: 'law',
-    conductingBody: 'Consortium of National Law Universities',
-    website: 'https://consortiumofnlus.ac.in',
-    color: 'purple',
-    guideSlug: 'clat',
-  },
-  {
-    id: 'ailet',
-    name: 'AILET',
-    shortName: 'AILET',
-    category: 'law',
-    conductingBody: 'National Law University, Delhi (NLU Delhi)',
-    website: 'https://nludelhi.ac.in',
-    color: 'purple',
-  },
-
-  // Design
-  {
-    id: 'nift',
-    name: 'NIFT Entrance Examination',
-    shortName: 'NIFT',
-    category: 'design',
-    conductingBody: 'National Institute of Fashion Technology (NIFT)',
-    website: 'https://www.nift.ac.in',
-    color: 'pink',
-  },
-  {
-    id: 'nid-dat',
-    name: 'NID DAT (Prelims & Mains)',
-    shortName: 'NID DAT',
-    category: 'design',
-    conductingBody: 'National Institute of Design (NID)',
-    website: 'https://www.nid.edu/home.html',
-    color: 'pink',
-  },
-  {
-    id: 'uceed',
-    name: 'UCEED',
-    shortName: 'UCEED',
-    category: 'design',
-    conductingBody: 'Indian Institute of Technology Bombay (IIT Bombay)',
-    website: 'https://www.uceed.iitb.ac.in',
-    color: 'pink',
-  },
-
-  // Defence
-  {
-    id: 'nda',
-    name: 'NDA & NA Examination',
-    shortName: 'NDA',
-    category: 'defence',
-    conductingBody: 'Union Public Service Commission (UPSC)',
-    website: 'https://www.upsc.gov.in',
-    color: 'red',
-  },
-  {
-    id: 'cds',
-    name: 'CDS Examination',
-    shortName: 'CDS',
-    category: 'defence',
-    conductingBody: 'Union Public Service Commission (UPSC)',
-    website: 'https://www.upsc.gov.in',
-    color: 'red',
-  },
-
-  // Civil Services
-  {
-    id: 'upsc-cse',
-    name: 'Civil Services Examination (CSE)',
-    shortName: 'UPSC CSE',
-    category: 'civil',
-    conductingBody: 'Union Public Service Commission (UPSC)',
-    website: 'https://www.upsc.gov.in',
-    color: 'yellow',
-    guideSlug: 'upsc-cse',
-  },
-
-  // Banking & SSC
-  {
-    id: 'ibps-po',
-    name: 'IBPS PO (Probationary Officers)',
-    shortName: 'IBPS PO',
-    category: 'banking',
-    conductingBody: 'Institute of Banking Personnel Selection (IBPS)',
-    website: 'https://www.ibps.in',
-    color: 'teal',
-  },
-  {
-    id: 'sbi-po',
-    name: 'SBI PO (Probationary Officers)',
-    shortName: 'SBI PO',
-    category: 'banking',
-    conductingBody: 'State Bank of India (SBI)',
-    website: 'https://sbi.bank.in/web/careers',
-    color: 'teal',
-  },
-  {
-    id: 'ssc-cgl',
-    name: 'SSC CGL (Combined Graduate Level)',
-    shortName: 'SSC CGL',
-    category: 'banking',
-    conductingBody: 'Staff Selection Commission (SSC)',
-    website: 'https://ssc.gov.in',
-    color: 'teal',
-  },
-];
+const countByCat = (cat: ExamCategory | 'all') =>
+  cat === 'all' ? EXAM_DATA.length : EXAM_DATA.filter((e) => e.category === cat).length;
 
 const CATEGORIES: { id: ExamCategory | 'all'; label: string; icon: React.ReactNode; color: string }[] = [
-  { id: 'all', label: 'All Exams (23)', icon: <BookOpen className="w-3.5 h-3.5" />, color: 'gray' },
-  { id: 'engineering', label: 'Engineering (6)', icon: <GraduationCap className="w-3.5 h-3.5" />, color: 'blue' },
-  { id: 'medical', label: 'Medical (2)', icon: <Award className="w-3.5 h-3.5" />, color: 'green' },
-  { id: 'management', label: 'Management & UG (4)', icon: <Briefcase className="w-3.5 h-3.5" />, color: 'orange' },
-  { id: 'law', label: 'Law (2)', icon: <Scale className="w-3.5 h-3.5" />, color: 'purple' },
-  { id: 'design', label: 'Design (3)', icon: <Palette className="w-3.5 h-3.5" />, color: 'pink' },
-  { id: 'defence', label: 'Defence (2)', icon: <Shield className="w-3.5 h-3.5" />, color: 'red' },
-  { id: 'civil', label: 'Civil Services (1)', icon: <Building className="w-3.5 h-3.5" />, color: 'yellow' },
-  { id: 'banking', label: 'Banking & SSC (3)', icon: <Award className="w-3.5 h-3.5" />, color: 'teal' },
+  { id: 'all', label: `All Exams (${countByCat('all')})`, icon: <BookOpen className="w-3.5 h-3.5" />, color: 'gray' },
+  { id: 'engineering', label: `Engineering (${countByCat('engineering')})`, icon: <GraduationCap className="w-3.5 h-3.5" />, color: 'blue' },
+  { id: 'medical', label: `Medical (${countByCat('medical')})`, icon: <Award className="w-3.5 h-3.5" />, color: 'green' },
+  { id: 'management', label: `Management & UG/PG (${countByCat('management')})`, icon: <Briefcase className="w-3.5 h-3.5" />, color: 'orange' },
+  { id: 'law', label: `Law (${countByCat('law')})`, icon: <Scale className="w-3.5 h-3.5" />, color: 'purple' },
+  { id: 'school', label: `Board Exams (${countByCat('school')})`, icon: <BookOpen className="w-3.5 h-3.5" />, color: 'blue' },
+  { id: 'design', label: `Design (${countByCat('design')})`, icon: <Palette className="w-3.5 h-3.5" />, color: 'pink' },
+  { id: 'defence', label: `Defence (${countByCat('defence')})`, icon: <Shield className="w-3.5 h-3.5" />, color: 'red' },
+  { id: 'civil', label: `Civil Services (${countByCat('civil')})`, icon: <Building className="w-3.5 h-3.5" />, color: 'yellow' },
+  { id: 'banking', label: `Banking & SSC (${countByCat('banking')})`, icon: <Award className="w-3.5 h-3.5" />, color: 'teal' },
 ];
 
 const COLOR_MAP: Record<string, { bg: string; text: string; light: string; border: string }> = {
@@ -363,13 +145,13 @@ const ExamCalendarPage: React.FC = () => {
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-semibold mb-3">
             <Calendar className="w-3.5 h-3.5" />
-            Official Exam Portals
+            Verified Official Exam Portals &bull; Checked {LAST_REGISTRY_VERIFICATION}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-            Indian Entrance Exams Directory
+            2027 Indian Entrance &amp; Board Exams Directory
           </h1>
           <p className="mt-3 text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Direct access to official conducting authorities, information bulletins, and registration portals for 23 major competitive examinations.
+            Direct access to verified 2027 examination schedules, official conducting authority portals, and in-depth preparation hubs across {EXAM_DATA.length} major national and state exams.
           </p>
         </div>
 
@@ -478,10 +260,23 @@ const ExamCalendarPage: React.FC = () => {
                   <div>
                     {/* Header */}
                     <div className="flex items-start justify-between gap-2 mb-3">
-                      <div>
-                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${colors.light} ${colors.text} capitalize`}>
-                          {exam.category}
-                        </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${colors.light} ${colors.text} capitalize`}>
+                            {exam.category}
+                          </span>
+                          {exam.verificationStatus && (
+                            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                              exam.verificationStatus === 'Officially announced' || exam.verificationStatus === 'Registration open'
+                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+                                : exam.verificationStatus === 'Examination completed' || exam.verificationStatus === 'Registration closed'
+                                ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300'
+                                : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+                            }`}>
+                              {exam.verificationStatus}
+                            </span>
+                          )}
+                        </div>
                         <h3 className="text-base font-bold text-gray-900 dark:text-white mt-2">
                           {exam.name}
                         </h3>
@@ -495,10 +290,15 @@ const ExamCalendarPage: React.FC = () => {
 
                   {/* Schedule Box & Links */}
                   <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
-                    <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800 mb-3 text-center">
-                      <p className="text-xs text-gray-600 dark:text-gray-300 font-medium">
+                    <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800 mb-3 text-left">
+                      <p className="text-xs text-gray-700 dark:text-gray-300 font-medium leading-relaxed">
                         {exam.announcement || 'Check the official website for the current schedule'}
                       </p>
+                      {exam.verifiedDate && (
+                        <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+                          Source verified: {exam.verifiedDate}
+                        </p>
+                      )}
                     </div>
 
                     {exam.guideSlug && (

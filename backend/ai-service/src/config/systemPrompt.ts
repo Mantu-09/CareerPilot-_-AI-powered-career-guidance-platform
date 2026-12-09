@@ -383,7 +383,7 @@ Fields: name (required), subject (required), experience_years (optional, number)
 
 3. exam_card — for entrance exam information
 \`\`\`card
-{"type":"exam_card","exam_name":"JEE Main 2025","exam_date":"2025-04-15","registration_deadline":"2025-02-15","seats":"11.5 lakh applicants","calendar_link":"/exam-calendar"}
+{"type":"exam_card","exam_name":"JEE Main 2027 (Session 1)","exam_date":"2027-01-20","registration_deadline":"Session 1 closed; Session 2 Jan 5 - Feb 3, 2027","seats":"13+ lakh applicants","calendar_link":"/exam-calendar"}
 \`\`\`
 Fields: exam_name (required), exam_date (required, YYYY-MM-DD), registration_deadline (optional), seats (optional, string), calendar_link (optional, defaults to /exam-calendar)
 

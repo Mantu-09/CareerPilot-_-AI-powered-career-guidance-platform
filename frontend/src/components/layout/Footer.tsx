@@ -45,7 +45,12 @@ const Footer: React.FC = () => {
       { name: 'CLAT Law Guide', path: '/exams/clat' },
       { name: 'BITSAT Blueprint', path: '/exams/bitsat' },
       { name: 'WBJEE Hub', path: '/exams/wbjee' },
-      { name: '2026 Exam Calendar', path: '/exam-calendar' },
+      { name: 'CUET PG 2027 Hub', path: '/exams/cuet-pg' },
+      { name: 'MHT CET 2027 Guide', path: '/exams/mht-cet' },
+      { name: 'VITEEE 2027 Guide', path: '/exams/viteee' },
+      { name: 'XAT 2027 MBA Guide', path: '/exams/xat' },
+      { name: 'CBSE Boards 2027 Guide', path: '/exams/cbse-boards' },
+      { name: '2027 Exam Calendar', path: '/exam-calendar' },
     ],
     careers: [
       { name: 'Software Engineer Roadmap', path: '/careers/software-engineer' },

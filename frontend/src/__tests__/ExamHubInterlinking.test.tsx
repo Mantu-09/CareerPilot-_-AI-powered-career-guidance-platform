@@ -206,9 +206,9 @@ describe('Phase 5 Tranche 4: Exam Hubs Interlinking & Cross-Navigation', () => {
       expect(screen.getByText(/Explore BITSAT Guide/i)).toBeInTheDocument();
       expect(screen.getByText(/Explore WBJEE Guide/i)).toBeInTheDocument();
 
-      // All 10 exam guides strip
+      // All 15 exam guides strip
       expect(
-        screen.getByText(/Explore All 10 National & State Entrance Exam Guides/i)
+        screen.getByText(/Explore All 15 National, State & Board Entrance Exam Guides/i)
       ).toBeInTheDocument();
 
       // Targeted platform tools — predictor links replaced with papers/rank-estimator links
