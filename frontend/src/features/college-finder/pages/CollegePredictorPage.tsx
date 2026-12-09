@@ -36,6 +36,7 @@ import {
 } from '../types/collegeFinder.types';
 import { TrustBanner } from '../components/TrustBanner';
 import toast from 'react-hot-toast';
+import { trackCollegePredictorUsed } from '../../../utils/analytics';
 
 const INDIAN_STATES = [
   'Delhi', 'Maharashtra', 'Karnataka', 'Tamil Nadu', 'Uttar Pradesh',
@@ -176,6 +177,7 @@ export const CollegePredictorPage: React.FC = () => {
       }
     }
 
+    trackCollegePredictorUsed(exam);
     setLoading(true);
     setError(null);
 

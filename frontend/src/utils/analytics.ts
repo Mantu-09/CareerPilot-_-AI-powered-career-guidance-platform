@@ -168,3 +168,51 @@ export const trackPageView = (pagePath: string, pageTitle: string) => {
   });
 };
 
+// ─── Organic Growth Funnel Events (Zero PII, Strictly Consent-Gated) ────────
+export const trackExamHubViewed = (examSlug: string, examCategory: string) => {
+  trackEvent('exam_hub_viewed', {
+    exam_slug: examSlug,
+    exam_category: examCategory || 'general',
+  });
+};
+
+export const trackResourceDiscovered = (
+  resourceType: 'paper' | 'guide' | 'note' | 'career' | 'tool',
+  resourceSlug: string
+) => {
+  trackEvent('resource_discovered', {
+    resource_type: resourceType,
+    resource_slug: resourceSlug,
+  });
+};
+
+export const trackRankPredictorUsed = (examType: string) => {
+  trackEvent('rank_predictor_used', {
+    exam_type: examType,
+  });
+};
+
+export const trackCollegePredictorUsed = (examName: string) => {
+  trackEvent('college_predictor_used', {
+    exam_name: examName,
+  });
+};
+
+export const trackStudyPlanCreated = (planCategory: string) => {
+  trackEvent('study_plan_created', {
+    plan_category: planCategory,
+  });
+};
+
+export const trackCounselorDiscovery = (specializationFilter: string) => {
+  trackEvent('counselor_discovery', {
+    specialization_filter: specializationFilter || 'all',
+  });
+};
+
+export const trackAICareerChatStarted = (entrySurface: string) => {
+  trackEvent('ai_career_chat_started', {
+    entry_surface: entrySurface || 'direct',
+  });
+};
+

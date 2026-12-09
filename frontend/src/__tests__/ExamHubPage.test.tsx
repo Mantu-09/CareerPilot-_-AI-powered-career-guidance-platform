@@ -263,9 +263,9 @@ describe('ExamHubPage Component', () => {
     expect(screen.getByRole('link', { name: /WBJEE Guide/i })).toHaveAttribute('href', '/exams/wbjee');
   });
 
-  it('verifies all 15 national, state and board exam hubs contain content that comfortably exceeds the 800-word quality threshold', () => {
+  it('verifies all 19 national, state and board exam hubs contain content that comfortably exceeds the 800-word quality threshold', () => {
     const allHubs = getAllExamHubs();
-    expect(allHubs.length).toBe(15);
+    expect(allHubs.length).toBe(19);
 
     const countWords = (obj: any): number => {
       const text = JSON.stringify(obj);

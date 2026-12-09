@@ -8,6 +8,7 @@ import {
   Check, X, Save, Play, Pause, Bot, Flame, CalendarDays, AlertCircle
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+import { trackStudyPlanCreated } from '../utils/analytics';
 
 
 interface StudyGoal {
@@ -1171,6 +1172,7 @@ const StudyPlannerPage: React.FC = () => {
                     createdAt: new Date().toISOString()
                   };
                   setGoals([...goals, newGoal]);
+                  trackStudyPlanCreated(newGoal.category || 'general');
                   setShowAddGoal(false);
                 }} className="space-y-4">
                   <div>

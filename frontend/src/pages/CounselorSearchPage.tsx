@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import { trackCounselorDiscovery } from '../utils/analytics';
 import {
   Search,
   MapPin,
@@ -165,6 +166,7 @@ const CounselorSearchPage: React.FC = () => {
 
   const fetchCounselors = async () => {
     setLoading(true);
+    trackCounselorDiscovery(selectedSpecialization || selectedCity || 'all');
     try {
       const params = new URLSearchParams();
       if (selectedCity) params.append('location', selectedCity);

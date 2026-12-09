@@ -2,6 +2,7 @@
 import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
 import { generateResponse, generateStreamingResponse } from '../services/gemini';
 import { buildFullPrompt } from '../config/systemPrompt';
+import { buildVerifiedExamContext } from '../services/examRagService';
 import { EmbeddingSyncService, embeddingSyncQueue } from '../services/embeddingSync';
 import { query } from '../config/database';
 import { ResponseCache } from '../services/responseCache';
@@ -125,8 +126,16 @@ export async function aiSearch(req: Request, res: Response) {
           profileData = await fetchUserProfile(userId, req.headers.authorization);
         }
 
+        const officialExamCtx = buildVerifiedExamContext(searchQuery);
+        for (const fb of officialExamCtx.fallbackSearchSources) {
+          if (!searchSources.some((s) => s.urlPath === fb.urlPath)) {
+            searchSources.push(fb);
+          }
+        }
+
         const fullPrompt = buildFullPrompt({
           ragContext,
+          officialExamContext: officialExamCtx.contextBlock,
           studentProfile: profileData,
           searchSources,
         });
@@ -228,8 +237,16 @@ export async function aiChat(req: Request, res: Response) {
       : undefined;
 
     // Step 4: Build prompt and generate response
+    const officialExamCtx = buildVerifiedExamContext(message);
+    for (const fb of officialExamCtx.fallbackSearchSources) {
+      if (!searchSources.some((s) => s.urlPath === fb.urlPath)) {
+        searchSources.push(fb);
+      }
+    }
+
     const fullPrompt = buildFullPrompt({
       ragContext,
+      officialExamContext: officialExamCtx.contextBlock,
       studentProfile: profileData,
       conversationHistory: historyText,
       searchSources,
@@ -368,12 +385,18 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
     const ragContext = results
       .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
       .join('\n\n');
+    const officialExamCtx = buildVerifiedExamContext(message);
     const searchSources = results.map(r => ({
       entityType: r.entityType,
       title: r.title,
       urlPath: r.urlPath,
       similarity: r.similarity,
     }));
+    for (const fb of officialExamCtx.fallbackSearchSources) {
+      if (!searchSources.some((s) => s.urlPath === fb.urlPath)) {
+        searchSources.push(fb);
+      }
+    }
 
     // Send sources first — this reaches the browser immediately
     res.write(`data: ${JSON.stringify({ type: 'sources', sources: searchSources.slice(0, 5) })}\n\n`);
@@ -409,6 +432,7 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
 
     let fullPrompt = buildFullPrompt({
       ragContext,
+      officialExamContext: officialExamCtx.contextBlock,
       studentProfile: profileData,
       studentMemories: memoriesText,
       conversationHistory: historyText,

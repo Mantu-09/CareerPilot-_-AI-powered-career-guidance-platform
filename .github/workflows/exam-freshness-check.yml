@@ -1,0 +1,30 @@
+name: Official Exam Source Freshness Review
+
+on:
+  schedule:
+    - cron: '15 2 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: exam-freshness-review-only
+  cancel-in-progress: false
+
+jobs:
+  freshness-monitor:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run review-only official portal monitor (never auto-publishes)
+        run: node scripts/check-exam-sources.mjs --out /tmp/exam-freshness-review-queue.json --lock /tmp/exam-freshness.lock
+      - name: Upload review queue artifact for human editorial approval
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-freshness-review-queue
+          path: /tmp/exam-freshness-review-queue.json
+          retention-days: 30

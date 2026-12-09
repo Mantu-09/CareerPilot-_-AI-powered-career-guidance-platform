@@ -2037,6 +2037,7 @@ bodyContent: `
   {
     path: '/exams/cuet-pg',
     sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
     title: 'CUET PG 2027: March Exam Dates & Pattern | CareerPilot',
     description: 'Official CUET PG 2027 guide: NTA March 2–31, 2027 CBT schedule, 75-question (300 marks, +4/-1) pattern, eligibility, DU/JNU/BHU scope & study roadmap.',
     ogImage: `${BASE_URL}/og-image-default.png`,
@@ -2047,6 +2048,7 @@ bodyContent: `
   {
     path: '/exams/mht-cet',
     sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
     title: 'MHT CET 2027: Two-Attempt Dates, Pattern & CAP | CareerPilot',
     description: 'MHT CET 2027 official schedule (Apr–May two attempts): 200 marks, zero negative marking, 20% Class 11 + 80% Class 12 syllabus, COEP/VJTI cutoffs & CAP.',
     ogImage: `${BASE_URL}/og-image-default.png`,
@@ -2057,6 +2059,7 @@ bodyContent: `
   {
     path: '/exams/viteee',
     sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
     title: 'VITEEE 2027: Application Open, Dates & Pattern | CareerPilot',
     description: 'VITEEE 2027 guide: active applications on viteee.vit.ac.in, Apr 27–May 2 CBT window, 125-Q CBT format, zero negative marking (verify brochure) & VIT fees.',
     ogImage: `${BASE_URL}/og-image-default.png`,
@@ -2067,6 +2070,7 @@ bodyContent: `
   {
     path: '/exams/xat',
     sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
     title: 'XAT 2027: Jan 3 Date, DM & XLRI Cutoffs | CareerPilot',
     description: 'XAT 2027 guide for XLRI MBA: Jan 3, 2027 CBT schedule, Decision Making strategy, +1/-0.25 negative marking, unattempted rules & 160+ B-school cutoffs.',
     ogImage: `${BASE_URL}/og-image-default.png`,
@@ -2077,12 +2081,57 @@ bodyContent: `
   {
     path: '/exams/cbse-boards',
     sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
     title: 'CBSE Board Exam 2027: Class 10 & 12 Date Sheet | CareerPilot',
     description: 'Official CBSE Class 10 & 12 2027 Board Exam guide: exams begin Feb 16, 2027 at 10:30 AM (Mar 9 / Apr 9 close), 75% entrance link & stream roadmap.',
     ogImage: `${BASE_URL}/og-image-default.png`,
     ogType: 'article',
     h1: 'CBSE Boards: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
     bodyContent: `<section><h2>CBSE Class 10 &amp; 12 2027 Official Date Sheet</h2><p>CBSE Class 10 and Class 12 2027 board exams start February 16, 2027 at 10:30 AM IST and finish March 9 / April 9, 2027.</p></section>`
+  },
+  {
+    path: '/exams/comedk',
+    sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
+    title: 'COMEDK UGET 2027: Pattern, RVCE Cutoffs & Guide | CareerPilot',
+    description: 'COMEDK UGET 2027 guide: 180-MCQ CBT (zero negative marking), PCM syllabus, RVCE/BMSCE/MSRIT CSE cutoffs & centralized counselling guide.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'COMEDK UGET: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>COMEDK UGET 2027 Engineering Overview</h2><p>COMEDK UGET provides All-India non-domicile admission to 150+ Bengaluru and Karnataka private engineering colleges via 180 zero-negative MCQs.</p></section>`
+  },
+  {
+    path: '/exams/iit-jam',
+    sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
+    title: 'IIT JAM 2027: Feb 14 Date, 7 Papers & JOAPS | CareerPilot',
+    description: 'IIT JAM 2027 official guide (IIT Kharagpur): Feb 14, 2027 CBT, Mar 18 result, 60-Q (100 marks) MCQ/MSQ/NAT format & IIT/IISc M.Sc. cutoffs.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'IIT JAM: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>IIT JAM 2027 Confirmed Schedule</h2><p>IIT Kharagpur conducts IIT JAM 2027 on February 14, 2027 across 7 science and economics test papers for IIT/IISc M.Sc. admissions.</p></section>`
+  },
+  {
+    path: '/exams/cmat',
+    sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
+    title: 'CMAT 2027: Reg Open Till Dec 20, Feb 11 Exam | CareerPilot',
+    description: 'Official CMAT 2027 NTA guide: Apply till Dec 20, 2026 (Exam Feb 11, 2027). Full 400-mark 5-section pattern, JBIMS/SIMSREE/KJ Somaiya cutoffs & guide.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'CMAT: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>CMAT 2027 Active Registration &amp; Pattern</h2><p>NTA CMAT 2027 online registration stays open till Dec 20, 2026 ahead of the Feb 11, 2027 CBT covering 100 MCQs across 5 sections.</p></section>`
+  },
+  {
+    path: '/exams/ailet',
+    sitemapCandidateOnly: true,
+    lastModified: '2026-12-09',
+    title: 'AILET 2027 (NLU Delhi): Dec 13 Date & Pattern | CareerPilot',
+    description: 'AILET 2027 guide for NLU Delhi BA LLB: Dec 13, 2026 (2–4 PM) test, 150 MCQs (English 50, GK 30, Logical 70), -0.25 penalty & seat matrix.',
+    ogImage: `${BASE_URL}/og-image-default.png`,
+    ogType: 'article',
+    h1: 'AILET: Complete Exam Pattern, Eligibility, Syllabus & Strategy',
+    bodyContent: `<section><h2>AILET 2027 NLU Delhi Entrance Guide</h2><p>NLU Delhi conducts AILET 2027 on Dec 13, 2026 (2–4 PM IST) across 150 MCQs with +1/-0.25 marking.</p></section>`
   },
   {
     path: '/ai-chat',
@@ -4413,6 +4462,32 @@ const STATIC_LINKS = {
     { href: '/exams/cuet-ug',      text: 'CUET-UG 2027 Class 12 NCERT continuation' },
     { href: '/exams/jee-main',     text: 'JEE Main 2027 75% Class 12 criteria' },
     { href: '/papers/school',      text: 'Review school board exam patterns' },
+  ],
+  '/exams/comedk': [
+    { href: '/exams/jee-main',     text: 'JEE Main 2027 All-India engineering guide' },
+    { href: '/exams/viteee',       text: 'VITEEE 2027 B.Tech applications & slots' },
+    { href: '/exams/mht-cet',      text: 'MHT-CET 2027 zero-negative CBT guide' },
+    { href: '/colleges/state/karnataka', text: 'Browse Karnataka engineering colleges' },
+    { href: '/exam-calendar?category=engineering', text: 'Track 2027 engineering calendar' },
+  ],
+  '/exams/iit-jam': [
+    { href: '/exams/cuet-pg',      text: 'CUET-PG 2027 central university PG guide' },
+    { href: '/exams/gate',         text: 'GATE 2027 IIT M.Tech & Ph.D. blueprint' },
+    { href: '/careers/data-scientist', text: 'Data science & quantitative M.Sc. roadmap' },
+    { href: '/exam-calendar',      text: 'View 2027 official exam calendar' },
+  ],
+  '/exams/cmat': [
+    { href: '/exams/cat',          text: 'Compare CAT 204-mark MBA entrance guide' },
+    { href: '/exams/xat',          text: 'XAT 2027 XLRI & partner B-schools guide' },
+    { href: '/exams/cuet-pg',      text: 'CUET-PG MBA COQP12 schedule & guide' },
+    { href: '/papers/cat',         text: 'Practice MBA reasoning & quant sets' },
+    { href: '/exam-calendar?category=management', text: 'Track CMAT Feb 11 & MBA deadlines' },
+  ],
+  '/exams/ailet': [
+    { href: '/exams/clat',         text: 'Compare CLAT 26-NLU Consortium guide' },
+    { href: '/careers/commercial-lawyer', text: 'Commercial law & NLU career roadmap' },
+    { href: '/papers/clat',        text: 'Explore law reading comprehension papers' },
+    { href: '/exam-calendar?category=law', text: 'Track AILET Dec 13 & law deadlines' },
   ],
   '/paper-requests': [
     { href: '/papers',         text: 'Browse available question papers' },

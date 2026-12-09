@@ -38,16 +38,26 @@ describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
     expect(getExamRegistryBySlug('gate')?.officialUrl).toBe('https://gate2027.iitm.ac.in');
     expect(getExamRegistryBySlug('bitsat')?.officialUrl).toBe('https://www.bits-pilani.ac.in/admissions/');
     expect(getExamRegistryBySlug('cbse-boards')?.verifiedScheduleSummary).toContain('Feb 16, 2027');
+    expect(getExamRegistryBySlug('cbse-boards')?.publishedDate).toBe('2026-11-06');
+    expect(getExamRegistryBySlug('cmat')?.verificationStatus).toBe('Registration open');
   });
 
-  it('enforces all 15 exam hubs meet CTR metadata length caps and indexable article schema', () => {
+  it('enforces all 19 exam hubs meet CTR metadata length caps, tool accuracy and indexable article schema', () => {
     const hubs = getAllExamHubs();
-    expect(hubs).toHaveLength(15);
+    expect(hubs).toHaveLength(19);
 
-    const new2027Slugs = ['cuet-pg', 'mht-cet', 'viteee', 'xat', 'cbse-boards'];
+    const new2027Slugs = ['cuet-pg', 'mht-cet', 'viteee', 'xat', 'cbse-boards', 'comedk', 'iit-jam', 'cmat', 'ailet'];
     for (const s of new2027Slugs) {
       expect(getExamHubBySlug(s)).toBeDefined();
     }
+
+    // Verify shifted-by-one career roadmap CTA regressions stay fixed
+    expect(getExamHubBySlug('neet-ug')?.relatedPlatformTools.some((t) => t.href.includes('doctor'))).toBe(true);
+    expect(getExamHubBySlug('neet-ug')?.relatedPlatformTools.some((t) => t.href.includes('software-engineer'))).toBe(false);
+    expect(getExamHubBySlug('gate')?.relatedPlatformTools.some((t) => t.href.includes('doctor'))).toBe(false);
+    expect(getExamHubBySlug('upsc-cse')?.relatedPlatformTools.some((t) => t.href.includes('civil-services'))).toBe(true);
+    expect(getExamHubBySlug('upsc-cse')?.relatedPlatformTools.some((t) => t.href.includes('chartered-accountant'))).toBe(false);
+    expect(getExamHubBySlug('jee-advanced')?.relatedPlatformTools.some((t) => t.href.includes('/tools/rank-predictor'))).toBe(false);
 
     for (const h of hubs) {
       const meta = getSEOMetadata(`/exams/${h.slug}`);
@@ -73,7 +83,7 @@ describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
     expect(Object.keys(REVERSIBLE_NOINDEX_FLAGS)).toHaveLength(7);
     expect(Object.values(REVERSIBLE_NOINDEX_FLAGS).every((v) => v === true)).toBe(true);
 
-    for (const slug of ['cuet-pg', 'mht-cet', 'viteee', 'xat', 'cbse-boards']) {
+    for (const slug of ['cuet-pg', 'mht-cet', 'viteee', 'xat', 'cbse-boards', 'comedk', 'iit-jam', 'cmat', 'ailet']) {
       expect(isAdAllowedPath(`/exams/${slug}`), `/exams/${slug} must stay ad-free`).toBe(false);
     }
   });
@@ -89,5 +99,30 @@ describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
     const sitemapXml = fs.readFileSync(path.resolve(__dirname, '../../public/sitemap.xml'), 'utf8');
     const sitemapUrls = (sitemapXml.match(/<loc>/g) || []).length;
     expect(sitemapUrls).toBe(54);
+  });
+
+  it('provides non-auto-publishing freshness diffing, WAF-403 handling, and SHA-256 notice fingerprinting', async () => {
+    const mod = await import('../../scripts/check-exam-sources.mjs');
+    const regSrc = fs.readFileSync(path.resolve(__dirname, '../content/exams/examOfficialRegistry.ts'), 'utf8');
+    const extracted = mod.extractRegistrySources(regSrc);
+    expect(extracted.length).toBeGreaterThanOrEqual(42);
+
+    const fp1 = mod.extractNoticeFingerprint('<html><title>NTA JEE Main</title><body>Apply online January 2027</body></html>');
+    const fp2 = mod.extractNoticeFingerprint('<html><title>NTA JEE Main</title><body>Admit card released Jan 13 2027</body></html>');
+    expect(fp1.contentHash).not.toBe(fp2.contentHash);
+    expect(fp2.detectedKeywords).toContain('admit card');
+
+    const diff = mod.evaluateFreshnessDiff(
+      [
+        { id: 'cmat', name: 'CMAT 2027', officialUrl: 'https://exams.nta.ac.in/CMAT/', nextReviewDate: '2026-12-09', verificationStatus: 'Registration open', httpStatus: 200, contentHash: fp2.contentHash, detectedKeywords: ['apply online'] },
+        { id: 'nta-waf', name: 'Sample WAF Portal', officialUrl: 'https://example.gov.in/', nextReviewDate: '2027-02-01', verificationStatus: 'Officially announced', httpStatus: 403, contentHash: fp1.contentHash },
+      ],
+      { 'https://exams.nta.ac.in/CMAT/': { contentHash: fp1.contentHash } },
+      '2026-12-09'
+    );
+    expect(diff.summary.auto_published).toBe(0);
+    expect(diff.proposedUpdates).toHaveLength(1);
+    expect(diff.proposedUpdates[0].requiresHumanApproval).toBe(true);
+    expect(diff.wafManualChecks).toHaveLength(1);
   });
 });

@@ -7,7 +7,7 @@ import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategi
 
 // ── SW Version — bump this to force all browsers to install the new SW ────────
 // Bumped: 2026-11-27 — pass real HTTP 404/non-OK responses through cleanly
-const SW_VERSION = '2026-11-27-v1';
+const SW_VERSION = '2026-12-09-v1';
 console.log(`[SW] CareerPilot Service Worker ${SW_VERSION}`);
 
 // Take control immediately — no waiting for page reload

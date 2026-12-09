@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+const CodeBlockHighlighter = React.lazy(() => import('./CodeBlockHighlighter'));
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import DOMPurify from 'dompurify';
@@ -70,15 +69,18 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
         }
 
         return !inline ? (
-          <SyntaxHighlighter
-            style={oneDark as any}
-            language={match![1]}
-            PreTag="div"
-            className="rounded-xl text-sm my-3 overflow-x-auto"
-            {...props}
+          <React.Suspense
+            fallback={
+              <pre className="rounded-xl text-sm my-3 overflow-x-auto p-4 bg-slate-900 text-slate-100">
+                <code>{String(children).replace(/\n$/, '')}</code>
+              </pre>
+            }
           >
-            {String(children).replace(/\n$/, '')}
-          </SyntaxHighlighter>
+            <CodeBlockHighlighter
+              language={match![1]}
+              code={String(children).replace(/\n$/, '')}
+            />
+          </React.Suspense>
         ) : (
           <code
             className="px-1.5 py-0.5 rounded text-sm font-mono"

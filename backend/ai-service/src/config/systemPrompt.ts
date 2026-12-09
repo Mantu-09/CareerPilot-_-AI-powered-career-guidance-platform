@@ -420,6 +420,7 @@ RULES FOR CARD USAGE:
  */
 export function buildFullPrompt(params: {
   ragContext: string;
+  officialExamContext?: string;
   studentProfile?: string;
   studentMemories?: string;
   conversationHistory?: string;
@@ -433,6 +434,10 @@ export function buildFullPrompt(params: {
 
   if (params.studentMemories) {
     prompt += `\n\n**STUDENT MEMORY (things you learned about this student in past conversations — reference these naturally to show you remember them):**\n${params.studentMemories}`;
+  }
+
+  if (params.officialExamContext) {
+    prompt += `\n\n**VERIFIED OFFICIAL EXAM REGISTRY (HIGHEST PRIORITY FACTUAL SOURCE — DO NOT INVENT OR CONTRADICT DATES):**\n${params.officialExamContext}`;
   }
 
   if (params.ragContext) {

@@ -122,6 +122,19 @@ export interface ExamHubDetail {
     ctaText: string;
   }>;
 
+  directAnswerFacts?: Array<{
+    question: string;
+    shortAnswer: string;
+  }>;
+
+  lifecycleChecklist?: {
+    applicationFeeSummary: string;
+    requiredDocuments: string[];
+    applicationSteps: string[];
+    admitCardAndKeyGuidance: string;
+    counsellingAndColleges: string;
+  };
+
   relatedExamSlugs: string[];
 }
 
@@ -361,37 +374,65 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         href: '/careers/data-scientist',
         ctaText: 'Read Data Scientist Roadmap'
       },
-          {
-                "title": "Rank & Percentile Estimator",
-                "description": "Estimate your JEE Main rank from your percentile score and understand NIT/IIT admission bands before choosing your college list.",
-                "href": "/tools/rank-predictor",
-                "ctaText": "Estimate Your Rank"
-          },
-          {
-                "title": "Official Exam Calendar",
-                "description": "Track official NTA notification cycles, registration deadlines, admit card releases, and answer key objection windows in one centralized dashboard.",
-                "href": "/exam-calendar?category=engineering",
-                "ctaText": "View Exam Calendar"
-          },
-          {
-                "title": "Previous Year Papers & Patterns",
-                "description": "Inspect past JEE Main shift question patterns, section distributions, and subject weightages to orient your practice tests.",
-                "href": "/papers/jee",
-                "ctaText": "Explore Papers"
-          },
-          {
-                "title": "JEE Main 2024 Official Papers",
-                "description": "Review Session 1 & Session 2 archived question papers and final NTA keys.",
-                "href": "/papers/jee-main-2024",
-                "ctaText": "Review 2024 Keys"
-          },
-          {
-                "title": "MHT CET 2027 State Option",
-                "description": "Compare Maharashtra two-attempt engineering CET dates and syllabus overlap.",
-                "href": "/exams/mht-cet",
-                "ctaText": "View MHT CET 2027"
-          }
+      {
+        "title": "College Cutoff Predictor (JEE Main)",
+        "description": "Check NIT, IIIT & GFTI JoSAA closing rank bands for your All India or Home State quota rank.",
+        "href": "/colleges/predictor?exam=JEE-Main",
+        "ctaText": "Predict NIT/IIIT Odds"
+      },
+      {
+        "title": "Rank & Percentile Estimator",
+        "description": "Estimate your JEE Main rank from your NTA percentile score before JoSAA choice filling.",
+        "href": "/tools/rank-predictor",
+        "ctaText": "Estimate Your Rank"
+      },
+      {
+        "title": "Official Exam Calendar",
+        "description": "Track official NTA notification cycles, registration deadlines, admit card releases, and answer key objection windows.",
+        "href": "/exam-calendar?category=engineering",
+        "ctaText": "View Exam Calendar"
+      },
+      {
+        "title": "Previous Year Papers & Patterns",
+        "description": "Inspect past JEE Main shift question patterns, section distributions, and subject weightages.",
+        "href": "/papers/jee",
+        "ctaText": "Explore Papers"
+      },
+      {
+        "title": "JEE Main 2024 Official Papers",
+        "description": "Review Session 1 & Session 2 archived question papers and final NTA keys.",
+        "href": "/papers/jee-main-2024",
+        "ctaText": "Review 2024 Keys"
+      },
+      {
+        "title": "MHT CET 2027 State Option",
+        "description": "Compare Maharashtra two-attempt engineering CET dates and syllabus overlap.",
+        "href": "/exams/mht-cet",
+        "ctaText": "View MHT CET 2027"
+      }
     ],
+
+    directAnswerFacts: [
+      { question: 'When are JEE Main 2027 exam dates?', shortAnswer: 'Session 1 runs Jan 20–24 & 28, 2027 (Admit card Jan 13; City slip Dec 30, 2026). Session 2 bulletin dates show Apr 2–7, 2027 (tentative in public notice).' },
+      { question: 'What is the JEE Main 2027 Paper 1 pattern?', shortAnswer: '75 compulsory questions (25 each in Physics, Chemistry, Math: 20 MCQs + 5 compulsory Numericals) across 3 hours (+4/-1; max aggregate score 300).' },
+      { question: 'Is 75% mandatory for JEE Main 2027?', shortAnswer: 'No minimum percentage restricts appearing in JEE Main, but JoSAA NIT/IIIT/GFTI seat allotment requires 75% (65% SC/ST) or top-20 board percentile.' }
+    ],
+
+    lifecycleChecklist: {
+      applicationFeeSummary: 'Per Paper (India): General Male ₹1,000; EWS/OBC-NCL Male ₹900; Gen/EWS/OBC Female ₹800; SC/ST/PwD/Third Gender ₹500 (verify Session 2 bulletin).',
+      requiredDocuments: [
+        'Class 10 certificate (name & DoB matching), Class 12 mark sheet / appearing roll code',
+        'Valid government photo ID (Aadhaar / DigiLocker / Passport / PAN), live photo & signature scan',
+        'Gen-EWS or OBC-NCL certificate issued per central format after April 1, 2026 / relevant financial year, or SC/ST/UDID certificate'
+      ],
+      applicationSteps: [
+        'Register on jeemain.nta.nic.in with Aadhaar/DigiLocker verification to generate your Application Number.',
+        'Fill session preference, test city choices (up to 4), and academic particulars carefully before locking.',
+        'Upload passport photo and signature to exact KB limits, pay online fee, and download Confirmation Page.'
+      ],
+      admitCardAndKeyGuidance: 'Download City Intimation Slip ~2 weeks prior (Dec 30, 2026 for Jan) and Admit Card 3–4 days prior (Jan 13). NTA releases recorded responses + provisional key within days after Session 1 ends; challenge discrepancies online at ₹200/question non-refundable fee before normalized NTA percentile & Session 2 CRL declaration.',
+      counsellingAndColleges: 'JoSAA (6 rounds) allocates 31 NITs, 26 IIITs, and CFTIs via JEE Main CRL/category ranks, followed by CSAB Special Rounds for vacant seats and state counselling (JAC Delhi, UPTAC, MP DTE).'
+    },
 
     importantDates: {
         cycle: "2027 Cycle",
@@ -697,42 +738,64 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     relatedPlatformTools: [
       {
-        title: 'Software Engineer Career Roadmap',
-        description: 'IIT B.Tech CSE to tech lead — complete software engineering career pathway.',
-        href: '/careers/software-engineer',
-        ctaText: 'Read Software Engineer Roadmap'
+        title: 'Doctor (MBBS) Career Roadmap',
+        description: 'From NEET to clinical practice — complete MBBS, MD/MS, and super-specialization pathway.',
+        href: '/careers/doctor',
+        ctaText: 'Read Doctor Career Roadmap'
       },
       {
-        title: 'Data Scientist Career Roadmap',
-        description: 'IIT B.Tech CSE/AI-ML to AI engineer — complete data scientist pathway.',
-        href: '/careers/data-scientist',
-        ctaText: 'Read Data Scientist Roadmap'
+        title: 'AIQ & State Medical Predictor',
+        description: 'Evaluate MCC 15% AIQ and 85% State Quota rank ranges using recent NEET closing ranks.',
+        href: '/colleges/predictor?exam=NEET-UG',
+        ctaText: 'Check NEET Predictor'
       },
-          {
-                "title": "NEET Papers & Answer Keys",
-                "description": "Practice with official NEET UG question papers, subject-wise analysis, and NTA answer keys to sharpen your Biology, Physics, and Chemistry scores.",
-                "href": "/papers/neet",
-                "ctaText": "Practice NEET Papers"
-          },
-          {
-                "title": "Official Exam Calendar",
-                "description": "Stay updated on official NTA notification bulletins, correction windows, city intimation slips, and MCC counseling phases.",
-                "href": "/exam-calendar?category=medical",
-                "ctaText": "View Exam Schedule"
-          },
-          {
-                "title": "NEET Counselling Quota Guide",
-                "description": "Understand 15% MCC All India Quota vs 85% State Quota seat rules before counselling.",
-                "href": "/guides/neet-ug-counselling-state-vs-all-india-quota",
-                "ctaText": "Read Counselling Guide"
-          },
-          {
-                "title": "Medical Career Guides",
-                "description": "Explore comprehensive guides comparing MBBS, BDS, BAMS, BHMS, and allied medical fields in India.",
-                "href": "/guides/pcm-vs-pcb-vs-pcmb",
-                "ctaText": "Read Career Guides"
-          }
+      {
+        "title": "NEET Papers & Answer Keys",
+        "description": "Practice with official NEET UG question papers, subject-wise analysis, and NTA answer keys to sharpen your Biology, Physics, and Chemistry scores.",
+        "href": "/papers/neet",
+        "ctaText": "Practice NEET Papers"
+      },
+      {
+        "title": "Official Exam Calendar",
+        "description": "Stay updated on official NTA notification bulletins, correction windows, city intimation slips, and MCC counseling phases.",
+        "href": "/exam-calendar?category=medical",
+        "ctaText": "View Exam Schedule"
+      },
+      {
+        "title": "NEET Counselling Quota Guide",
+        "description": "Understand 15% MCC All India Quota vs 85% State Quota seat rules before counselling.",
+        "href": "/guides/neet-ug-counselling-state-vs-all-india-quota",
+        "ctaText": "Read Counselling Guide"
+      },
+      {
+        "title": "Medical Career Guides",
+        "description": "Explore comprehensive guides comparing MBBS, BDS, BAMS, BHMS, and allied medical fields in India.",
+        "href": "/guides/pcm-vs-pcb-vs-pcmb",
+        "ctaText": "Read Career Guides"
+      }
     ],
+
+    directAnswerFacts: [
+      { question: 'Has NTA announced NEET UG 2027 exam dates?', shortAnswer: 'Not yet. NEET UG 2027 was omitted from NTA’s early calendar up to March 2027 and is awaiting official notification on neet.nta.nic.in.' },
+      { question: 'What is the current NEET UG marking and question pattern?', shortAnswer: '180 compulsory MCQs (45 Physics, 45 Chemistry, 90 Biology) totaling 720 marks in 180 minutes (+4/-1), as Section B optional choice was removed.' },
+      { question: 'What score qualifies for MBBS counselling?', shortAnswer: '50th percentile for General/EWS and 40th for OBC-NCL/SC/ST to pass NTA eligibility; Government MBBS AIQ seats typically demand much higher percentiles (check MCC closing ranks).' }
+    ],
+
+    lifecycleChecklist: {
+      applicationFeeSummary: 'Based on recent NTA cycles: General ₹1,700; General-EWS/OBC-NCL ₹1,600; SC/ST/PwD/Third Gender ₹1,000 (awaiting 2027 official bulletin).',
+      requiredDocuments: [
+        'Class 10 passing certificate & Class 12/equivalent mark sheet (PCB + English passing proof at admission)',
+        'Passport & postcard photographs (white background), signature & thumb impressions to NTA spec',
+        'Valid category certificate (EWS/OBC-NCL central list / SC / ST / PwD UDID)'
+      ],
+      applicationSteps: [
+        'Watch neet.nta.nic.in for the official 2027 Information Bulletin and registration window.',
+        'Complete online registration with APAAR / Aadhaar / valid ID and medium language choice (13 languages).',
+        'Lock city preferences, upload crisp postcard + passport photos, remit fee, and archive Confirmation Page.'
+      ],
+      admitCardAndKeyGuidance: 'City slip and Admit Card publish on neet.nta.nic.in prior to exam Sunday; OMR response sheet images + provisional NTA key open challenge window before final AIR & percentile scorecard declaration.',
+      counsellingAndColleges: 'MCC (mcc.nic.in) conducts 15% All India Quota (AIQ), 100% AIIMS/JIPMER/Central Universities/Deemed & ESIC seats across 4 rounds; respective State DME authorities conduct 85% State Quota counselling.'
+    },
 
     importantDates: {
         cycle: "2027 Cycle",
@@ -809,8 +872,8 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         { label: 'Question Types', value: 'MCQ, MSQ, and NAT' }
       ],
       detailedDescription: [
-        'What is the GATE exam? The Graduate Aptitude Test in Engineering (GATE) is India\'s national-level postgraduate engineering and science entrance examination for M.Tech/Ph.D. admissions at IITs, NITs, and IISc as well as PSU recruitment. Conducted as a 3-hour (180-minute) single-paper computer-based test of 65 questions totaling 100 marks, GATE is administered on rotation by IISc Bengaluru and seven zonal IITs (IIT Bombay, IIT Delhi, IIT Guwahati, IIT Kanpur, IIT Kharagpur, IIT Madras, and IIT Roorkee). Candidates can appear in one or up to two approved paper combinations across 30 disciplines in recent cycles (verify active paper codes on the official organizing institute portal).',
-        'Unlike undergraduate entrance examinations where raw percentiles determine ranks, GATE assigns a normalized GATE Score ranging up to 1000 alongside an All India Rank. For PSU recruitment, public sector enterprises establish their individual shortlist cutoffs based strictly on current-year GATE scores, conducting subsequent personal interviews and group discussions for lucrative technical career placements.'
+        'What is the GATE exam? The Graduate Aptitude Test in Engineering (GATE) is India\'s national-level postgraduate engineering and science entrance examination for M.Tech/Ph.D. admissions at IITs, NITs, and IISc as well as PSU recruitment. For GATE 2027, organizing institute IIT Madras administers the 3-hour (180-minute) single-paper computer-based test of 65 questions totaling 100 marks across 30 disciplines — introducing the new Robotics & Automation (RA) paper while merging Textile Engineering into Engineering Sciences (XE9).',
+        'Unlike undergraduate entrance examinations where raw percentiles determine ranks, GATE assigns a normalized GATE Score ranging up to 1000 alongside an All India Rank. GATE 2027 City Allotment publishes on January 4, 2027, exams run across February 6, 7, 13, 14, 20 and 21, 2027, and results are declared on March 19, 2027. For PSU recruitment, enterprises shortlist candidates strictly on GATE scores via COAP/CCMT or independent PSU notifications.'
       ]
     },
 
@@ -824,7 +887,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         incorrect: 'For 1-mark MCQs: -1/3 mark deducted; For 2-mark MCQs: -2/3 mark deducted. Zero negative marking for MSQs and NAT questions.',
         unattempted: '0 marks (no penalty for unanswered questions)'
       },
-      mediumOfPaper: 'English only across active test disciplines (30 papers in recent cycles; verify current portal)',
+      mediumOfPaper: 'English only across 30 GATE 2027 disciplines (including new RA paper & XE9)',
       sections: [
         {
           subject: 'General Aptitude (GA)',
@@ -997,36 +1060,64 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     relatedPlatformTools: [
       {
-        title: 'Doctor (MBBS) Career Roadmap',
-        description: 'From NEET to clinical practice — complete MBBS, MD/MS, and super-specialization pathway.',
-        href: '/careers/doctor',
-        ctaText: 'Read Doctor Career Roadmap'
+        title: 'Data Scientist & AI Career Roadmap',
+        description: 'GATE CS/DA to M.Tech AI, IISc/IIT research & machine learning career pathway.',
+        href: '/careers/data-scientist',
+        ctaText: 'Read Data Science Roadmap'
       },
-          {
-                "title": "GATE Papers & Solutions",
-                "description": "Solve GATE previous year papers by subject — CSE, ECE, ME, CE — with detailed solutions to identify high-weightage topics and scoring patterns.",
-                "href": "/papers/gate",
-                "ctaText": "Practice GATE Papers"
-          },
-          {
-                "title": "National Exam Calendar",
-                "description": "Monitor GATE organizing institute notifications, application deadlines, admit card dates, and result declarations.",
-                "href": "/exam-calendar?category=engineering",
-                "ctaText": "View Exam Schedule"
-          },
-          {
-                "title": "Software Engineer Career Roadmap",
-                "description": "Map GATE M.Tech CSE and software engineering pathways after graduation.",
-                "href": "/careers/software-engineer",
-                "ctaText": "Explore SDE Path"
-          },
-          {
-                "title": "Placement & Career Guides",
-                "description": "Explore comprehensive guides on campus placement strategies, resume building for freshers, and corporate technical roles.",
-                "href": "/guides/campus-placement-preparation-plan",
-                "ctaText": "Read Guides"
-          }
+      {
+        "title": "GATE Papers & Solutions",
+        "description": "Solve GATE previous year papers by subject — CSE, ECE, ME, CE — with detailed solutions to identify high-weightage topics and scoring patterns.",
+        "href": "/papers/gate",
+        "ctaText": "Practice GATE Papers"
+      },
+      {
+        "title": "Personalized Study Planner",
+        "description": "Generate an automated revision roadmap across General Aptitude, Math, and Core modules.",
+        "href": "/study-planner",
+        "ctaText": "Plan GATE Prep"
+      },
+      {
+        "title": "National Exam Calendar",
+        "description": "Monitor GATE 2027 IIT Madras city allotment, Feb 6–21 test shifts, and Mar 19 result date.",
+        "href": "/exam-calendar?category=engineering",
+        "ctaText": "View Exam Schedule"
+      },
+      {
+        "title": "Software Engineer Career Roadmap",
+        "description": "Map GATE M.Tech CSE and software engineering pathways after graduation.",
+        "href": "/careers/software-engineer",
+        "ctaText": "Explore SDE Path"
+      },
+      {
+        "title": "Placement & Career Guides",
+        "description": "Explore comprehensive guides on campus placement strategies, resume building for freshers, and corporate technical roles.",
+        "href": "/guides/campus-placement-preparation-plan",
+        "ctaText": "Read Guides"
+      }
     ],
+
+    directAnswerFacts: [
+      { question: 'What are GATE 2027 exam dates and organizing IIT?', shortAnswer: 'IIT Madras organizes GATE 2027 across Feb 6, 7, 13, 14, 20 & 21, 2027 (City Allotment Jan 4, 2027; Result Mar 19, 2027).' },
+      { question: 'How many papers are in GATE 2027?', shortAnswer: '30 papers total, including newly added Robotics & Automation (RA), while Textile Engineering merged into XE as XE9.' },
+      { question: 'What is GATE marking and total marks?', shortAnswer: '65 questions totaling 100 marks (15 GA + 85 Core/Math): -1/3 & -2/3 negative on MCQs, zero negative marking on MSQ & NAT.' }
+    ],
+
+    lifecycleChecklist: {
+      applicationFeeSummary: 'GATE 2027 GOAPS fees (per test paper, regular window closed Oct 5, 2026): ₹2,000 for Unreserved/OBC; ₹1,000 for Female/SC/ST/PwD candidates.',
+      requiredDocuments: [
+        'Eligibility degree certificate / final-year or 3rd-year certificate from HOD/Principal',
+        'Valid photo ID specified on GOAPS application (carried identically to exam hall)',
+        'Category / PwD / Dyslexia certificate uploaded in GOAPS for fee concession and reservation'
+      ],
+      applicationSteps: [
+        'GOAPS 2027 registration & defect rectification closed Nov 30, 2026 — monitor gate2027.iitm.ac.in for City Allotment on Jan 4, 2027.',
+        'Download GATE 2027 Admit Card cleanly ahead of Feb 6–21 test weekends and verify chosen 1- or 2-paper session shift.',
+        'Use the on-screen virtual scientific calculator practice before exam day.'
+      ],
+      admitCardAndKeyGuidance: 'IIT Madras releases candidate response sheets and provisional answer keys on GOAPS after Feb 21; final GATE Score (scaled out of 1000, valid 3 years for M.Tech/Ph.D.) publishes March 19, 2027.',
+      counsellingAndColleges: 'Apply simultaneously to individual IITs + register on COAP (for IIT/IISc M.Tech offers), CCMT (for 31 NITs/IIITs/CFTIs), and separate PSU recruitment portals (ONGC, IOCL, NTPC, PGCIL, BHEL) requiring current-year GATE scores.'
+    },
 
     importantDates: {
         cycle: "2027 Cycle",
@@ -1287,75 +1378,97 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     relatedPlatformTools: [
       {
-        title: 'Software Engineer Career Roadmap',
-        description: 'GATE for M.Tech and PSU route — complete software engineering career pathway.',
-        href: '/careers/software-engineer',
-        ctaText: 'Read Software Engineer Roadmap'
+        title: 'Chartered Accountant & MBA Finance Path',
+        description: 'Compare IIM MBA, corporate finance, consulting and CA career progressions in India.',
+        href: '/careers/chartered-accountant',
+        ctaText: 'Read Finance Roadmap'
       },
       {
-        title: 'Data Scientist Career Roadmap',
-        description: 'GATE DA for M.Tech Data Science/AI — complete data scientist career pathway.',
-        href: '/careers/data-scientist',
-        ctaText: 'Read Data Scientist Roadmap'
+        "title": "CAT Papers & Analysis",
+        "description": "Solve official CAT previous year papers with VARC, DILR, and QA section-wise analysis to benchmark your percentile target.",
+        "href": "/papers/cat",
+        "ctaText": "Practice CAT Papers"
       },
-          {
-                "title": "CAT Papers & Analysis",
-                "description": "Solve official CAT previous year papers with VARC, DILR, and QA section-wise analysis to benchmark your percentile target.",
-                "href": "/papers/cat",
-                "ctaText": "Practice CAT Papers"
-          },
-          {
-                "title": "Official Exam Calendar",
-                "description": "Track CAT registration deadlines, admit card releases, test day slots, and subsequent IIM WAT-PI shortlist schedules.",
-                "href": "/exam-calendar?category=management",
-                "ctaText": "Track Deadlines"
-          },
-          {
-                "title": "XAT 2027 Companion Exam",
-                "description": "Prepare for XLRI Jamshedpur & 160+ MBA institutes on January 3, 2027 alongside CAT.",
-                "href": "/exams/xat",
-                "ctaText": "View XAT 2027 Guide"
-          },
-          {
-                "title": "Management Career Roadmaps",
-                "description": "Read expert breakdowns on MBA specializations, corporate consulting vs finance paths, and resume preparation.",
-                "href": "/guides/commerce-careers-after-12th",
-                "ctaText": "Explore Roadmaps"
-          }
+      {
+        "title": "XAT 2027 Companion Exam",
+        "description": "Prepare for XLRI Jamshedpur & 160+ MBA institutes on January 3, 2027 alongside CAT.",
+        "href": "/exams/xat",
+        "ctaText": "View XAT 2027 Guide"
+      },
+      {
+        "title": "CMAT 2027 (Open till Dec 20)",
+        "description": "Backup national NTA MBA test with active registration through December 20, 2026.",
+        "href": "/exams/cmat",
+        "ctaText": "View CMAT 2027"
+      },
+      {
+        "title": "Official Exam Calendar",
+        "description": "Track CAT registration deadlines, admit card releases, test day slots, and subsequent IIM WAT-PI shortlist schedules.",
+        "href": "/exam-calendar?category=management",
+        "ctaText": "Track Deadlines"
+      },
+      {
+        "title": "CareerPilot AI MBA Advisor",
+        "description": "Evaluate CAT percentile targets, non-IIM backup tests (XAT/CMAT), and WAT-PI profile strength.",
+        "href": "/ai-chat",
+        "ctaText": "Ask AI Advisor"
+      }
     ],
 
+    directAnswerFacts: [
+      { question: 'What is CAT 2026 status and when is CAT 2027?', shortAnswer: 'IIM Indore conducted CAT 2026 on Nov 29, 2026 (Provisional Key Dec 3; objections Dec 8–10). CAT 2027 official notification is awaited around mid-2027.' },
+      { question: 'What are the total marks in CAT?', shortAnswer: '204 total marks across 68 questions in 120 minutes (VARC 24 Qs/72m, DILR 22 Qs/66m, QA 22 Qs/66m), with 40-minute locked sectional timers.' },
+      { question: 'Are TITA questions negatively marked in CAT?', shortAnswer: 'No. Multiple-Choice Questions carry +3/-1 marking, whereas Non-MCQ (TITA — Type In The Answer) questions have zero negative penalty.' }
+    ],
+
+    lifecycleChecklist: {
+      applicationFeeSummary: 'CAT 2026 fees (iimcat.ac.in): ₹2,500 (or ₹2,600 for recent SC/Unreserved revision — confirm exact 2027 bulletin); 50% concession for SC/ST/PwD (~₹1,250–₹1,300). Check official 2027 prospectus when released.',
+      requiredDocuments: [
+        'Class 10, Class 12 & UG semester mark sheets / final degree conversion formula certificate',
+        'Experience certificates / payslips for claimed full-time work experience (paid post-graduation)',
+        'SC/ST/OBC-NCL/Gen-EWS/PwD certificates in Government of India format'
+      ],
+      applicationSteps: [
+        'For CAT 2026: Log in on iimcat.ac.in during Dec 8–10, 2026 for official answer key objections; monitor late Dec for scorecards.',
+        'For CAT 2027 aspirants: Build VARC RC stamina and DILR set selection 6–8 months ahead of the August notification window.',
+        'Separately apply before deadline to non-IIMs (FMS Delhi, SPJIMR, MDI Gurgaon, IIFT) as they do not auto-participate via CAP.'
+      ],
+      admitCardAndKeyGuidance: 'IIM Indore released CAT 2026 response sheets & provisional answer keys on December 3, 2026 with objections open December 8–10, 2026 before scaled score normalization across Slots 1–3.',
+      counsellingAndColleges: 'Older IIMs (ABCLIK) run independent WAT-PI shortlists balancing CAT + Class 10/12 + Grad + diversity/work-ex; newer IIMs coordinate CAP (Common Admission Process) WAT-PI rounds in Feb–Mar.'
+    },
+
     importantDates: {
-        cycle: "2026 Completed / 2027 Expected Cycle",
+        cycle: "2026 Completed / 2027 Awaited Cycle",
         checkedDate: "2026-12-09",
         officialUrl: "https://iimcat.ac.in/",
-        sourceNote: "Last updated: 2026-12-09. Source: iimcat.ac.in confirms CAT 2026 was held on 29 November 2026 (results awaiting). Official CAT 2027 notification is typically released around July–August 2027.",
+        sourceNote: "Last updated: 2026-12-09. Source: iimcat.ac.in confirms IIM Indore conducted CAT 2026 on Nov 29, 2026, released the provisional answer key Dec 3, 2026, and opened objections Dec 8–10, 2026. Official CAT 2027 notification is typically published July–August 2027.",
         events: [
             {
-                event: "Registration Open",
-                date: "3 August 2026 (10:00 AM IST)",
+                event: "CAT 2026 Registration Window",
+                date: "3 August 2026 to 22 September 2026 (extended fee window Sep 24)",
                 officialUrl: "https://iimcat.ac.in/",
                 status: "confirmed"
             },
             {
-                event: "Registration Close",
-                date: "22 September 2026 (5:00 PM IST); fee payment extended to 24 September 2026 (extended from initial 15 September 2026 deadline)",
-                officialUrl: "https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/CAT_2026_Media_Release_22-09-2026.pdf",
-                status: "confirmed"
-            },
-            {
-                event: "Admit Card",
-                date: "6 November 2026 to 29 November 2026",
-                officialUrl: "https://g03.tcsion.com/per/g03/pub/726/EForms/image/ImageDocUpload/71161/7/9901914301.pdf",
-                status: "confirmed"
-            },
-            {
-                event: "Exam Date",
+                event: "CAT 2026 Exam Held (IIM Indore)",
                 date: "29 November 2026 (Sunday, 3 sessions)",
                 officialUrl: "https://iimcat.ac.in/",
                 status: "confirmed"
             },
             {
-                event: "Result",
+                event: "Provisional Answer Key & Objection Window",
+                date: "Key released 3 Dec 2026 | Objections open 8–10 Dec 2026",
+                officialUrl: "https://iimcat.ac.in/",
+                status: "confirmed"
+            },
+            {
+                event: "CAT 2026 Final Result",
+                date: "Not yet announced; check the official portal",
+                officialUrl: "https://iimcat.ac.in/",
+                status: "not yet announced"
+            },
+            {
+                event: "CAT 2027 Cycle Notification",
                 date: "Not yet announced; check the official portal",
                 officialUrl: "https://iimcat.ac.in/",
                 status: "not yet announced"
@@ -1582,35 +1695,41 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     relatedPlatformTools: [
       {
-        title: 'Chartered Accountant (CA) Career Roadmap',
-        description: 'CA + MBA dual qualification: ICAI CA Final and IIM management track.',
-        href: '/careers/chartered-accountant',
-        ctaText: 'Read CA Career Roadmap'
+        title: 'Civil Services (IAS/IPS) Career Roadmap',
+        description: 'UPSC CSE Prelims, Mains & LBSNAA — complete All India Services career pathway.',
+        href: '/careers/civil-services',
+        ctaText: 'Read Civil Services Roadmap'
       },
-          {
-                "title": "Civil Services Roadmap",
-                "description": "Explore CareerPilot guidance frameworks and academic stream evaluation tools to anchor long-term civil services prep.",
-                "href": "/colleges",
-                "ctaText": "Explore Institutions"
-          },
-          {
-                "title": "Official UPSC Calendar",
-                "description": "Track official UPSC annual calendar notifications, application deadlines, Prelims dates, and Mains timetables.",
-                "href": "/exam-calendar?category=civil",
-                "ctaText": "View UPSC Calendar"
-          },
-          {
-                "title": "Previous Year Papers & Questions",
-                "description": "Review previous year UPSC Prelims GS Paper 1 and CSAT Paper 2 question papers, topic trends, and official answer keys.",
-                "href": "/papers/upsc",
-                "ctaText": "Access UPSC Papers"
-          },
-          {
-                "title": "Student Guides & Career Articles",
-                "description": "Read expert advice on stream selection after 10th and 12th, graduation subjects, and building foundational skills.",
-                "href": "/guides/commerce-careers-after-12th",
-                "ctaText": "Browse Guides"
-          }
+      {
+        "title": "Official UPSC Calendar",
+        "description": "Track official UPSC annual calendar notifications, application deadlines, Prelims dates, and Mains timetables.",
+        "href": "/exam-calendar?category=civil",
+        "ctaText": "View UPSC Calendar"
+      },
+      {
+        "title": "Previous Year Papers & Questions",
+        "description": "Review previous year UPSC Prelims GS Paper 1 and CSAT Paper 2 question papers, topic trends, and official answer keys.",
+        "href": "/papers/upsc",
+        "ctaText": "Access UPSC Papers"
+      },
+      {
+        "title": "Personalized Study Planner",
+        "description": "Structure CSAT, GS, Optional subject, and daily editorial answer-writing milestones.",
+        "href": "/study-planner",
+        "ctaText": "Build Study Plan"
+      },
+      {
+        "title": "Student Guides & Career Articles",
+        "description": "Read expert advice on stream selection after 10th and 12th, graduation subjects, and building foundational skills.",
+        "href": "/guides/commerce-careers-after-12th",
+        "ctaText": "Browse Guides"
+      }
+    ],
+
+    directAnswerFacts: [
+      { question: 'When are UPSC CSE 2027 Prelims and Mains dates?', shortAnswer: 'Official UPSC 2027 Calendar sets Notification Jan 13 – Feb 2, 2027, Prelims on May 23, 2027 (Sunday), and Mains from Aug 20, 2027.' },
+      { question: 'What is the total merit score for UPSC CSE?', shortAnswer: '2025 Marks total: 1750 Marks across 7 Mains Written Papers + 275 Marks Personality Test (Prelims GS + CSAT are strictly screening).' },
+      { question: 'What is the minimum CSAT score needed in Prelims?', shortAnswer: 'CSAT (GS Paper II) requires a mandatory 33% qualifying threshold (66/200) regardless of GS Paper I score.' }
     ],
 
     importantDates: {
@@ -1874,35 +1993,41 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     relatedPlatformTools: [
       {
-        title: 'Civil Services (IAS/IPS) Career Roadmap',
-        description: 'UPSC CSE to All India Services — complete IAS/IPS/IFS career pathway.',
-        href: '/careers/civil-services',
-        ctaText: 'Read Civil Services Roadmap'
+        title: 'Software Engineer Career Roadmap',
+        description: 'From IIT B.Tech CSE to software engineering careers in India.',
+        href: '/careers/software-engineer',
+        ctaText: 'Read Software Engineer Roadmap'
       },
-          {
-                "title": "JEE Advanced Papers & Patterns",
-                "description": "Inspect past JEE Advanced Paper 1 and Paper 2 question formats, partial marking schemes, and section-by-section difficulty benchmarks.",
-                "href": "/papers/jee",
-                "ctaText": "Explore JEE Papers"
-          },
-          {
-                "title": "Official Exam Calendar",
-                "description": "Track official organizing IIT notification cycles, registration deadlines, admit card releases, and answer key objection windows.",
-                "href": "/exam-calendar?category=engineering",
-                "ctaText": "View Exam Calendar"
-          },
-          {
-                "title": "Rank & Percentile Estimator",
-                "description": "Benchmark JEE Main percentile scores against top 2.5 lakh Advanced qualification.",
-                "href": "/tools/rank-predictor",
-                "ctaText": "Estimate Your Rank"
-          },
-          {
-                "title": "Student Guides & Strategy",
-                "description": "Read expert breakdowns on IIT branch selection, engineering career roadmaps, and campus placement realities.",
-                "href": "/guides/how-to-choose-college-india",
-                "ctaText": "Browse Guides"
-          }
+      {
+        "title": "IIT Cutoff Predictor (JEE Advanced)",
+        "description": "Estimate historical JoSAA IIT B.Tech closing ranks by your JEE Advanced CRL and category rank.",
+        "href": "/colleges/predictor?exam=JEE-Advanced",
+        "ctaText": "Check IIT Cutoffs"
+      },
+      {
+        "title": "JEE Advanced Papers & Patterns",
+        "description": "Inspect past JEE Advanced Paper 1 and Paper 2 question formats, partial marking schemes, and section-by-section difficulty benchmarks.",
+        "href": "/papers/jee",
+        "ctaText": "Explore JEE Papers"
+      },
+      {
+        "title": "Official Exam Calendar",
+        "description": "Track official organizing IIT notification cycles, registration deadlines, admit card releases, and answer key objection windows.",
+        "href": "/exam-calendar?category=engineering",
+        "ctaText": "View Exam Calendar"
+      },
+      {
+        "title": "Data Scientist Career Roadmap",
+        "description": "IIT engineering & Mathematics to AI/ML research and quantitative product careers.",
+        "href": "/careers/data-scientist",
+        "ctaText": "Read Data Scientist Roadmap"
+      }
+    ],
+
+    directAnswerFacts: [
+      { question: 'When is JEE Advanced 2027 held and which IIT conducts it?', shortAnswer: 'IIT Delhi conducts JEE Advanced 2027 on Sunday, May 23, 2027 (Paper 1: 9 AM–12 PM; Paper 2: 2:30–5:30 PM IST).' },
+      { question: 'How many attempts are allowed for JEE Advanced?', shortAnswer: 'Two consecutive years maximum (Class 12 appearance year and immediately following year), after qualifying among top 2,50,000 in JEE Main.' },
+      { question: 'Are both Paper 1 and Paper 2 mandatory?', shortAnswer: 'Yes. Candidates must appear in both Paper 1 and Paper 2; absence in either cancels candidature completely.' }
     ],
 
     importantDates: {
@@ -2180,6 +2305,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
   relatedPlatformTools: [
           {
+                "title": "CUET College Cutoff Predictor",
+                "description": "Explore participating central universities and DU CSAS / CUET college cutoffs.",
+                "href": "/colleges/predictor?exam=CUET",
+                "ctaText": "Check CUET Odds"
+          },
+          {
                 "title": "CUET Papers & Formats",
                 "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Aptitude Test formats.",
                 "href": "/papers/cuet",
@@ -2203,6 +2334,12 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
                 "href": "/guides/choose-stream-after-class-10",
                 "ctaText": "Browse Guides"
           }
+    ],
+
+    directAnswerFacts: [
+      { question: 'Have CUET-UG 2027 registration dates been released?', shortAnswer: 'Not yet. Monitor cuet.nta.nic.in and nta.ac.in for the 2027 registration window and subject shift timetable.' },
+      { question: 'Is Class 12 NCERT enough for CUET-UG domains?', shortAnswer: 'Yes, CUET domain test questions map closely to the Class 12 NCERT syllabus; every paper runs 50 compulsory Qs (250 marks, +5/-1) in 60 minutes.' },
+      { question: 'Does NTA allot DU colleges directly?', shortAnswer: 'No. After CUET-UG scores release, apply separately on university portals like DU CSAS, BHU CAP, or JNU.' }
     ],
 
     importantDates: {
@@ -2487,6 +2624,18 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         href: '/careers/commercial-lawyer',
         ctaText: 'Read Commercial Lawyer Roadmap'
       },
+      {
+        title: 'NLU Rank Predictor (CLAT)',
+        description: 'Estimate closing rank bands across 26 National Law Universities.',
+        href: '/colleges/predictor?exam=CLAT',
+        ctaText: 'Predict NLU Odds'
+      },
+      {
+        title: 'AILET 2027 (NLU Delhi)',
+        description: 'Exclusive NLU Delhi 150-MCQ law entrance scheduled December 13, 2026.',
+        href: '/exams/ailet',
+        ctaText: 'View AILET 2027 Guide'
+      },
           {
                 "title": "CLAT Papers & Legal Reasoning",
                 "description": "Inspect previous CLAT passage-based comprehension question structures, legal reasoning scenarios, and logical reasoning sets.",
@@ -2552,7 +2701,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['cuet-ug', 'upsc-cse', 'xat']
+    relatedExamSlugs: ['cuet-ug', 'ailet', 'upsc-cse', 'xat']
 },
 
   'bitsat': {
@@ -2849,7 +2998,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-main', 'jee-advanced', 'viteee', 'mht-cet']
+    relatedExamSlugs: ['jee-main', 'jee-advanced', 'viteee', 'mht-cet', 'comedk']
 },
 
   'wbjee': {
@@ -3132,7 +3281,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
         ]
     },
 
-    relatedExamSlugs: ['jee-main', 'jee-advanced', 'bitsat', 'mht-cet']
+    relatedExamSlugs: ['jee-main', 'jee-advanced', 'bitsat', 'mht-cet', 'comedk']
 },
 
   ...EXAM_HUBS_2027

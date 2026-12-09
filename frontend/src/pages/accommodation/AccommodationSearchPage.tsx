@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
-import { EmptyState } from '../../components/common';
+import EmptyState from '../../components/common/EmptyState';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../../seo';
 import { useAuth } from '../../context/AuthContext';
