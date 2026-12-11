@@ -39,11 +39,6 @@ function applyAdsenseHeadPolicy(html, routePath, isNoindex) {
   const allowAdRoute = !isNoindex && isAdsenseBuildEnabled() && isAdAllowedPath(routePath);
   if (!allowAdRoute) {
     out = out.replace(/<meta\s+name="google-adsense-account"[^>]*>\s*/g, '');
-  } else if (isAdsEnabledFromEnv(process.env)) {
-    const tag = buildStaticAdsenseScriptTag(ADSENSE_CLIENT);
-    if (tag) {
-      out = out.replace('</head>', `  ${tag}\n</head>`);
-    }
   }
   return out;
 }
@@ -4798,12 +4793,17 @@ async function prerenderAll() {
   const ssrEntryMjs = path.join(ssrBuildDir, 'entry-server.mjs');
   let ssrPagesMap = new Map();
   let getSEOMetadata;
+  let getExamHubJsonForPath;
+  const { getPublicationPolicyForPath } = await import(
+    require('url').pathToFileURL(path.join(__dirname, 'src/seo/publicationPolicy.shared.mjs')).href
+  );
 
   if (fs.existsSync(ssrEntryMjs)) {
     try {
       const { pathToFileURL } = require('url');
       const ssrMod = await import(pathToFileURL(ssrEntryMjs).href);
       getSEOMetadata = ssrMod.getSEOMetadata;
+      getExamHubJsonForPath = ssrMod.getExamHubJsonForPath;
       if (typeof ssrMod.renderAllPages === 'function') {
         const rendered = await ssrMod.renderAllPages();
         for (const p of rendered) {
@@ -4859,7 +4859,17 @@ async function prerenderAll() {
 
     const routeDir = path.join(buildDir, route.path);
     fs.mkdirSync(routeDir, { recursive: true });
-    const routeHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
+    let routeHtml = buildRouteHtml(baseHtml, effectiveRoute, false, ssrBody);
+    if (route.path.startsWith('/exams/') && typeof getExamHubJsonForPath === 'function') {
+      const rawExamJson = await getExamHubJsonForPath(route.path);
+      if (rawExamJson) {
+        const safeExamJson = rawExamJson.replace(/<\/script/gi, '<\\/script');
+        routeHtml = routeHtml.replace(
+          '</head>',
+          `  <script id="__cp-exam-hub-json" type="application/json">${safeExamJson}</script>\n</head>`
+        );
+      }
+    }
     fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
     const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     console.log(`  ✅ Generated: build${route.path}/index.html (${wordCount} words)   "${route.title}"`);
@@ -5121,11 +5131,16 @@ async function prerenderAll() {
   let hashChangedCount = 0;
   for (const route of PUBLIC_ROUTES) {
     const meta = getSEOMetadata(route.path);
+    const isNoindex = Boolean(route.noindex || /noindex/.test(route.robots || '') || /noindex/.test(meta.robots || ''));
+    const policy = getPublicationPolicyForPath(route.path, {
+      isInDefaultSitemap: !route.sitemapCandidateOnly && !isNoindex,
+      isIntentionalNoindex: isNoindex,
+      allowSitemapExpansion: ALLOW_SITEMAP_EXPANSION,
+    });
     if (
       redirects.has(route.path) ||
-      route.noindex ||
-      /noindex/.test(route.robots || '') || /noindex/.test(meta.robots || '') ||
-      (route.sitemapCandidateOnly && !ALLOW_SITEMAP_EXPANSION)
+      isNoindex ||
+      !policy.allowSitemapInclusion
     ) continue;
     if (meta.canonicalUrl !== BASE_URL + route.path) continue;
     const currentHash = computeRootHash(route.path);

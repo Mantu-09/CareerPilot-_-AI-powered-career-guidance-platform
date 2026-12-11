@@ -436,7 +436,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://jeemain.nta.nic.in/",
         sourceNote: "Last updated: 2026-11-27. Source: jeemain.nta.nic.in (NTA Public Notice dated 24 October 2026 and JEE (Main) 2027 Information Bulletin). Session 2 April 2027 dates appear tentative in notices while the Information Bulletin lists session windows.",
         events: [
@@ -799,9 +799,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://neet.nta.nic.in/",
-        sourceNote: "Last updated: 2026-12-09. Source: neet.nta.nic.in and neet.nta.nic.in/public-notices/. No official NEET (UG) 2027 schedule has been published yet by NTA.",
+        sourceNote: "Last checked: 2026-12-11. Source: neet.nta.nic.in and neet.nta.nic.in/public-notices/ (portal last updated Sep 19, 2026; notices remain NEET 2026). No official NEET (UG) 2027 schedule has been published yet by NTA.",
         events: [
             {
                 event: "Registration Open",
@@ -1121,7 +1121,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://gate2027.iitm.ac.in/important_dates",
         sourceNote: "Last updated: 2026-12-09. Source: gate2027.iitm.ac.in (IIT Madras, organizing institute for GATE 2027). City Allotment is scheduled January 4, 2027; exams run February 6–21, 2027; results March 19, 2027.",
         events: [
@@ -1439,7 +1439,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2026 Completed / 2027 Awaited Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://iimcat.ac.in/",
         sourceNote: "Last updated: 2026-12-09. Source: iimcat.ac.in confirms IIM Indore conducted CAT 2026 on Nov 29, 2026, released the provisional answer key Dec 3, 2026, and opened objections Dec 8–10, 2026. Official CAT 2027 notification is typically published July–August 2027.",
         events: [
@@ -1734,7 +1734,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://www.upsc.gov.in/examination-calendar/",
         sourceNote: "Last updated: 2026-12-09. Source: upsc.gov.in/examination-calendar/ and the UPSC Annual Calendar 2027 PDF.",
         events: [
@@ -2032,7 +2032,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://jeeadv.ac.in/",
         sourceNote: "Last updated: 2026-12-09. Source: jeeadv.ac.in (IIT Delhi), confirming JEE (Advanced) 2027 examination on May 23, 2027 (Sunday). Registration and admit card dates await further IIT Delhi notification.",
         events: [
@@ -2344,7 +2344,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://cuet.nta.nic.in/",
         sourceNote: "Last updated: 2026-12-09. Source: cuet.nta.nic.in and nta.ac.in. Official CUET (UG) 2027 registration dates and bulletin await NTA publication.",
         events: [
@@ -2664,9 +2664,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
-        sourceNote: "Last updated: 2026-12-09. Source: consortiumofnlus.ac.in confirms CLAT 2027 examination concluded Dec 6, 2026 with Provisional Answer Key & objection window active Dec 9–11, 2026; results & NLU counselling await release.",
+        sourceNote: "Last checked: 2026-12-11. Source: consortiumofnlus.ac.in confirms CLAT 2027 exam held Dec 6, 2026 & Provisional Key objection window closed Dec 11, 2026 (10:00 AM IST); final key & NLU counselling await release.",
         events: [
             {
                 event: "Registration Open",
@@ -2688,7 +2688,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
             },
             {
                 event: "Exam Date & Provisional Answer Key",
-                date: "Exam held 6 December 2026 | Provisional Key & Objection Window: 9–11 December 2026",
+                date: "Exam held 6 December 2026 | Provisional Key Objections closed 11 December 2026 (10:00 AM)",
                 officialUrl: "https://consortiumofnlus.ac.in/clat-2027/",
                 status: "confirmed"
             },
@@ -2961,9 +2961,9 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://www.bits-pilani.ac.in/admissions/",
-        sourceNote: "Last updated: 2026-12-09. Source: bits-pilani.ac.in/admissions/ (AY 2027-2028 dates not yet officially published; legacy bitsadmission.com redirect host timed out during Dec 9 verification). Class 11 students targeting 2028 should benchmark the same 130-Q + 12 bonus NCERT syllabus.",
+        sourceNote: "Last checked: 2026-12-11. Source: bits-pilani.ac.in/admissions/ (Dec 11 browser check HTTP 200 confirms BITSAT 2027 scholarship banner only; no official 2027 dates published yet).",
         events: [
             {
                 event: "Registration Open",
@@ -3244,7 +3244,7 @@ export const EXAM_HUBS: Record<string, ExamHubDetail> = {
 
     importantDates: {
         cycle: "2027 Cycle",
-        checkedDate: "2026-12-09",
+        checkedDate: "2026-12-11",
         officialUrl: "https://wbjeeb.nic.in/wbjee/",
         sourceNote: "Last updated: 2026-12-09. Source: wbjeeb.nic.in and wbjeeb.nic.in/wbjee/. Official WBJEE 2027 schedule & information bulletin await WBJEEB publication.",
         events: [

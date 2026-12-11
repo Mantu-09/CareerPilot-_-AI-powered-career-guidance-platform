@@ -24,7 +24,7 @@ import { getSEOMetadata } from '../seo/metadata/seoConfig';
 describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
   it('maintains a single official registry covering 26+ exams with valid portals and no empty websites', () => {
     expect(OFFICIAL_EXAM_REGISTRY.length).toBeGreaterThanOrEqual(25);
-    expect(LAST_REGISTRY_VERIFICATION).toBe('2026-12-09');
+    expect(LAST_REGISTRY_VERIFICATION).toBe('2026-12-11');
 
     for (const rec of OFFICIAL_EXAM_REGISTRY) {
       expect(rec.officialUrl, `${rec.id} officialUrl`).toMatch(/^https:\/\//);
@@ -124,5 +124,55 @@ describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
     expect(diff.proposedUpdates).toHaveLength(1);
     expect(diff.proposedUpdates[0].requiresHumanApproval).toBe(true);
     expect(diff.wafManualChecks).toHaveLength(1);
+  });
+
+  it('enforces coherent 5-stage publication policy instead of sitemap omission alone', async () => {
+    const policyMod = await import('../seo/publicationPolicy.shared.mjs');
+    const candidate = policyMod.getPublicationPolicyForPath('/exams/cuet-pg', {
+      isInDefaultSitemap: true,
+      isIntentionalNoindex: false,
+      allowSitemapExpansion: false,
+    });
+    expect(candidate.stage).toBe(policyMod.PUBLICATION_STAGE.PUBLISHED_AWAITING_SITEMAP);
+    expect(candidate.robots).toBe('index, follow');
+    expect(candidate.allowSitemapInclusion).toBe(false);
+
+    const expanded = policyMod.getPublicationPolicyForPath('/exams/cuet-pg', {
+      isInDefaultSitemap: true,
+      isIntentionalNoindex: false,
+      allowSitemapExpansion: true,
+    });
+    expect(expanded.allowSitemapInclusion).toBe(true);
+
+    const baseProd = policyMod.getPublicationPolicyForPath('/exams/jee-main', {
+      isInDefaultSitemap: true,
+      isIntentionalNoindex: false,
+      allowSitemapExpansion: false,
+    });
+    expect(baseProd.stage).toBe(policyMod.PUBLICATION_STAGE.APPROVED_PUBLIC_INDEXED);
+    expect(baseProd.allowSitemapInclusion).toBe(true);
+
+    const noindex = policyMod.getPublicationPolicyForPath('/login', {
+      isInDefaultSitemap: false,
+      isIntentionalNoindex: true,
+      allowSitemapExpansion: true,
+    });
+    expect(noindex.stage).toBe(policyMod.PUBLICATION_STAGE.INTENTIONALLY_NOINDEX);
+    expect(noindex.robots).toBe('noindex, follow');
+    expect(noindex.allowSitemapInclusion).toBe(false);
+  });
+
+  it('keeps lightweight examHubSeoMeta.generated.json synchronized with source hubs & index.html pauses pre-consent ads', () => {
+    const seoMetaPath = path.resolve(__dirname, '../content/exams/examHubSeoMeta.generated.json');
+    const seoMeta = JSON.parse(fs.readFileSync(seoMetaPath, 'utf8'));
+    expect(seoMeta.directory).toHaveLength(19);
+    const chunkFiles = fs.readdirSync(path.resolve(__dirname, '../content/exams/chunks')).filter((f) => f.endsWith('.json'));
+    expect(chunkFiles).toHaveLength(19);
+
+    const indexHtml = fs.readFileSync(path.resolve(__dirname, '../../index.html'), 'utf8');
+    expect(indexHtml).toMatch(/window\.adsbygoogle\.pauseAdRequests\s*=\s*1/);
+    expect(indexHtml).toMatch(/gtag\('consent',\s*'default'/);
+    expect(indexHtml).toMatch(/ad_storage:\s*'denied'/);
+    expect(indexHtml).toMatch(/region:\s*EEA_UK_CH/);
   });
 });

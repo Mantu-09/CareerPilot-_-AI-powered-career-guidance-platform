@@ -1,0 +1,365 @@
+{
+  "slug": "clat",
+  "name": "CLAT",
+  "shortName": "CLAT",
+  "officialTitle": "Common Law Admission Test (Undergraduate)",
+  "conductingAuthority": "Consortium of National Law Universities (Consortium of NLUs)",
+  "officialPortal": "https://consortiumofnlus.ac.in",
+  "category": "Law",
+  "tagline": "CLAT 2027 UG law guide: 120-question passage pattern, Dec 6 test key status, +1/-0.25 marking, NLU passing cutoffs & strategy.",
+  "metaTitle": "CLAT 2027: NLU Cutoffs, Pattern & Key Status | CareerPilot",
+  "metaDescription": "CLAT 2027 UG law guide (26 NLUs): 120-question comprehension pattern, +1/-0.25 Consortium marking, Dec 6 test key status & NLU passing cutoffs.",
+  "primaryTargetKeyword": "clat exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Common Law Admission Test (CLAT UG) is India’s centralized national entrance examination conducted annually by the Consortium of National Law Universities for admission into five-year integrated law programs across 26 NLUs. CLAT tests passage-based comprehension, legal reasoning, and analytical thinking rather than rote legal trivia.",
+    "admissionScope": [
+      "The mandatory admissions test for 26 National Law Universities across India, including top-tier institutions: NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, NLU Jodhpur, and GNLU Gandhinagar.",
+      "Governs entry into integrated double-degree programs: B.A. LL.B. (Hons), B.B.A. LL.B. (Hons), B.Com. LL.B. (Hons), B.Sc. LL.B. (Hons), and B.S.W. LL.B. (Hons).",
+      "Grants admission into over 3,200 prestigious undergraduate seats, leading directly to top corporate law firms, litigation chambers, public policy think tanks, and judicial clerkships.",
+      "Recognized and accepted by over 60 affiliated private law institutions, corporate recruitment boards, and public sector undertakings."
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "Consortium of National Law Universities"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Offline Pen & Paper (OMR Sheet)"
+      },
+      {
+        "label": "Total Questions",
+        "value": "120 Passage-Based Questions"
+      },
+      {
+        "label": "Total Marks",
+        "value": "120 Marks"
+      },
+      {
+        "label": "Duration",
+        "value": "2 Hours (120 Minutes)"
+      },
+      {
+        "label": "Marking Rule",
+        "value": "+1.00 for Correct, -0.25 for Incorrect"
+      }
+    ],
+    "detailedDescription": [
+      "CLAT UG underwent a landmark structural reform in 2020, shifting entirely from rote legal memory and isolated trivia to an immersive reading comprehension format. Every section (with the partial exception of Quantitative Techniques) is built around 450-word passages derived from contemporary journalism, judicial treatises, philosophical texts, and policy debates.",
+      "With the total question count reduced to 120 questions for 120 minutes, CLAT tests cognitive stamina, processing speed, and analytical precision under intense time pressure. A candidate must process nearly 15,000 words of complex prose while maintaining zero-error reasoning across legal, logical, and linguistic domains."
+    ]
+  },
+  "pattern": {
+    "mode": "Offline Pen-and-Paper Examination using Optical Mark Recognition (OMR) Answer Sheets",
+    "duration": "2 Hours (120 Minutes, from 2:00 PM to 4:00 PM IST)",
+    "totalMarks": 120,
+    "totalQuestions": "120 Objective Multiple-Choice Questions based on 450-Word Passages",
+    "markingScheme": {
+      "correct": "+1 mark for every correct response",
+      "incorrect": "-0.25 mark deduction for every incorrect response (25% Negative Marking)",
+      "unattempted": "0 marks (no deduction for unattempted questions)"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "English Language",
+        "sectionA": "Passages (~450 words) from contemporary/historical non-fiction & literary works",
+        "sectionB": "Comprehension, author arguments, contextual vocabulary & grammatical inferences",
+        "totalMarks": 24
+      },
+      {
+        "subject": "Current Affairs & General Knowledge",
+        "sectionA": "Passages (~450 words) drawn from news, policy reports & international treaties",
+        "sectionB": "Historical context, constitutional developments, scientific advances & global affairs",
+        "totalMarks": 28
+      },
+      {
+        "subject": "Legal Reasoning",
+        "sectionA": "Passages (~450 words) on contracts, torts, criminal law & constitutional principles",
+        "sectionB": "Fact-scenario application: applying stated rules without external legal assumptions",
+        "totalMarks": 32
+      },
+      {
+        "subject": "Logical Reasoning",
+        "sectionA": "Passages (300–450 words) setting up arguments, premises & propositions",
+        "sectionB": "Critical reasoning: assumptions, strengthening/weakening arguments, fallacies & inferences",
+        "totalMarks": 24
+      },
+      {
+        "subject": "Quantitative Techniques",
+        "sectionA": "Caselets, narrative passages, graphical charts & data tables",
+        "sectionB": "Grade 10 mathematics: percentages, ratios, data interpretation & commercial math",
+        "totalMarks": 12
+      }
+    ],
+    "patternHighlights": [
+      "Every question is derived directly from a 300 to 450-word context passage.",
+      "Legal Reasoning tests the application of stated principles, NOT prior legal knowledge.",
+      "Negative marking is strictly 0.25 marks per wrong answer; intelligent elimination is critical.",
+      "The exam is conducted simultaneously across 130+ national centers in offline OMR format.",
+      "Top NLUs (NLSIU Bengaluru, NALSAR, WBNUJS) typically require scores above 90–95 out of 120 marks."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No upper age limit for appearing in CLAT UG (as established by the Supreme Court of India).",
+    "qualifyingExam": "Successful completion of 10+2 higher secondary examination or its equivalent from any recognized central or state board. Candidates appearing in their 10+2 final exams in the exam year are eligible on a provisional basis.",
+    "compulsorySubjects": [
+      "No specific stream or subject mandate: students from Science, Commerce, and Humanities are equally eligible.",
+      "Must have studied English as a subject in the qualifying examination."
+    ],
+    "minimumMarks": "Minimum 45% aggregate marks in 10+2 for General, OBC, PwD, NRI, PIO, and OCI categories; minimum 40% aggregate marks for SC and ST candidates.",
+    "attemptLimit": "No restriction on the number of attempts.",
+    "reservationRules": [
+      "Statutory central reservations: 15% SC, 7.5% ST, 27% OBC-NCL, 10% EWS, and 5% PwD (horizontal).",
+      "State Domicile Quotas: Participating NLUs reserve 25% to 50% of their seats for permanent residents of their respective host states.",
+      "Special reservations: Wards of defense personnel, women reservation (horizontal), and NRI/Foreign sponsored seats."
+    ],
+    "detailedNotes": [
+      "Domicile certificates must be obtained from competent state revenue authorities in accordance with each participating NLU’s admission brochure.",
+      "Seat allocation is conducted strictly through centralized online counseling administered by the Consortium."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Legal Reasoning",
+      "weightage": "Highest weightage section (~25% of paper); decisive for top NLU rankings",
+      "summary": "Passage-driven application of statutory and common-law principles to realistic fact patterns.",
+      "chapters": [
+        {
+          "name": "Law of Torts",
+          "focusAreas": "Negligence, strict and absolute liability, vicarious liability, nuisance, defamation, volenti non fit injuria"
+        },
+        {
+          "name": "Law of Contracts",
+          "focusAreas": "Offer and acceptance, consideration, free consent, coercion, undue influence, breach of contract, liquidated damages"
+        },
+        {
+          "name": "Criminal Law (BNS / IPC)",
+          "focusAreas": "General exceptions, mens rea, culpable homicide vs murder, theft, extortion, criminal misappropriation, abetment"
+        },
+        {
+          "name": "Constitutional Law",
+          "focusAreas": "Fundamental Rights (Articles 14, 19, 21), judicial review, basic structure doctrine, emergency provisions, federalism"
+        }
+      ]
+    },
+    {
+      "subject": "Current Affairs & General Knowledge",
+      "weightage": "Fastest scoring section (~25% of paper); high return on invested time",
+      "summary": "Passage-based questions evaluating awareness of national and global socio-political developments.",
+      "chapters": [
+        {
+          "name": "National Affairs",
+          "focusAreas": "Supreme Court constitutional rulings, landmark parliamentary statutes, election reforms, welfare schemes"
+        },
+        {
+          "name": "International Affairs",
+          "focusAreas": "United Nations conventions, bilateral summits, international court decisions, multilateral treaties"
+        },
+        {
+          "name": "Legal Developments",
+          "focusAreas": "Chief Justice tenures, Law Commission reports, data privacy legislation, environmental tribunals"
+        }
+      ]
+    },
+    {
+      "subject": "English & Logical Reasoning",
+      "weightage": "Core critical aptitude sections (~40% of paper); tests reading efficiency",
+      "summary": "Critical reasoning, inference deduction, and passage-level comprehension under strict time constraints.",
+      "chapters": [
+        {
+          "name": "Critical Reasoning",
+          "focusAreas": "Identifying unstated assumptions, strengthening/weakening arguments, flaw in reasoning, paradox resolution"
+        },
+        {
+          "name": "Reading Comprehension",
+          "focusAreas": "Central thesis extraction, tone of author, contextual vocabulary, inference vs explicit fact"
+        }
+      ]
+    },
+    {
+      "subject": "Quantitative Techniques",
+      "weightage": "10% of paper (12 questions); frequently acts as the rank differentiator for NLSIU Bengaluru",
+      "summary": "Passage and caselet-based data interpretation based on Class 10 mathematics.",
+      "chapters": [
+        {
+          "name": "Data Interpretation",
+          "focusAreas": "Caselet conversion into tables, graphical charts, ratio and percentage calculations"
+        },
+        {
+          "name": "Commercial Arithmetic",
+          "focusAreas": "Profit, loss, discount, simple and compound interest, partnership shares, averages"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Reading Stamina & Legal Frameworks",
+      "timeline": "Months 1–3",
+      "milestones": [
+        "Cultivate a daily reading habit of minimum 60 minutes spanning national editorials, legal portals (LiveLaw/Bar & Bench), and non-fiction.",
+        "Study fundamental frameworks of Indian law: Law of Torts, Indian Contract Act, Criminal Law (BNS/IPC), and Constitutional Law.",
+        "Master the mechanics of Critical Reasoning: identifying premises, conclusions, unstated assumptions, and logical fallacies.",
+        "Maintain a monthly categorized Current Affairs compendium covering national, international, and legal news."
+      ],
+      "recommendedStrategy": "Build reading speed (aim for 300+ words per minute) while developing zero-assumptions legal reasoning."
+    },
+    {
+      "phase": "Stage 2: Sectional Mastery & Zero-Assumptions Application",
+      "timeline": "Months 4–6",
+      "milestones": [
+        "Solve 5 passage-based Legal Reasoning sets daily, training to strictly obey stated principles even if they contradict real-world law.",
+        "Practice timed 25-minute sectional drills for English Language and Logical Reasoning.",
+        "Solve 3 Caselet Data Interpretation sets weekly to build speed and accuracy on the 10–12 Quantitative Techniques questions.",
+        "Review monthly GK roundups with reverse question formulation to retain static background facts."
+      ],
+      "recommendedStrategy": "Strictly adhere to passage boundaries: never import external legal knowledge into legal reasoning questions."
+    },
+    {
+      "phase": "Stage 3: Full-Length OMR Mocks & Time Strategy",
+      "timeline": "Months 7–9",
+      "milestones": [
+        "Take 2 full-length CLAT mocks weekly strictly between 2:00 PM and 4:00 PM to align your circadian rhythm with the official test schedule.",
+        "Incorporate OMR bubbling time into your strategy: allocate 5 to 7 minutes strictly for sheet bubbling.",
+        "Establish an optimal section attempt sequence (e.g., GK -> English -> Legal -> Logic -> Quant) based on personal speed strengths.",
+        "Maintain an error log tracking every mistake: classify errors into misread premise, time panic, negative marking gamble, or knowledge gap."
+      ],
+      "recommendedStrategy": "Transition to full 120-minute pen-and-paper mock simulations with authentic OMR sheet bubbling."
+    },
+    {
+      "phase": "Stage 4: Tapering, Accuracy Lockdown & Test-Day Composure",
+      "timeline": "Final Month",
+      "milestones": [
+        "Cease taking new mock tests 5 days before the examination to prevent burnout and preserve confidence.",
+        "Review the last 12 months of legal developments, Chief Justice appointments, and constitutional bench judgments.",
+        "Strictly enforce negative marking discipline: never guess on questions where you cannot eliminate at least 2 incorrect options.",
+        "Prepare your official Consortium admit card, black/blue ballpoint pens, valid photo ID, and transparent water bottle."
+      ],
+      "recommendedStrategy": "Eliminate unforced negative marking errors and consolidate legal and current affairs dossiers."
+    }
+  ],
+  "examDayGuidelines": [
+    "Report to the allotted test center by 1:00 PM (one hour before the 2:00 PM examination commencement).",
+    "Carry a printed copy of the CLAT Admit Card and one original government-issued photo ID.",
+    "Bring at least two black or blue ballpoint pens for marking the OMR response sheet.",
+    "Electronic watches, digital bands, calculators, mobile phones, and bags are strictly prohibited inside the hall.",
+    "Do not fold, tear, or mutilate the OMR sheet; ensure the OMR response circles are darkened completely."
+  ],
+  "faqs": [
+    {
+      "question": "Does CLAT require prior legal knowledge or rote memorization of Indian law sections?",
+      "answer": "No. Since the comprehensive pattern reform in 2020, CLAT UG does not test prior legal knowledge or memorization of Indian Penal Code / Bharatiya Nyaya Sanhita section numbers or case citations. The Legal Reasoning section provides self-contained passages outlining specific legal principles and factual scenarios. Candidates are required to apply strictly the stated principle to the given facts, acting as an analytical judge rather than an encyclopedic lawyer."
+    },
+    {
+      "question": "What is the updated question count and duration for CLAT UG?",
+      "answer": "The Consortium of National Law Universities reduced the question count from 150 to 120 questions, while keeping the total duration unchanged at 2 hours (120 minutes). This change provides students with approximately 1 minute per passage-based question, emphasizing deep reading comprehension, critical analysis, and reduced physical fatigue during the exam."
+    },
+    {
+      "question": "How does negative marking work in CLAT, and what is the optimal attempt strategy?",
+      "answer": "In CLAT UG, every correct answer awards +1.00 mark, while an incorrect response deducts -0.25 marks. Unattempted questions carry zero penalty. Because the negative marking penalty is exactly 25% of the positive mark, statistical probability dictates that if you can confidently eliminate two out of four options, attempting the question yields a positive expected value over a 120-question paper. Blind guessing without elimination must be strictly avoided."
+    },
+    {
+      "question": "Is there an upper age limit to appear for CLAT?",
+      "answer": "No. Following directives from the Supreme Court of India, the Consortium of NLUs removed all upper age barriers for CLAT UG. Any candidate who has completed or is appearing for their Class 12 board examination with the required minimum marks is eligible to sit for the exam, regardless of age."
+    },
+    {
+      "question": "What is the difference between NLSIU Bengaluru, NALSAR, and other NLUs in cutoff closing ranks?",
+      "answer": "National Law School of India University (NLSIU) Bengaluru is India’s tier-1 flagship law institution, with General Category opening and closing ranks typically falling within the top 80 to 110 All India Ranks. NALSAR Hyderabad and WBNUJS Kolkata generally close between ranks 150 and 260. Other top-tier institutions (NLU Jodhpur, GNLU Gandhinagar, and NLIU Bhopal) typically close within the top 400 to 500 ranks."
+    },
+    {
+      "question": "Does NLU Delhi accept CLAT scores for BA LLB admission?",
+      "answer": "No. National Law University Delhi (NLU Delhi) is not a member of the Consortium of NLUs and does not accept CLAT scores. NLU Delhi conducts its own independent national entrance examination called the All India Law Entrance Test (AILET) for admission to its five-year B.A. LL.B. (Hons) and LL.M. programs."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Commercial Lawyer Career Roadmap",
+      "description": "CLAT to NLU to Big Law — complete commercial lawyer career pathway in India.",
+      "href": "/careers/commercial-lawyer",
+      "ctaText": "Read Commercial Lawyer Roadmap"
+    },
+    {
+      "title": "NLU Rank Predictor (CLAT)",
+      "description": "Estimate closing rank bands across 26 National Law Universities.",
+      "href": "/colleges/predictor?exam=CLAT",
+      "ctaText": "Predict NLU Odds"
+    },
+    {
+      "title": "AILET 2027 (NLU Delhi)",
+      "description": "Exclusive NLU Delhi 150-MCQ law entrance scheduled December 13, 2026.",
+      "href": "/exams/ailet",
+      "ctaText": "View AILET 2027 Guide"
+    },
+    {
+      "title": "CLAT Papers & Legal Reasoning",
+      "description": "Inspect previous CLAT passage-based comprehension question structures, legal reasoning scenarios, and logical reasoning sets.",
+      "href": "/papers/clat",
+      "ctaText": "Practice CLAT Papers"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track official Consortium of NLUs registration timelines, admit card release dates, examination schedule, and counseling allotment rounds.",
+      "href": "/exam-calendar?category=law",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "NLU & Law Colleges",
+      "description": "Search AISHE-listed law schools and National Law Universities nationwide.",
+      "href": "/colleges",
+      "ctaText": "Explore Law Schools"
+    },
+    {
+      "title": "Student Guides & Strategy",
+      "description": "Read expert breakdowns on legal careers, choosing the right law school, and building professional internship profiles.",
+      "href": "/guides/how-to-choose-college-india",
+      "ctaText": "Browse Guides"
+    }
+  ],
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://consortiumofnlus.ac.in/clat-2027/",
+    "sourceNote": "Last checked: 2026-12-11. Source: consortiumofnlus.ac.in confirms CLAT 2027 exam held Dec 6, 2026 & Provisional Key objection window closed Dec 11, 2026 (10:00 AM IST); final key & NLU counselling await release.",
+    "events": [
+      {
+        "event": "Registration Open",
+        "date": "3 August 2026",
+        "officialUrl": "https://consortiumofnlus.ac.in/clat-2027/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Registration Close",
+        "date": "7 November 2026 (11:59 PM; extended from 31 October 2026)",
+        "officialUrl": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_5c49ad36f90646cea16f1538fc7359d0_29301.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Admit Card",
+        "date": "21 November 2026 (10:00 AM) to 6 December 2026 (1:30 PM)",
+        "officialUrl": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_c257b3f8ebd4418cb494aac198f3ef42_54157.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Exam Date & Provisional Answer Key",
+        "date": "Exam held 6 December 2026 | Provisional Key Objections closed 11 December 2026 (10:00 AM)",
+        "officialUrl": "https://consortiumofnlus.ac.in/clat-2027/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Result & Counselling",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://consortiumofnlus.ac.in/clat-2027/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cuet-ug",
+    "ailet",
+    "upsc-cse",
+    "xat"
+  ]
+}

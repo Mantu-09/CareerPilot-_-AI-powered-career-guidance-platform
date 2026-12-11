@@ -1,0 +1,242 @@
+{
+  "slug": "cmat",
+  "name": "CMAT",
+  "shortName": "CMAT",
+  "officialTitle": "Common Management Admission Test",
+  "conductingAuthority": "National Testing Agency (NTA)",
+  "officialPortal": "https://cmat.nta.nic.in/",
+  "category": "Management",
+  "tagline": "Official CMAT 2027 guide (Registration OPEN till Dec 20, 2026): Feb 11 CBT schedule, 400-mark 5-section pattern, Innovation & Entrepreneurship, & B-schools.",
+  "metaTitle": "CMAT 2027: Reg Open Till Dec 20, Feb 11 Exam | CareerPilot",
+  "metaDescription": "Official CMAT 2027 NTA guide: Apply till Dec 20, 2026 (Exam Feb 11, 2027). Full 400-mark 5-section pattern, JBIMS/SIMSREE/KJ Somaiya cutoffs & guide.",
+  "primaryTargetKeyword": "cmat 2027 registration last date exam date and pattern",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "The Common Management Admission Test (CMAT), conducted by the National Testing Agency (NTA), is a premier 3-hour national MBA/PGDM entrance examination accepted by over 1,300 AICTE-approved management institutions across India, highlighted by top high-ROI Mumbai/Pune/Delhi campuses including JBIMS (All India quota), SIMSREE, PUMBA, KJ Somaiya, Welingkar, and GIM.",
+    "admissionScope": [
+      "Primary national MBA option with ACTIVE registration open right now until December 20, 2026 (cmat.nta.nic.in/)",
+      "Accepted across Maharashtra MBA CAP (JBIMS, SIMSREE, PUMBA All-India seats), KJ Somaiya, Great Lakes, BIMTECH, IFMR & 1,300+ AICTE institutes",
+      "Tests 5 balanced sections including Unique Innovation & Entrepreneurship (20 MCQs) with 180 total minutes and ZERO sectional timing lock"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "NTA"
+      },
+      {
+        "label": "Reg Deadline",
+        "value": "Dec 20, 2026 (OPEN NOW)"
+      },
+      {
+        "label": "Confirmed Exam Date",
+        "value": "February 11, 2027"
+      },
+      {
+        "label": "Total Marks",
+        "value": "400 Marks (100 MCQs)"
+      },
+      {
+        "label": "Duration",
+        "value": "3 Hours (180 Mins)"
+      },
+      {
+        "label": "Marking Rule",
+        "value": "+4 Correct / -1 Incorrect"
+      }
+    ],
+    "detailedDescription": [
+      "Per the active NTA CMAT 2027 public notice on cmat.nta.nic.in/, online applications remain open through December 20, 2026 (with late fee payment Dec 22–25 and correction window Dec 26–28, 2026), Admit Cards issue February 4, 2027, and the Computer Based Test takes place on February 11, 2027 (superseding the initial Feb 7 draft calendar slot).",
+      "Unlike CAT or XAT, CMAT has ZERO strict sectional time caps: students freely allocate 180 minutes across 20 Quantitative Techniques, 20 Logical Reasoning, 20 Language Comprehension, 20 General Awareness, and 20 Innovation & Entrepreneurship questions."
+    ]
+  },
+  "pattern": {
+    "mode": "Online Computer Based Test (CBT)",
+    "duration": "3 Hours (180 Minutes — flexible across all 5 sections)",
+    "totalMarks": 400,
+    "totalQuestions": "100 Compulsory MCQs (20 per section across 5 sections)",
+    "markingScheme": {
+      "correct": "+4 marks per correct MCQ",
+      "incorrect": "-1 mark penalty per incorrect answer",
+      "unattempted": "0 marks"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Quantitative Techniques & Data Interpretation",
+        "sectionA": "20 MCQs (Arithmetic, Algebra, DI tables)",
+        "sectionB": "80 Marks",
+        "totalMarks": 80
+      },
+      {
+        "subject": "Logical Reasoning",
+        "sectionA": "20 MCQs (Arrangements, Blood Relations, Syllogisms)",
+        "sectionB": "80 Marks",
+        "totalMarks": 80
+      },
+      {
+        "subject": "Language Comprehension",
+        "sectionA": "20 MCQs (RC passages, Idioms, Grammar)",
+        "sectionB": "80 Marks",
+        "totalMarks": 80
+      },
+      {
+        "subject": "General Awareness + Innovation & Entrepreneurship",
+        "sectionA": "20 GK + 20 Innovation/Startup MCQs",
+        "sectionB": "160 Marks Combined",
+        "totalMarks": 160
+      }
+    ],
+    "patternHighlights": [
+      "Unrestricted intra-section movement inside 180 minutes — finish GK + Innovation in 25 minutes leaving 150+ minutes for QA/LR/RC.",
+      "99.9+ percentile unlocks All-India seats at JBIMS & SIMSREE through Maharashtra MBA CAP."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No age restriction.",
+    "qualifyingExam": "Recognized Bachelor’s Degree in any discipline; final-year 2027 graduating students eligible.",
+    "compulsorySubjects": [
+      "Any recognized undergraduate degree stream (BA, B.Com, B.Sc, B.Tech, BBA)"
+    ],
+    "minimumMarks": "Pass in graduation to sit CMAT (participating B-schools require 50% Gen / 45% reserved during admission).",
+    "attemptLimit": "Unlimited attempts.",
+    "reservationRules": [
+      "AICTE/Maharashtra CAP/Central university quotas applied at individual institute admission portals."
+    ],
+    "detailedNotes": [
+      "Check active NTA CMAT 2027 Information Bulletin on cmat.nta.nic.in/ prior to locking December 20 form."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Innovation & Entrepreneurship + Static/Business GK (160/400 Marks)",
+      "weightage": "40% Scoring Anchor",
+      "summary": "Unlike CAT, 40% of CMAT marks come from Business GK and Startup/Innovation frameworks (angel funding, incubators, MSME/DPIIT terms, IP concepts) solvable at high accuracy.",
+      "chapters": [
+        {
+          "name": "Innovation & Entrepreneurship Frameworks",
+          "focusAreas": "Bootstrapping, Venture Capital stages, Patents/Trademarks, Design Thinking, Lean Startup, Indian MSME schemes"
+        },
+        {
+          "name": "Arithmetic & LR Speed Modules",
+          "focusAreas": "Ratio, Percentage, Profit/Loss, Linear Arrangements, Coding-Decoding"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "60-Day Sprint (Dec 2026 – Feb 11, 2027)",
+      "timeline": "Final 9 Weeks",
+      "milestones": [
+        "Complete NTA CMAT 2027 registration before December 20, 2026 deadline.",
+        "Dedicate 30 mins daily to Business/Current GK + Innovation concepts alongside CAT/XAT Quant revision."
+      ],
+      "recommendedStrategy": "Targeting 315–340+ out of 400 puts candidates strongly into the 99.5+ percentile bracket."
+    }
+  ],
+  "examDayGuidelines": [
+    "Download NTA CMAT Admit Card on February 4, 2027 and carry identical government photo ID.",
+    "Check response sheet & provisional key on cmat.nta.nic.in/ post-exam."
+  ],
+  "faqs": [
+    {
+      "question": "What is the CMAT 2027 registration last date and exam date?",
+      "answer": "CMAT 2027 online registration is OPEN until December 20, 2026 (late fee Dec 22–25; corrections Dec 26–28), Admit Card releases February 4, 2027, and the exam is scheduled for February 11, 2027."
+    },
+    {
+      "question": "Does JBIMS accept CMAT scores?",
+      "answer": "Yes, All-India seats across JBIMS, SIMSREE, and Maharashtra B-schools under MAH-MBA CAP accept high CMAT scores (typically 99.9+ percentile for JBIMS)."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Compare CAT 2026 / 2027 Hub",
+      "description": "Compare CMAT 400-mark format with IIM CAT 204-mark structure.",
+      "href": "/exams/cat",
+      "ctaText": "View CAT Hub"
+    },
+    {
+      "title": "XAT 2027 MBA Guide",
+      "description": "Check XLRI Jamshedpur January 3 MBA test.",
+      "href": "/exams/xat",
+      "ctaText": "View XAT 2027 Guide"
+    },
+    {
+      "title": "MBA Question Papers",
+      "description": "Inspect past management QA, LR & RC patterns.",
+      "href": "/papers/cat",
+      "ctaText": "Browse MBA Papers"
+    },
+    {
+      "title": "2027 Official Exam Calendar",
+      "description": "Track Dec 20 CMAT registration & Feb 11 test.",
+      "href": "/exam-calendar?category=management",
+      "ctaText": "Open Calendar"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "Is CMAT 2027 registration open?",
+      "shortAnswer": "Yes! Active till Dec 20, 2026 on cmat.nta.nic.in/ (Admit Feb 4; Exam Feb 11, 2027)."
+    },
+    {
+      "question": "What are CMAT total marks and sections?",
+      "shortAnswer": "400 marks across 100 MCQs (20 each in QT/DI, LR, English, GK, and Innovation & Entrepreneurship) in 180 minutes (+4/-1)."
+    },
+    {
+      "question": "Is there sectional time limit in CMAT?",
+      "shortAnswer": "No — candidates move freely across all 5 sections during the full 180 minutes."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "Based on NTA CMAT 2027 bulletin: apply before December 20, 2026 (Gen/Male & Reserved concessions notified on portal; late fee option Dec 22–25).",
+    "requiredDocuments": [
+      "Degree/appearing academic records, signature & photo scans, Aadhaar/ID + Category/UDID certificate if applicable."
+    ],
+    "applicationSteps": [
+      "Apply at cmat.nta.nic.in/ before Dec 20, 2026 (correction window Dec 26–28).",
+      "Download Admit Card Feb 4, 2027; take Feb 11 CBT.",
+      "Apply individually to non-CAP B-schools + Maharashtra MAH-CET CAP (May–June) with final scorecard."
+    ],
+    "admitCardAndKeyGuidance": "Admit card releases Feb 4, 2027; NTA releases response sheets + challenge key prior to percentile score declaration.",
+    "counsellingAndColleges": "Apply individually to KJ Somaiya, Great Lakes, Welingkar, GIM, IMT Nagpur/Hyderabad AND register under MAH-MBA CAP for All-India seats at JBIMS & SIMSREE."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://cmat.nta.nic.in/",
+    "sourceNote": "Last checked: 2026-12-11. Source: NTA CMAT 2027 Public Notice (Nov 23, 2026; active registration till Dec 20, 2026; Exam Date Feb 11, 2027).",
+    "events": [
+      {
+        "event": "Registration Window (OPEN NOW)",
+        "date": "Open till 20 December 2026 (late fee 22–25 Dec)",
+        "officialUrl": "https://cmat.nta.nic.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Correction Window",
+        "date": "26 – 28 December 2026",
+        "officialUrl": "https://cmat.nta.nic.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Admit Card Release",
+        "date": "4 February 2027",
+        "officialUrl": "https://cmat.nta.nic.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "CMAT 2027 Exam Date",
+        "date": "11 February 2027",
+        "officialUrl": "https://cmat.nta.nic.in/",
+        "status": "confirmed"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cat",
+    "xat",
+    "cuet-pg"
+  ]
+}

@@ -30,8 +30,13 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - working-directory: .
         run: npm --prefix frontend ci --include=dev
+      - run: node scripts/syncExamHubSplit.mjs --check
       - run: npm run build
       - run: node scripts/verify-routes.mjs
       - run: node scripts/check-links.cjs
       - run: diff -u public/sitemap.xml build/sitemap.xml
+      - working-directory: backend
+        run: npm ci --include=dev --workspace=@careerpilot/ai-service
+      - working-directory: backend/ai-service
+        run: npm run sync:check
 

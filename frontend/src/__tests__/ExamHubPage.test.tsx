@@ -11,6 +11,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import ExamHubPage from '../pages/ExamHubPage';
 import { EXAM_HUBS, getExamHubBySlug, getAllExamHubs } from '../content/exams/examHubData';
 
+(globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__ = EXAM_HUBS;
+
 // Mock matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -279,7 +281,7 @@ describe('ExamHubPage Component', () => {
   });
 
   it.each(getAllExamHubs())(
-    'renders Important dates checked on 2026-12-09 separately from Last updated for $slug',
+    'renders Important dates checked on 2026-12-11 separately from Last updated for $slug',
     hub => {
       const { unmount } = render(
         <HelmetProvider>
@@ -294,7 +296,7 @@ describe('ExamHubPage Component', () => {
       const datesSection = document.getElementById('important-dates');
       expect(datesSection).not.toBeNull();
       expect(screen.getByRole('heading', { name: new RegExp(`Important dates \\(${hub.importantDates.cycle}\\)`, 'i') })).toBeInTheDocument();
-      expect(screen.getByText(/Dates checked on 2026-12-09/i)).toBeInTheDocument();
+      expect(screen.getByText(/Dates checked on 2026-12-11/i)).toBeInTheDocument();
       expect(screen.getByText(new RegExp(`By CareerPilot Editorial Team.*Last updated:\\s*${hub.lastUpdated}`))).toBeInTheDocument();
       const matchingPortalLinks = screen
         .getAllByRole('link', { name: new RegExp(hub.importantDates.officialUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })

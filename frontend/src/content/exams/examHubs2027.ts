@@ -7,7 +7,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
     shortName: 'CUET-PG',
     officialTitle: 'Common University Entrance Test (Postgraduate)',
     conductingAuthority: 'National Testing Agency (NTA)',
-    officialPortal: 'https://exams.nta.nic.in/',
+    officialPortal: 'https://exams.nta.nic.in/cuet-pg/',
     category: 'Postgraduate Admissions',
     tagline: 'Definitive guide to CUET-PG 2027: confirmed March 2027 NTA schedule, 75-question 300-mark pattern (+4/-1), eligibility, and central university admissions.',
     metaTitle: 'CUET PG 2027: March Exam Dates & Pattern | CareerPilot',
@@ -188,13 +188,13 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
-      officialUrl: 'https://exams.nta.nic.in/',
-      sourceNote: 'Last updated: 2026-12-09. Source: NTA Annual Examination Calendar up to March 2027 (Mar 2–5, 8–9, 12, 15–19, 24–25 & 29–31 / March bulletin slots). Exact registration & admit card dates await the official CUET-PG 2027 bulletin.',
+      checkedDate: '2026-12-11',
+      officialUrl: 'https://exams.nta.nic.in/cuet-pg/',
+      sourceNote: 'Last checked: 2026-12-11. Source: exams.nta.nic.in/cuet-pg/ (HTTP 200) and NTA Annual Examination Calendar up to March 2027 (Mar 2–5, 8–9, 12, 15–19, 24–25 & 29–31 slots). Exact registration & admit card dates await the official CUET-PG 2027 bulletin.',
       events: [
-        { event: 'Exam Dates (NTA Calendar)', date: 'March 2–5, 8–9, 12, 15–19, 24–25 & 29–31, 2027', officialUrl: 'https://exams.nta.nic.in/', status: 'confirmed' },
-        { event: 'Registration Window', date: 'Not yet announced; check the official portal', officialUrl: 'https://exams.nta.nic.in/', status: 'not yet announced' },
-        { event: 'Admit Card & Result', date: 'Not yet announced; check the official portal', officialUrl: 'https://exams.nta.nic.in/', status: 'not yet announced' }
+        { event: 'Exam Dates (NTA Calendar)', date: 'March 2–5, 8–9, 12, 15–19, 24–25 & 29–31, 2027', officialUrl: 'https://exams.nta.nic.in/cuet-pg/', status: 'confirmed' },
+        { event: 'Registration Window', date: 'Not yet announced; check the official portal', officialUrl: 'https://exams.nta.nic.in/cuet-pg/', status: 'not yet announced' },
+        { event: 'Admit Card & Result', date: 'Not yet announced; check the official portal', officialUrl: 'https://exams.nta.nic.in/cuet-pg/', status: 'not yet announced' }
       ]
     },
 
@@ -373,7 +373,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://cetcell.mahacet.org',
       sourceNote: 'Last updated: 2026-12-09. Source: State Common Entrance Test Cell Maharashtra (cetcell.mahacet.org) 2027 examination schedule covering two attempts.',
       events: [
@@ -503,7 +503,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
     ],
 
     lifecycleChecklist: {
-      applicationFeeSummary: 'Non-refundable VITEEE 2027 online application fee applies on viteee.vit.ac.in (~₹1,350 incl. GST historically; verify live portal checkout).',
+      applicationFeeSummary: 'Non-refundable VITEEE 2027 online application fee applies on viteee.vit.ac.in (₹1,450; apply before March 31, 2027; verify portal checkout).',
       requiredDocuments: [
         'Class 10 certificate + Class 12 PCM/PCB marks (60% PCM/PCB aggregate required for general admission; 50% reserved)',
         'Digital photo & signature matching VIT portal specs + Valid Photo ID during OTBS slot booking'
@@ -519,11 +519,11 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://viteee.vit.ac.in',
-      sourceNote: 'Last updated: 2026-12-09. Source: viteee.vit.ac.in confirms B.Tech 2027-28 applications are open.',
+      sourceNote: 'Last checked: 2026-12-11. Source: viteee.vit.ac.in confirms B.Tech 2027-28 applications opened Oct 20, 2026 through Mar 31, 2027.',
       events: [
-        { event: 'B.Tech 2027–28 Applications', date: 'Open now on viteee.vit.ac.in', officialUrl: 'https://viteee.vit.ac.in', status: 'confirmed' },
+        { event: 'B.Tech 2027–28 Applications', date: 'Open now through March 31, 2027 (Fee ₹1,450 on viteee.vit.ac.in)', officialUrl: 'https://viteee.vit.ac.in', status: 'confirmed' },
         { event: 'CBT Exam Window', date: 'April 27 – May 2, 2027 (verify final slot details via OTBS/portal)', officialUrl: 'https://viteee.vit.ac.in', status: 'confirmed' },
         { event: 'Result & Counselling', date: 'Not yet announced; check the official portal', officialUrl: 'https://viteee.vit.ac.in', status: 'not yet announced' }
       ]
@@ -648,7 +648,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
     ],
 
     lifecycleChecklist: {
-      applicationFeeSummary: 'XAT 2027 base registration ~₹2,200 plus ~₹200 per XLRI program (BM/HRM) selected via xatonline.in.',
+      applicationFeeSummary: 'XAT 2027 base registration ₹2,300 plus ₹200 per XLRI program (BM/HRM) selected via xatonline.in (extended deadline Dec 11, 2026).',
       requiredDocuments: [
         'Graduation marksheets & degree certificate + Class 10/12 scores for XLRI program shortlisting',
         'XAT Admit Card & valid original Photo ID at center',
@@ -665,12 +665,13 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://xatonline.in',
-      sourceNote: 'Last updated: 2026-12-09. Source: xatonline.in (XLRI Jamshedpur XAT 2027 portal).',
+      sourceNote: 'Last checked: 2026-12-11. Source: xatonline.in (XLRI extended registration deadline till Dec 11, 2026; Admit Card expected ~Dec 20; Exam Jan 3, 2027).',
       events: [
-        { event: 'XAT 2027 Exam Date', date: 'January 3, 2027', officialUrl: 'https://xatonline.in', status: 'confirmed' },
-        { event: 'Admit Card & Result', date: 'Check official xatonline.in candidate dashboard', officialUrl: 'https://xatonline.in', status: 'confirmed' }
+        { event: 'Extended Registration Window', date: 'Extended till 11 December 2026 (Fee ₹2,300 + ₹200/XLRI program)', officialUrl: 'https://xatonline.in', status: 'confirmed' },
+        { event: 'XAT 2027 Exam Date', date: 'January 3, 2027 (2:00 PM – 5:00 PM)', officialUrl: 'https://xatonline.in', status: 'confirmed' },
+        { event: 'Admit Card & Result', date: 'Admit card expected Dec 20, 2026 on xatonline.in', officialUrl: 'https://xatonline.in', status: 'confirmed' }
       ]
     },
 
@@ -810,9 +811,9 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://www.cbse.gov.in',
-      sourceNote: 'Last updated: 2026-12-09. Source: Central Board of Secondary Education (cbse.gov.in) Class X & XII 2027 Date Sheet Circulars published November 6, 2026.',
+      sourceNote: 'Last checked: 2026-12-11. Source: CBSE Circular CBSE/Date Sheet/X-XII/2026-27 (published Nov 6, 2026 on cbse.gov.in).',
       events: [
         { event: 'Official 2027 Date Sheet Released', date: 'November 6, 2026 (Class X & XII Circulars)', officialUrl: 'https://www.cbse.gov.in', status: 'confirmed' },
         { event: 'Board Exam Start Date (10 & 12)', date: 'February 16, 2027 (10:30 AM IST daily)', officialUrl: 'https://www.cbse.gov.in', status: 'confirmed' },
@@ -959,7 +960,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://www.comedk.org',
       sourceNote: 'Last updated: 2026-12-09. Source: comedk.org. Official COMEDK UGET 2027 brochure & exam schedule await publication.',
       events: [
@@ -1103,9 +1104,9 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://jam.iitkgp.ac.in',
-      sourceNote: 'Last updated: 2026-12-09. Source: IIT Kharagpur Official JAM 2027 Portal (jam.iitkgp.ac.in).',
+      sourceNote: 'Last checked: 2026-12-11. Source: IIT Kharagpur Official JAM 2027 Portal & Information Brochure (Aug 31, 2026).',
       events: [
         { event: 'IIT JAM 2027 Exam Date', date: '14 February 2027 (Sunday)', officialUrl: 'https://jam.iitkgp.ac.in', status: 'confirmed' },
         { event: 'IIT JAM 2027 Result', date: '18 March 2027', officialUrl: 'https://jam.iitkgp.ac.in', status: 'confirmed' }
@@ -1245,9 +1246,9 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://cmat.nta.nic.in/',
-      sourceNote: 'Last updated: 2026-12-09. Source: NTA CMAT 2027 Public Notice (active registration till Dec 20, 2026; Exam Date Feb 11, 2027 superseding initial Feb 7 draft calendar).',
+      sourceNote: 'Last checked: 2026-12-11. Source: NTA CMAT 2027 Public Notice (Nov 23, 2026; active registration till Dec 20, 2026; Exam Date Feb 11, 2027).',
       events: [
         { event: 'Registration Window (OPEN NOW)', date: 'Open till 20 December 2026 (late fee 22–25 Dec)', officialUrl: 'https://cmat.nta.nic.in/', status: 'confirmed' },
         { event: 'Correction Window', date: '26 – 28 December 2026', officialUrl: 'https://cmat.nta.nic.in/', status: 'confirmed' },
@@ -1388,9 +1389,9 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
 
     importantDates: {
       cycle: '2027 Cycle',
-      checkedDate: '2026-12-09',
+      checkedDate: '2026-12-11',
       officialUrl: 'https://nationallawuniversitydelhi.in',
-      sourceNote: 'Last updated: 2026-12-09. Source: NLU Delhi Official Admissions Portal confirming Dec 13, 2026 (2–4 PM) AILET 2027 test.',
+      sourceNote: 'Last checked: 2026-12-11. Source: NLU Delhi Official Portal confirming AILET 2027 Admit Card open till Dec 13 (1:30 PM) & Exam Dec 13, 2026 (2–4 PM).',
       events: [
         { event: 'AILET 2027 Exam Date', date: '13 December 2026 (2:00 PM – 4:00 PM IST)', officialUrl: 'https://nationallawuniversitydelhi.in', status: 'confirmed' },
         { event: 'Provisional Key & Merit List', date: 'Not yet announced; check the official portal', officialUrl: 'https://nationallawuniversitydelhi.in', status: 'not yet announced' }

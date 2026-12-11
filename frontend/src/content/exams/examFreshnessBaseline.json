@@ -1,0 +1,569 @@
+{
+  "updatedAt": "2026-12-11T11:52:30.963Z",
+  "count": 42,
+  "results": [
+    {
+      "id": "jee-main-1",
+      "name": "JEE Main 2027 (Session 1)",
+      "officialUrl": "https://jeemain.nta.nic.in",
+      "publishedDate": "2026-10-24",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Registration closed",
+      "nextReviewDate": "2026-12-30",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "jee-main-2",
+      "name": "JEE Main 2027 (Session 2)",
+      "officialUrl": "https://jeemain.nta.nic.in",
+      "publishedDate": "2026-10-24",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Officially announced",
+      "nextReviewDate": "2027-01-05",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "jee-advanced",
+      "name": "JEE Advanced 2027",
+      "officialUrl": "https://jeeadv.ac.in",
+      "contentHash": "c0acfaad2905386a",
+      "title": "JEE (Advanced) 2027",
+      "detectedKeywords": [
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "gate",
+      "name": "GATE 2027",
+      "officialUrl": "https://gate2027.iitm.ac.in",
+      "contentHash": "32412a96d794f8f6",
+      "title": "GATE 2027",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "admit card",
+        "january 2027",
+        "february 2027",
+        "result",
+        "march 2027",
+        "december 2026"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "bitsat",
+      "name": "BITSAT 2027",
+      "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+      "contentHash": "15b71d2e6ac7ca3a",
+      "title": "Admissions - BITS Pilani",
+      "detectedKeywords": [
+        "registration",
+        "2027",
+        "result"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "mht-cet",
+      "name": "MHT CET 2027",
+      "officialUrl": "https://cetcell.mahacet.org",
+      "contentHash": "3249f61549c4775d",
+      "title": "Home - State Common Entrance Test Cell",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "result"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "viteee",
+      "name": "VITEEE 2027",
+      "officialUrl": "https://viteee.vit.ac.in",
+      "contentHash": "12ec7992ed3f1e7c",
+      "title": "B.Tech 2027-28 Admissions Open | VITEEE 2027 Applications",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "may 2027",
+        "result",
+        "admit card",
+        "march 2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "wbjee",
+      "name": "WBJEE 2027",
+      "officialUrl": "https://wbjeeb.nic.in",
+      "contentHash": "7f8cfd4f22b7625f",
+      "title": "WBJEE BOARD | India",
+      "detectedKeywords": [],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "comedk",
+      "name": "COMEDK UGET 2027",
+      "officialUrl": "https://www.comedk.org",
+      "contentHash": "e53d50666617c58f",
+      "title": "COMEDK | Karnataka Professional Colleges Foundation",
+      "detectedKeywords": [
+        "result",
+        "registration",
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "srmjeee",
+      "name": "SRMJEEE 2027",
+      "officialUrl": "https://applications.srmist.edu.in/btech",
+      "contentHash": "9922820ac432c8cc",
+      "title": "SRMJEEE 2027 Applications | SRM B.Tech 2027-28 Admissions Open",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "result"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "kcet",
+      "name": "KCET 2027 (Karnataka CET)",
+      "officialUrl": "https://cetonline.karnataka.gov.in/kea/",
+      "contentHash": "fcac30ccd3947584",
+      "title": "KEA – Karnataka Examinations Authority",
+      "detectedKeywords": [
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "keam",
+      "name": "KEAM 2027",
+      "officialUrl": "https://cee.kerala.gov.in/",
+      "contentHash": "2a00b6afaab14bec",
+      "title": "Office of the Commissioner for Entrance Examinations",
+      "detectedKeywords": [
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "ap-eapcet",
+      "name": "AP EAPCET 2027",
+      "officialUrl": "https://cets.apsche.ap.gov.in/",
+      "contentHash": "6e4a736d9e9b7077",
+      "title": "APCETs",
+      "detectedKeywords": [],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "tg-eapcet",
+      "name": "TG EAPCET 2027",
+      "officialUrl": "https://eapcet.tgche.ac.in/",
+      "contentHash": "f544755dada3cc51",
+      "title": "TG EAPCET 2026",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "result"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "iit-jam",
+      "name": "IIT JAM 2027",
+      "officialUrl": "https://jam.iitkgp.ac.in",
+      "contentHash": "b8e2ca8ca8dedb32",
+      "title": "JAM 2027 | Home",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "result"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "neet-ug",
+      "name": "NEET UG 2027",
+      "officialUrl": "https://neet.nta.nic.in",
+      "publishedDate": "Unknown (notice date not published on portal)",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Awaiting official announcement",
+      "nextReviewDate": "2027-01-15",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "ini-cet",
+      "name": "AIIMS INI-CET",
+      "officialUrl": "https://www.aiimsexams.ac.in",
+      "contentHash": "fd00c92e5b41ba5e",
+      "title": "All India Institute of Medical Sciences",
+      "detectedKeywords": [
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "cuet-ug",
+      "name": "CUET-UG 2027",
+      "officialUrl": "https://cuet.nta.nic.in",
+      "contentHash": "e697e18ca497e91c",
+      "title": "COMMON UNIVERSITY ENTRANCE TEST (CUET-UG) 2025 | CUET-UG 2025 | India",
+      "detectedKeywords": [
+        "information bulletin",
+        "result",
+        "answer key",
+        "admit card",
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "cuet-pg",
+      "name": "CUET-PG 2027",
+      "officialUrl": "https://exams.nta.nic.in/cuet-pg/",
+      "publishedDate": "2026-09-16",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Officially announced",
+      "nextReviewDate": "2027-01-10",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "cat",
+      "name": "CAT (2026 Result / 2027 Cycle)",
+      "officialUrl": "https://iimcat.ac.in",
+      "contentHash": "2f6a07d5251706a9",
+      "title": "CAT 2026",
+      "detectedKeywords": [],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "xat",
+      "name": "XAT 2027",
+      "officialUrl": "https://xatonline.in",
+      "contentHash": "41d7d7ad79a12d1a",
+      "title": "XAT 2027 | MBA/PGDM Entrance Exam - Official Website",
+      "detectedKeywords": [
+        "2027",
+        "registration",
+        "admit card",
+        "result",
+        "december 2026"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "cmat",
+      "name": "CMAT 2027",
+      "officialUrl": "https://cmat.nta.nic.in",
+      "contentHash": "6a880ff6ea24a96a",
+      "title": "Common Management Admission Test (CMAT) | India",
+      "detectedKeywords": [
+        "information bulletin",
+        "2027",
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "snap",
+      "name": "SNAP 2026–27",
+      "officialUrl": "https://www.snaptest.org",
+      "contentHash": "3ce59323834204fb",
+      "title": "SNAP 2026 - Symbiosis M.B.A. Entrance Exam Registration [Official Site]",
+      "detectedKeywords": [
+        "registration",
+        "admit card",
+        "result",
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "mat",
+      "name": "MAT 2026–27 (Dec / Feb Cycles)",
+      "officialUrl": "https://mat.aima.in",
+      "contentHash": "9431c2d249ab5b99",
+      "title": "Online Application Form",
+      "detectedKeywords": [
+        "registration",
+        "december 2026",
+        "admit card",
+        "result",
+        "january 2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "nmat",
+      "name": "NMAT by GMAC 2026–27",
+      "officialUrl": "https://www.mba.com/exams/nmat",
+      "contentHash": "11ea8952cf583cf9",
+      "title": "",
+      "detectedKeywords": [],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "clat",
+      "name": "CLAT 2027",
+      "officialUrl": "https://consortiumofnlus.ac.in",
+      "contentHash": "18159d5b1b2c505c",
+      "title": "Consortium of NLUs",
+      "detectedKeywords": [
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "ailet",
+      "name": "AILET 2027",
+      "officialUrl": "https://nationallawuniversitydelhi.in",
+      "contentHash": "848ffe78b70af96c",
+      "title": "AILET 2027 National Law University, Delhi",
+      "detectedKeywords": [
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "cbse-boards",
+      "name": "CBSE Class 10 & 12 Board Exams 2027",
+      "officialUrl": "https://www.cbse.gov.in",
+      "publishedDate": "2026-11-06",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Officially announced",
+      "nextReviewDate": "2027-02-01",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "cisce-boards",
+      "name": "ICSE (10) & ISC (12) Board Exams 2027",
+      "officialUrl": "https://cisce.org",
+      "publishedDate": "2026-11-10",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Officially announced",
+      "nextReviewDate": "2027-01-15",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "bseb-boards",
+      "name": "Bihar Board (BSEB) Class 10 & 12 2027",
+      "officialUrl": "https://biharboardonline.com/",
+      "contentHash": "75872748a26862ed",
+      "title": ":: Index - Bihar School Examination Board, Patna ::",
+      "detectedKeywords": [
+        "answer key",
+        "2027",
+        "result",
+        "admit card",
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "up-boards",
+      "name": "UP Board (UPMSP) High School & Inter 2027",
+      "officialUrl": "https://upmsp.edu.in/",
+      "contentHash": "4ff6c3c2b2874f4f",
+      "title": "उत्तर प्रदेश माध्यमिक शिक्षा परिषद् -(UPMSP)",
+      "detectedKeywords": [
+        "2027",
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "nift",
+      "name": "NIFT Entrance Exam 2027",
+      "officialUrl": "https://exams.nta.nic.in/niftee/",
+      "publishedDate": "2026-11-25",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Officially announced",
+      "nextReviewDate": "2027-01-03",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "nid-dat",
+      "name": "NID DAT 2027 (Prelims & Mains)",
+      "officialUrl": "https://admissions.nid.edu/NIDA2027/Default.aspx",
+      "publishedDate": "2026-09-12",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Registration closed",
+      "nextReviewDate": "2026-12-21",
+      "httpStatus": "ERR",
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "ERROR_fetch failed"
+    },
+    {
+      "id": "uceed",
+      "name": "UCEED 2027",
+      "officialUrl": "https://www.uceed.iitb.ac.in",
+      "contentHash": "0b63fa42b28ef9fd",
+      "title": "UCEED 2027",
+      "detectedKeywords": [
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "nda",
+      "name": "UPSC NDA & NA (I & II) 2027",
+      "officialUrl": "https://www.upsc.gov.in",
+      "publishedDate": "2026-05-20",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Registration open",
+      "nextReviewDate": "2026-12-22",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "cds",
+      "name": "UPSC CDS (I & II) 2027",
+      "officialUrl": "https://www.upsc.gov.in",
+      "publishedDate": "2026-05-20",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Registration open",
+      "nextReviewDate": "2026-12-22",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "upsc-cse",
+      "name": "UPSC Civil Services (CSE) 2027",
+      "officialUrl": "https://www.upsc.gov.in/examination-calendar/",
+      "publishedDate": "2026-05-20",
+      "lastVerified": "2026-12-11",
+      "verificationStatus": "Officially announced",
+      "nextReviewDate": "2027-01-13",
+      "httpStatus": 403,
+      "title": "",
+      "contentHash": null,
+      "detectedKeywords": [],
+      "reviewAction": "MANUAL_BROWSER_VERIFICATION_REQUIRED_WAF_403"
+    },
+    {
+      "id": "ibps-po",
+      "name": "IBPS PO 2027",
+      "officialUrl": "https://www.ibps.in",
+      "contentHash": "a6b311df91a963ae",
+      "title": "ibps",
+      "detectedKeywords": [
+        "result",
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "sbi-po",
+      "name": "SBI PO 2027",
+      "officialUrl": "https://sbi.bank.in/web/careers",
+      "contentHash": "15a8f30438835f87",
+      "title": "New Home - Careers",
+      "detectedKeywords": [
+        "result",
+        "registration"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "ssc-cgl",
+      "name": "SSC CGL 2027",
+      "officialUrl": "https://ssc.gov.in",
+      "contentHash": "5cc419fbc0091688",
+      "title": "Home | Staff Selection Commission | GoI",
+      "detectedKeywords": [],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "rrb-ntpc",
+      "name": "RRB NTPC (CEN 06 & 07/2026)",
+      "officialUrl": "https://www.rrbapply.gov.in/",
+      "contentHash": "a1af8138f50e83cc",
+      "title": "Railway Recruitment Board",
+      "detectedKeywords": [],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    },
+    {
+      "id": "nsp-scholarship",
+      "name": "National Scholarship Portal (NSP) 2026–27",
+      "officialUrl": "https://scholarships.gov.in/",
+      "contentHash": "90507859478c2fee",
+      "title": "NSP : National Scholarship Portal",
+      "detectedKeywords": [
+        "registration",
+        "2027"
+      ],
+      "httpStatus": 200,
+      "recordedAt": "2026-12-11T11:52:30.963Z"
+    }
+  ]
+}

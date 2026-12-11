@@ -21,6 +21,9 @@ export interface SyncedOfficialExamRecord {
   mode: string;
   description: string;
   tags: string[];
+  sourceSectionOrRef: string;
+  evidenceClassification: string;
+  amendmentNotes: string;
   registryHash: string;
 }
 
@@ -63,6 +66,9 @@ export function parseOfficialExamRegistrySource(tsSource: string): SyncedOfficia
       mode: getStr('mode'),
       description: getStr('description'),
       tags,
+      sourceSectionOrRef: getStr('sourceSectionOrRef'),
+      evidenceClassification: getStr('evidenceClassification'),
+      amendmentNotes: getStr('amendmentNotes'),
     };
 
     const registryHash = crypto
@@ -118,6 +124,9 @@ export interface SyncedOfficialExamRecord {
   mode: string;
   description: string;
   tags: string[];
+  sourceSectionOrRef: string;
+  evidenceClassification: string;
+  amendmentNotes: string;
   registryHash: string;
 }
 
@@ -131,8 +140,22 @@ export const EXAM_OFFICIAL_KNOWLEDGE: SyncedOfficialExamRecord[] = ${JSON.string
 }
 
 if (require.main === module) {
+  const isCheckMode = process.argv.includes('--check');
   const raw = fs.readFileSync(REGISTRY_TS_PATH, 'utf8');
   const { records, bundleHash, outputTs } = buildGeneratedKnowledgeFile(raw);
+  if (isCheckMode) {
+    if (!fs.existsSync(OUT_TS_PATH)) {
+      console.error(`DRIFT ERROR: ${path.relative(process.cwd(), OUT_TS_PATH)} does not exist. Run: npx ts-node src/scripts/syncExamRegistry.ts`);
+      process.exit(1);
+    }
+    const existing = fs.readFileSync(OUT_TS_PATH, 'utf8');
+    if (existing !== outputTs) {
+      console.error(`DRIFT ERROR: ${path.relative(process.cwd(), OUT_TS_PATH)} is out of sync with examOfficialRegistry.ts (expected hash=${bundleHash}). Run syncExamRegistry.ts!`);
+      process.exit(1);
+    }
+    console.log(`SYNC CHECK OK: ${records.length} exam records match generated backend knowledge (hash=${bundleHash})`);
+    process.exit(0);
+  }
   fs.mkdirSync(path.dirname(OUT_TS_PATH), { recursive: true });
   fs.writeFileSync(OUT_TS_PATH, outputTs, 'utf8');
   console.log(`Synced ${records.length} verified exam records -> ${path.relative(process.cwd(), OUT_TS_PATH)} (hash=${bundleHash})`);

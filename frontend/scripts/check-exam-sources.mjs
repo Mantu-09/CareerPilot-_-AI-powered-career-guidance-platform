@@ -49,7 +49,10 @@ export function extractNoticeFingerprint(html) {
   const text = html
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM|IST|UTC|GMT)?\b/gi, ' ')
+    .replace(/\b(?:Visitors?|Hits?|Online Users?|Page Views?)\s*[:=-]?\s*\d[\d,]*/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -70,7 +73,14 @@ export function evaluateFreshnessDiff(currentRecords, baselineMap = {}, todayIso
   for (const rec of currentRecords) {
     const prev = baselineMap[rec.officialUrl];
     const isDue = Boolean(rec.nextReviewDate && rec.nextReviewDate <= todayIso);
-    const hashChanged = Boolean(prev && rec.contentHash && prev.contentHash && prev.contentHash !== rec.contentHash);
+    const hashChanged = Boolean(
+      rec.httpStatus === 200 &&
+      prev &&
+      prev.httpStatus === 200 &&
+      rec.contentHash &&
+      prev.contentHash &&
+      prev.contentHash !== rec.contentHash
+    );
 
     if (rec.httpStatus === 403) {
       wafManualChecks.push({
@@ -168,6 +178,7 @@ async function fetchWithBackoff(url, retries = 0) {
 export async function runFreshnessMonitor(options = {}) {
   const registryPath = options.registryPath || defaultRegistryPath;
   const baselinePath = options.baselinePath || null;
+  const baselineOutPath = options.baselineOutPath || null;
   const outPath = options.outPath || null;
   const lockPath = options.lockPath || null;
 
@@ -213,11 +224,11 @@ export async function runFreshnessMonitor(options = {}) {
           };
           try {
             const { status, html } = await fetchWithBackoff(u, 1);
-            const fp = extractNoticeFingerprint(html);
+            const fp = status === 200 ? extractNoticeFingerprint(html) : { title: '', contentHash: null, detectedKeywords: [] };
             meta = {
               httpStatus: status,
               title: fp.title,
-              contentHash: fp.contentHash,
+              contentHash: status === 200 ? fp.contentHash : null,
               detectedKeywords: fp.detectedKeywords,
               reviewAction:
                 status === 200
@@ -252,6 +263,32 @@ export async function runFreshnessMonitor(options = {}) {
       results,
     };
 
+    if (baselineOutPath) {
+      const mergedBaselineResults = results.map((cur) => {
+        const prev = baselineMap[cur.officialUrl];
+        // Never overwrite valid prior HTTP 200 fingerprints when current check fails or hits WAF 403
+        if (cur.httpStatus !== 200 || !cur.contentHash) {
+          return prev && prev.contentHash ? { ...prev, lastFailedCheckAt: payload.checkedAt, lastCheckStatus: cur.httpStatus } : cur;
+        }
+        return {
+          id: cur.id,
+          name: cur.name,
+          officialUrl: cur.officialUrl,
+          contentHash: cur.contentHash,
+          title: cur.title,
+          detectedKeywords: cur.detectedKeywords,
+          httpStatus: 200,
+          recordedAt: payload.checkedAt,
+        };
+      });
+      fs.mkdirSync(path.dirname(baselineOutPath), { recursive: true });
+      fs.writeFileSync(
+        baselineOutPath,
+        JSON.stringify({ updatedAt: payload.checkedAt, count: mergedBaselineResults.length, results: mergedBaselineResults }, null, 2),
+        'utf8'
+      );
+    }
+
     if (outPath) {
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, JSON.stringify(payload, null, 2), 'utf8');
@@ -273,6 +310,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   };
   runFreshnessMonitor({
     baselinePath: getArg('--baseline'),
+    baselineOutPath: getArg('--baseline-out'),
     outPath: getArg('--out'),
     lockPath: getArg('--lock'),
   })

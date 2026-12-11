@@ -1,0 +1,230 @@
+{
+  "slug": "comedk",
+  "name": "COMEDK UGET",
+  "shortName": "COMEDK UGET",
+  "officialTitle": "Consortium of Medical, Engineering and Dental Colleges of Karnataka Under Graduate Entrance Test",
+  "conductingAuthority": "COMEDK (Consortium of Karnataka Institutions)",
+  "officialPortal": "https://www.comedk.org",
+  "category": "Engineering",
+  "tagline": "Complete COMEDK UGET 2027 guide: 180-MCQ zero-negative-marking CBT, Bengaluru engineering college cutoffs (RVCE, BMSCE, MSRIT), and fee rules.",
+  "metaTitle": "COMEDK UGET 2027: Pattern, RVCE Cutoffs & Guide | CareerPilot",
+  "metaDescription": "COMEDK UGET 2027 guide: 180-MCQ CBT (zero negative marking), PCM syllabus, RVCE/BMSCE/MSRIT CSE cutoffs & centralized counselling guide.",
+  "primaryTargetKeyword": "comedk uget 2027 exam pattern and cutoffs",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "COMEDK UGET is the national merit-based computer-based entrance test conducted for B.E./B.Tech admissions across 150+ private unaided engineering colleges in Bengaluru and Karnataka — opening direct All-India non-domicile admission pathways to premier tech-corridor institutes including RVCE, BMSCE, MSRIT, Dayananda Sagar, and NIE Mysuru.",
+    "admissionScope": [
+      "All-India non-Karnataka students can compete fairly without state domicile restrictions for Bengaluru tech campuses (RVCE, BMSCE, BMSIT, MSRIT, SJCE/JSS Mysuru)",
+      "Over 20,000 B.E./B.Tech seats filled annually via single-window transparent centralized online COMEDK counselling",
+      "Distinct from KCET (which restricts General Engineering government/quota seats strictly to Karnataka domicile students)",
+      "Tests pure NCERT Class 11 & 12 PCM speed across 180 minutes with ZERO negative marking"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "COMEDK Bengaluru"
+      },
+      {
+        "label": "Total Marks",
+        "value": "180 Marks (180 MCQs)"
+      },
+      {
+        "label": "Negative Marking",
+        "value": "ZERO Negative Marking"
+      },
+      {
+        "label": "Duration",
+        "value": "180 Minutes (1 min / Q)"
+      },
+      {
+        "label": "Participating Colleges",
+        "value": "150+ Karnataka Institutes"
+      },
+      {
+        "label": "2027 Schedule",
+        "value": "Awaiting Official Notice"
+      }
+    ],
+    "detailedDescription": [
+      "For engineering aspirants across India targeting Bengaluru’s software ecosystem, COMEDK UGET provides one of the highest-ROI backup pathways alongside JEE Main and BITSAT. Unlike JEE Main’s 75-question conceptual rigor, COMEDK tests speed and recall across 180 direct multiple-choice questions (60 each in Physics, Chemistry, Mathematics) inside 180 minutes — exactly 60 seconds per question.",
+      "The official COMEDK 2027 notification on comedk.org is awaited (historically opening registration in February for a May CBT test date). Monitoring exact tuition fee caps and round-wise cancellation penalties before participating in centralized counselling prevents heavy forfeiture fees."
+    ]
+  },
+  "pattern": {
+    "mode": "Online Computer Based Test (CBT) at pan-India test centers",
+    "duration": "3 Hours (180 Minutes)",
+    "totalMarks": 180,
+    "totalQuestions": "180 Mandatory MCQs (60 Physics, 60 Chemistry, 60 Mathematics)",
+    "markingScheme": {
+      "correct": "+1 mark per correct MCQ response",
+      "incorrect": "ZERO negative marking (0 penalty)",
+      "unattempted": "0 marks"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Physics",
+        "sectionA": "60 Single-Choice MCQs (NCERT Class 11 & 12)",
+        "sectionB": "Speed calculation drills",
+        "totalMarks": 60
+      },
+      {
+        "subject": "Chemistry",
+        "sectionA": "60 Single-Choice MCQs (Organic, Inorganic, Physical)",
+        "sectionB": "High accuracy NCERT recall",
+        "totalMarks": 60
+      },
+      {
+        "subject": "Mathematics",
+        "sectionA": "60 Single-Choice MCQs (Calculus, Algebra, Coordinate)",
+        "sectionB": "Time-management anchor",
+        "totalMarks": 60
+      }
+    ],
+    "patternHighlights": [
+      "Exactly 1 minute per question across 180 questions without sectional locks.",
+      "Zero negative marking requires attempting all 180 MCQs before final submission.",
+      "Tie-breakers use total Chemistry+Physics percentile/marks or lowest negative/least wrong attempts as defined in brochure."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No upper age limit; follow Class 12 engineering council norms.",
+    "qualifyingExam": "Class 12 / 2nd PUC with Physics, Mathematics and English compulsory + Chemistry/Biotech/Biology/CS/Electronics.",
+    "compulsorySubjects": [
+      "Physics",
+      "Mathematics",
+      "English"
+    ],
+    "minimumMarks": "45% aggregate in PCM/specified subjects (40% for Karnataka SC/ST/OBC candidates). Check official 2027 brochure.",
+    "attemptLimit": "No restriction on repeat attempts; valid only for current admission academic year.",
+    "reservationRules": [
+      "COMEDK general merit seats do not apply central OBC/EWS reservations; KKR (Kalyana-Karnataka Region) has designated institutional quota buckets where verified."
+    ],
+    "detailedNotes": [
+      "Check comedk.org official 2027 Information Brochure once published for exact KKR documentation and Uni-GAUGE separation rules."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Speed PCM Strategy (All 3 Subjects Equal 60 Marks)",
+      "weightage": "Equal 33.3% Share Each",
+      "summary": "Because Physics, Chemistry, and Mathematics hold equal weightage, finishing Chemistry in 30–35 minutes creates crucial margin for lengthy Mathematics integrations.",
+      "chapters": [
+        {
+          "name": "Physical & Organic Chemistry Quick Recall",
+          "focusAreas": "NCERT Electrochemistry, Coordination Compounds, Aldehydes/Ketones, Biomolecules, Chemical Kinetics"
+        },
+        {
+          "name": "Mathematics Matrices, Vectors & Integrals",
+          "focusAreas": "Standard definite integral shortcuts, determinants, 3D lines/planes, complex numbers"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Complete JEE Main Session 1 Syllabus Before Pacing COMEDK Speed Sets",
+      "timeline": "Jan – Mar 2027",
+      "milestones": [
+        "Build complete Class 11 + 12 NCERT concept coverage via JEE Main prep.",
+        "Practice 60-second MCQ mental arithmetic without relying on multi-step JEE Advanced derivations."
+      ],
+      "recommendedStrategy": "Score 125–140+/180 in mocks to target CSE/ISE branches inside RVCE, BMSCE, or MSRIT (historically under top 1,500–3,000 ranks)."
+    }
+  ],
+  "examDayGuidelines": [
+    "Carry TAT (Test Admission Ticket) downloaded from comedk.org + two recent passport photographs + original Photo ID.",
+    "Attempt 100% of MCQs cleanly; reserve final 4 minutes strictly for guessing unresolved items."
+  ],
+  "faqs": [
+    {
+      "question": "Is COMEDK UGET open to students outside Karnataka?",
+      "answer": "Yes. COMEDK UGET is open nationwide to Indian citizens regardless of state domicile across 150+ Karnataka private engineering colleges."
+    },
+    {
+      "question": "Is there negative marking in COMEDK UGET?",
+      "answer": "No. Every correct answer earns +1 mark and wrong or unanswered items incur zero penalty."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Compare JEE Main & BITSAT",
+      "description": "Compare COMEDK PCM speed format against JEE Main and MHT-CET.",
+      "href": "/exams/jee-main",
+      "ctaText": "View JEE Main Hub"
+    },
+    {
+      "title": "Karnataka Engineering Directory",
+      "description": "Browse AISHE-listed colleges in Bengaluru, Mysuru & Karnataka.",
+      "href": "/colleges/state/karnataka",
+      "ctaText": "Explore Karnataka Colleges"
+    },
+    {
+      "title": "Engineering PYQ Archive",
+      "description": "Build speed across PCM formula questions.",
+      "href": "/papers/jee",
+      "ctaText": "Explore Papers"
+    },
+    {
+      "title": "2027 Official Exam Calendar",
+      "description": "Monitor official comedk.org announcement dates.",
+      "href": "/exam-calendar",
+      "ctaText": "Open Calendar"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "Has COMEDK UGET 2027 date been released?",
+      "shortAnswer": "Not yet. COMEDK UGET 2027 registration & May exam notification are awaiting official publication on comedk.org."
+    },
+    {
+      "question": "What is COMEDK pattern and negative marking?",
+      "shortAnswer": "180 MCQs (60 Physics, 60 Chemistry, 60 Mathematics) in 180 minutes for 180 total marks with ZERO negative marking."
+    },
+    {
+      "question": "Can non-Karnataka students write COMEDK?",
+      "shortAnswer": "Yes, COMEDK accepts all Indian Class 12 PCM candidates nationwide without Karnataka domicile constraints."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "Based on recent COMEDK UGET cycles: ~₹1,800 (+ convenience tax) for COMEDK-only application on comedk.org (verify 2027 brochure).",
+    "requiredDocuments": [
+      "Class 10/SSLC & Class 12 PCM marks card + Unique ID Proof (Aadhaar/Passport/Voter/PAN)",
+      "Digital signature, candidate photo & parent signature uploaded to exact portal dimension rules"
+    ],
+    "applicationSteps": [
+      "Apply strictly on comedk.org once Feb/Mar registration opens and lock three city preferences.",
+      "Download Test Admission Ticket (TAT) prior to May CBT test and preserve invigilator-signed copy till counselling.",
+      "Upload documents carefully during online COMEDK Verification Portal before Round 1 choice filling."
+    ],
+    "admitCardAndKeyGuidance": "COMEDK publishes Provisional Answer Keys within days of CBT completion with challenge window prior to Final Answer Key and Rank Card.",
+    "counsellingAndColleges": "3 centralized online counselling rounds fill B.E./B.Tech seats at RVCE, BMSCE, MSRIT, BIT, DSCE, SJCE/JSS Mysuru & 150+ Karnataka private institutes — review \"Reject & Upgrade\" / \"Accept & Freeze\" rules carefully before Round 2/3."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://www.comedk.org",
+    "sourceNote": "Last updated: 2026-12-09. Source: comedk.org. Official COMEDK UGET 2027 brochure & exam schedule await publication.",
+    "events": [
+      {
+        "event": "Registration & Brochure Release",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.comedk.org",
+        "status": "not yet announced"
+      },
+      {
+        "event": "COMEDK UGET 2027 Exam Date",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.comedk.org",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "jee-main",
+    "mht-cet",
+    "viteee",
+    "bitsat"
+  ]
+}

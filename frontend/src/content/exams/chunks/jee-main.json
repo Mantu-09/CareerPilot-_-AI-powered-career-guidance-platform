@@ -1,0 +1,445 @@
+{
+  "slug": "jee-main",
+  "name": "JEE Main",
+  "shortName": "JEE Main",
+  "officialTitle": "Joint Entrance Examination (Main)",
+  "conductingAuthority": "National Testing Agency (NTA)",
+  "officialPortal": "https://jeemain.nta.nic.in",
+  "category": "Engineering",
+  "tagline": "Definitive guide to JEE Main 2027 CBT pattern, 300-mark breakdown, 75% Class 12 criteria, and confirmed January/April NTA dates.",
+  "metaTitle": "JEE Main 2027: Exam Dates, Pattern & 75% Rule | CareerPilot",
+  "metaDescription": "JEE Main 2027 official schedule (Jan 20–28 & Apr 2–7): 75-question CBT pattern, +4/-1 marking, 75% board rule, syllabus & IIT/NIT plan.",
+  "primaryTargetKeyword": "jee main exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Joint Entrance Examination (Main), popularly known as JEE Main, is India’s premier national computer-based entrance examination conducted by the National Testing Agency (NTA). It governs undergraduate engineering and architecture admissions across premier publicly funded technical institutions and serves as the universal screening gateway for JEE Advanced.",
+    "admissionScope": [
+      "31 National Institutes of Technology (NITs) across India",
+      "26 Indian Institutes of Information Technology (IIITs)",
+      "38 Government Funded Technical Institutes (GFTIs) and state engineering colleges",
+      "Top 2,50,000 rank holders qualify to register for JEE Advanced for the 23 IITs",
+      "Scores widely recognized by top private deemed universities and state centralized counseling bodies"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "NTA"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Computer Based Test (CBT)"
+      },
+      {
+        "label": "Annual Registrations",
+        "value": "14+ Lakh Candidates"
+      },
+      {
+        "label": "Sessions Per Year",
+        "value": "2 Sessions (Jan & Apr)"
+      },
+      {
+        "label": "Total Marks",
+        "value": "300 Marks (Paper 1)"
+      },
+      {
+        "label": "Marking Rule",
+        "value": "+4 / -1"
+      }
+    ],
+    "detailedDescription": [
+      "Administered in two independent cycles annually (typically in January and April), JEE Main allows aspirants to sit for either one or both exam sessions. For candidates appearing in both sessions, the NTA calculates a normalized NTA Score (percentile), and the highest score among both sessions is retained for the All India Rank (AIR) computation. This multi-session format minimizes the impact of unexpected illness or adverse test-day conditions.",
+      "Beyond securing seats in NITs, IIITs, and Centrally Funded Technical Institutes via Joint Seat Allocation Authority (JoSAA) and Central Seat Allocation Board (CSAB) counseling, scoring above the category cutoff qualifies candidates for JEE Advanced, the exclusive examination for the Indian Institutes of Technology (IITs). Understanding the precise exam pattern, high-yield topics, and negative marking constraints is paramount for achieving a competitive 99+ percentile."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT) across designated NTA test centers nationwide",
+    "duration": "3 Hours (180 Minutes). PwD candidates receive an extra compensatory duration of 60 minutes.",
+    "totalMarks": 300,
+    "totalQuestions": "75 Compulsory Questions (25 per subject: 20 MCQs + 5 Numerical Value Questions)",
+    "markingScheme": {
+      "correct": "+4 marks awarded for each correct answer",
+      "incorrect": "-1 mark deducted for each incorrect answer in both Section A and Section B",
+      "unattempted": "0 marks (no penalty for unanswered or marked-for-review questions)"
+    },
+    "mediumOfPaper": "13 Languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu",
+    "sections": [
+      {
+        "subject": "Mathematics",
+        "sectionA": "20 MCQs (Single Correct, Mandatory)",
+        "sectionB": "5 Numerical Value Questions (All Compulsory from JEE Main 2025 onwards)",
+        "totalMarks": 100
+      },
+      {
+        "subject": "Physics",
+        "sectionA": "20 MCQs (Single Correct, Mandatory)",
+        "sectionB": "5 Numerical Value Questions (All Compulsory from JEE Main 2025 onwards)",
+        "totalMarks": 100
+      },
+      {
+        "subject": "Chemistry",
+        "sectionA": "20 MCQs (Single Correct, Mandatory)",
+        "sectionB": "5 Numerical Value Questions (All Compulsory from JEE Main 2025 onwards)",
+        "totalMarks": 100
+      }
+    ],
+    "patternHighlights": [
+      "Paper 1 is strictly for B.E. / B.Tech aspirants. Candidates seeking B.Arch or B.Planning appear for Paper 2A and Paper 2B respectively.",
+      "Section A comprises 20 standard Multiple Choice Questions per subject. Every question has four options with exactly one correct answer.",
+      "Section B presents 5 Numerical Value Questions per subject, and all 5 are compulsory (NTA discontinued the COVID-era optional selection of 5 out of 10 starting JEE Main 2025).",
+      "Negative marking of -1 is strictly applicable to both Section A and Section B. Accuracy in numerical computation is essential.",
+      "NTA calculates percentile scores using multi-session normalization to ensure equitable scoring across morning and evening test shifts."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No age limit. Candidates of any age who have passed the qualifying examination are eligible.",
+    "qualifyingExam": "Class 12 / equivalent examination passed in the examination year or the previous two consecutive years (maximum 3 consecutive academic years).",
+    "compulsorySubjects": [
+      "Physics",
+      "Mathematics",
+      "Chemistry / Biotechnology / Biology / Technical Vocational Subject"
+    ],
+    "minimumMarks": "For taking JEE Main: Passing Class 12. For admission to NITs/IIITs/GFTIs: 75% aggregate marks in Class 12 board examination (65% for SC/ST), or top 20 percentile in your respective board.",
+    "attemptLimit": "Candidates can appear in JEE Main for a maximum of 3 consecutive years starting from the year of passing Class 12.",
+    "reservationRules": [
+      "General-EWS: 10% seats reserved for economically weaker sections of the unreserved category",
+      "OBC-NCL: 27% seats reserved for Other Backward Classes (Non-Creamy Layer)",
+      "SC: 15% seats reserved for Scheduled Castes",
+      "ST: 7.5% seats reserved for Scheduled Tribes",
+      "PwD: 5% horizontal reservation across each category for candidates with 40% or more benchmark disabilities"
+    ],
+    "detailedNotes": [
+      "The 75% board aggregate criterion applies specifically at the time of admission through JoSAA/CSAB counseling to NITs, IIITs, and CFTIs. Candidates who score below 75% but rank within the top 20 percentile cutoff of their specific state or central education board are also deemed eligible.",
+      "Candidates who passed Class 12 in 2025 or 2026, or are appearing in 2027, are eligible for JEE Main 2027. Those who passed prior to 2025 cannot appear.",
+      "Valid category certificates (EWS, OBC-NCL, SC, ST) must be issued on or after April 1 of the admission academic year as prescribed by the counseling authority."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Physics",
+      "weightage": "High (Approx 35% conceptual mechanics and electrodynamics)",
+      "summary": "Physics in JEE Main balances direct formula application with multi-concept problem solving. Mastery over SI units, graphical interpretation, and experimental physics is crucial.",
+      "chapters": [
+        {
+          "name": "Modern Physics & Semiconductors",
+          "focusAreas": "Photoelectric effect, Bohr atom model, radioactive decay, de Broglie wavelength, logic gates, diode characteristics"
+        },
+        {
+          "name": "Current Electricity & Magnetism",
+          "focusAreas": "Kirchhoff laws, meter bridge, potentiometer, Biot-Savart law, Ampere circuital law, moving coil galvanometer"
+        },
+        {
+          "name": "Electromagnetism & AC",
+          "focusAreas": "Faraday law, Lenz law, self and mutual inductance, series LCR resonance, transformer efficiency"
+        },
+        {
+          "name": "Mechanics (Rotational & Work-Energy)",
+          "focusAreas": "Moment of inertia theorems, rolling motion, conservation of angular momentum, work-energy theorem"
+        },
+        {
+          "name": "Thermodynamics & KTG",
+          "focusAreas": "First and second laws, Carnot engine, indicator diagrams, degree of freedom, molar heat capacity"
+        },
+        {
+          "name": "Optics & Wave Motion",
+          "focusAreas": "Total internal reflection, lens combination, Young double-slit experiment interference, Doppler effect"
+        }
+      ]
+    },
+    {
+      "subject": "Chemistry",
+      "weightage": "High (Fastest scoring subject; split evenly between Physical, Organic, Inorganic)",
+      "summary": "Chemistry is traditionally the highest-scoring and least time-consuming section in JEE Main. Complete fidelity to NCERT textbooks is mandatory for Inorganic and Organic chapters.",
+      "chapters": [
+        {
+          "name": "Coordination Compounds & Chemical Bonding",
+          "focusAreas": "Valence bond theory, crystal field theory, isomerism, VSEPR theory, molecular orbital theory (MOT)"
+        },
+        {
+          "name": "General Organic Chemistry (GOC) & Reaction Mechanisms",
+          "focusAreas": "Inductive, resonance, and hyperconjugation effects, carbocation stability, electrophilic aromatic substitution, nucleophilic addition"
+        },
+        {
+          "name": "Thermodynamics & Equilibrium",
+          "focusAreas": "Gibbs free energy, Hess law, Le Chatelier principle, pH calculations, solubility product (Ksp), buffer solutions"
+        },
+        {
+          "name": "Electrochemistry & Chemical Kinetics",
+          "focusAreas": "Nernst equation, Kohlrausch law, Faraday laws, order and molecularity of reactions, Arrhenius equation"
+        },
+        {
+          "name": "Organic Functional Groups (Carbonyls, Amines)",
+          "focusAreas": "Aldol condensation, Cannizzaro reaction, Gabriel phthalimide synthesis, Hoffmann bromamide degradation, tests for functional groups"
+        },
+        {
+          "name": "Periodic Table & p/d-Block Elements",
+          "focusAreas": "Periodic trends in ionization enthalpy and electron gain enthalpy, transition metal variable oxidation states, lanthanoid contraction"
+        }
+      ]
+    },
+    {
+      "subject": "Mathematics",
+      "weightage": "High (Computationally intensive; lengthiest section requiring selective question picking)",
+      "summary": "Mathematics tests analytical depth and algebraic stamina. Selecting solvable questions in Section A and Section B without getting trapped in long algebraic derivations is key.",
+      "chapters": [
+        {
+          "name": "Vectors & 3-Dimensional Geometry",
+          "focusAreas": "Dot and cross products, scalar triple product, equations of lines in space, shortest distance between skew lines, plane geometry"
+        },
+        {
+          "name": "Matrices & Determinants",
+          "focusAreas": "Properties of determinants, adjoint and inverse of matrices, system of linear equations (Cramer rule), Cayley-Hamilton theorem"
+        },
+        {
+          "name": "Differential Calculus & Applications of Derivatives",
+          "focusAreas": "Continuity, differentiability, maxima and minima, tangents and normals, Rolle and Mean Value theorems"
+        },
+        {
+          "name": "Integral Calculus & Differential Equations",
+          "focusAreas": "Definite integrals properties, area under curves, variable separable equations, linear first order differential equations"
+        },
+        {
+          "name": "Coordinate Geometry (Conic Sections)",
+          "focusAreas": "Tangents to parabola, ellipse, and hyperbola, focal properties, standard chords, eccentricity relations"
+        },
+        {
+          "name": "Sequence & Series & Binomial Theorem",
+          "focusAreas": "Arithmetic, geometric and harmonic progressions, sum of special series, general and middle terms in binomial expansion"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Foundational Syllabus Coverage & NCERT Command",
+      "timeline": "Months 1 to 4 (6 to 9 months before examination)",
+      "milestones": [
+        "Complete 100% of Class 11 and 12 NCERT theory across Physics, Chemistry, and Mathematics.",
+        "Solve all in-text examples, exercise questions, and exemplar problems.",
+        "Create a dedicated formula notebook and short-note summary for each chapter.",
+        "Target a minimum of 40 focused practice questions per subject daily."
+      ],
+      "recommendedStrategy": "Focus on concept clarity over raw speed. Avoid solving ultra-complex problems before mastering foundational formulas and standard derivations."
+    },
+    {
+      "phase": "Stage 2: Chapter-Wise PYQ Solving & Speed Optimization",
+      "timeline": "Months 5 to 7 (3 to 5 months before examination)",
+      "milestones": [
+        "Solve 5 to 10 years of authentic JEE Main previous year question papers sorted chapter-wise.",
+        "Identify repeating patterns in Section B numerical value questions.",
+        "Develop an error log documenting conceptual mistakes, calculation slips, and formula gaps.",
+        "Achieve a consistent question-solving velocity of 1.5 to 2 minutes per Chemistry question."
+      ],
+      "recommendedStrategy": "Maintain a strict rule: if a problem takes longer than 3 minutes during chapter practice, review the underlying theory and note the required shortcut method."
+    },
+    {
+      "phase": "Stage 3: Full-Length Timed Mocks & Negative Marking Elimination",
+      "timeline": "Months 8 and 9 (1 to 2 months before examination)",
+      "milestones": [
+        "Attempt 2 full-length 3-hour computer-based mock tests per week under strict exam conditions.",
+        "Spend at least 3 hours analyzing each completed mock test to evaluate question selection strategy.",
+        "Restrict negative marks to fewer than 15 total marks per 300-mark paper.",
+        "Experiment with subject order (typically Chemistry first, then Physics, then Mathematics)."
+      ],
+      "recommendedStrategy": "Train your biological clock to peak during official NTA shift timings: Morning shift (9:00 AM to 12:00 PM) or Afternoon shift (3:00 PM to 6:00 PM)."
+    },
+    {
+      "phase": "Stage 4: Final Revision Sprint & Test-Day Temperament",
+      "timeline": "Final 30 Days before examination",
+      "milestones": [
+        "Revise short notes, organic reaction roadmaps, and mathematical formulas daily.",
+        "Review error log entries from past mock tests to reinforce weak spots.",
+        "Attempt 1 mock test every 3 days to maintain cognitive rhythm without burnout.",
+        "Verify exam center logistics, admit card guidelines, and permitted identification documents."
+      ],
+      "recommendedStrategy": "Do not study new or unfamiliar topics in the final month. Consolidate your existing 80-85% syllabus mastery with high precision."
+    }
+  ],
+  "examDayGuidelines": [
+    "Report to the examination center at least 90 minutes before the scheduled start time to complete biometric verification and frisking smoothly.",
+    "Carry your printed NTA Admit Card (all pages, clear printout), one original government photo ID (Aadhaar Card, PAN Card, Voter ID, or Passport), and two passport-sized photographs identical to the application upload.",
+    "Only transparent ballpoint pens, personal transparent water bottles, and simple 50ml hand sanitizers are permitted inside the examination room.",
+    "Strictly avoid wearing electronic watches, fitness bands, jewelry, thick-soled shoes, or clothing with large metallic buttons.",
+    "During the test, review the question palette carefully: answered questions appear green, marked-for-review appear purple, and unanswered appear red."
+  ],
+  "faqs": [
+    {
+      "question": "Is the 75% board marks criterion mandatory to appear in JEE Main?",
+      "answer": "No. There is no minimum percentage requirement in Class 12 simply to sit for JEE Main and obtain an NTA percentile score. However, to secure admission into NITs, IIITs, and CFTIs through JoSAA or CSAB counseling, candidates must score at least 75% aggregate marks in their Class 12 board examination (65% for SC/ST/PwD candidates), or rank within the top 20 percentile cutoff of their respective board."
+    },
+    {
+      "question": "Does Section B (Numerical Value Questions) have negative marking?",
+      "answer": "Yes. As per current NTA examination guidelines, negative marking of -1 is strictly applicable to both Section A (MCQs) and Section B (Numerical Value Questions). For every correct numerical answer, +4 marks are awarded, while -1 mark is deducted for incorrect numerical entries. Unattempted questions carry zero marks."
+    },
+    {
+      "question": "How many times can a student appear for JEE Main?",
+      "answer": "Candidates can appear for JEE Main for a maximum of 3 consecutive academic years starting from the year they appear for their Class 12 board examinations. Within each academic year, candidates may choose to appear in either one or both conducted sessions (Session 1 and Session 2)."
+    },
+    {
+      "question": "How is the final All India Rank (AIR) calculated if I appear in both sessions?",
+      "answer": "If you appear in both Session 1 and Session 2, the NTA considers the higher (best) of the two NTA percentile scores for the compilation of the final All India Rank list. Ranks are determined based on normalized percentiles across all test sessions, and tie-breaking criteria prioritize higher percentiles in Mathematics, followed by Physics and Chemistry."
+    },
+    {
+      "question": "What is the ideal order of attempting subjects during the 3-hour exam?",
+      "answer": "While individual preferences vary, the most widely recommended and time-tested order is Chemistry first (taking 35 to 45 minutes), followed by Physics (taking 50 to 60 minutes), and finally Mathematics (taking 70 to 80 minutes). Finishing Chemistry rapidly builds confidence and leaves an adequate time cushion for the lengthier calculations typically found in the Mathematics section."
+    },
+    {
+      "question": "What documents are mandatory to enter the JEE Main exam center?",
+      "answer": "Candidates must carry: 1) Printed NTA Admit Card with the self-declaration (undertaking) signed in advance where indicated, 2) One original valid government-issued photo identification proof (e.g., Aadhaar Card with photo, Passport, Voter ID, Driving License, or School ID with photograph), and 3) One additional passport-size photograph identical to the one uploaded during online registration to be affixed on the attendance sheet."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Software Engineer Career Roadmap",
+      "description": "From JEE to FAANG: complete B.Tech CSE to software engineering career pathway.",
+      "href": "/careers/software-engineer",
+      "ctaText": "Read Software Engineer Roadmap"
+    },
+    {
+      "title": "Data Scientist Career Roadmap",
+      "description": "B.Tech CSE/AI-ML to data science — complete Indian career pathway.",
+      "href": "/careers/data-scientist",
+      "ctaText": "Read Data Scientist Roadmap"
+    },
+    {
+      "title": "College Cutoff Predictor (JEE Main)",
+      "description": "Check NIT, IIIT & GFTI JoSAA closing rank bands for your All India or Home State quota rank.",
+      "href": "/colleges/predictor?exam=JEE-Main",
+      "ctaText": "Predict NIT/IIIT Odds"
+    },
+    {
+      "title": "Rank & Percentile Estimator",
+      "description": "Estimate your JEE Main rank from your NTA percentile score before JoSAA choice filling.",
+      "href": "/tools/rank-predictor",
+      "ctaText": "Estimate Your Rank"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track official NTA notification cycles, registration deadlines, admit card releases, and answer key objection windows.",
+      "href": "/exam-calendar?category=engineering",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "Previous Year Papers & Patterns",
+      "description": "Inspect past JEE Main shift question patterns, section distributions, and subject weightages.",
+      "href": "/papers/jee",
+      "ctaText": "Explore Papers"
+    },
+    {
+      "title": "JEE Main 2024 Official Papers",
+      "description": "Review Session 1 & Session 2 archived question papers and final NTA keys.",
+      "href": "/papers/jee-main-2024",
+      "ctaText": "Review 2024 Keys"
+    },
+    {
+      "title": "MHT CET 2027 State Option",
+      "description": "Compare Maharashtra two-attempt engineering CET dates and syllabus overlap.",
+      "href": "/exams/mht-cet",
+      "ctaText": "View MHT CET 2027"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When are JEE Main 2027 exam dates?",
+      "shortAnswer": "Session 1 runs Jan 20–24 & 28, 2027 (Admit card Jan 13; City slip Dec 30, 2026). Session 2 bulletin dates show Apr 2–7, 2027 (tentative in public notice)."
+    },
+    {
+      "question": "What is the JEE Main 2027 Paper 1 pattern?",
+      "shortAnswer": "75 compulsory questions (25 each in Physics, Chemistry, Math: 20 MCQs + 5 compulsory Numericals) across 3 hours (+4/-1; max aggregate score 300)."
+    },
+    {
+      "question": "Is 75% mandatory for JEE Main 2027?",
+      "shortAnswer": "No minimum percentage restricts appearing in JEE Main, but JoSAA NIT/IIIT/GFTI seat allotment requires 75% (65% SC/ST) or top-20 board percentile."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "Per Paper (India): General Male ₹1,000; EWS/OBC-NCL Male ₹900; Gen/EWS/OBC Female ₹800; SC/ST/PwD/Third Gender ₹500 (verify Session 2 bulletin).",
+    "requiredDocuments": [
+      "Class 10 certificate (name & DoB matching), Class 12 mark sheet / appearing roll code",
+      "Valid government photo ID (Aadhaar / DigiLocker / Passport / PAN), live photo & signature scan",
+      "Gen-EWS or OBC-NCL certificate issued per central format after April 1, 2026 / relevant financial year, or SC/ST/UDID certificate"
+    ],
+    "applicationSteps": [
+      "Register on jeemain.nta.nic.in with Aadhaar/DigiLocker verification to generate your Application Number.",
+      "Fill session preference, test city choices (up to 4), and academic particulars carefully before locking.",
+      "Upload passport photo and signature to exact KB limits, pay online fee, and download Confirmation Page."
+    ],
+    "admitCardAndKeyGuidance": "Download City Intimation Slip ~2 weeks prior (Dec 30, 2026 for Jan) and Admit Card 3–4 days prior (Jan 13). NTA releases recorded responses + provisional key within days after Session 1 ends; challenge discrepancies online at ₹200/question non-refundable fee before normalized NTA percentile & Session 2 CRL declaration.",
+    "counsellingAndColleges": "JoSAA (6 rounds) allocates 31 NITs, 26 IIITs, and CFTIs via JEE Main CRL/category ranks, followed by CSAB Special Rounds for vacant seats and state counselling (JAC Delhi, UPTAC, MP DTE)."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://jeemain.nta.nic.in/",
+    "sourceNote": "Last updated: 2026-11-27. Source: jeemain.nta.nic.in (NTA Public Notice dated 24 October 2026 and JEE (Main) 2027 Information Bulletin). Session 2 April 2027 dates appear tentative in notices while the Information Bulletin lists session windows.",
+    "events": [
+      {
+        "event": "Session 1 Registration Open",
+        "date": "24 October 2026",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 1 Registration Close",
+        "date": "22 November 2026 (up to 11:50 PM); late fee window 23–26 November 2026 (up to 11:50 PM); correction 27–29 November 2026",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 1 Admit Card",
+        "date": "13 January 2027 (City Intimation Slip: 30 December 2026)",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 1 Exam Date",
+        "date": "20, 21, 22, 23, 24 and 28 January 2027",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 1 Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://jeemain.nta.nic.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Session 2 Registration Open",
+        "date": "05 January 2027 (Information Bulletin p. 5; public notice marks Session 2 tentative)",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 2 Registration Close",
+        "date": "03 February 2027 (late fee 04–07 February 2027; correction 08–10 February 2027)",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 2 Admit Card",
+        "date": "25 March 2027 (City Intimation Slip: 12 March 2027)",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 2 Exam Date",
+        "date": "2, 3, 4, 5, 6 and 7 April 2027",
+        "officialUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Session 2 Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://jeemain.nta.nic.in/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "jee-advanced",
+    "bitsat",
+    "mht-cet",
+    "wbjee",
+    "gate"
+  ]
+}

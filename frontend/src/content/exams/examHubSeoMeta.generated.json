@@ -1,0 +1,763 @@
+{
+  "directory": [
+    {
+      "slug": "jee-main",
+      "name": "JEE Main",
+      "shortName": "JEE Main",
+      "category": "Engineering",
+      "totalMarks": 300
+    },
+    {
+      "slug": "neet-ug",
+      "name": "NEET UG",
+      "shortName": "NEET UG",
+      "category": "Medical",
+      "totalMarks": 720
+    },
+    {
+      "slug": "gate",
+      "name": "GATE",
+      "shortName": "GATE",
+      "category": "Engineering",
+      "totalMarks": 100
+    },
+    {
+      "slug": "cat",
+      "name": "CAT",
+      "shortName": "CAT",
+      "category": "Management",
+      "totalMarks": 204
+    },
+    {
+      "slug": "upsc-cse",
+      "name": "UPSC CSE",
+      "shortName": "UPSC CSE",
+      "category": "Civil Services",
+      "totalMarks": 2025
+    },
+    {
+      "slug": "jee-advanced",
+      "name": "JEE Advanced",
+      "shortName": "JEE Advanced",
+      "category": "Engineering",
+      "totalMarks": 360
+    },
+    {
+      "slug": "cuet-ug",
+      "name": "CUET-UG",
+      "shortName": "CUET-UG",
+      "category": "Central Universities",
+      "totalMarks": 250
+    },
+    {
+      "slug": "clat",
+      "name": "CLAT",
+      "shortName": "CLAT",
+      "category": "Law",
+      "totalMarks": 120
+    },
+    {
+      "slug": "bitsat",
+      "name": "BITSAT",
+      "shortName": "BITSAT",
+      "category": "Engineering",
+      "totalMarks": 390
+    },
+    {
+      "slug": "wbjee",
+      "name": "WBJEE",
+      "shortName": "WBJEE",
+      "category": "State Engineering",
+      "totalMarks": 200
+    },
+    {
+      "slug": "cuet-pg",
+      "name": "CUET-PG",
+      "shortName": "CUET-PG",
+      "category": "Postgraduate Admissions",
+      "totalMarks": 300
+    },
+    {
+      "slug": "mht-cet",
+      "name": "MHT-CET",
+      "shortName": "MHT-CET",
+      "category": "State Engineering & Pharmacy",
+      "totalMarks": 200
+    },
+    {
+      "slug": "viteee",
+      "name": "VITEEE",
+      "shortName": "VITEEE",
+      "category": "Private Engineering Entrance",
+      "totalMarks": 125
+    },
+    {
+      "slug": "xat",
+      "name": "XAT",
+      "shortName": "XAT",
+      "category": "Management",
+      "totalMarks": 95
+    },
+    {
+      "slug": "cbse-boards",
+      "name": "CBSE Boards",
+      "shortName": "CBSE Boards",
+      "category": "School Boards",
+      "totalMarks": 100
+    },
+    {
+      "slug": "comedk",
+      "name": "COMEDK UGET",
+      "shortName": "COMEDK UGET",
+      "category": "Engineering",
+      "totalMarks": 180
+    },
+    {
+      "slug": "iit-jam",
+      "name": "IIT JAM",
+      "shortName": "IIT JAM",
+      "category": "Postgraduate Admissions",
+      "totalMarks": 100
+    },
+    {
+      "slug": "cmat",
+      "name": "CMAT",
+      "shortName": "CMAT",
+      "category": "Management",
+      "totalMarks": 400
+    },
+    {
+      "slug": "ailet",
+      "name": "AILET",
+      "shortName": "AILET",
+      "category": "Law",
+      "totalMarks": 150
+    }
+  ],
+  "bySlug": {
+    "jee-main": {
+      "slug": "jee-main",
+      "name": "JEE Main",
+      "shortName": "JEE Main",
+      "officialTitle": "Joint Entrance Examination (Main)",
+      "category": "Engineering",
+      "totalMarks": 300,
+      "tagline": "Definitive guide to JEE Main 2027 CBT pattern, 300-mark breakdown, 75% Class 12 criteria, and confirmed January/April NTA dates.",
+      "metaTitle": "JEE Main 2027: Exam Dates, Pattern & 75% Rule | CareerPilot",
+      "metaDescription": "JEE Main 2027 official schedule (Jan 20–28 & Apr 2–7): 75-question CBT pattern, +4/-1 marking, 75% board rule, syllabus & IIT/NIT plan.",
+      "primaryTargetKeyword": "jee main exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Is the 75% board marks criterion mandatory to appear in JEE Main?",
+          "answer": "No. There is no minimum percentage requirement in Class 12 simply to sit for JEE Main and obtain an NTA percentile score. However, to secure admission into NITs, IIITs, and CFTIs through JoSAA or CSAB counseling, candidates must score at least 75% aggregate marks in their Class 12 board examination (65% for SC/ST/PwD candidates), or rank within the top 20 percentile cutoff of their respective board."
+        },
+        {
+          "question": "Does Section B (Numerical Value Questions) have negative marking?",
+          "answer": "Yes. As per current NTA examination guidelines, negative marking of -1 is strictly applicable to both Section A (MCQs) and Section B (Numerical Value Questions). For every correct numerical answer, +4 marks are awarded, while -1 mark is deducted for incorrect numerical entries. Unattempted questions carry zero marks."
+        },
+        {
+          "question": "How many times can a student appear for JEE Main?",
+          "answer": "Candidates can appear for JEE Main for a maximum of 3 consecutive academic years starting from the year they appear for their Class 12 board examinations. Within each academic year, candidates may choose to appear in either one or both conducted sessions (Session 1 and Session 2)."
+        },
+        {
+          "question": "How is the final All India Rank (AIR) calculated if I appear in both sessions?",
+          "answer": "If you appear in both Session 1 and Session 2, the NTA considers the higher (best) of the two NTA percentile scores for the compilation of the final All India Rank list. Ranks are determined based on normalized percentiles across all test sessions, and tie-breaking criteria prioritize higher percentiles in Mathematics, followed by Physics and Chemistry."
+        },
+        {
+          "question": "What is the ideal order of attempting subjects during the 3-hour exam?",
+          "answer": "While individual preferences vary, the most widely recommended and time-tested order is Chemistry first (taking 35 to 45 minutes), followed by Physics (taking 50 to 60 minutes), and finally Mathematics (taking 70 to 80 minutes). Finishing Chemistry rapidly builds confidence and leaves an adequate time cushion for the lengthier calculations typically found in the Mathematics section."
+        },
+        {
+          "question": "What documents are mandatory to enter the JEE Main exam center?",
+          "answer": "Candidates must carry: 1) Printed NTA Admit Card with the self-declaration (undertaking) signed in advance where indicated, 2) One original valid government-issued photo identification proof (e.g., Aadhaar Card with photo, Passport, Voter ID, Driving License, or School ID with photograph), and 3) One additional passport-size photograph identical to the one uploaded during online registration to be affixed on the attendance sheet."
+        }
+      ]
+    },
+    "neet-ug": {
+      "slug": "neet-ug",
+      "name": "NEET UG",
+      "shortName": "NEET UG",
+      "officialTitle": "National Eligibility cum Entrance Test (Undergraduate)",
+      "category": "Medical",
+      "totalMarks": 720,
+      "tagline": "Definitive guide to NEET UG 2027 pattern, 720-mark distribution (180 compulsory questions), eligibility criteria, and NCERT-centric preparation strategy.",
+      "metaTitle": "NEET UG 2027: 720-Mark Pattern & Eligibility | CareerPilot",
+      "metaDescription": "NEET UG 2027 guide: 720-mark (180 compulsory Qs) pattern, +4/-1 marking, NCERT Biology syllabus, MBBS eligibility & AIQ/State counselling.",
+      "primaryTargetKeyword": "neet ug exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Is there an upper age limit to appear for NEET UG?",
+          "answer": "No. As per National Medical Commission (NMC) directives and Supreme Court orders, the upper age ceiling for NEET UG has been completely abolished. Candidates who are at least 17 years of age by December 31 of the examination year are eligible to apply, regardless of how old they are."
+        },
+        {
+          "question": "Are students with Biology as an additional subject eligible for NEET UG?",
+          "answer": "Yes. In accordance with the latest NMC guidelines and judicial rulings, candidates who have cleared Biology or Biotechnology as an additional (optional) subject in Class 12 after passing their core examinations are fully eligible to appear for NEET UG and participate in medical counseling."
+        },
+        {
+          "question": "How is negative marking calculated in NEET UG?",
+          "answer": "For every correct response, +4 marks are awarded. For every incorrect response marked on the OMR sheet, -1 mark is deducted from the total score. Unattempted questions carry zero penalty. If more than one bubble is darkened for a single question, it is treated as an incorrect response with a -1 mark penalty."
+        },
+        {
+          "question": "Are all 180 questions compulsory in NEET UG 2025 onwards?",
+          "answer": "Yes. Starting with NEET UG 2025, NTA removed the optional Section B questions and restored the pre-pandemic format: 180 compulsory questions (45 Physics, 45 Chemistry, 90 Biology) to be answered in 180 minutes (3 hours)."
+        },
+        {
+          "question": "What is the safe score in NEET UG to secure a government MBBS seat?",
+          "answer": "Cutoffs fluctuate significantly every year based on paper difficulty, candidate volume, and seat additions (as seen in score shifts between NEET UG 2024 and 2025). Rather than relying on a fixed mark target, verify recent All India Quota (15%) closing ranks on MCC (mcc.nic.in) and your State DME counselling portal."
+        },
+        {
+          "question": "Is NCERT sufficient to score 340+ marks in NEET Biology?",
+          "answer": "Yes. Recent NEET UG papers show that the overwhelming share of Biology questions map closely to NCERT Class 11 and 12 textbooks. Reading NCERT line-by-line, mastering all diagram labels, summary paragraphs, and tables, and pairing it with extensive PYQ practice is the most effective path to high Biology scores."
+        }
+      ]
+    },
+    "gate": {
+      "slug": "gate",
+      "name": "GATE",
+      "shortName": "GATE",
+      "officialTitle": "Graduate Aptitude Test in Engineering",
+      "category": "Engineering",
+      "totalMarks": 100,
+      "tagline": "GATE 2027 guide (IIT Madras): what is GATE used for, 65-question CBT pattern, M.Tech IIT/NIT admissions, PSU job scope & Feb 2027 schedule.",
+      "metaTitle": "GATE 2027: Exam Dates, What Is GATE & PSUs | CareerPilot",
+      "metaDescription": "What is GATE exam? GATE 2027 (IIT Madras, Feb 6–21): 100-mark 65-Q CBT pattern, M.Tech IIT/NIT admissions, PSU jobs & score validity.",
+      "primaryTargetKeyword": "gate exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Are pre-final year (3rd year) undergraduate students eligible for GATE?",
+          "answer": "Yes. Candidates currently studying in the 3rd or higher year of any undergraduate degree program in Engineering, Technology, Architecture, Science, Commerce, or Arts are fully eligible to appear for GATE. The obtained score remains valid for 3 years from the date of result declaration."
+        },
+        {
+          "question": "Is there any negative marking for MSQs or NAT questions in GATE?",
+          "answer": "No. Negative marking applies strictly to Multiple Choice Questions (MCQs), where 1/3 mark is deducted for 1-mark questions and 2/3 mark is deducted for 2-mark questions. For Multiple Select Questions (MSQs) and Numerical Answer Type (NAT) questions, there is zero negative marking and zero penalty for incorrect entries."
+        },
+        {
+          "question": "How long is the GATE score valid for admission and PSU recruitment?",
+          "answer": "The GATE score is valid for 3 academic years from the date of announcement of results for admission to M.Tech, M.E., MS, and direct Ph.D. programs across IITs, IISc, and NITs. However, for recruitment in Public Sector Undertakings (PSUs), most organizations accept only the current-year GATE score as per their individual employment notifications."
+        },
+        {
+          "question": "Can a candidate appear for two papers in the same GATE examination?",
+          "answer": "Yes. Candidates are permitted to appear in either one paper or up to two approved paper combinations from the official two-paper combination list (such as Computer Science and Data Science/AI, or Mechanical Engineering and Production). Additional application fees apply for the second paper, and the examination schedule is organized to avoid slot clashes."
+        },
+        {
+          "question": "What is the difference between GATE Marks and GATE Score?",
+          "answer": "GATE Marks are the actual raw marks (out of 100) obtained by a candidate in their examination paper. The GATE Score is a normalized score calculated on a scale of 1000 using a statutory formula that accounts for paper difficulty, mean marks, and standard deviation across sessions. Ranks and IIT shortlists are evaluated primarily using the GATE Score."
+        },
+        {
+          "question": "Can candidates bring their own physical scientific calculator into the GATE hall?",
+          "answer": "No. Physical calculators of any kind are strictly prohibited inside the examination center. Candidates must perform all mathematical operations using the official virtual scientific calculator provided directly on the computer screen during the test."
+        }
+      ]
+    },
+    "cat": {
+      "slug": "cat",
+      "name": "CAT",
+      "shortName": "CAT",
+      "officialTitle": "Common Admission Test",
+      "category": "Management",
+      "totalMarks": 204,
+      "tagline": "Complete breakdown of CAT total marks (204), 2-hour 3-section structure, IIM composite score criteria, CAT 2026 completed status & 2027 cycle guide.",
+      "metaTitle": "CAT Exam 2027: Total Marks, Pattern & Cutoffs | CareerPilot",
+      "metaDescription": "IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & zero-negative TITA rules, 204-mark (68-Q) format & IIM criteria.",
+      "primaryTargetKeyword": "cat exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "What is the sectional time limit rule in CAT?",
+          "answer": "CAT has a strict, non-negotiable 40-minute time limit for each of the three sections: VARC (minutes 0 to 40), DILR (minutes 40 to 80), and QA (minutes 80 to 120). When 40 minutes lapse, the system automatically submits the section and moves to the next. You cannot revisit a section or carry forward unused minutes."
+        },
+        {
+          "question": "Do TITA (Type In The Answer) questions have negative marking?",
+          "answer": "No. TITA (Non-MCQ) questions carry zero negative marking. Candidates enter numerical or short text values using an on-screen keypad. Correct answers earn +3 marks, while incorrect or unattempted TITA entries incur 0 penalties."
+        },
+        {
+          "question": "Is work experience mandatory to get a call from IIM Ahmedabad or IIM Bangalore?",
+          "answer": "No. Work experience is not mandatory to appear for CAT or receive an interview shortlist. Thousands of fresh undergraduate graduates secure admission to IIM A, B, and C every year by achieving top percentiles and presenting strong Class 10/12/degree academic records."
+        },
+        {
+          "question": "How is the IIM Composite Score calculated for interview shortlisting?",
+          "answer": "Each IIM publishes its own independent admission criteria. The Composite Score is typically derived by weighting: CAT performance (40–60%), Class 10 board percentage (10–15%), Class 12 board percentage (10–15%), Graduation score (10–20%), Work experience duration (typically 5–10%), and Gender/Academic Diversity points (2–5%)."
+        },
+        {
+          "question": "Can candidates use a physical calculator during CAT?",
+          "answer": "No. Physical scientific or basic calculators are strictly prohibited. A basic on-screen virtual calculator (capable of addition, subtraction, multiplication, division, and square roots) is embedded directly into the testing terminal interface."
+        },
+        {
+          "question": "What is academic diversity in IIM admissions?",
+          "answer": "To ensure a balanced classroom profile, most IIMs award additional composite score points (ranging from 2 to 5 percentage points) to candidates holding non-engineering undergraduate degrees, such as Commerce, Economics, Arts, Humanities, Medicine, and Law."
+        }
+      ]
+    },
+    "upsc-cse": {
+      "slug": "upsc-cse",
+      "name": "UPSC CSE",
+      "shortName": "UPSC CSE",
+      "officialTitle": "Civil Services Examination (CSE)",
+      "category": "Civil Services",
+      "totalMarks": 2025,
+      "tagline": "UPSC Civil Services 2027 guide: May 23 Prelims & August 20 Mains calendar, 3-stage structure, CSAT rules, Mains 1750-mark syllabus & interview plan.",
+      "metaTitle": "UPSC CSE 2027: Prelims Date, Pattern & Stages | CareerPilot",
+      "metaDescription": "UPSC CSE 2027 official calendar (May 23 Prelims, Aug 20 Mains): 3-stage pattern, CSAT rules, 1750-mark Mains syllabus & IAS roadmap.",
+      "primaryTargetKeyword": "upsc cse exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Does appearing in only one paper of Prelims count as a UPSC attempt?",
+          "answer": "Yes. An attempt is deemed to be taken if a candidate appears in ANY one paper of the Civil Services Preliminary Examination (e.g., General Studies Paper I). Merely applying or downloading the admit card without stepping into the exam room does not count as an attempt."
+        },
+        {
+          "question": "What is the qualifying passing mark in the CSAT paper?",
+          "answer": "Candidates must score at least 33% marks (66 marks out of 200) in General Studies Paper II (CSAT). Marks in CSAT do not count toward the Prelims cutoff, but qualifying is mandatory: if a candidate scores below 66 in CSAT, their GS Paper I is not evaluated and they cannot qualify for Mains."
+        },
+        {
+          "question": "Is graduation percentage considered during the UPSC selection process?",
+          "answer": "No. UPSC requires only that a candidate has passed a recognized bachelor’s degree in any discipline. Whether you graduated with 50% or 95% marks has zero bearing on eligibility or the compilation of the final merit list."
+        },
+        {
+          "question": "How many marks does the Optional Subject carry in UPSC Mains?",
+          "answer": "The Optional Subject accounts for 500 marks out of the 1750 total merit marks in the written Main examination (Paper VI and Paper VII of 250 marks each). Performing well in the optional subject (targeting 280+ to 300+ marks) is historically the most reliable path to securing an All India Rank in the top 100."
+        },
+        {
+          "question": "Can candidates write the UPSC Main examination in regional Indian languages?",
+          "answer": "Yes. Candidates have the option to answer their Mains descriptive papers (including General Studies, Essay, and Optional Subject) in English, Hindi, or any of the 22 languages included in the Eighth Schedule of the Constitution of India, regardless of the medium of their graduation degree."
+        },
+        {
+          "question": "What is the format of the UPSC Personality Test / Interview?",
+          "answer": "The Personality Test is a 275-mark oral assessment conducted by a panel of senior civil servants, diplomats, and educators at UPSC Dholpur House in New Delhi. Lasting 25 to 40 minutes, it assesses analytical judgment, moral integrity, balanced perspective under pressure, and mental alertness based on the candidate's Detailed Application Form (DAF)."
+        }
+      ]
+    },
+    "jee-advanced": {
+      "slug": "jee-advanced",
+      "name": "JEE Advanced",
+      "shortName": "JEE Advanced",
+      "officialTitle": "Joint Entrance Examination (Advanced)",
+      "category": "Engineering",
+      "totalMarks": 360,
+      "tagline": "JEE Advanced 2027 guide (IIT Delhi, May 23): two-paper mandatory CBT, partial marking strategies, IIT eligibility, and analytical roadmap.",
+      "metaTitle": "JEE Advanced 2027: May 23 Date, IITs & Pattern | CareerPilot",
+      "metaDescription": "JEE Advanced 2027 (IIT Delhi, May 23): Paper 1 & Paper 2 pattern, partial marking rules, top 2.5 lakh JEE Main criteria & IIT strategy.",
+      "primaryTargetKeyword": "jee advanced exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Is it compulsory to appear in both Paper 1 and Paper 2 of JEE Advanced?",
+          "answer": "Yes. Appearance in BOTH Paper 1 (morning) and Paper 2 (afternoon) on the exam day is strictly mandatory. If a candidate appears for Paper 1 but fails to sit for Paper 2, their candidature is cancelled, their papers are not evaluated, and no rank or result is awarded."
+        },
+        {
+          "question": "How does partial marking work in Multiple Correct Questions?",
+          "answer": "In Multiple Correct Questions with partial marking: Selecting all correct options and no incorrect option awards full marks (+4). If all correct options are not chosen, partial marks (+1, +2, or +3) are awarded for each correct option chosen, provided NO incorrect option is selected. Choosing even a single incorrect option results in negative marks (-1 or -2)."
+        },
+        {
+          "question": "How many attempts are permitted for JEE Advanced?",
+          "answer": "A candidate can attempt JEE Advanced a maximum of TWO times in consecutive years. The attempts must be in the year of appearing for the Class 12 board examination for the first time and the immediately following academic year."
+        },
+        {
+          "question": "Are there minimum qualifying marks for each subject in JEE Advanced?",
+          "answer": "Yes. To qualify in JEE Advanced and secure a rank on the Common Rank List (CRL), a candidate must achieve both the minimum percentage of marks in each individual subject (Physics, Chemistry, Mathematics) AND the minimum aggregate percentage across all three subjects combined. The exact cutoffs are announced with the results."
+        },
+        {
+          "question": "What is the Class 12 board marks eligibility criterion for IIT admission?",
+          "answer": "To secure admission to the IITs, candidates must score at least 75% aggregate marks in their Class 12 (or equivalent) board examination (65% for SC, ST, and PwD candidates), OR rank within the top 20 percentile cutoff of their respective state or national education board."
+        },
+        {
+          "question": "If a student was previously admitted to an IIT, can they appear for JEE Advanced again?",
+          "answer": "No. Candidates who have previously been admitted to an IIT by accepting a seat and reporting at an institute, or whose admission was cancelled after joining, are NOT eligible to appear for JEE Advanced again."
+        }
+      ]
+    },
+    "cuet-ug": {
+      "slug": "cuet-ug",
+      "name": "CUET-UG",
+      "shortName": "CUET-UG",
+      "officialTitle": "Common University Entrance Test (Undergraduate)",
+      "category": "Central Universities",
+      "totalMarks": 250,
+      "tagline": "CUET-UG 2027 guide: 13 languages, 23 domain subjects, 1 General Aptitude Test, NTA +5/-1 marking, DU CSAS eligibility, and central university cutoffs.",
+      "metaTitle": "CUET-UG 2027: Subjects, Pattern & DU Cutoffs | CareerPilot",
+      "metaDescription": "CUET-UG 2027 guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & eligibility.",
+      "primaryTargetKeyword": "cuet ug exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Can candidates choose any domain subject regardless of their Class 12 stream?",
+          "answer": "While NTA allows candidates to choose from 23 domain subjects (alongside 13 languages and 1 General Aptitude Test in the 37-subject CUET-UG structure), individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling."
+        },
+        {
+          "question": "What is the marking scheme and time limit for CUET-UG domain papers?",
+          "answer": "In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. In recent NTA CBT cycles, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper; verify the current annual bulletin on cuet.nta.nic.in)."
+        },
+        {
+          "question": "Is the General Aptitude Test (Section III) compulsory for all undergraduate courses?",
+          "answer": "No. The General Aptitude Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations."
+        },
+        {
+          "question": "How does the University of Delhi (DU) calculate merit scores from CUET percentiles/normalized marks?",
+          "answer": "Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (e.g., 1000 marks total under 250-mark papers, or check current DU CSAS rules). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts."
+        },
+        {
+          "question": "How many subjects can a candidate select in CUET-UG?",
+          "answer": "Candidates can choose up to 5 test papers across Languages, Domain Subjects, and the General Aptitude Test under recent NTA rules. Always verify exact subject limits and course combinations directly on cuet.nta.nic.in before submitting applications."
+        },
+        {
+          "question": "Is NCERT sufficient for scoring 100 percentile in CUET domain subjects?",
+          "answer": "Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is the foundation for top marks. Practicing high-speed MCQ sets and previous year question papers is essential to master the 60-minute pace across 50 compulsory questions."
+        }
+      ]
+    },
+    "clat": {
+      "slug": "clat",
+      "name": "CLAT",
+      "shortName": "CLAT",
+      "officialTitle": "Common Law Admission Test (Undergraduate)",
+      "category": "Law",
+      "totalMarks": 120,
+      "tagline": "CLAT 2027 UG law guide: 120-question passage pattern, Dec 6 test key status, +1/-0.25 marking, NLU passing cutoffs & strategy.",
+      "metaTitle": "CLAT 2027: NLU Cutoffs, Pattern & Key Status | CareerPilot",
+      "metaDescription": "CLAT 2027 UG law guide (26 NLUs): 120-question comprehension pattern, +1/-0.25 Consortium marking, Dec 6 test key status & NLU passing cutoffs.",
+      "primaryTargetKeyword": "clat exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Does CLAT require prior legal knowledge or rote memorization of Indian law sections?",
+          "answer": "No. Since the comprehensive pattern reform in 2020, CLAT UG does not test prior legal knowledge or memorization of Indian Penal Code / Bharatiya Nyaya Sanhita section numbers or case citations. The Legal Reasoning section provides self-contained passages outlining specific legal principles and factual scenarios. Candidates are required to apply strictly the stated principle to the given facts, acting as an analytical judge rather than an encyclopedic lawyer."
+        },
+        {
+          "question": "What is the updated question count and duration for CLAT UG?",
+          "answer": "The Consortium of National Law Universities reduced the question count from 150 to 120 questions, while keeping the total duration unchanged at 2 hours (120 minutes). This change provides students with approximately 1 minute per passage-based question, emphasizing deep reading comprehension, critical analysis, and reduced physical fatigue during the exam."
+        },
+        {
+          "question": "How does negative marking work in CLAT, and what is the optimal attempt strategy?",
+          "answer": "In CLAT UG, every correct answer awards +1.00 mark, while an incorrect response deducts -0.25 marks. Unattempted questions carry zero penalty. Because the negative marking penalty is exactly 25% of the positive mark, statistical probability dictates that if you can confidently eliminate two out of four options, attempting the question yields a positive expected value over a 120-question paper. Blind guessing without elimination must be strictly avoided."
+        },
+        {
+          "question": "Is there an upper age limit to appear for CLAT?",
+          "answer": "No. Following directives from the Supreme Court of India, the Consortium of NLUs removed all upper age barriers for CLAT UG. Any candidate who has completed or is appearing for their Class 12 board examination with the required minimum marks is eligible to sit for the exam, regardless of age."
+        },
+        {
+          "question": "What is the difference between NLSIU Bengaluru, NALSAR, and other NLUs in cutoff closing ranks?",
+          "answer": "National Law School of India University (NLSIU) Bengaluru is India’s tier-1 flagship law institution, with General Category opening and closing ranks typically falling within the top 80 to 110 All India Ranks. NALSAR Hyderabad and WBNUJS Kolkata generally close between ranks 150 and 260. Other top-tier institutions (NLU Jodhpur, GNLU Gandhinagar, and NLIU Bhopal) typically close within the top 400 to 500 ranks."
+        },
+        {
+          "question": "Does NLU Delhi accept CLAT scores for BA LLB admission?",
+          "answer": "No. National Law University Delhi (NLU Delhi) is not a member of the Consortium of NLUs and does not accept CLAT scores. NLU Delhi conducts its own independent national entrance examination called the All India Law Entrance Test (AILET) for admission to its five-year B.A. LL.B. (Hons) and LL.M. programs."
+        }
+      ]
+    },
+    "bitsat": {
+      "slug": "bitsat",
+      "name": "BITSAT",
+      "shortName": "BITSAT",
+      "officialTitle": "BITS Admission Test",
+      "category": "Engineering",
+      "totalMarks": 390,
+      "tagline": "BITSAT 2027 & 2028 guide: 130-question CBT, 12 bonus questions, +3/-1 negative marking, 75% PCM eligibility, and Pilani/Goa/Hyderabad cutoffs.",
+      "metaTitle": "BITSAT 2027: +3/-1 Marking, Pattern & Cutoffs | CareerPilot",
+      "metaDescription": "BITSAT 2027 guide (Pilani, Goa, Hyderabad): 130-Q CBT (+12 bonus questions), +3/-1 marking, 75% PCM rule, syllabus & 2028 early plan.",
+      "primaryTargetKeyword": "bitsat exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "What is the 75% board marks eligibility criterion for BITSAT?",
+          "answer": "To be eligible for admission to BITS Pilani, Goa, or Hyderabad campuses, candidates must secure at least 75% aggregate marks in Physics, Chemistry, and Mathematics (PCM) or Physics, Chemistry, and Biology (PCB for B.Pharm) in their Class 12 board examination. In addition, candidates must score a minimum of 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately). Even if a candidate secures a 350+ score in BITSAT, failing to meet this board criterion results in immediate disqualification."
+        },
+        {
+          "question": "How do the 12 bonus questions work in BITSAT, and what is the risk involved?",
+          "answer": "In BITSAT, if a candidate completes and submits answers to all 130 regular questions within the 3-hour duration, they unlock an exclusive set of 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Mathematics/Biology, and 3 Logical Reasoning). Each bonus question carries +3 marks with a -1 penalty. However, once the candidate opts to unlock the bonus questions, they CANNOT return to or edit any of the previous 130 questions. Therefore, candidates should only unlock bonus questions if they are confident in their earlier answers and have at least 15 to 20 minutes remaining."
+        },
+        {
+          "question": "Are there sectional time limits or negative markings in BITSAT?",
+          "answer": "No, BITSAT has NO sectional time limits. Candidates are free to distribute their 180 minutes across Physics, Chemistry, English/Logic, and Mathematics in any order and can switch between sections at will. However, negative marking is strictly enforced: every correct answer awards +3 marks, while each incorrect answer deducts -1 mark. Unattempted questions carry zero penalty."
+        },
+        {
+          "question": "Does BITS Pilani offer reservations for SC, ST, or OBC categories?",
+          "answer": "No. BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all its programs. The only special category is the Board Toppers scheme, wherein candidates who achieve All-India Rank 1 in their respective Central or State Board examinations in the science stream receive direct admission into the program of their choice, irrespective of their BITSAT score."
+        },
+        {
+          "question": "Can a candidate appear in both Session 1 and Session 2 of BITSAT?",
+          "answer": "Yes. BITS Pilani conducts BITSAT in two separate sessions. Official BITSAT 2027 session dates have not yet been announced on the BITS Pilani First Degree admissions portal (AY 2026-2027 admissions have concluded). Candidates may choose to appear in Session 1, Session 2, or both sessions, with the higher score considered for merit and admission counseling."
+        },
+        {
+          "question": "What is the historical BITS Pilani Computer Science cutoff score?",
+          "answer": "Historically, out of a total maximum score of 390 marks, securing Computer Science and Engineering (CSE) at the flagship Pilani campus typically requires a score between 325 and 335 marks. CSE at BITS Goa Campus generally closes around 295 to 305 marks, while CSE at BITS Hyderabad Campus typically closes around 285 to 295 marks. Core engineering branches (Electrical, Mechanical) across the campuses generally range from 240 to 280 marks."
+        }
+      ]
+    },
+    "wbjee": {
+      "slug": "wbjee",
+      "name": "WBJEE",
+      "shortName": "WBJEE",
+      "officialTitle": "West Bengal Joint Entrance Examination",
+      "category": "State Engineering",
+      "totalMarks": 200,
+      "tagline": "WBJEE 2027 guide: 200-mark Paper I & II total marks structure, Category 1/2/3 marking, Jadavpur University cutoffs, domicile rules & roadmap.",
+      "metaTitle": "WBJEE 2027: Pattern, 200 Marks & JU Cutoffs | CareerPilot",
+      "metaDescription": "WBJEE 2027 engineering guide: 200-mark (Math 100 + Phy/Chem 100) Category 1/2/3 marking, Jadavpur University cutoffs & domicile norms.",
+      "primaryTargetKeyword": "wbjee exam pattern and syllabus",
+      "datePublished": "2026-11-20",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "How does the Category 3 marking scheme work in WBJEE?",
+          "answer": "Category 3 questions carry 2 marks each and feature one or more than one correct option. There is NO negative marking in Category 3. If a candidate marks all correct options and no incorrect option, they receive the full 2 marks. If some correct options are marked without selecting any incorrect option, marks are awarded proportionately using the official formula: Marks = 2 × (number of correct options marked) ÷ (total number of actual correct options). However, if even ONE incorrect option is selected, ZERO marks are awarded for that question."
+        },
+        {
+          "question": "Is West Bengal domicile mandatory for all colleges through WBJEE?",
+          "answer": "No. West Bengal domicile is NOT mandatory for private engineering colleges in West Bengal or for the 10% All-India general quota seats in state government universities and colleges. Non-domicile candidates from any state in India can compete for these seats. However, 90% of general seats and 100% of reserved category seats in Jadavpur University and Government Engineering Colleges are strictly reserved for permanent residents of West Bengal."
+        },
+        {
+          "question": "What is the tuition fee structure of Jadavpur University through WBJEE?",
+          "answer": "Jadavpur University’s Faculty of Engineering and Technology (FET) offers one of the most affordable premier engineering educations in the world. The total tuition fee for most 4-year B.E. programs (such as Computer Science, Mechanical, Civil, Electrical) is approximately ₹10,000 for the entire four-year degree (roughly ₹2,400 per year). Information Technology has a self-financed fee structure of approximately ₹30,000 per year."
+        },
+        {
+          "question": "Can non-domicile candidates get admission into Jadavpur University?",
+          "answer": "Yes, but competition is exceptionally intense. Non-domicile candidates from other Indian states can compete for the 10% All-India general seats at Jadavpur University. Securing Computer Science & Engineering (CSE) or Information Technology (IT) in the All-India open quota typically requires a WBJEE General Merit Rank within the top 50 to 120."
+        },
+        {
+          "question": "What is the syllabus difference between JEE Main and WBJEE?",
+          "answer": "While both examinations are broadly based on Class 11 and 12 Physics, Chemistry, and Mathematics, WBJEE places significantly greater weightage on Mathematics (50% of the total score) and features a distinct structural format with 3 question categories. In Mathematics, WBJEE tests deep coordinate geometry, calculus properties, and classical algebra with higher computational rigor than typical JEE Main shifts."
+        },
+        {
+          "question": "Are calculators allowed in the WBJEE examination hall?",
+          "answer": "No. Physical calculators, logarithmic tables, mobile phones, smartwatches, or any electronic calculation aids are strictly prohibited in the WBJEE examination hall. Candidates must perform all mathematical calculations manually on the rough work pages provided inside the test question booklet."
+        }
+      ]
+    },
+    "cuet-pg": {
+      "slug": "cuet-pg",
+      "name": "CUET-PG",
+      "shortName": "CUET-PG",
+      "officialTitle": "Common University Entrance Test (Postgraduate)",
+      "category": "Postgraduate Admissions",
+      "totalMarks": 300,
+      "tagline": "Definitive guide to CUET-PG 2027: confirmed March 2027 NTA schedule, 75-question 300-mark pattern (+4/-1), eligibility, and central university admissions.",
+      "metaTitle": "CUET PG 2027: March Exam Dates & Pattern | CareerPilot",
+      "metaDescription": "Official CUET PG 2027 guide: NTA March 2–31, 2027 CBT schedule, 75-question (300 marks, +4/-1) pattern, eligibility, DU/JNU/BHU scope & study roadmap.",
+      "primaryTargetKeyword": "cuet pg 2027 exam dates pattern and syllabus",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "When is CUET-PG 2027 scheduled to be held?",
+          "answer": "Per the official NTA Annual Examination Calendar up to March 2027, CUET-PG 2027 is scheduled across March 2–5, 8–9, 12, 15–19, 24–25, and 29–31, 2027. Check exams.nta.nic.in for individual subject date sheets."
+        },
+        {
+          "question": "How many questions are asked in CUET-PG 2027?",
+          "answer": "CUET-PG features 75 compulsory questions carrying 300 total marks in 90 minutes (+4 for correct answers, -1 for wrong answers)."
+        },
+        {
+          "question": "Is there a common counselling portal after CUET-PG results?",
+          "answer": "No. NTA only declares the normalized CUET-PG scorecard. Candidates must apply separately to Delhi University (CSAS PG), JNU, BHU, or other participating universities."
+        }
+      ]
+    },
+    "mht-cet": {
+      "slug": "mht-cet",
+      "name": "MHT-CET",
+      "shortName": "MHT-CET",
+      "officialTitle": "Maharashtra Health and Technical Common Entrance Test",
+      "category": "State Engineering & Pharmacy",
+      "totalMarks": 200,
+      "tagline": "Complete MHT-CET 2027 guide: confirmed two-attempt April/May dates for PCB & PCM groups, 200-mark zero negative marking pattern, COEP/VJTI cutoffs, and CAP guide.",
+      "metaTitle": "MHT CET 2027: Two-Attempt Dates, Pattern & CAP | CareerPilot",
+      "metaDescription": "MHT CET 2027 official schedule (Apr–May two attempts): 200 marks, zero negative marking, 20% Class 11 + 80% Class 12 syllabus, COEP/VJTI cutoffs & CAP.",
+      "primaryTargetKeyword": "mht cet 2027 exam dates pattern and syllabus",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "When is MHT-CET 2027 scheduled?",
+          "answer": "State CET Cell Maharashtra announced a two-attempt schedule for 2027: PCB Group on April 8–13 and May 6–8, 2027; PCM Group on April 16–26 and May 10–15, 2027."
+        },
+        {
+          "question": "Is there negative marking in MHT-CET 2027?",
+          "answer": "No. MHT-CET has zero negative marking. Physics, Chemistry, and Biology carry 1 mark per correct MCQ, and Mathematics carries 2 marks per correct MCQ."
+        },
+        {
+          "question": "What is the Class 11 vs Class 12 syllabus split in MHT-CET?",
+          "answer": "Approximately 20% weightage comes from selected Class 11 syllabus chapters and 80% weightage comes from the Class 12 Maharashtra HSC curriculum."
+        }
+      ]
+    },
+    "viteee": {
+      "slug": "viteee",
+      "name": "VITEEE",
+      "shortName": "VITEEE",
+      "officialTitle": "Vellore Institute of Technology Engineering Entrance Examination",
+      "category": "Private Engineering Entrance",
+      "totalMarks": 125,
+      "tagline": "Complete VITEEE 2027 guide: active B.Tech 2027–28 applications, April 27–May 2 exam window, 125-question MPCEA/BPCEA pattern, eligibility, and VIT campus counselling.",
+      "metaTitle": "VITEEE 2027: Application Open, Dates & Pattern | CareerPilot",
+      "metaDescription": "VITEEE 2027 guide: active applications on viteee.vit.ac.in, Apr 27–May 2 CBT window, 125-Q CBT format, zero negative marking (verify brochure) & VIT fees.",
+      "primaryTargetKeyword": "viteee 2027 exam dates pattern and application",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Have VITEEE 2027 applications started?",
+          "answer": "Yes, viteee.vit.ac.in confirms B.Tech 2027-28 VITEEE applications are open."
+        },
+        {
+          "question": "When is the expected VITEEE 2027 exam window?",
+          "answer": "Public announcements indicate an April 27 to May 2, 2027 test window; verify your booked slot date directly on viteee.vit.ac.in."
+        }
+      ]
+    },
+    "xat": {
+      "slug": "xat",
+      "name": "XAT",
+      "shortName": "XAT",
+      "officialTitle": "Xavier Aptitude Test",
+      "category": "Management",
+      "totalMarks": 95,
+      "tagline": "Definitive XAT 2027 guide: January 3, 2027 exam schedule, unique Decision Making section strategy, +1/-0.25 & unattempted penalty rules, and XLRI cutoffs.",
+      "metaTitle": "XAT 2027: Jan 3 Date, DM & XLRI Cutoffs | CareerPilot",
+      "metaDescription": "XAT 2027 guide for XLRI MBA: Jan 3, 2027 CBT schedule, Decision Making strategy, +1/-0.25 negative marking, unattempted rules & 160+ B-school cutoffs.",
+      "primaryTargetKeyword": "xat 2027 exam pattern decision making and cutoffs",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "When is XAT 2027 held?",
+          "answer": "XAT 2027 is scheduled for January 3, 2027 as published on xatonline.in."
+        },
+        {
+          "question": "How does the XAT unattempted penalty work?",
+          "answer": "The first 8 unattempted questions incur zero penalty; each unattempted question in Part 1 beyond 8 incurs a -0.10 mark deduction."
+        }
+      ]
+    },
+    "cbse-boards": {
+      "slug": "cbse-boards",
+      "name": "CBSE Boards",
+      "shortName": "CBSE Boards",
+      "officialTitle": "CBSE Class 10 & Class 12 Board Examinations 2027",
+      "category": "School Boards",
+      "totalMarks": 100,
+      "tagline": "Official CBSE Class 10 & 12 Board Exam 2027 date sheet guide: February 16 start date (10:30 AM IST), passing norms, NCERT focus, and post-board stream/exam roadmaps.",
+      "metaTitle": "CBSE Board Exam 2027: Class 10 & 12 Date Sheet | CareerPilot",
+      "metaDescription": "Official CBSE Class 10 & 12 2027 Board Exam guide: exams begin Feb 16, 2027 at 10:30 AM (Mar 9 / Apr 9 close), 75% entrance link & stream roadmap.",
+      "primaryTargetKeyword": "cbse class 10 and 12 board exam 2027 date sheet",
+      "datePublished": "2026-11-06",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "When do CBSE Class 10 and 12 Board Exams 2027 begin?",
+          "answer": "Both CBSE Class 10 and Class 12 2027 written board examinations begin on February 16, 2027 at 10:30 AM IST. Class 10 ends March 9, 2027 and Class 12 ends April 9, 2027."
+        },
+        {
+          "question": "What percentage is required in CBSE Class 12 for NITs, IITs, and BITS?",
+          "answer": "CBSE requires 33% to pass boards, but JoSAA/IIT/NIT admission requires 75% Class 12 aggregate (65% SC/ST) or Top 20 percentile, while BITSAT requires 75% PCM aggregate with 60% in each subject."
+        }
+      ]
+    },
+    "comedk": {
+      "slug": "comedk",
+      "name": "COMEDK UGET",
+      "shortName": "COMEDK UGET",
+      "officialTitle": "Consortium of Medical, Engineering and Dental Colleges of Karnataka Under Graduate Entrance Test",
+      "category": "Engineering",
+      "totalMarks": 180,
+      "tagline": "Complete COMEDK UGET 2027 guide: 180-MCQ zero-negative-marking CBT, Bengaluru engineering college cutoffs (RVCE, BMSCE, MSRIT), and fee rules.",
+      "metaTitle": "COMEDK UGET 2027: Pattern, RVCE Cutoffs & Guide | CareerPilot",
+      "metaDescription": "COMEDK UGET 2027 guide: 180-MCQ CBT (zero negative marking), PCM syllabus, RVCE/BMSCE/MSRIT CSE cutoffs & centralized counselling guide.",
+      "primaryTargetKeyword": "comedk uget 2027 exam pattern and cutoffs",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "Is COMEDK UGET open to students outside Karnataka?",
+          "answer": "Yes. COMEDK UGET is open nationwide to Indian citizens regardless of state domicile across 150+ Karnataka private engineering colleges."
+        },
+        {
+          "question": "Is there negative marking in COMEDK UGET?",
+          "answer": "No. Every correct answer earns +1 mark and wrong or unanswered items incur zero penalty."
+        }
+      ]
+    },
+    "iit-jam": {
+      "slug": "iit-jam",
+      "name": "IIT JAM",
+      "shortName": "IIT JAM",
+      "officialTitle": "Joint Admission Test for Masters",
+      "category": "Postgraduate Admissions",
+      "totalMarks": 100,
+      "tagline": "Official IIT JAM 2027 guide (IIT Kharagpur): confirmed Feb 14 exam date, Mar 18 result, 7 test papers, MCQ+MSQ+NAT pattern & JOAPS M.Sc. admissions.",
+      "metaTitle": "IIT JAM 2027: Feb 14 Date, 7 Papers & JOAPS | CareerPilot",
+      "metaDescription": "IIT JAM 2027 official guide (IIT Kharagpur): Feb 14, 2027 CBT, Mar 18 result, 60-Q (100 marks) MCQ/MSQ/NAT format & IIT/IISc M.Sc. cutoffs.",
+      "primaryTargetKeyword": "iit jam 2027 exam date syllabus and pattern",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "When is IIT JAM 2027 exam and result declared?",
+          "answer": "IIT Kharagpur conducts IIT JAM 2027 on February 14, 2027 and declares official results on March 18, 2027."
+        },
+        {
+          "question": "How is IIT JAM different from CUET-PG?",
+          "answer": "IIT JAM admits directly into M.Sc. & Integrated Ph.D. programs across IITs, IISc & NITs (via JOAPS/CCMN), whereas CUET-PG governs Central Universities like DU, JNU & BHU."
+        }
+      ]
+    },
+    "cmat": {
+      "slug": "cmat",
+      "name": "CMAT",
+      "shortName": "CMAT",
+      "officialTitle": "Common Management Admission Test",
+      "category": "Management",
+      "totalMarks": 400,
+      "tagline": "Official CMAT 2027 guide (Registration OPEN till Dec 20, 2026): Feb 11 CBT schedule, 400-mark 5-section pattern, Innovation & Entrepreneurship, & B-schools.",
+      "metaTitle": "CMAT 2027: Reg Open Till Dec 20, Feb 11 Exam | CareerPilot",
+      "metaDescription": "Official CMAT 2027 NTA guide: Apply till Dec 20, 2026 (Exam Feb 11, 2027). Full 400-mark 5-section pattern, JBIMS/SIMSREE/KJ Somaiya cutoffs & guide.",
+      "primaryTargetKeyword": "cmat 2027 registration last date exam date and pattern",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "What is the CMAT 2027 registration last date and exam date?",
+          "answer": "CMAT 2027 online registration is OPEN until December 20, 2026 (late fee Dec 22–25; corrections Dec 26–28), Admit Card releases February 4, 2027, and the exam is scheduled for February 11, 2027."
+        },
+        {
+          "question": "Does JBIMS accept CMAT scores?",
+          "answer": "Yes, All-India seats across JBIMS, SIMSREE, and Maharashtra B-schools under MAH-MBA CAP accept high CMAT scores (typically 99.9+ percentile for JBIMS)."
+        }
+      ]
+    },
+    "ailet": {
+      "slug": "ailet",
+      "name": "AILET",
+      "shortName": "AILET",
+      "officialTitle": "All India Law Entrance Test",
+      "category": "Law",
+      "totalMarks": 150,
+      "tagline": "Official AILET 2027 guide (NLU Delhi): Dec 13, 2026 test schedule (2–4 PM), 150-MCQ pattern (+1/-0.25), zero Legal Reasoning section, & cutoffs.",
+      "metaTitle": "AILET 2027 (NLU Delhi): Dec 13 Date & Pattern | CareerPilot",
+      "metaDescription": "AILET 2027 guide for NLU Delhi BA LLB: Dec 13, 2026 (2–4 PM) test, 150 MCQs (English 50, GK 30, Logical 70), -0.25 penalty & seat matrix.",
+      "primaryTargetKeyword": "ailet 2027 exam pattern date and cutoffs nlu delhi",
+      "datePublished": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "faqs": [
+        {
+          "question": "When is AILET 2027 scheduled?",
+          "answer": "AILET 2027 for NLU Delhi takes place on Sunday, December 13, 2026 from 2:00 PM to 4:00 PM IST."
+        },
+        {
+          "question": "Does NLU Delhi accept CLAT scores?",
+          "answer": "No. NLU Delhi conducts AILET separately and admits B.A. LL.B. & LL.M. students exclusively via AILET ranks."
+        }
+      ]
+    }
+  }
+}

@@ -77,7 +77,27 @@ const mockAuthValue: any = {
   error: null,
 };
 
-function renderPath(urlPath: string): Promise<string> {
+async function ensureSsrExamHubs() {
+  if (!(globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__) {
+    const { EXAM_HUBS } = await import('./content/exams/examHubData');
+    (globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__ = EXAM_HUBS;
+  }
+  return (globalThis as unknown as { __CP_SSR_EXAM_HUBS__: Record<string, unknown> }).__CP_SSR_EXAM_HUBS__;
+}
+
+export async function getExamHubJsonForPath(routePath: string): Promise<string | null> {
+  if (!routePath.startsWith('/exams/')) return null;
+  const slug = routePath.split('/')[2]?.toLowerCase().trim();
+  if (!slug) return null;
+  const hubs = await ensureSsrExamHubs();
+  const data = hubs[slug];
+  return data ? JSON.stringify(data) : null;
+}
+
+async function renderPath(urlPath: string): Promise<string> {
+  if (urlPath.startsWith('/exams/')) {
+    await ensureSsrExamHubs();
+  }
   return new Promise((resolve, reject) => {
     const writable = new PassThrough();
     let html = '';

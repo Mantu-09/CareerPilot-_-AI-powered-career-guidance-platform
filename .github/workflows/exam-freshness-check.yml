@@ -20,11 +20,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run review-only official portal monitor (never auto-publishes)
-        run: node scripts/check-exam-sources.mjs --out /tmp/exam-freshness-review-queue.json --lock /tmp/exam-freshness.lock
-      - name: Upload review queue artifact for human editorial approval
+      - name: Restore persistent freshness baseline snapshot across scheduled runs
+        id: cache-baseline
+        uses: actions/cache@v4
+        with:
+          path: frontend/.cache/exam-freshness-baseline.json
+          key: exam-freshness-baseline-${{ github.run_id }}
+          restore-keys: |
+            exam-freshness-baseline-
+      - name: Initialize previous snapshot from committed baseline if cache empty
+        run: |
+          mkdir -p .cache
+          if [ -f .cache/exam-freshness-baseline.json ]; then
+            cp .cache/exam-freshness-baseline.json /tmp/exam-freshness-prev.json
+          elif [ -f src/content/exams/examFreshnessBaseline.json ]; then
+            cp src/content/exams/examFreshnessBaseline.json /tmp/exam-freshness-prev.json
+          fi
+      - name: Run review-only official portal monitor (never auto-publishes; preserves valid 200 hashes on 403/ERR)
+        run: node scripts/check-exam-sources.mjs --baseline /tmp/exam-freshness-prev.json --baseline-out .cache/exam-freshness-baseline.json --out /tmp/exam-freshness-review-queue.json --lock /tmp/exam-freshness.lock
+      - name: Upload review queue & updated persistent baseline artifact for human editorial approval
         uses: actions/upload-artifact@v4
         with:
           name: exam-freshness-review-queue
-          path: /tmp/exam-freshness-review-queue.json
+          path: |
+            /tmp/exam-freshness-review-queue.json
+            frontend/.cache/exam-freshness-baseline.json
           retention-days: 30

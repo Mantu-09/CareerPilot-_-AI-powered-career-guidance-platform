@@ -12,6 +12,9 @@ import ExamCalendarPage from '../pages/ExamCalendarPage';
 import { CollegePredictorPage } from '../features/college-finder/pages/CollegePredictorPage';
 import PapersCategoryPage from '../pages/PapersCategoryPage';
 import ExamHubPage from '../pages/ExamHubPage';
+import { EXAM_HUBS } from '../content/exams/examHubData';
+
+(globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__ = EXAM_HUBS;
 
 // Mock matchMedia
 Object.defineProperty(window, 'matchMedia', {

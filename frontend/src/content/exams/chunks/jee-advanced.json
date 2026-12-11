@@ -1,0 +1,357 @@
+{
+  "slug": "jee-advanced",
+  "name": "JEE Advanced",
+  "shortName": "JEE Advanced",
+  "officialTitle": "Joint Entrance Examination (Advanced)",
+  "conductingAuthority": "Indian Institutes of Technology (IITs / Joint Admission Board)",
+  "officialPortal": "https://jeeadv.ac.in",
+  "category": "Engineering",
+  "tagline": "JEE Advanced 2027 guide (IIT Delhi, May 23): two-paper mandatory CBT, partial marking strategies, IIT eligibility, and analytical roadmap.",
+  "metaTitle": "JEE Advanced 2027: May 23 Date, IITs & Pattern | CareerPilot",
+  "metaDescription": "JEE Advanced 2027 (IIT Delhi, May 23): Paper 1 & Paper 2 pattern, partial marking rules, top 2.5 lakh JEE Main criteria & IIT strategy.",
+  "primaryTargetKeyword": "jee advanced exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Joint Entrance Examination (Advanced) is the exclusive admission test for undergraduate engineering, technology, and science programs across all 23 Indian Institutes of Technology (IITs). Conducted annually by a rotating zonal IIT under the Joint Admission Board (JAB), it screens India’s top 2,50,000 JEE Main qualifiers.",
+    "admissionScope": [
+      "All 23 Indian Institutes of Technology (IIT Bombay, IIT Delhi, IIT Madras, IIT Kanpur, IIT Kharagpur, IIT Roorkee, IIT Guwahati, IIT BHU, and newer IITs)",
+      "Indian Institute of Petroleum and Energy (IIPE Visakhapatnam) and Rajiv Gandhi Institute of Petroleum Technology (RGIPT Amethi)",
+      "Indian Institutes of Science Education and Research (IISERs) for dual BS-MS research degrees (via designated JEE Advanced quota)",
+      "Indian Institute of Space Science and Technology (IIST Thiruvananthapuram) for space technology programs",
+      "Direct gateway for admission to premier dual-degree (B.Tech + M.Tech) and 4-year Bachelor of Science (B.S.) programs"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "IITs (Joint Admission Board)"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Computer Based Test (CBT)"
+      },
+      {
+        "label": "Screening Filter",
+        "value": "Top 2.5 Lakh from JEE Main"
+      },
+      {
+        "label": "Mandatory Papers",
+        "value": "Both Paper 1 & Paper 2"
+      },
+      {
+        "label": "Total Duration",
+        "value": "6 Hours (3h + 3h Same Day)"
+      },
+      {
+        "label": "Attempts Allowed",
+        "value": "Max 2 Consecutive Years"
+      }
+    ],
+    "detailedDescription": [
+      "Only the top 2,50,000 rank holders across all categories in JEE Main are eligible to register for JEE Advanced. The examination consists strictly of two compulsory computer-based papers conducted on the same day: Paper 1 in the morning (9:00 AM to 12:00 PM) and Paper 2 in the afternoon (2:30 PM to 5:30 PM). Candidates must appear in BOTH papers; missing either paper results in immediate disqualification.",
+      "A hallmark of JEE Advanced is its unfixed format: the number of questions, total marks (typically ranging from 360 to 396 marks), and marking schemes vary every single year without prior disclosure. The test features complex multi-concept questions across Physics, Chemistry, and Mathematics, incorporating multiple-correct MCQs (with partial marking rules), numerical value problems with decimal precision, matching lists, and comprehension passages designed to evaluate genuine scientific reasoning."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT) across designated centers nationwide and select overseas centers",
+    "duration": "Strictly 6 Hours total: Paper 1 (3 Hours, 9:00 AM to 12:00 PM) and Paper 2 (3 Hours, 2:30 PM to 5:30 PM). PwD candidates receive 1 hour compensatory time per paper.",
+    "totalMarks": 360,
+    "totalQuestions": "Varies annually (typically 108 to 114 questions across both papers: 54 questions per paper)",
+    "markingScheme": {
+      "correct": "Full marks (+3 or +4) awarded only if all correct options are selected without any incorrect choice",
+      "incorrect": "Negative penalties (-1 or -2) apply to Multiple Correct and Single Correct sections. Numerical Value questions generally have no negative marking.",
+      "unattempted": "0 marks for unattempted questions"
+    },
+    "mediumOfPaper": "Bilingual: English and Hindi",
+    "sections": [
+      {
+        "subject": "Paper 1 (Morning Session: 9:00 AM – 12:00 PM)",
+        "sectionA": "Physics, Chemistry, and Mathematics (3 individual parts)",
+        "sectionB": "Comprises Single Correct, Multiple Correct (with partial marks), and Numerical questions",
+        "totalMarks": 180
+      },
+      {
+        "subject": "Paper 2 (Afternoon Session: 2:30 PM – 5:30 PM)",
+        "sectionA": "Physics, Chemistry, and Mathematics (3 individual parts)",
+        "sectionB": "Features Paragraph Comprehension, Matching Lists, and Multiple Correct questions",
+        "totalMarks": 180
+      },
+      {
+        "subject": "Both Papers Combined Total",
+        "sectionA": "Total marks compiled by adding scores from Paper 1 and Paper 2",
+        "sectionB": "Candidates must satisfy both Subject Minimum Marks and Aggregate Minimum Marks",
+        "totalMarks": 360
+      }
+    ],
+    "patternHighlights": [
+      "Mandatory Dual-Paper Rule: Appearance in BOTH Paper 1 and Paper 2 is strictly compulsory. If a candidate appears for Paper 1 but fails to attend Paper 2, their candidature is cancelled and no rank is awarded.",
+      "Unfixed Examination Structure: The total marks, number of questions, and distribution of question types are revealed only when candidates open the question paper on exam day.",
+      "Partial Marking Nuance in Multiple-Correct Questions: Selecting only a subset of correct options without choosing any incorrect option earns partial marks (+1, +2, or +3). However, selecting even a single incorrect option results in negative marks (-1 or -2).",
+      "Numerical Answer Precision: Numerical value questions require entering decimal values rounded to the exact place (e.g., two decimal places or exact integers) as specified in the question instruction.",
+      "Subject-Wise and Aggregate Cutoffs: To receive a Common Rank List (CRL) rank, candidates must secure minimum qualifying marks in each individual subject (Physics, Chemistry, Mathematics) in addition to meeting the overall aggregate cutoff."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "Candidates should have been born on or after October 1, 2002 (for JEE Advanced 2027). Five years relaxation is granted to SC, ST, and PwD candidates (born on or after October 1, 1997).",
+    "qualifyingExam": "Must be within the top 2,50,000 successful candidates (across all categories) in B.E./B.Tech Paper of JEE Main of the examination year.",
+    "compulsorySubjects": [
+      "Physics",
+      "Chemistry",
+      "Mathematics in Class 12 board examination"
+    ],
+    "minimumMarks": "Must secure at least 75% aggregate marks in Class 12 (65% for SC/ST/PwD) OR rank within the top 20 percentile cutoff of their respective education board.",
+    "attemptLimit": "A candidate can attempt JEE Advanced a maximum of TWO times in consecutive years.",
+    "reservationRules": [
+      "General-EWS: 10% seats in all IITs",
+      "OBC-NCL: 27% seats in all IITs",
+      "SC: 15% seats in all IITs",
+      "ST: 7.5% seats in all IITs",
+      "PwD: 5% horizontal reservation across all categories for benchmark disabilities",
+      "Supernumerary Female Seats: Minimum 20% female enrollment quota across every branch"
+    ],
+    "detailedNotes": [
+      "Class 12 Passing Year: A candidate must have appeared for the Class 12 (or equivalent) examination for the first time in either the examination year or the immediately preceding year.",
+      "Earlier Admission at IITs: A candidate who had previously been admitted to an IIT (accepted a seat by reporting at an institute or whose admission was cancelled) is NOT eligible to appear for JEE Advanced.",
+      "Top 2,50,000 Category Breakdown: Category totals (including 5% PwD horizontal reservation) comprise 1,01,250 OPEN (96,187 non-PwD + 5,063 OPEN-PwD), 67,500 OBC-NCL, 37,500 SC, 18,750 ST, and 25,000 GEN-EWS per the JEE Advanced Information Brochure."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Physics",
+      "weightage": "High (Tests multi-concept synthesis and vector calculus intuition)",
+      "summary": "Physics in JEE Advanced rarely tests single-formula problems. Most questions combine multiple principles (e.g., rotational dynamics with electromagnetic induction, or fluid mechanics with thermodynamics).",
+      "chapters": [
+        {
+          "name": "Rotational Mechanics & Rigid Body Dynamics",
+          "focusAreas": "Instantaneous center of zero velocity, rolling with slipping, angular momentum conservation about moving axes, collision of rigid bodies"
+        },
+        {
+          "name": "Electromagnetism & Induction",
+          "focusAreas": "Non-uniform magnetic fields, motional EMF in rotating conductors, mutual inductance energy, Maxwell equations, magnetic dipole moments"
+        },
+        {
+          "name": "Wave Optics & Modern Physics",
+          "focusAreas": "Interference with thin films, diffraction patterns, photon momentum, radiation pressure, nuclear binding energy, X-ray spectra"
+        },
+        {
+          "name": "Thermodynamics & Heat Transfer",
+          "focusAreas": "Polytropic processes, entropy changes, kinetic theory with non-ideal assumptions, variable thermal conductivity"
+        }
+      ]
+    },
+    {
+      "subject": "Chemistry",
+      "weightage": "High (Fastest scoring subject; rewards deep organic mechanisms and inorganic crystal chemistry)",
+      "summary": "Split evenly across Physical, Organic, and Inorganic Chemistry. Physical Chemistry involves multi-step calculation precision; Organic Chemistry demands complete reaction pathway tracing.",
+      "chapters": [
+        {
+          "name": "Organic Reaction Mechanisms & Stereochemistry",
+          "focusAreas": "Optical isomerism with non-carbon chiral centers, carbocation rearrangements (Wagner-Meerwein), named condensation mechanisms, pericyclic reactions"
+        },
+        {
+          "name": "Coordination Chemistry & Metallurgy",
+          "focusAreas": "Crystal field splitting in octahedral and tetrahedral complexes, Jahn-Teller distortion, isomerism, extraction metallurgy thermodynamics (Ellingham diagrams)"
+        },
+        {
+          "name": "Chemical Equilibrium & Electrochemistry",
+          "focusAreas": "Solubility product in presence of complex ions, concentration cells, liquid junction potential, multi-stage acid-base titration curves"
+        },
+        {
+          "name": "Chemical Kinetics & Surface Chemistry",
+          "focusAreas": "Parallel, consecutive, and reversible first-order kinetics, collision theory mathematical formulations, Langmuir adsorption isotherm"
+        }
+      ]
+    },
+    {
+      "subject": "Mathematics",
+      "weightage": "High (Known for extreme algebraic rigor and multi-branch integration)",
+      "summary": "Widely considered the toughest section. Calculus, Coordinate Geometry, and Vectors/3D require inventive problem transformations and high geometric visualization.",
+      "chapters": [
+        {
+          "name": "Integral & Differential Calculus",
+          "focusAreas": "Definite integrals using Leibniz rule, integration by reduction formulas, continuity and differentiability of piecewise defined functions, orthogonal trajectories"
+        },
+        {
+          "name": "Vectors & 3D Geometry",
+          "focusAreas": "Vector triple product identities, coplanarity of lines, shortest distance between skew lines, projection of planes, vector equations of spheres"
+        },
+        {
+          "name": "Complex Numbers & Coordinate Geometry",
+          "focusAreas": "Geometric interpretation of complex numbers (circles, ellipses), De Moivre theorem roots of unity, focal chords of parabola, director circle of ellipse and hyperbola"
+        },
+        {
+          "name": "Probability & Combinatorics",
+          "focusAreas": "Bayes theorem with urn models, multinomial theorem, derangements, conditional expectation, binomial distributions"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Deep Derivation & Multi-Concept Problem Solving",
+      "timeline": "Months 1 to 3 (Post-JEE Main Session 1 or 6 months out)",
+      "milestones": [
+        "Solve advanced problem collections (I.E. Irodov for Physics, M.S. Chouhan for Organic, Black Book / Vikas Gupta for Mathematics).",
+        "Practice deriving all core formulas from first principles without relying on memorized shortcuts.",
+        "Focus on multi-concept questions combining two or more distinct chapters in every problem set.",
+        "Develop an error log documenting conceptual traps, hidden assumptions, and sign errors."
+      ],
+      "recommendedStrategy": "Do not measure progress by the number of problems solved per hour. Spending 30 minutes deeply analyzing a single complex multi-concept problem is far more beneficial than solving 20 standard MCQs."
+    },
+    {
+      "phase": "Stage 2: Previous 15 Years JEE Advanced Paper Pairs",
+      "timeline": "Months 4 and 5 (2 to 4 months before examination)",
+      "milestones": [
+        "Solve 15 years of authentic JEE Advanced question papers strictly in Paper 1 and Paper 2 pairs.",
+        "Develop partial marking exploitation strategies: learn when to select only 2 confirmed options in a 3-correct question to secure +2 marks safely.",
+        "Master Numerical Answer Type (NAT) precision: always verify the required decimal places before final confirmation.",
+        "Calibrate subject time budgeting: aim to finish Chemistry in 45 minutes to allocate 65+ minutes each to Physics and Mathematics."
+      ],
+      "recommendedStrategy": "In Multiple-Correct questions, greed is fatal. If you are 100% certain of options A and B, but unsure about C, leave C unselected to bank +2 partial marks rather than gambling for +4 and suffering -2."
+    },
+    {
+      "phase": "Stage 3: Consecutive 6-Hour Stamina Simulations",
+      "timeline": "Month 6 (1 month before examination)",
+      "milestones": [
+        "Take full-day 6-hour test simulations once every 5 days: Paper 1 from 9:00 AM to 12:00 PM, followed by a 2.5-hour rest, then Paper 2 from 2:30 PM to 5:30 PM.",
+        "Train your cognitive endurance to avoid afternoon fatigue and brain fog during Paper 2.",
+        "Practice light nutrition during the 2.5-hour gap (avoid heavy carbohydrates; opt for fruit, nuts, and electrolyte hydration).",
+        "Analyze subject-wise and aggregate cutoff safety margins."
+      ],
+      "recommendedStrategy": "Paper 2 is where the majority of ranks are decided because mental exhaustion peaks. Conditioning your brain to maintain high computational clarity during 2:30 PM to 5:30 PM is critical."
+    },
+    {
+      "phase": "Stage 4: Final Consolidation Sprint & Peak Mental Focus",
+      "timeline": "Final 15 Days before examination",
+      "milestones": [
+        "Review your personalized Error Log, short notes, and inorganic reaction charts daily.",
+        "Re-solve high-yield problems that challenged you during previous test series.",
+        "Cease taking full 6-hour mocks 5 days before the examination to ensure nervous system recovery.",
+        "Verify all testing center logistics, admit card instructions, and permitted identification proofs."
+      ],
+      "recommendedStrategy": "Maintain high confidence and stable sleep rhythms. A calm, composed mind on test day adds 20 to 30 marks through clear question selection alone."
+    }
+  ],
+  "examDayGuidelines": [
+    "Report to the examination center well before the reporting time (typically 7:30 AM for Paper 1) to complete biometric registration, photograph capture, and physical frisking.",
+    "Mandatory Documents: A clean printout of the downloaded JEE Advanced Admit Card on A4 paper and an original, valid, non-expired photo ID card (Aadhaar Card, School ID, Passport, PAN Card, or Driving License).",
+    "Both sessions are mandatory: Candidates must report back to the examination hall on time for Paper 2 (before 2:00 PM). Missing Paper 2 invalidates Paper 1.",
+    "Only transparent pens, pencils, erasers, and transparent water bottles are allowed. Scribble pads for rough calculations are provided at the workstation and must be signed and deposited with the invigilator.",
+    "Strictly no electronic watches, wrist ornaments, metallic accessories, or communication devices are allowed in the testing area."
+  ],
+  "faqs": [
+    {
+      "question": "Is it compulsory to appear in both Paper 1 and Paper 2 of JEE Advanced?",
+      "answer": "Yes. Appearance in BOTH Paper 1 (morning) and Paper 2 (afternoon) on the exam day is strictly mandatory. If a candidate appears for Paper 1 but fails to sit for Paper 2, their candidature is cancelled, their papers are not evaluated, and no rank or result is awarded."
+    },
+    {
+      "question": "How does partial marking work in Multiple Correct Questions?",
+      "answer": "In Multiple Correct Questions with partial marking: Selecting all correct options and no incorrect option awards full marks (+4). If all correct options are not chosen, partial marks (+1, +2, or +3) are awarded for each correct option chosen, provided NO incorrect option is selected. Choosing even a single incorrect option results in negative marks (-1 or -2)."
+    },
+    {
+      "question": "How many attempts are permitted for JEE Advanced?",
+      "answer": "A candidate can attempt JEE Advanced a maximum of TWO times in consecutive years. The attempts must be in the year of appearing for the Class 12 board examination for the first time and the immediately following academic year."
+    },
+    {
+      "question": "Are there minimum qualifying marks for each subject in JEE Advanced?",
+      "answer": "Yes. To qualify in JEE Advanced and secure a rank on the Common Rank List (CRL), a candidate must achieve both the minimum percentage of marks in each individual subject (Physics, Chemistry, Mathematics) AND the minimum aggregate percentage across all three subjects combined. The exact cutoffs are announced with the results."
+    },
+    {
+      "question": "What is the Class 12 board marks eligibility criterion for IIT admission?",
+      "answer": "To secure admission to the IITs, candidates must score at least 75% aggregate marks in their Class 12 (or equivalent) board examination (65% for SC, ST, and PwD candidates), OR rank within the top 20 percentile cutoff of their respective state or national education board."
+    },
+    {
+      "question": "If a student was previously admitted to an IIT, can they appear for JEE Advanced again?",
+      "answer": "No. Candidates who have previously been admitted to an IIT by accepting a seat and reporting at an institute, or whose admission was cancelled after joining, are NOT eligible to appear for JEE Advanced again."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Software Engineer Career Roadmap",
+      "description": "From IIT B.Tech CSE to software engineering careers in India.",
+      "href": "/careers/software-engineer",
+      "ctaText": "Read Software Engineer Roadmap"
+    },
+    {
+      "title": "IIT Cutoff Predictor (JEE Advanced)",
+      "description": "Estimate historical JoSAA IIT B.Tech closing ranks by your JEE Advanced CRL and category rank.",
+      "href": "/colleges/predictor?exam=JEE-Advanced",
+      "ctaText": "Check IIT Cutoffs"
+    },
+    {
+      "title": "JEE Advanced Papers & Patterns",
+      "description": "Inspect past JEE Advanced Paper 1 and Paper 2 question formats, partial marking schemes, and section-by-section difficulty benchmarks.",
+      "href": "/papers/jee",
+      "ctaText": "Explore JEE Papers"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track official organizing IIT notification cycles, registration deadlines, admit card releases, and answer key objection windows.",
+      "href": "/exam-calendar?category=engineering",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "Data Scientist Career Roadmap",
+      "description": "IIT engineering & Mathematics to AI/ML research and quantitative product careers.",
+      "href": "/careers/data-scientist",
+      "ctaText": "Read Data Scientist Roadmap"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When is JEE Advanced 2027 held and which IIT conducts it?",
+      "shortAnswer": "IIT Delhi conducts JEE Advanced 2027 on Sunday, May 23, 2027 (Paper 1: 9 AM–12 PM; Paper 2: 2:30–5:30 PM IST)."
+    },
+    {
+      "question": "How many attempts are allowed for JEE Advanced?",
+      "shortAnswer": "Two consecutive years maximum (Class 12 appearance year and immediately following year), after qualifying among top 2,50,000 in JEE Main."
+    },
+    {
+      "question": "Are both Paper 1 and Paper 2 mandatory?",
+      "shortAnswer": "Yes. Candidates must appear in both Paper 1 and Paper 2; absence in either cancels candidature completely."
+    }
+  ],
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://jeeadv.ac.in/",
+    "sourceNote": "Last updated: 2026-12-09. Source: jeeadv.ac.in (IIT Delhi), confirming JEE (Advanced) 2027 examination on May 23, 2027 (Sunday). Registration and admit card dates await further IIT Delhi notification.",
+    "events": [
+      {
+        "event": "Registration Open",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://jeeadv.ac.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Registration Close",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://jeeadv.ac.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Admit Card",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://jeeadv.ac.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Exam Date",
+        "date": "23 May 2027 (Sunday)",
+        "officialUrl": "https://jeeadv.ac.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://jeeadv.ac.in/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "jee-main",
+    "bitsat",
+    "wbjee"
+  ]
+}

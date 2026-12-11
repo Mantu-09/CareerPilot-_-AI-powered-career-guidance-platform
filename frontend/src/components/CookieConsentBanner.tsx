@@ -22,6 +22,13 @@ const CookieConsentBanner: React.FC = () => {
         analytics_storage: granted ? 'granted' : 'denied',
       });
     }
+    if (typeof window !== 'undefined') {
+      try {
+        (window as any).adsbygoogle = (window as any).adsbygoogle || [];
+        (window as any).adsbygoogle.pauseAdRequests = granted ? 0 : 1;
+        (window as any).adsbygoogle.requestNonPersonalizedAds = granted ? 0 : 1;
+      } catch {}
+    }
     if (notify && typeof window !== 'undefined') {
       window.dispatchEvent(new Event(granted ? 'careerpilot:consent-accepted' : 'careerpilot:consent-essential'));
     }

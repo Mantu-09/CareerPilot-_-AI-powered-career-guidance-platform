@@ -20,7 +20,8 @@ import {
 } from '../schemas/schemaGenerators';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { publishedCollege } from '../collegePublication.mjs';
-import { EXAM_HUBS, getExamHubBySlug } from '../../content/exams/examHubData';
+import { getExamMetaSummaryBySlug } from '../../content/exams/examHubLoader';
+import { getPublicationPolicyForPath } from '../publicationPolicy.shared.mjs';
 import { getCareerHubBySlug } from '../../content/careers/careerHubData';
 import { getGuideBySlug } from '../../content/guides';
 import { getReversibleRobotsDirective } from '../noindexOverrides';
@@ -860,7 +861,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['jee-main'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('jee-main')?.faqs || [])
     ]
   },
 
@@ -905,7 +906,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['neet-ug'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('neet-ug')?.faqs || [])
     ]
   },
 
@@ -950,7 +951,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['gate'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('gate')?.faqs || [])
     ]
   },
 
@@ -995,7 +996,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['cat'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('cat')?.faqs || [])
     ]
   },
 
@@ -1040,7 +1041,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['upsc-cse'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('upsc-cse')?.faqs || [])
     ]
   },
 
@@ -1085,7 +1086,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['jee-advanced'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('jee-advanced')?.faqs || [])
     ]
   },
 
@@ -1129,7 +1130,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['cuet-ug'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('cuet-ug')?.faqs || [])
     ]
   },
 
@@ -1173,7 +1174,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['clat'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('clat')?.faqs || [])
     ]
   },
 
@@ -1217,7 +1218,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['bitsat'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('bitsat')?.faqs || [])
     ]
   },
 
@@ -1261,7 +1262,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         datePublished: '2026-11-20',
         dateModified: '2026-11-25'
       }),
-      getFAQSchema(EXAM_HUBS['wbjee'].faqs)
+      getFAQSchema(getExamMetaSummaryBySlug('wbjee')?.faqs || [])
     ]
   },
 
@@ -1940,8 +1941,12 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
   // Exam Hub landing pages (e.g. /exams/jee-main, /exams/neet-ug)
   if (pathForLookup.startsWith('/exams/') && pathForLookup.split('/').length >= 3) {
     const slug = pathForLookup.split('/')[2];
-    const hub = getExamHubBySlug(slug);
+    const hub = getExamMetaSummaryBySlug(slug);
     if (hub) {
+    const policy = getPublicationPolicyForPath(`/exams/${hub.slug}`, {
+      isInDefaultSitemap: true,
+      isIntentionalNoindex: false,
+    });
     const examTitle = hub.metaTitle || `${hub.name} Guide: Pattern & Strategy | CareerPilot`;
     const safeExamTitle = examTitle.length > 60 ? `${examTitle.slice(0, 59)}`.trim() : examTitle;
     return {
@@ -1950,7 +1955,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
       keywords: [hub.primaryTargetKeyword, `${hub.slug} exam pattern`, `${hub.slug} syllabus`, `${hub.slug} eligibility`, `${hub.slug} 2027`],
       ogImage: `${BASE_URL}/og-image-default.png`,
       ogType: 'article',
-      robots: 'index, follow',
+      robots: policy.robots,
       canonicalUrl: `${BASE_URL}/exams/${hub.slug}`,
         schema: [
           getBreadcrumbSchema([

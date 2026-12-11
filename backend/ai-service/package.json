@@ -7,6 +7,8 @@
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
     "test": "tsc && node --test dist/__tests__/examRagIntegration.test.js",
+    "sync:exams": "ts-node src/scripts/syncExamRegistry.ts",
+    "sync:check": "ts-node src/scripts/syncExamRegistry.ts --check",
     "start": "node dist/index.js",
     "sync:embeddings": "ts-node src/scripts/syncEmbeddings.ts",
     "sync:embeddings:force": "ts-node src/scripts/syncEmbeddings.ts --force",

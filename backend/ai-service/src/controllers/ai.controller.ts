@@ -2,7 +2,7 @@
 import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
 import { generateResponse, generateStreamingResponse } from '../services/gemini';
 import { buildFullPrompt } from '../config/systemPrompt';
-import { buildVerifiedExamContext } from '../services/examRagService';
+import { buildVerifiedExamContext, filterStaleExamVectorResults } from '../services/examRagService';
 import { EmbeddingSyncService, embeddingSyncQueue } from '../services/embeddingSync';
 import { query } from '../config/database';
 import { ResponseCache } from '../services/responseCache';
@@ -96,24 +96,46 @@ export async function aiSearch(req: Request, res: Response) {
       }
     }
 
-    // Step 1: Semantic search across platform
+    // Step 1: Resolve authoritative 2027 exam registry first & run semantic search safely
+    const officialExamCtx = buildVerifiedExamContext(searchQuery);
+    const matchedHubPaths = new Set(officialExamCtx.fallbackSearchSources.map((s) => s.urlPath));
     const searchOptions: SearchOptions = {
       entityTypes: entityTypes || undefined,
       metadataFilters: filters || undefined,
       limit: Math.min(limit, config.search.maxLimit),
     };
 
-    const results = await semanticSearch(searchQuery, searchOptions);
+    let rawResults: any[] = [];
+    try {
+      rawResults = await semanticSearch(searchQuery, searchOptions);
+    } catch (semErr: any) {
+      console.warn('semanticSearch fallback in aiSearch:', semErr?.message || semErr);
+    }
+
+    // Prioritize current verified exam records over conflicting outdated vector seeds across all queries
+    const nonConflictingResults = filterStaleExamVectorResults(rawResults, matchedHubPaths, officialExamCtx.registryVersion);
+    const mergedResults = [
+      ...officialExamCtx.fallbackSearchSources.map((fb) => ({
+        entityType: fb.entityType,
+        entityId: `official-${fb.urlPath}`,
+        title: fb.title,
+        summary: `Verified Official Exam Registry (${officialExamCtx.lastVerified})`,
+        urlPath: fb.urlPath,
+        metadata: { official: true, bundle_hash: officialExamCtx.registryVersion },
+        similarity: fb.similarity,
+      })),
+      ...nonConflictingResults.filter((r) => !matchedHubPaths.has(r.urlPath)),
+    ];
 
     // Step 2: Generate AI response using search results as context
     let aiResponse: string | undefined;
-    if (includeAIResponse && results.length > 0) {
+    if (includeAIResponse && (mergedResults.length > 0 || officialExamCtx.matchedRecords.length > 0)) {
       try {
-        const ragContext = results
+        const ragContext = mergedResults
           .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary}`)
           .join('\n\n');
 
-        const searchSources = results.map(r => ({
+        const searchSources = mergedResults.map(r => ({
           entityType: r.entityType,
           title: r.title,
           urlPath: r.urlPath,
@@ -124,13 +146,6 @@ export async function aiSearch(req: Request, res: Response) {
         let profileData: string | undefined;
         if (userId) {
           profileData = await fetchUserProfile(userId, req.headers.authorization);
-        }
-
-        const officialExamCtx = buildVerifiedExamContext(searchQuery);
-        for (const fb of officialExamCtx.fallbackSearchSources) {
-          if (!searchSources.some((s) => s.urlPath === fb.urlPath)) {
-            searchSources.push(fb);
-          }
         }
 
         const fullPrompt = buildFullPrompt({
@@ -148,9 +163,12 @@ export async function aiSearch(req: Request, res: Response) {
       }
     }
 
-    // Step 3: Log search
+    const results = mergedResults;
+    // Step 3: Log search (best-effort)
     const responseTime = Date.now() - startTime;
-    await logSearch(userId || null, searchQuery, entityTypes || [], results, responseTime);
+    try {
+      await logSearch(userId || null, searchQuery, entityTypes || [], results, responseTime);
+    } catch {}
 
     const payload = {
       success: true,
@@ -208,19 +226,33 @@ export async function aiChat(req: Request, res: Response) {
     const userId = (req as any).userId;
     const currentSessionId = sessionId || uuidv4();
 
-    // Step 1: Semantic search for relevant context
-    const results = await semanticSearch(message, { limit: 8 });
+    // Step 1: Resolve authoritative 2027 registry first + graceful vector search
+    const officialExamCtx = buildVerifiedExamContext(message);
+    const matchedHubPaths = new Set(officialExamCtx.fallbackSearchSources.map((s) => s.urlPath));
+    let rawResults: any[] = [];
+    try {
+      rawResults = await semanticSearch(message, { limit: 8 });
+    } catch (semErr: any) {
+      console.warn('semanticSearch fallback in aiChat:', semErr?.message || semErr);
+    }
 
-    const ragContext = results
+    const filteredResults = filterStaleExamVectorResults(rawResults, matchedHubPaths, officialExamCtx.registryVersion);
+
+    const searchSources = [
+      ...officialExamCtx.fallbackSearchSources,
+      ...filteredResults
+        .filter((r) => !matchedHubPaths.has(r.urlPath))
+        .map(r => ({
+          entityType: r.entityType,
+          title: r.title,
+          urlPath: r.urlPath,
+          similarity: r.similarity,
+        })),
+    ];
+
+    const ragContext = filteredResults
       .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
       .join('\n\n');
-
-    const searchSources = results.map(r => ({
-      entityType: r.entityType,
-      title: r.title,
-      urlPath: r.urlPath,
-      similarity: r.similarity,
-    }));
 
     // Step 2: Fetch user profile for personalization
     let profileData: string | undefined;
@@ -237,13 +269,6 @@ export async function aiChat(req: Request, res: Response) {
       : undefined;
 
     // Step 4: Build prompt and generate response
-    const officialExamCtx = buildVerifiedExamContext(message);
-    for (const fb of officialExamCtx.fallbackSearchSources) {
-      if (!searchSources.some((s) => s.urlPath === fb.urlPath)) {
-        searchSources.push(fb);
-      }
-    }
-
     const fullPrompt = buildFullPrompt({
       ragContext,
       officialExamContext: officialExamCtx.contextBlock,
@@ -380,23 +405,30 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
 
     // ── NORMAL CAREER GUIDANCE MODE ─────────────────────────────────────────
 
-    // Semantic search
-    const results = await semanticSearch(message, { limit: 8 });
-    const ragContext = results
+    // Authoritative 2027 registry first + graceful vector search
+    const officialExamCtx = buildVerifiedExamContext(message);
+    const matchedHubPaths = new Set(officialExamCtx.fallbackSearchSources.map((s) => s.urlPath));
+    let rawResults: any[] = [];
+    try {
+      rawResults = await semanticSearch(message, { limit: 8 });
+    } catch (semErr: any) {
+      console.warn('semanticSearch fallback in aiChatStream:', semErr?.message || semErr);
+    }
+    const filteredResults = filterStaleExamVectorResults(rawResults, matchedHubPaths, officialExamCtx.registryVersion);
+    const ragContext = filteredResults
       .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
       .join('\n\n');
-    const officialExamCtx = buildVerifiedExamContext(message);
-    const searchSources = results.map(r => ({
-      entityType: r.entityType,
-      title: r.title,
-      urlPath: r.urlPath,
-      similarity: r.similarity,
-    }));
-    for (const fb of officialExamCtx.fallbackSearchSources) {
-      if (!searchSources.some((s) => s.urlPath === fb.urlPath)) {
-        searchSources.push(fb);
-      }
-    }
+    const searchSources = [
+      ...officialExamCtx.fallbackSearchSources,
+      ...filteredResults
+        .filter((r) => !matchedHubPaths.has(r.urlPath))
+        .map(r => ({
+          entityType: r.entityType,
+          title: r.title,
+          urlPath: r.urlPath,
+          similarity: r.similarity,
+        })),
+    ];
 
     // Send sources first — this reaches the browser immediately
     res.write(`data: ${JSON.stringify({ type: 'sources', sources: searchSources.slice(0, 5) })}\n\n`);

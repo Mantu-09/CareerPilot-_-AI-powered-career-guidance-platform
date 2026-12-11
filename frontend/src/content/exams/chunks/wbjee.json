@@ -1,0 +1,326 @@
+{
+  "slug": "wbjee",
+  "name": "WBJEE",
+  "shortName": "WBJEE",
+  "officialTitle": "West Bengal Joint Entrance Examination",
+  "conductingAuthority": "West Bengal Joint Entrance Examinations Board (WBJEEB)",
+  "officialPortal": "https://wbjeeb.nic.in",
+  "category": "State Engineering",
+  "tagline": "WBJEE 2027 guide: 200-mark Paper I & II total marks structure, Category 1/2/3 marking, Jadavpur University cutoffs, domicile rules & roadmap.",
+  "metaTitle": "WBJEE 2027: Pattern, 200 Marks & JU Cutoffs | CareerPilot",
+  "metaDescription": "WBJEE 2027 engineering guide: 200-mark (Math 100 + Phy/Chem 100) Category 1/2/3 marking, Jadavpur University cutoffs & domicile norms.",
+  "primaryTargetKeyword": "wbjee exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The West Bengal Joint Entrance Examination (WBJEE) is an annual state-level entrance test conducted by statutory board WBJEEB for undergraduate engineering and pharmacy admissions across West Bengal government and private colleges, serving as the exclusive admission gateway to Jadavpur University’s Faculty of Engineering and Technology.",
+    "admissionScope": [
+      "The exclusive admission gateway for Jadavpur University Faculty of Engineering and Technology (FET) for flagship programs including Computer Science & Engineering, Information Technology, Electronics & Telecommunication, Electrical, and Mechanical Engineering.",
+      "Governs entry into premier state universities and government engineering colleges including Calcutta University, Kalyani Government Engineering College (KGEC), Jalpaiguri Government Engineering College (JGEC), and MAKAUT in-house programs.",
+      "Directs admissions into top private engineering institutions across West Bengal including Institute of Engineering and Management (IEM Kolkata), Heritage Institute of Technology, and Techno India.",
+      "Grants admission into Bachelor of Pharmacy (B.Pharm) programs across recognized government and private pharmacy institutions in the state."
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "WBJEEB (Statutory State Body)"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Offline Pen & Paper (OMR Sheet)"
+      },
+      {
+        "label": "Total Papers",
+        "value": "2 Papers (Paper 1: Math, Paper 2: Physics & Chem)"
+      },
+      {
+        "label": "Total Marks",
+        "value": "200 Marks (Math 100 + Physics 50 + Chem 50)"
+      },
+      {
+        "label": "Question Categories",
+        "value": "3 Distinct Categories (Single & Multi-Correct)"
+      },
+      {
+        "label": "Key Institution",
+        "value": "Jadavpur University FET"
+      }
+    ],
+    "detailedDescription": [
+      "WBJEE grants access to Jadavpur University’s Faculty of Engineering and Technology (FET)—celebrated nationally for NIRF top-10 engineering standing, nominal 4-year tuition fees (~₹10,000), and strong campus placements—and is uniquely structured around a 2-paper offline format where Mathematics accounts for a full 50% of the total merit score (100 out of 200 marks). Administered in two distinct 2-hour shifts on a single Sunday, the examination tests deep analytical stamina and computational precision.",
+      "A distinctive hallmark of WBJEE is its 3-category question architecture. While Category 1 and 2 feature standard single-choice questions with negative marking, Category 3 introduces complex multiple-correct questions with zero negative marking and a specialized partial marking formula, heavily penalizing guesswork while rewarding precise partial knowledge."
+    ]
+  },
+  "pattern": {
+    "mode": "Offline Pen-and-Paper Examination using Optical Mark Recognition (OMR) Answer Sheets",
+    "duration": "4 Hours total across two separate sessions: Paper 1 (2 Hours) and Paper 2 (2 Hours) on the same exam day",
+    "totalMarks": 200,
+    "totalQuestions": "155 Questions total (Mathematics: 75 Questions, Physics: 40 Questions, Chemistry: 40 Questions)",
+    "markingScheme": {
+      "correct": "Category 1: +1 mark; Category 2 & 3: +2 marks each",
+      "incorrect": "Category 1: -0.25 mark; Category 2: -0.50 mark; Category 3: 0 marks (zero negative marking)",
+      "unattempted": "0 marks (no deduction for unattempted questions)"
+    },
+    "mediumOfPaper": "English and Bengali",
+    "sections": [
+      {
+        "subject": "Paper 1: Mathematics (11:00 AM – 1:00 PM)",
+        "sectionA": "Category 1: 50 Questions (1 mark each, -0.25 negative)",
+        "sectionB": "Category 2: 15 Questions (2 marks each, -0.50 negative); Category 3: 10 Questions (2 marks each, multi-correct)",
+        "totalMarks": 100
+      },
+      {
+        "subject": "Paper 2: Physics (2:00 PM – 4:00 PM)",
+        "sectionA": "Category 1: 30 Questions (1 mark each, -0.25 negative)",
+        "sectionB": "Category 2: 5 Questions (2 marks each, -0.50 negative); Category 3: 5 Questions (2 marks each, multi-correct)",
+        "totalMarks": 50
+      },
+      {
+        "subject": "Paper 2: Chemistry (2:00 PM – 4:00 PM)",
+        "sectionA": "Category 1: 30 Questions (1 mark each, -0.25 negative)",
+        "sectionB": "Category 2: 5 Questions (2 marks each, -0.50 negative); Category 3: 5 Questions (2 marks each, multi-correct)",
+        "totalMarks": 50
+      }
+    ],
+    "patternHighlights": [
+      "Mathematics constitutes exactly 50% of the total score (100 out of 200 marks).",
+      "Category 3 partial marking formula: Marks = 2 × (correct options marked) / (total correct options).",
+      "In Category 3, marking even one incorrect option results in zero marks for that question.",
+      "Paper 1 and Paper 2 are held on the same day with a 1-hour midday break.",
+      "Jadavpur University CSE/IT generally requires a General Merit Rank (GMR) within the top 100–150."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "Minimum age of 17 years as of December 31 of admission year; no upper age limit (except 25 years for Marine Engineering).",
+    "qualifyingExam": "Successful completion of 10+2 qualifying examination from a recognized central or state board with Physics and Mathematics as compulsory subjects, along with any one of Chemistry, Biotechnology, Biology, Computer Science, or Computer Application.",
+    "compulsorySubjects": [
+      "Physics and Mathematics (compulsory for engineering).",
+      "Chemistry / Biotechnology / Biology / Computer Science / Computer Application (any one as third subject).",
+      "Pass marks in English (minimum 30% marks)."
+    ],
+    "minimumMarks": "Minimum 45% aggregate marks in the three subjects taken together for General category (40% for SC, ST, OBC-A, OBC-B, and PwD). For Jadavpur University, higher board criteria apply: minimum 60% in PCM, 60% in Mathematics separately, and 45% for reserved categories.",
+    "attemptLimit": "No restriction on the number of attempts.",
+    "reservationRules": [
+      "West Bengal State Domicile reservation: SC (22%), ST (6%), OBC-A (10%), OBC-B (7%), EWS (10%), PwD (5%).",
+      "In Jadavpur University and Government Engineering Colleges, 90% of general seats and 100% of reserved seats are strictly reserved for WB domicile candidates.",
+      "10% All-India Open Quota seats are available for non-domicile candidates in state government universities."
+    ],
+    "detailedNotes": [
+      "Domicile eligibility requires continuous residence in West Bengal for at least 10 years, verified via statutory Proforma a1, a2, or b.",
+      "Non-domicile candidates are fully eligible for 100% of seats in private engineering colleges across West Bengal."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Mathematics",
+      "weightage": "50% of the total exam weightage (100 out of 200 marks); single most decisive paper for WBJEE ranks",
+      "summary": "Heavy emphasis on deep calculus, coordinate geometry, and classical algebra.",
+      "chapters": [
+        {
+          "name": "Calculus",
+          "focusAreas": "Limits, continuity, differentiability, Rolle/Mean Value theorems, maxima/minima, definite integrals, differential equations"
+        },
+        {
+          "name": "Coordinate Geometry",
+          "focusAreas": "Straight lines, circles, parabola, ellipse, hyperbola, tangent equations, normal properties, polar coordinates"
+        },
+        {
+          "name": "Algebra",
+          "focusAreas": "Quadratic equations, complex numbers (De Moivre theorem, cube roots of unity), progressions, matrices, determinants"
+        },
+        {
+          "name": "Vectors & 3D Geometry",
+          "focusAreas": "Dot product, cross product, scalar triple product, line and plane equations, shortest distance"
+        }
+      ]
+    },
+    {
+      "subject": "Physics",
+      "weightage": "50 marks (40 questions); deep conceptual derivation focus",
+      "summary": "Rigorous state-board numerical problem solving without calculator aids.",
+      "chapters": [
+        {
+          "name": "Mechanics",
+          "focusAreas": "Laws of motion, work-energy-power, rotational dynamics (moment of inertia, angular momentum), gravitation, SHM"
+        },
+        {
+          "name": "Electrodynamics",
+          "focusAreas": "Electrostatics, Gauss theorem, capacitors, current electricity (Kirchhoff laws), magnetic effects, EMI & AC"
+        },
+        {
+          "name": "Optics & Modern Physics",
+          "focusAreas": "Wave optics (interference, YDSE, diffraction), photoelectric effect, Bohr atom, nuclear binding energy"
+        }
+      ]
+    },
+    {
+      "subject": "Chemistry",
+      "weightage": "50 marks (40 questions); fastest scoring section in Paper 2",
+      "summary": "Balanced coverage of physical equilibrium, organic mechanisms, and coordination chemistry.",
+      "chapters": [
+        {
+          "name": "Physical Chemistry",
+          "focusAreas": "Chemical kinetics, chemical/ionic equilibrium (pH, buffer solutions, solubility product), electrochemistry, solutions"
+        },
+        {
+          "name": "Organic Chemistry",
+          "focusAreas": "Reaction mechanisms (SN1, SN2, E1, E2), aromatic substitution, carbonyl compounds (Aldol, Cannizzaro), amines, carbohydrates"
+        },
+        {
+          "name": "Inorganic Chemistry",
+          "focusAreas": "Chemical bonding, periodic classification, coordination chemistry (isomerism, crystal field theory), p-block elements"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Mathematics Foundation & Calculus Mastery",
+      "timeline": "Months 1–3",
+      "milestones": [
+        "Dedicate 50% of daily study hours strictly to Mathematics: complete deep problem-solving in calculus, coordinate geometry, and complex numbers.",
+        "Study NCERT and standard higher secondary textbooks (e.g., S.N. Dey / R.D. Sharma) for rigorous derivation and proof understanding.",
+        "Master the distinct mechanics of WBJEE Category 1, 2, and 3 questions.",
+        "Review the West Bengal domicile criteria and begin procuring necessary domicile certifications (Proforma a1/a2/b) from designated authorities."
+      ],
+      "recommendedStrategy": "Anchor preparation in Mathematics since it constitutes half of the entire examination score."
+    },
+    {
+      "phase": "Stage 2: Physics Problem-Solving & Chemistry Precision",
+      "timeline": "Months 4–5",
+      "milestones": [
+        "Practice solving multi-step Physics numerical problems focusing on mechanics and electromagnetism without using calculators.",
+        "Memorize inorganic chemistry trends and organic synthesis reaction roadmaps from NCERT textbooks.",
+        "Solve 15 years of past WBJEE question papers to master recurring state-board mathematical concepts.",
+        "Track question attempt times: aim to complete the 40 Chemistry questions in 45 minutes, reserving 75 minutes for Physics in Paper 2."
+      ],
+      "recommendedStrategy": "Build high-speed problem-solving in Physics and complete NCERT memorization in Chemistry."
+    },
+    {
+      "phase": "Stage 3: Category 3 Multi-Correct Precision & Full-Day Mocks",
+      "timeline": "Months 6–7",
+      "milestones": [
+        "Take 10 full-length mock examinations strictly simulating the two-session day: Paper 1 (11:00 AM–1:00 PM) followed by a 1-hour break and Paper 2 (2:00 PM–4:00 PM).",
+        "Master Category 3 partial marking strategy: choose ONLY those options you are 100% certain of. Selecting even a single incorrect option awards 0 marks.",
+        "Refine OMR bubble-filling speed for Paper 1 (75 questions) to avoid last-minute bubbling errors.",
+        "Identify weak chapters from mock analytics and revisit fundamental concepts."
+      ],
+      "recommendedStrategy": "Simulate the exact 4-hour two-session exam day and master the zero-negative partial marking formula."
+    },
+    {
+      "phase": "Stage 4: Final Revision & Jadavpur Cutoff Alignment",
+      "timeline": "Final Month",
+      "milestones": [
+        "Review short formula notebooks for Mathematics, Physics laws, and Chemistry name reactions daily.",
+        "Target a safe score for Jadavpur University: 125+ marks for CSE/IT/ETCE, 105+ marks for Electrical/Mechanical, and 90+ marks for core engineering.",
+        "Ensure admit card, photo ID, black ballpoint pens, and official documents are ready.",
+        "Get adequate rest before test day to maintain peak concentration throughout 4 intense hours of offline examination."
+      ],
+      "recommendedStrategy": "Peak physical and mental endurance, formula revision, and strategic target score setting."
+    }
+  ],
+  "examDayGuidelines": [
+    "Arrive at the examination venue at least 60 minutes before the 11:00 AM start time of Paper 1.",
+    "Carry a printed copy of the WBJEE Admit Card with a colored photograph.",
+    "Carry one original valid photo identity card (Aadhaar Card, Passport, Voter ID, Class 10 Admit Card).",
+    "Carry at least two black ballpoint pens; bubbling OMR sheets with blue pen or gel pen is prohibited.",
+    "Calculators, logarithmic tables, wristwatches, and electronic devices are strictly prohibited in the hall."
+  ],
+  "faqs": [
+    {
+      "question": "How does the Category 3 marking scheme work in WBJEE?",
+      "answer": "Category 3 questions carry 2 marks each and feature one or more than one correct option. There is NO negative marking in Category 3. If a candidate marks all correct options and no incorrect option, they receive the full 2 marks. If some correct options are marked without selecting any incorrect option, marks are awarded proportionately using the official formula: Marks = 2 × (number of correct options marked) ÷ (total number of actual correct options). However, if even ONE incorrect option is selected, ZERO marks are awarded for that question."
+    },
+    {
+      "question": "Is West Bengal domicile mandatory for all colleges through WBJEE?",
+      "answer": "No. West Bengal domicile is NOT mandatory for private engineering colleges in West Bengal or for the 10% All-India general quota seats in state government universities and colleges. Non-domicile candidates from any state in India can compete for these seats. However, 90% of general seats and 100% of reserved category seats in Jadavpur University and Government Engineering Colleges are strictly reserved for permanent residents of West Bengal."
+    },
+    {
+      "question": "What is the tuition fee structure of Jadavpur University through WBJEE?",
+      "answer": "Jadavpur University’s Faculty of Engineering and Technology (FET) offers one of the most affordable premier engineering educations in the world. The total tuition fee for most 4-year B.E. programs (such as Computer Science, Mechanical, Civil, Electrical) is approximately ₹10,000 for the entire four-year degree (roughly ₹2,400 per year). Information Technology has a self-financed fee structure of approximately ₹30,000 per year."
+    },
+    {
+      "question": "Can non-domicile candidates get admission into Jadavpur University?",
+      "answer": "Yes, but competition is exceptionally intense. Non-domicile candidates from other Indian states can compete for the 10% All-India general seats at Jadavpur University. Securing Computer Science & Engineering (CSE) or Information Technology (IT) in the All-India open quota typically requires a WBJEE General Merit Rank within the top 50 to 120."
+    },
+    {
+      "question": "What is the syllabus difference between JEE Main and WBJEE?",
+      "answer": "While both examinations are broadly based on Class 11 and 12 Physics, Chemistry, and Mathematics, WBJEE places significantly greater weightage on Mathematics (50% of the total score) and features a distinct structural format with 3 question categories. In Mathematics, WBJEE tests deep coordinate geometry, calculus properties, and classical algebra with higher computational rigor than typical JEE Main shifts."
+    },
+    {
+      "question": "Are calculators allowed in the WBJEE examination hall?",
+      "answer": "No. Physical calculators, logarithmic tables, mobile phones, smartwatches, or any electronic calculation aids are strictly prohibited in the WBJEE examination hall. Candidates must perform all mathematical calculations manually on the rough work pages provided inside the test question booklet."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "WBJEE Papers & Formats",
+      "description": "Inspect previous WBJEE Paper 1 (Mathematics) and Paper 2 (Physics & Chemistry) papers across Category 1, 2, and 3 formats.",
+      "href": "/papers/jee",
+      "ctaText": "Practice WBJEE Papers"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track official WBJEEB registration dates, admit card downloads, exam dates, answer key objections, and e-counseling rounds.",
+      "href": "/exam-calendar?category=engineering",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "MHT CET 2027 State Benchmark",
+      "description": "Compare state-level zero-negative-marking engineering CET dates & preparation.",
+      "href": "/exams/mht-cet",
+      "ctaText": "View MHT CET 2027"
+    },
+    {
+      "title": "Student Guides & Career Articles",
+      "description": "Read expert advice on Jadavpur University campus placements, engineering branch selection, and domicile documentation.",
+      "href": "/guides/how-to-choose-college-india",
+      "ctaText": "Browse Guides"
+    }
+  ],
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://wbjeeb.nic.in/wbjee/",
+    "sourceNote": "Last updated: 2026-12-09. Source: wbjeeb.nic.in and wbjeeb.nic.in/wbjee/. Official WBJEE 2027 schedule & information bulletin await WBJEEB publication.",
+    "events": [
+      {
+        "event": "Registration Open",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://wbjeeb.nic.in/wbjee/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Registration Close",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://wbjeeb.nic.in/wbjee/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Admit Card",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://wbjeeb.nic.in/wbjee/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Exam Date",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://wbjeeb.nic.in/wbjee/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://wbjeeb.nic.in/wbjee/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "jee-main",
+    "jee-advanced",
+    "bitsat",
+    "mht-cet",
+    "comedk"
+  ]
+}

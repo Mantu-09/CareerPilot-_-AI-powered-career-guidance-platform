@@ -19,7 +19,13 @@ import {
   Building2,
   HelpCircle
 } from 'lucide-react';
-import { getExamHubBySlug, getAllExamHubs } from '../content/exams/examHubData';
+import type { ExamHubDetail } from '../content/exams/examHubData';
+import {
+  getSyncExamHubBySlug,
+  loadExamHubChunk,
+  getExamMetaDirectory,
+  getExamMetaSummaryBySlug,
+} from '../content/exams/examHubLoader';
 import { getExamRegistryBySlug } from '../content/exams/examOfficialRegistry';
 
 const PREDICTOR_SUPPORTED_EXAMS: Record<string, string> = {
@@ -35,9 +41,45 @@ const PREDICTOR_SUPPORTED_EXAMS: Record<string, string> = {
 
 const ExamHubPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const exam = getExamHubBySlug(slug || '');
+  const cleanSlug = (slug || '').toLowerCase().trim();
+  const [exam, setExam] = useState<ExamHubDetail | undefined>(() => getSyncExamHubBySlug(cleanSlug));
+  const [isLoadingChunk, setIsLoadingChunk] = useState<boolean>(() => Boolean(cleanSlug && !getSyncExamHubBySlug(cleanSlug)));
+  const directory = getExamMetaDirectory();
+  const metaSummary = getExamMetaSummaryBySlug(cleanSlug);
   const registryRecord = exam ? getExamRegistryBySlug(exam.slug) : undefined;
   const predictorParam = exam ? PREDICTOR_SUPPORTED_EXAMS[exam.slug] : undefined;
+
+  useEffect(() => {
+    const sync = getSyncExamHubBySlug(cleanSlug);
+    if (sync) {
+      setExam(sync);
+      setIsLoadingChunk(false);
+      return;
+    }
+    if (!cleanSlug) {
+      setExam(undefined);
+      setIsLoadingChunk(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingChunk(true);
+    loadExamHubChunk(cleanSlug)
+      .then((loaded) => {
+        if (!cancelled) {
+          setExam(loaded);
+          setIsLoadingChunk(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setExam(undefined);
+          setIsLoadingChunk(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [cleanSlug]);
 
   useEffect(() => {
     if (exam) {
@@ -48,6 +90,22 @@ const ExamHubPage: React.FC = () => {
   // Local state for active subject tab and FAQ accordion (all open by default so full FAQs render in SSR & HTML)
   const [activeSubjectIndex, setActiveSubjectIndex] = useState(0);
   const [closedFaqIndices, setClosedFaqIndices] = useState<Set<number>>(() => new Set());
+
+  if (isLoadingChunk && !exam && metaSummary) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-gray-900 pt-24 pb-16 px-4">
+        <Helmet>
+          <title>{metaSummary.metaTitle}</title>
+          <meta name="description" content={metaSummary.metaDescription} />
+        </Helmet>
+        <div className="max-w-6xl mx-auto bg-white dark:bg-gray-800 rounded-3xl p-8 border border-gray-100 dark:border-gray-700 animate-pulse space-y-4">
+          <div className="h-6 w-48 bg-gray-200 dark:bg-gray-700 rounded-lg" />
+          <div className="h-10 w-3/4 bg-gray-200 dark:bg-gray-700 rounded-xl" />
+          <div className="h-24 w-full bg-gray-100 dark:bg-gray-700/60 rounded-2xl" />
+        </div>
+      </div>
+    );
+  }
 
   if (!exam) {
     return (
@@ -67,7 +125,7 @@ const ExamHubPage: React.FC = () => {
             The exam page you are looking for is currently being prepared or does not exist. Browse our active national entrance exam hubs below.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            {getAllExamHubs().map(h => (
+            {directory.map(h => (
               <Link
                 key={h.slug}
                 to={`/exams/${h.slug}`}
@@ -945,7 +1003,7 @@ const ExamHubPage: React.FC = () => {
           {/* Related Exam Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {(exam.relatedExamSlugs || []).map((relSlug) => {
-              const relExam = getExamHubBySlug(relSlug);
+              const relExam = getExamMetaSummaryBySlug(relSlug);
               if (!relExam) return null;
               return (
                 <div
@@ -958,7 +1016,7 @@ const ExamHubPage: React.FC = () => {
                         {relExam.category}
                       </span>
                       <span className="text-xs font-mono text-gray-500 dark:text-gray-400">
-                        {relExam.pattern.totalMarks} Marks
+                        {relExam.totalMarks} Marks
                       </span>
                     </div>
                     <h3 className="text-base font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-2">
@@ -980,10 +1038,10 @@ const ExamHubPage: React.FC = () => {
           {/* Directory Strip: All Exam Guides */}
           <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
             <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
-              Explore All {getAllExamHubs().length} National, State &amp; Board Entrance Exam Guides
+              Explore All {directory.length} National, State &amp; Board Entrance Exam Guides
             </h3>
             <div className="flex flex-wrap gap-2">
-              {getAllExamHubs().map((hub) => {
+              {directory.map((hub) => {
                 const isCurrent = hub.slug === exam.slug;
                 return (
                   <Link

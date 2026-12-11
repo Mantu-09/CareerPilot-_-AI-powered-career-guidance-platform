@@ -1,0 +1,238 @@
+{
+  "slug": "xat",
+  "name": "XAT",
+  "shortName": "XAT",
+  "officialTitle": "Xavier Aptitude Test",
+  "conductingAuthority": "XLRI — Xavier School of Management, Jamshedpur",
+  "officialPortal": "https://xatonline.in",
+  "category": "Management",
+  "tagline": "Definitive XAT 2027 guide: January 3, 2027 exam schedule, unique Decision Making section strategy, +1/-0.25 & unattempted penalty rules, and XLRI cutoffs.",
+  "metaTitle": "XAT 2027: Jan 3 Date, DM & XLRI Cutoffs | CareerPilot",
+  "metaDescription": "XAT 2027 guide for XLRI MBA: Jan 3, 2027 CBT schedule, Decision Making strategy, +1/-0.25 negative marking, unattempted rules & 160+ B-school cutoffs.",
+  "primaryTargetKeyword": "xat 2027 exam pattern decision making and cutoffs",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "The Xavier Aptitude Test (XAT), conducted annually by XLRI Jamshedpur on xatonline.in, is India’s premier national MBA/PGDM entrance exam accepted by XLRI Jamshedpur/Delhi-NCR, XIMB, IMT Ghaziabad, and 160+ associate B-schools, testing Verbal & Logical Ability, Decision Making, Quantitative & Data Interpretation, and General Knowledge.",
+    "admissionScope": [
+      "Primary entrance test for XLRI Jamshedpur and XLRI Delhi-NCR (BM, HRM & PGDM programs)",
+      "Accepted by 160+ leading management institutions including XIMB, IMT Ghaziabad, TAPMI Manipal, MICA, GIM Goa, Great Lakes, and IRMA",
+      "Distinct Decision Making (DM) case-study section tests ethical judgment, stakeholder balance, and business reasoning unlike speed-only tests"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "XLRI Jamshedpur"
+      },
+      {
+        "label": "2027 Exam Date",
+        "value": "January 3, 2027 (Confirmed)"
+      },
+      {
+        "label": "Part 1 + Part 2",
+        "value": "180 Minutes CBT Total"
+      },
+      {
+        "label": "Marking Scheme",
+        "value": "+1 Correct / -0.25 Wrong"
+      },
+      {
+        "label": "Unattempted Rule",
+        "value": "-0.10 after 8 Consecutive Skips"
+      },
+      {
+        "label": "Key Differentiator",
+        "value": "Decision Making Caselets"
+      }
+    ],
+    "detailedDescription": [
+      "Scheduled on January 3, 2027 on xatonline.in, XAT offers major non-IIM admission redemption for CAT aspirants alongside distinctive scoring mechanics: every incorrect MCQ deducts 0.25 marks, while leaving more than 8 questions unattempted cumulatively triggers a -0.10 penalty per additional unattempted question.",
+      "Because Part 2 General Knowledge carries zero negative marking and contributes during final XLRI interview selection rather than the Part 1 cutoff percentile, candidates focus maximum accuracy on Part 1 VALR, Decision Making, and QADI."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT)",
+    "duration": "180 Minutes total across Part 1 & Part 2 GK (verify exact bulletin slot breakdown on xatonline.in)",
+    "totalMarks": 95,
+    "totalQuestions": "Core Part 1 (VALR + Decision Making + QADI) + Part 2 General Knowledge",
+    "markingScheme": {
+      "correct": "+1 mark for every correct Part 1 answer",
+      "incorrect": "-0.25 mark penalty per wrong answer; GK has zero negative marking",
+      "unattempted": "First 8 unattempted questions exempt; -0.10 per question beyond 8 unattempted"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Verbal & Logical Ability (VALR)",
+        "sectionA": "Critical reasoning, poems, RC passages & grammar",
+        "sectionB": "Higher conceptual inference than CAT",
+        "totalMarks": 26
+      },
+      {
+        "subject": "Decision Making (DM)",
+        "sectionA": "Ethical dilemmas, HR conflicts, corporate caselets",
+        "sectionB": "Requires balanced practical decisions avoiding extremes",
+        "totalMarks": 21
+      },
+      {
+        "subject": "Quantitative Ability & DI (QADI)",
+        "sectionA": "Geometry, numbers, algebra, functions & multi-table DI",
+        "sectionB": "Longer multi-concept questions with zero rush",
+        "totalMarks": 28
+      },
+      {
+        "subject": "Part 2: General Knowledge (GK)",
+        "sectionA": "Current affairs, economy & business static trivia",
+        "sectionB": "No negative marking; used at XLRI PI stage",
+        "totalMarks": 20
+      }
+    ],
+    "patternHighlights": [
+      "Manage the 8-unattempted-question exemption intentionally so penalties do not erode percentile.",
+      "Part 1 alone governs primary shortlisting percentiles; GK is evaluated separately by XLRI."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No upper age limit.",
+    "qualifyingExam": "Recognized Bachelor’s degree of minimum 3 years in any discipline; final-year 2027 graduating students can apply.",
+    "compulsorySubjects": [
+      "Graduation in any stream"
+    ],
+    "minimumMarks": "Graduation pass (no minimum % cap to sit XAT; institute criteria vary).",
+    "attemptLimit": "Unlimited attempts.",
+    "reservationRules": [
+      "Individual associate institutions follow their respective institutional norms; check xatonline.in for XLRI seat policies."
+    ],
+    "detailedNotes": [
+      "XAT scores remain a primary backup and standalone goal for Tier-1 MBA/HRM admits alongside CAT."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Decision Making Mastery",
+      "weightage": "21 Questions — Decisive Sectional Hurdle",
+      "summary": "Practice past 10 years of official XLRI Decision Making papers to calibrate ethical & stakeholder neutrality.",
+      "chapters": [
+        {
+          "name": "Ethical & HR Dilemmas",
+          "focusAreas": "Long-term legal compliance, customer trust, employee fairness without extreme assumptions"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Past XAT Decision Making & QADI Deepening (Post-CAT Sprint)",
+      "timeline": "December 2026",
+      "milestones": [
+        "Solve 8–10 official XAT previous papers focusing exclusively on DM answer logic and VALR poem/RC inference.",
+        "Practice full 3-hour stamina tests with unattempted penalty tracking ahead of January 3, 2027."
+      ],
+      "recommendedStrategy": "Avoid aggressive wild guessing, but target leaving at most 8–12 unattempted items total across Part 1."
+    }
+  ],
+  "examDayGuidelines": [
+    "Carry XAT Admit Card, valid original photo ID, and verify January 3, 2027 test center reporting window."
+  ],
+  "faqs": [
+    {
+      "question": "When is XAT 2027 held?",
+      "answer": "XAT 2027 is scheduled for January 3, 2027 as published on xatonline.in."
+    },
+    {
+      "question": "How does the XAT unattempted penalty work?",
+      "answer": "The first 8 unattempted questions incur zero penalty; each unattempted question in Part 1 beyond 8 incurs a -0.10 mark deduction."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Compare CAT & IIM Eligibility",
+      "description": "Review MBA percentiles, 204-mark pattern & profile scoring.",
+      "href": "/exams/cat",
+      "ctaText": "View CAT Hub"
+    },
+    {
+      "title": "CMAT 2027 (Open till Dec 20)",
+      "description": "NTA national MBA exam scheduled February 11, 2027.",
+      "href": "/exams/cmat",
+      "ctaText": "View CMAT Guide"
+    },
+    {
+      "title": "CAT & Management Papers",
+      "description": "Review MBA question patterns across sections.",
+      "href": "/papers/cat",
+      "ctaText": "Practice MBA Papers"
+    },
+    {
+      "title": "2027 Exam Calendar",
+      "description": "Track all 2027 MBA entrance portals.",
+      "href": "/exam-calendar",
+      "ctaText": "View Calendar"
+    },
+    {
+      "title": "CA + MBA Finance Track",
+      "description": "Explore Chartered Accountant + MBA dual options.",
+      "href": "/careers/chartered-accountant",
+      "ctaText": "Explore Career Guide"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When is XAT 2027 exam date?",
+      "shortAnswer": "XLRI Jamshedpur conducts XAT 2027 on Sunday, January 3, 2027 across 110+ test cities."
+    },
+    {
+      "question": "How does XAT unattempted negative marking work?",
+      "shortAnswer": "Up to 8 skipped questions carry zero penalty; every unattempted question beyond 8 in Part 1 deducts -0.10 mark (wrong MCQs deduct -0.25)."
+    },
+    {
+      "question": "Does XLRI count GK in initial interview shortlists?",
+      "shortAnswer": "No. GK (Part 2) carries zero negative marking and enters evaluation during XLRI GD-PI selection rather than initial BM/HRM percentile cutoffs."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "XAT 2027 base registration ₹2,300 plus ₹200 per XLRI program (BM/HRM) selected via xatonline.in (extended deadline Dec 11, 2026).",
+    "requiredDocuments": [
+      "Graduation marksheets & degree certificate + Class 10/12 scores for XLRI program shortlisting",
+      "XAT Admit Card & valid original Photo ID at center",
+      "Work experience documentation for XLRI interview rounds"
+    ],
+    "applicationSteps": [
+      "Complete registration on xatonline.in and apply explicitly to XAMI partner institutes (XIMB, IMT Ghaziabad, GIM Goa, TAPMI, Great Lakes).",
+      "Practice Decision Making (DM) caselets separating stakeholder ethics, legality & business viability.",
+      "Reconcile unattempted penalty budget inside Part 1 so no random guesses leak -0.25 marks unnecessarily."
+    ],
+    "admitCardAndKeyGuidance": "Download XAT 2027 Admit Card from xatonline.in dashboard ahead of Jan 3, 2027; response sheets and normalized percentiles declare before XLRI GD-PI shortlists.",
+    "counsellingAndColleges": "Scores govern XLRI Jamshedpur & XLRI Delhi-NCR (BM and flagship HRM) plus 160+ associate MBA institutes running independent GD-PI rounds."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://xatonline.in",
+    "sourceNote": "Last checked: 2026-12-11. Source: xatonline.in (XLRI extended registration deadline till Dec 11, 2026; Admit Card expected ~Dec 20; Exam Jan 3, 2027).",
+    "events": [
+      {
+        "event": "Extended Registration Window",
+        "date": "Extended till 11 December 2026 (Fee ₹2,300 + ₹200/XLRI program)",
+        "officialUrl": "https://xatonline.in",
+        "status": "confirmed"
+      },
+      {
+        "event": "XAT 2027 Exam Date",
+        "date": "January 3, 2027 (2:00 PM – 5:00 PM)",
+        "officialUrl": "https://xatonline.in",
+        "status": "confirmed"
+      },
+      {
+        "event": "Admit Card & Result",
+        "date": "Admit card expected Dec 20, 2026 on xatonline.in",
+        "officialUrl": "https://xatonline.in",
+        "status": "confirmed"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cat",
+    "cuet-pg"
+  ]
+}
