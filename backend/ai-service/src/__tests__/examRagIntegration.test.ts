@@ -26,7 +26,7 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
     const regenerated = buildGeneratedKnowledgeFile(raw);
     assert.equal(regenerated.bundleHash, REGISTRY_BUNDLE_HASH);
     assert.equal(regenerated.records.length, EXAM_OFFICIAL_KNOWLEDGE.length);
-    assert.equal(REGISTRY_LAST_VERIFIED, '2026-12-11');
+    assert.equal(REGISTRY_LAST_VERIFIED, '2026-12-12');
     assert.ok(EXAM_OFFICIAL_KNOWLEDGE.every((r) => Boolean(r.sourceSectionOrRef) && Boolean(r.evidenceClassification)));
     assert.ok(EXAM_OFFICIAL_KNOWLEDGE.every((r) => r.publishedDate !== r.lastVerified));
   });
@@ -243,10 +243,18 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
     assert.doesNotMatch(streamedFull, /2027-05-02/);
     assert.match(streamedFull, /Awaiting official announcement/);
 
-    // 6. Deadline expiry safety: XAT registration closes after Dec 11, 2026
+    // 6. Deadline expiry safety: XAT Dec 11 deadline has passed in registry AND active open records roll over automatically after deadline
     const xatRec = EXAM_OFFICIAL_KNOWLEDGE.find((r) => r.id === 'xat')!;
-    assert.equal(getEffectiveExamStatus(xatRec, '2026-12-11'), 'Registration open');
+    assert.equal(xatRec.verificationStatus, 'Status pending review (deadline passed)');
     assert.equal(getEffectiveExamStatus(xatRec, '2026-12-12'), 'Status pending review (deadline passed)');
+    const cmatRec = EXAM_OFFICIAL_KNOWLEDGE.find((r) => r.id === 'cmat')!;
+    assert.equal(getEffectiveExamStatus(cmatRec, '2026-12-20'), 'Registration open');
+    assert.equal(getEffectiveExamStatus(cmatRec, '2026-12-21'), 'Status pending review (deadline passed)');
+
+    const xatCtx = buildVerifiedExamContext('XAT 2027 registration deadline');
+    assert.match(xatCtx.contextBlock, /\[Status pending review \(deadline passed\)\]/);
+    assert.match(xatCtx.contextBlock, /REGISTRATION DEADLINE NOTICE/);
+    assert.doesNotMatch(xatCtx.contextBlock, /\[Registration open\]/);
 
     // 7. CMAT fee must reflect verified NTA Bulletin p.4 category fees (never late fee ₹500 alone)
     const cmatCardMarkdown = [
@@ -256,7 +264,7 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
       '```',
     ].join('\n');
     const cmatGrounded = JSON.parse(
-      sanitizeAndGroundExamCardsInMarkdown(cmatCardMarkdown, 'CMAT 2027 exam date and fee')
+      sanitizeAndGroundExamCardsInMarkdown(cmatCardMarkdown, 'CMAT 2027 exam date and fee', '2026-12-12')
         .match(/```card\n([\s\S]*?)\n```/)![1]
     );
     assert.equal(cmatGrounded.exam_date, 'Feb 11, 2027');
@@ -266,18 +274,26 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
     assert.match(cmatGrounded.late_fee, /₹500/);
     assert.equal(cmatGrounded.admit_card_date, 'Feb 4, 2027');
 
-    // 8. XAT card must separate exam_date, admit_card_date, registration_deadline, and fee
+    // 8. XAT card must separate exam_date, admit_card_date, registration_deadline, and fee, and reflect deadline passed
     const xatCardMarkdown = '```card\n{"type":"exam_card","exam_name":"XAT 2027"}\n```';
     const xatGrounded = JSON.parse(
-      sanitizeAndGroundExamCardsInMarkdown(xatCardMarkdown, 'XAT 2027 exam date')
+      sanitizeAndGroundExamCardsInMarkdown(xatCardMarkdown, 'XAT 2027 exam date', '2026-12-12')
         .match(/```card\n([\s\S]*?)\n```/)![1]
     );
     assert.equal(xatGrounded.exam_date, 'Jan 3, 2027 (2:00–5:00 PM IST)');
     assert.doesNotMatch(xatGrounded.exam_date, /Reg Extended|Admit Card|₹2,300/i);
     assert.equal(xatGrounded.admit_card_date, '~Dec 20, 2026');
-    assert.equal(xatGrounded.registration_deadline, 'Extended till Dec 11, 2026');
+    assert.equal(xatGrounded.status, 'Status pending review (deadline passed)');
+    assert.equal(xatGrounded.registration_deadline, 'Deadline 2026-12-11 passed (check portal)');
     assert.doesNotMatch(xatGrounded.registration_deadline, /Fee|₹2,300/i);
     assert.match(xatGrounded.fee, /₹2,300/);
+
+    const cmatPostDeadline = JSON.parse(
+      sanitizeAndGroundExamCardsInMarkdown(cmatCardMarkdown, 'CMAT 2027 exam date and fee', '2026-12-21')
+        .match(/```card\n([\s\S]*?)\n```/)![1]
+    );
+    assert.equal(cmatPostDeadline.registration_deadline, 'Deadline 2026-12-20 passed (check portal)');
+    assert.equal(cmatPostDeadline.status, 'Status pending review (deadline passed)');
   });
 
   it('produces clean, non-leaking structured card fields across all 42 official exam registry records', () => {
