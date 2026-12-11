@@ -269,7 +269,7 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
     // 8. XAT card must separate exam_date, admit_card_date, registration_deadline, and fee
     const xatCardMarkdown = '```card\n{"type":"exam_card","exam_name":"XAT 2027"}\n```';
     const xatGrounded = JSON.parse(
-      sanitizeAndGroundExamCardsInMarkdown(xatCardMarkdown, 'XAT 2027 exam date')
+      sanitizeAndGroundExamCardsInMarkdown(xatCardMarkdown, 'XAT 2027 exam date', '2026-12-11')
         .match(/```card\n([\s\S]*?)\n```/)![1]
     );
     assert.equal(xatGrounded.exam_date, 'Jan 3, 2027 (2:00–5:00 PM IST)');
@@ -278,6 +278,12 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
     assert.equal(xatGrounded.registration_deadline, 'Extended till Dec 11, 2026');
     assert.doesNotMatch(xatGrounded.registration_deadline, /Fee|₹2,300/i);
     assert.match(xatGrounded.fee, /₹2,300/);
+
+    const xatPostDeadline = JSON.parse(
+      sanitizeAndGroundExamCardsInMarkdown(xatCardMarkdown, 'XAT 2027 exam date', '2026-12-12')
+        .match(/```card\n([\s\S]*?)\n```/)![1]
+    );
+    assert.equal(xatPostDeadline.registration_deadline, 'Deadline 2026-12-11 passed (check portal)');
   });
 
   it('produces clean, non-leaking structured card fields across all 42 official exam registry records', () => {
