@@ -94,7 +94,7 @@
   "devDependencies": {
     "concurrently": "^8.2.2",
     "prettier": "^3.1.0",
-    "rimraf": "^5.0.5"
+    "rimraf": "^6.1.4"
   },
   "dependencies": {
     "nodemailer": "^10.0.14"
