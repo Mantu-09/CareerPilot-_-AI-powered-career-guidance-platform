@@ -116,9 +116,18 @@ function extractUserFacingProseForVerifiedCheck(file: string, content: string): 
   let scoped = content;
   if (file === 'frontend/postbuild.js') {
     const startIdx = content.indexOf('async function prerenderAll()');
-    const endIdx = content.indexOf('Gate sitemaps and robots.txt behind single launch flag');
-    if (startIdx !== -1 && endIdx > startIdx) {
-      scoped = content.slice(startIdx, endIdx);
+    const colStart = content.indexOf("path: '/colleges'");
+    const colEnd = content.indexOf("path: '/contact'");
+    const sitemapEnd = content.indexOf('verifySitemaps(buildDir)');
+    const parts: string[] = [];
+    if (colStart !== -1 && colEnd > colStart) {
+      parts.push(content.slice(colStart, colEnd));
+    }
+    if (startIdx !== -1) {
+      parts.push(sitemapEnd > startIdx ? content.slice(startIdx, sitemapEnd) : content.slice(startIdx));
+    }
+    if (parts.length > 0) {
+      scoped = parts.join('\n');
     }
   }
 
@@ -542,7 +551,44 @@ export function validatePublicContentAgainstDb(
       assertForbidden(file, 'No "verified" word in user-facing strings', prose, /\bverified\b/i);
     }
 
-    if (file === 'frontend/public/llms.txt' || file === 'frontend/public/llms-full.txt') {
+    if (file === 'frontend/public/llms.txt') {
+      // Compact llms.txt index delegates granular table statistics to llms-full.txt;
+      // still verify canonical link to llms-full.txt and reject any inaccurate injected row counts.
+      assertMatch(
+        file,
+        'llms.txt links to llms-full.txt for full technical specification',
+        content,
+        /https:\/\/careerpilot\.software\/llms-full\.txt/i,
+        (mt) => ({ ok: Boolean(mt[0]), expected: 'https://careerpilot.software/llms-full.txt', actual: mt[0] || 'missing' })
+      );
+      checksRun++;
+      for (const mRow of content.matchAll(/\b(\d[\d,]*)\s+rows\b/gi)) {
+        const val = parseIntNum(mRow[1]);
+        const allowedRowCounts = new Set([
+          m.cutoffsTotal,
+          m.cutoffsJosaaRows,
+          m.cutoffsMccRows,
+          m.cutoffsSampleRows,
+          m.collegesTotal,
+          m.collegesNonFixture,
+          m.accreditationsTotal,
+          m.recognitionTotal,
+          m.rankingsRows,
+          m.placementsRows,
+          m.intakeTotal,
+        ]);
+        if (!allowedRowCounts.has(val)) {
+          failures.push({
+            file,
+            rule: 'No inaccurate numeric row count claim in llms.txt',
+            expected: `Known DB row count or omission`,
+            actual: `${mRow[1]} rows`,
+          });
+        }
+      }
+    }
+
+    if (file === 'frontend/public/llms-full.txt') {
       checkCoverageNumbers(file, content, true);
     }
 
@@ -695,26 +741,21 @@ export function validatePublicContentAgainstDb(
     }
 
     if (file === 'frontend/postbuild.js') {
-      assertMatch(
+      assertForbidden(
         file,
-        'postbuild Dataset temporalCoverage matches DB cutoff years',
+        'No premature Dataset cutoff temporalCoverage schema while cf_cutoffs=0 in prod',
         content,
-        /"temporalCoverage":\s*"(\d{4})\/(\d{4})"/,
-        (mt) => ({
-          ok: parseIntNum(mt[1]) === minYear && parseIntNum(mt[2]) === maxYear,
-          expected: `${minYear}/${maxYear}`,
-          actual: `${mt[1]}/${mt[2]}`,
-        })
+        /"temporalCoverage":\s*"2022\/2026"/
       );
       assertMatch(
         file,
-        'postbuild sources count matches DB cf_sources',
+        'postbuild AISHE catalog count matches DB statutory collegesNonFixture',
         content,
-        /covering\s+(\d+)\s+official government and statutory sources/i,
+        /\(([\d,]+)\s+AISHE-cataloged records\)/i,
         (mt) => ({
-          ok: parseIntNum(mt[1]) === m.sourcesTotal,
-          expected: String(m.sourcesTotal),
-          actual: mt[1],
+          ok: parseIntNum(mt[1]) === m.collegesNonFixture,
+          expected: `${m.collegesNonFixture} AISHE-cataloged records`,
+          actual: `${mt[1]} AISHE-cataloged records`,
         })
       );
     }

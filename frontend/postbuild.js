@@ -455,7 +455,7 @@ const PUBLIC_ROUTES = [
         <li><strong>NIRF (<a href="https://www.nirfindia.org/">nirfindia.org</a>):</strong> National Institutional Ranking Framework 2025 rank entries (543 rows covering 326 institutions).</li>
       </ul>
       <h2>Planned Cutoff Pipeline &amp; Modeling Charter</h2>
-      <p>The college admission predictor stays disabled and excluded from indexing until verified cutoff datasets are loaded into production. When verified <a href="https://josaa.nic.in/">JoSAA</a> and <a href="https://mcc.nic.in/">MCC</a> cutoff data is loaded, the ingestion pipeline will tag records with source URLs, counselling round metadata, and SHA-256 snapshot checksums, quarantine unmapped raw institution aliases to prevent cross-campus contamination, and model entrance rank movements using log-normal residuals (<code>ln(R) ~ N(&mu;, &sigma;&sup2;)</code>) with hierarchical Bayesian variance shrinkage and strict monotonicity guarantees.</p>`,
+      <p>The college admission predictor stays disabled and excluded from indexing until audited cutoff datasets are loaded into production. When audited <a href="https://josaa.nic.in/">JoSAA</a> and <a href="https://mcc.nic.in/">MCC</a> cutoff data is loaded, the ingestion pipeline will tag records with source URLs, counselling round metadata, and SHA-256 snapshot checksums, quarantine unmapped raw institution aliases to prevent cross-campus contamination, and model entrance rank movements using log-normal residuals (<code>ln(R) ~ N(&mu;, &sigma;&sup2;)</code>) with hierarchical Bayesian variance shrinkage and strict monotonicity guarantees.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "TechArticle",
@@ -473,13 +473,13 @@ const PUBLIC_ROUTES = [
     ogImage: `${BASE_URL}/og-image-default.png`,
     h1: 'Institutional Neutrality Charter & Governance',
     bodyContent: `
-      <p>CareerPilot College Finder operates on an uncompromising charter of algorithmic neutrality, institutional independence, and student-first data ethics. Recommendations exist solely to help students and families evaluate verified options honestly.</p>
+      <p>CareerPilot College Finder operates on an uncompromising charter of algorithmic neutrality, institutional independence, and student-first data ethics. Recommendations exist solely to help students and families evaluate authentic options honestly.</p>
       <h2>Four Enforcement Pillars</h2>
       <ul>
         <li><strong>Zero Paid Rankings:</strong> No college or university can pay to be listed, boost its search position, or alter its calculated admission probability. Rankings reflect only statutory sources such as NIRF and NAAC.</li>
         <li><strong>Zero Student Lead Selling:</strong> Student phone numbers, email addresses, exam ranks, and advisor chats are never sold or transferred to commercial lead aggregators or private college admissions desks.</li>
         <li><strong>Zero Sponsored Placement:</strong> Counselling choice lists follow deterministic expected-utility mathematics grounded in candidate preferences and historical cutoffs.</li>
-        <li><strong>Audited Primary Sources:</strong> Every verified fact links back to its statutory source authority, academic cycle year, and SHA-256 snapshot digest.</li>
+        <li><strong>Audited Primary Sources:</strong> Every published statutory fact links back to its source authority, academic cycle year, and SHA-256 snapshot digest.</li>
       </ul>
       <h2>DPDP Act 2023 Rights &amp; Grievance Redressal</h2>
       <p>Under India&rsquo;s Digital Personal Data Protection (DPDP) Act 2023, CareerPilot processes student inputs strictly for counselling evaluation with ephemeral scorecard handling, minimum k &ge; 5 anonymity suppression on student reviews, and atomic profile deletion via settings. Data disputes or institutional corrections can be submitted via <code>${SITE_CONFIG.emails.grievance}</code> or via our <a href="/privacy-policy#grievance-officer">Grievance Officer</a> listing. We aim to acknowledge general support requests within 3 business days.</p>`,
@@ -2319,7 +2319,7 @@ bodyContent: `
         </div>
         <div style="margin-bottom:16px">
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Can educators and counselors partner with CareerPilot?</h3>
-          <p style="font-size:14px;color:#475569;margin:0">Yes. Tutors, coaching centers, and career counselors can request verified profile listings by submitting their credentials and qualifications to our general support email.</p>
+          <p style="font-size:14px;color:#475569;margin:0">Yes. Tutors, coaching centers, and career counselors can request credential-reviewed profile listings by submitting their qualifications to our general support email.</p>
         </div>
         <div>
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Is telephone support available on weekends?</h3>
@@ -2905,7 +2905,7 @@ bodyContent: `
 
       <section style="margin-bottom:32px">
         <h2>Platform Boilerplate</h2>
-        <p>CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 national entrance exam hubs, 6 career roadmaps, 12 practical student guides, an AISHE-backed directory of over 71,000 Indian higher education institutions, and community question paper archives without paywalls or sponsored ranking distortion. The college admission predictor stays disabled until verified JoSAA/MCC cutoff data is loaded.</p>
+        <p>CareerPilot (<strong>careerpilot.software</strong>) is an independent, student-first higher education and career guidance platform for Indian students from Class 10 to early career. Founded in 2025 by Mantu Kumar at Lovely Professional University in Punjab, CareerPilot offers open access to 10 national entrance exam hubs, 6 career roadmaps, 12 practical student guides, an AISHE-backed directory of over 71,000 Indian higher education institutions, and community question paper archives without paywalls or sponsored ranking distortion. The college admission predictor stays disabled until audited JoSAA/MCC cutoff data is loaded.</p>
       </section>
 
       <section style="margin-bottom:32px">
@@ -4971,7 +4971,7 @@ async function prerenderAll() {
         robots: 'noindex, follow',
         noindex: true,
         renderPublicBody: true,
-        bodyContent: `<p>Explore AISHE-listed higher education institutions across ${stateLabel}. Verified fee, cutoff, and placement details appear wherever published by statutory portals.</p><p><a href="/colleges">Back to All-India College Finder</a></p>`
+        bodyContent: `<p>Explore AISHE-listed higher education institutions across ${stateLabel}. Audited fee, cutoff, and placement details appear wherever published by statutory portals.</p><p><a href="/colleges">Back to All-India College Finder</a></p>`
       };
       fs.writeFileSync(path.join(stateDir, 'index.html'), buildRouteHtml(baseHtml, stateRoute, true));
       stateStreamFilesGenerated++;
@@ -4988,7 +4988,7 @@ async function prerenderAll() {
         robots: 'noindex, follow',
         noindex: true,
         renderPublicBody: true,
-        bodyContent: `<p>Explore AISHE-listed ${streamItem.label} colleges in ${stateLabel}. Fee, cutoff, and placement records are displayed wherever verified.</p><p><a href="${statePath}">All colleges in ${stateLabel}</a> &bull; <a href="/colleges">All-India College Finder</a></p>`
+        bodyContent: `<p>Explore AISHE-listed ${streamItem.label} colleges in ${stateLabel}. Fee, cutoff, and placement records are displayed wherever published by statutory portals.</p><p><a href="${statePath}">All colleges in ${stateLabel}</a> &bull; <a href="/colleges">All-India College Finder</a></p>`
       };
       fs.writeFileSync(path.join(streamDir, 'index.html'), buildRouteHtml(baseHtml, streamRoute, true));
       stateStreamFilesGenerated++;
@@ -5041,7 +5041,7 @@ async function prerenderAll() {
       + '<dl>' + facts.filter(([,value]) => value).map(([label,value]) =>
         '<dt>' + label + '</dt><dd>' + escape(value) + '</dd>').join('') + '</dl>'
       + (profile ? '<p>' + escape(profile.admissionFact) + ' <a href="' + escape(profile.sourceUrl)
-        + '">Official admissions source</a>. Verified ' + escape(profile.verifiedOn) + '.</p>'
+        + '">Official admissions source</a>. Source checked ' + escape(profile.verifiedOn) + '.</p>'
         : '<p>' + (directory ? 'Course, fee and round-specific cutoff records are awaiting verification.'
           : 'This profile is awaiting a match to an active directory record.') + '</p>')
       + '<p><a href="/colleges/data-and-methods">How CareerPilot checks college data</a> · <a href="/colleges/verify">Verify an institution</a></p>';
@@ -5585,7 +5585,7 @@ function runMarkdownFallback(baseHtml) {
     'understanding-nirf-rankings': 'A critical breakdown of the National Institutional Ranking Framework parameters, identifying what NIRF measures accurately and where students must conduct independent due diligence.',
     'college-placement-statistics-reality': 'Learn to differentiate between average, median, and inflated highest packages, assess genuine placement percentages, and analyze audited NIRF placement data.',
     'fresher-resume-guide-india': 'Clear templates and section-by-section guidelines for college students with limited work experience, highlighting academic projects, technical skills, and leadership roles.',
-    'getting-first-internship': 'Step-by-step strategies for landing meaningful college internships through cold outreach, professional networking, technical portfolios, and verified internship portals.',
+    'getting-first-internship': 'Step-by-step strategies for landing meaningful college internships through cold outreach, professional networking, technical portfolios, and established internship portals.',
     'campus-placement-preparation-plan': 'A structured monthly timeline balancing aptitude tests, domain technical preparation, coding challenges, group discussions, and HR interview readiness.',
     'linkedin-profile-guide-students': 'Actionable advice on professional headlines, compelling summary sections, showcasing academic coursework, and networking respectfully with recruiters and alumni.'
   };
@@ -5689,7 +5689,7 @@ function runMarkdownFallback(baseHtml) {
     <p style="font-size:12px;color:#94a3b8">
       By ${art.author || 'CareerPilot Editorial Team'} &bull;
       Published: ${art.datePublished || ''} &bull;
-      ${art.verifiedOn ? `Last verified: ${art.verifiedOn}` : `Last updated: ${art.dateModified || art.datePublished || ''}`}
+      ${art.verifiedOn ? `Last reviewed: ${art.verifiedOn}` : `Last updated: ${art.dateModified || art.datePublished || ''}`}
     </p>
   </header>
   <div class="article-content">

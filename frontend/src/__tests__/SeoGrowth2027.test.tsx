@@ -10,7 +10,10 @@ import {
   OFFICIAL_EXAM_REGISTRY,
   LAST_REGISTRY_VERIFICATION,
   getExamRegistryBySlug,
+  getEffectiveVerificationStatus,
 } from '../content/exams/examOfficialRegistry';
+import { renderToStaticMarkup } from 'react-dom/server';
+import CardRenderer from '../components/chat/CardRenderer';
 import {
   AD_ALLOWED_EXACT,
   AD_ALLOWED_EXAMS,
@@ -174,5 +177,30 @@ describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
     expect(indexHtml).toMatch(/gtag\('consent',\s*'default'/);
     expect(indexHtml).toMatch(/ad_storage:\s*'denied'/);
     expect(indexHtml).toMatch(/region:\s*EEA_UK_CH/);
+  });
+
+  it('enforces deadline expiry and safe ExamCard rendering (unannounced dates, applicant seats stripped, invalid links fallback)', () => {
+    const xat = OFFICIAL_EXAM_REGISTRY.find((r) => r.id === 'xat')!;
+    expect(getEffectiveVerificationStatus(xat, '2026-12-11')).toBe('Registration open');
+    expect(getEffectiveVerificationStatus(xat, '2026-12-12')).toBe('Status pending review (deadline passed)');
+
+    const html = renderToStaticMarkup(
+      CardRenderer({
+        rawJson: JSON.stringify({
+          type: 'exam_card',
+          exam_name: 'NEET UG 2027',
+          exam_date: null,
+          registration_deadline: 'Awaiting official notification',
+          status: 'Awaiting official announcement',
+          seats: '24+ lakh applicants',
+          official_source: 'https://neet.nta.nic.in',
+          calendar_link: '/exams/neet-ug',
+        }),
+      }) as any
+    );
+    expect(html).toContain('Awaiting official announcement');
+    expect(html).not.toContain('24+ lakh applicants');
+    expect(html).not.toContain('Registration closes in');
+    expect(html).toContain('https://neet.nta.nic.in');
   });
 });

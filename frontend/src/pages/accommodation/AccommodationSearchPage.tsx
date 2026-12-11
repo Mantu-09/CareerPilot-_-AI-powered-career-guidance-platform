@@ -842,7 +842,7 @@ const AccommodationSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 overflow-x-clip">
       <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
       {/* Hero Search Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 text-white py-12">
@@ -854,8 +854,8 @@ const AccommodationSearchPage: React.FC = () => {
 
           {/* Search Bar */}
           <div className="max-w-3xl mx-auto relative">
-            <div className="flex gap-2">
-              <div className="flex-1 relative">
+            <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex-1 min-w-0 relative">
                 <input
                   type="text"
                   placeholder="Search by city, locality, or near college..."
@@ -895,7 +895,7 @@ const AccommodationSearchPage: React.FC = () => {
               </div>
               <button
                 onClick={handleSearch}
-                className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-xl shadow-lg dark:shadow-gray-900/30 transition-colors"
+                className="w-full sm:w-auto shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-xl shadow-lg dark:shadow-gray-900/30 transition-colors"
               >
                 Search
               </button>
@@ -930,13 +930,13 @@ const AccommodationSearchPage: React.FC = () => {
             to="/rentmate/discover"
             className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl dark:shadow-gray-900/40 overflow-hidden hover:shadow-2xl transition-shadow"
           >
-            <div className="flex items-center justify-between p-5 md:p-6">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
-                  <span className="text-3xl">🤝</span>
+            <div className="flex items-center justify-between gap-3 p-4 sm:p-5 md:p-6">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                  <span className="text-2xl sm:text-3xl">🤝</span>
                 </div>
-                <div className="text-white">
-                  <h3 className="text-xl font-bold flex items-center gap-2">
+                <div className="text-white min-w-0">
+                  <h3 className="text-lg sm:text-xl font-bold flex flex-wrap items-center gap-2">
                     Find Roommate 
                     <span className="text-xs bg-white/30 text-white px-2 py-0.5 rounded-full font-normal">NEW</span>
                   </h3>
@@ -971,21 +971,21 @@ const AccommodationSearchPage: React.FC = () => {
           />
 
           {/* Results Section */}
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             {/* Results Header */}
-            <div className="flex items-center justify-between mb-6">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div className="min-w-0">
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {filters.city ? `PG in ${filters.city}` : 'All Properties'}
                 </h2>
                 <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">{hasFetched ? `${totalResults} properties found` : <span className="inline-block w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}</p>
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-4 max-w-full">
                 {/* Mobile Filter Button */}
                 <button
                   onClick={() => setShowFilters(true)}
-                  className="xl:hidden flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+                  className="xl:hidden flex items-center gap-2 px-3 sm:px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-sm sm:text-base"
                 >
                   <FilterIcon />
                   Filters
@@ -996,7 +996,7 @@ const AccommodationSearchPage: React.FC = () => {
                   value={filters.sortBy}
                   onChange={(e) => setFilters(prev => ({ ...prev, sortBy: e.target.value }))}
                   aria-label="Sort properties"
-                  className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                  className="max-w-full px-3 sm:px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base"
                 >
                   <option value="relevance">Relevance</option>
                   <option value="price_low">Price: Low to High</option>
@@ -1331,7 +1331,7 @@ const AccommodationSearchPage: React.FC = () => {
 
             {/* Right – Stats card */}
             <div className="flex-shrink-0 w-full lg:w-auto">
-              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 grid grid-cols-2 gap-4 min-w-[260px]">
+              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 grid grid-cols-2 gap-4 sm:min-w-[260px]">
                 {[
                   { number: '₹0', label: 'Listing Fee', icon: '💸' },
                   { number: '48h', label: 'Avg. Inquiry Time', icon: '⚡' },

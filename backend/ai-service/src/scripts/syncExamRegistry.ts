@@ -16,6 +16,7 @@ export interface SyncedOfficialExamRecord {
   publishedDate: string;
   lastVerified: string;
   verificationStatus: string;
+  registrationDeadline?: string;
   verifiedScheduleSummary: string;
   nextReviewDate: string;
   mode: string;
@@ -61,6 +62,7 @@ export function parseOfficialExamRegistrySource(tsSource: string): SyncedOfficia
       publishedDate: getStr('publishedDate'),
       lastVerified: getStr('lastVerified') || defaultVerified,
       verificationStatus: getStr('verificationStatus'),
+      registrationDeadline: getStr('registrationDeadline') || undefined,
       verifiedScheduleSummary: getStr('verifiedScheduleSummary'),
       nextReviewDate: getStr('nextReviewDate'),
       mode: getStr('mode'),
@@ -119,6 +121,7 @@ export interface SyncedOfficialExamRecord {
   publishedDate: string;
   lastVerified: string;
   verificationStatus: string;
+  registrationDeadline?: string;
   verifiedScheduleSummary: string;
   nextReviewDate: string;
   mode: string;

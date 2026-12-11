@@ -36,6 +36,7 @@ export function extractRegistrySources(tsSource) {
       publishedDate: get('publishedDate'),
       lastVerified: get('lastVerified'),
       verificationStatus: get('verificationStatus'),
+      registrationDeadline: get('registrationDeadline'),
       nextReviewDate: get('nextReviewDate'),
     });
   }
@@ -72,7 +73,13 @@ export function evaluateFreshnessDiff(currentRecords, baselineMap = {}, todayIso
 
   for (const rec of currentRecords) {
     const prev = baselineMap[rec.officialUrl];
-    const isDue = Boolean(rec.nextReviewDate && rec.nextReviewDate <= todayIso);
+    const deadlinePassed = Boolean(
+      rec.verificationStatus === 'Registration open' &&
+      rec.registrationDeadline &&
+      /^\d{4}-\d{2}-\d{2}$/.test(rec.registrationDeadline) &&
+      todayIso > rec.registrationDeadline
+    );
+    const isDue = deadlinePassed || Boolean(rec.nextReviewDate && rec.nextReviewDate <= todayIso);
     const hashChanged = Boolean(
       rec.httpStatus === 200 &&
       prev &&

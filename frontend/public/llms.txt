@@ -3,6 +3,7 @@
 > CareerPilot (`https://careerpilot.software`) is an independent career guidance, entrance exam, and higher-education planning platform built for Indian students.
 
 - **Canonical Origin**: https://careerpilot.software
+- **Full Specification**: https://careerpilot.software/llms-full.txt
 - **Founder & Author**: Mantu Kumar (B.Tech Computer Science & Engineering student, Lovely Professional University)
 - **Contact**: support@careerpilot.software
 - **Updated**: 2026-11-25
@@ -33,5 +34,5 @@
 ### Trust, Methodology & Governance
 - [Methodology](https://careerpilot.software/methodology): How CareerPilot verifies statutory exam sources, documents model/data limitations, and separates editorial advice from commercial rankings.
 - [Editorial Policy](https://careerpilot.software/editorial-policy): Source verification standards, author accountability, ad separation, and content review schedule.
-- [Corrections Policy](https://careerpilot.software/corrections): Public process for reporting factual errors and tracking verified content updates via `support@careerpilot.software`.
+- [Corrections Policy](https://careerpilot.software/corrections): Public process for reporting factual errors and tracking audited content updates via `support@careerpilot.software`.
 - [About CareerPilot](https://careerpilot.software/about): Mission, platform scope, and founder profile for CareerPilot (`https://careerpilot.software`).

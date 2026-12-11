@@ -270,6 +270,384 @@ export function buildVerifiedExamContext(queryText: string): VerifiedExamContext
 }
 
 /**
+ * Effective status helper: automatically flags expired "Registration open"
+ * records for review once registrationDeadline / nextReviewDate passes.
+ */
+export function getEffectiveExamStatus(
+  rec: Pick<SyncedOfficialExamRecord, 'verificationStatus' | 'registrationDeadline' | 'nextReviewDate'>,
+  asOfDateIso?: string
+): string {
+  const todayIso =
+    asOfDateIso ||
+    new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (rec.verificationStatus === 'Registration open') {
+    const expiryDate = rec.registrationDeadline || rec.nextReviewDate;
+    if (expiryDate && /^\d{4}-\d{2}-\d{2}$/.test(expiryDate) && todayIso > expiryDate) {
+      return 'Status pending review (deadline passed)';
+    }
+  }
+  return rec.verificationStatus;
+}
+
+export interface GroundedExamCardFields {
+  exam_name: string;
+  exam_date: string;
+  registration_deadline: string;
+  status: string;
+  official_source: string;
+  calendar_link: string;
+  fee?: string;
+}
+
+const CARD_ALLOWED_ROUTE_RE =
+  /^\/(exams\/[a-z0-9-]+|exam-calendar(\?[^#\s]*)?|colleges(\/[^\s]*)?|guides(\/[^\s]*)?|notes(\/[^\s]*)?|papers(\/[^\s]*)?)$/i;
+const APPLICANT_COUNT_AS_SEATS_RE =
+  /(applicant|candidate|aspirant|appeared|appearing|registered|test[\s-]*taker|lakh|million|crore)/i;
+const PROSE_UNANNOUNCED_RE =
+  /\b(?:not\s+(?:yet\s+)?(?:officially\s+)?(?:announced|released|declared|out)|awaiting\s+official|official\s+(?:schedule|dates?|notification|bulletin)\s+(?:has|have)\s+not\s+been\s+(?:announced|released)|abhi\s+ghoshit\s+nahi|nahi\s+aay[aei]|ghoshit\s+nahi)\b/i;
+
+function extractVerifiedExamDateText(rec: SyncedOfficialExamRecord, effectiveStatus: string): string {
+  if (/awaiting official/i.test(effectiveStatus) || rec.evidenceClassification === 'Awaiting official announcement') {
+    return 'Awaiting official announcement';
+  }
+  if (rec.id === 'cat') {
+    return 'CAT 2026 held Nov 29, 2026; CAT 2027 Awaiting official announcement';
+  }
+  if (rec.id === 'clat') {
+    return 'Held Dec 6, 2026 (2027 admission cycle)';
+  }
+  const s = rec.verifiedScheduleSummary || '';
+  const isTentative =
+    rec.evidenceClassification === 'Official tentative schedule' ||
+    /tentative/i.test(effectiveStatus) ||
+    /tentative\s+(?:exam\s+window|cbt\s+window|two-attempt\s+schedule)/i.test(s);
+
+  let rawDate = '';
+  const patterns = [
+    /(?:Exam\s+Dates?(?:\s+Confirmed)?|Exam\s+Window\s+Confirmed|Test\s+Dates|Testing\s+Window|Written\s+Entrance\s*\([^)]+\)|Prelims(?:\s*starts)?|DAT\s+Prelims)\s*:\s*([^|]+)/i,
+    /(?:Tentative\s+(?:Two-Attempt\s+Schedule|CBT\s+Window|Exam\s+Window))\s*[—:-]\s*([^|()]+)/i,
+    /(?:Class\s*10|ICSE|BSEB|Phase\s*1|Graduate\s+CBT-1|Starts\s+Feb|Exam\s+Apr)[^|]*/i,
+  ];
+  for (const re of patterns) {
+    const m = s.match(re);
+    if (m) {
+      rawDate = (m[1] || m[0]).replace(/\([^)]*min[^)]*\)/gi, '').trim();
+      break;
+    }
+  }
+  if (!rawDate) {
+    if (/Starts\s+/i.test(s) || /Exam\s+(?:Apr|Feb|Jan|May|Sep)/i.test(s) || /Feb\s+\d|Mar\s+\d|Apr\s+\d|Dec\s+\d|Jan\s+\d/i.test(s)) {
+      rawDate = s.trim();
+    } else {
+      return isTentative ? `Tentative: See ${rec.officialUrl}` : `See ${rec.officialUrl}`;
+    }
+  }
+  rawDate = rawDate.replace(/\s*\|\s*$/, '').trim();
+  if (isTentative && !/^tentative/i.test(rawDate)) {
+    return `Tentative: ${rawDate}`;
+  }
+  return rawDate;
+}
+
+function extractVerifiedRegistrationText(rec: SyncedOfficialExamRecord, effectiveStatus: string): string {
+  if (/awaiting official/i.test(effectiveStatus) || rec.evidenceClassification === 'Awaiting official announcement') {
+    return 'Awaiting official notification';
+  }
+  if (effectiveStatus === 'Examination completed') {
+    return 'Closed (Examination completed)';
+  }
+  if (effectiveStatus === 'Status pending review (deadline passed)') {
+    return rec.registrationDeadline
+      ? `Deadline ${rec.registrationDeadline} passed (check portal)`
+      : 'Deadline passed — check portal';
+  }
+  if (effectiveStatus === 'Registration closed') {
+    const closedMatch = rec.description.match(/closed\s+[A-Za-z]+\s+\d+(?:,\s*\d{4})?/i);
+    return closedMatch ? closedMatch[0] : 'Registration closed';
+  }
+  const s = rec.verifiedScheduleSummary || '';
+  const openMatch = s.match(
+    /(?:App(?:lication)?\s+Window|Reg(?:istration)?\s+(?:Open\s+till|Extended\s+till)|Apply\s+(?:till|by)|Extended\s+Student\s+Deadline|Notif(?:ication)?(?:\s+live\s+on\s+[^\s(]+)?\s*\(?)\s*[:-]?\s*([^|)]+)/i
+  );
+  if (openMatch && openMatch[1]) {
+    return openMatch[1].trim();
+  }
+  if (rec.registrationDeadline) {
+    return `Open till ${rec.registrationDeadline}`;
+  }
+  return 'Check official notification';
+}
+
+function extractVerifiedFeeText(rec: SyncedOfficialExamRecord): string | undefined {
+  const combined = `${rec.verifiedScheduleSummary} ${rec.amendmentNotes}`;
+  const feeMatch = combined.match(/₹[\d,]+(?:\s*\+\s*₹[\d,]+\/[^\s|)]+|\/phase)?/i);
+  return feeMatch ? feeMatch[0].trim() : undefined;
+}
+
+export function getStructuredExamCardFacts(
+  rec: SyncedOfficialExamRecord,
+  asOfDateIso?: string
+): GroundedExamCardFields {
+  const status = getEffectiveExamStatus(rec, asOfDateIso);
+  const fee = extractVerifiedFeeText(rec);
+  return {
+    exam_name: rec.name,
+    exam_date: extractVerifiedExamDateText(rec, status),
+    registration_deadline: extractVerifiedRegistrationText(rec, status),
+    status,
+    official_source: rec.officialUrl,
+    calendar_link: rec.guideSlug
+      ? `/exams/${rec.guideSlug}`
+      : `/exam-calendar?category=${rec.calendarCategory}`,
+    ...(fee ? { fee } : {}),
+  };
+}
+
+function resolveExamRecordForCard(
+  rawExamName: string,
+  queryHint: string
+): SyncedOfficialExamRecord | undefined {
+  const cardText = rawExamName.trim();
+  const matchesFromName = cardText ? matchOfficialExamRecords(cardText, 4) : [];
+  let candidates = matchesFromName;
+  if (candidates.length === 0 && queryHint) {
+    const queryMatches = matchOfficialExamRecords(queryHint, 4);
+    if (queryMatches.length === 1 || (queryMatches.length === 2 && queryMatches.every((m) => m.record.id.startsWith('jee-main')))) {
+      candidates = queryMatches;
+    }
+  }
+  if (candidates.length === 0) return undefined;
+
+  // Prefer specific JEE Main session when card or query mentions Session 2 / Apr
+  if (candidates.some((m) => m.record.id.startsWith('jee-main'))) {
+    const combined = `${cardText} ${queryHint}`;
+    const wantsSession2 = /\bsession\s*2\b|\bapr(?:il)?\b|\bmarch\b/i.test(combined) && !/\bsession\s*1\b/i.test(cardText);
+    if (wantsSession2) {
+      const s2 = candidates.find((m) => m.record.id === 'jee-main-2');
+      if (s2) return s2.record;
+    }
+  }
+  return candidates[0].record;
+}
+
+export function sanitizeExamCardObject(
+  card: Record<string, unknown>,
+  queryHint: string = '',
+  surroundingProse: string = '',
+  asOfDateIso?: string
+): Record<string, unknown> {
+  if (!card || card.type !== 'exam_card') return card;
+
+  const rawName = String(card.exam_name || '').trim();
+  const matchedRec = resolveExamRecordForCard(rawName, queryHint);
+
+  const sanitized: Record<string, unknown> = {
+    type: 'exam_card',
+    exam_name: rawName || matchedRec?.name || 'Entrance Examination',
+  };
+
+  // Validate seats strictly — applicant/candidate counts must never be shown as seats
+  const rawSeats = typeof card.seats === 'string' ? card.seats.trim() : '';
+  if (rawSeats && !APPLICANT_COUNT_AS_SEATS_RE.test(rawSeats) && /seat|intake/i.test(rawSeats)) {
+    sanitized.seats = rawSeats;
+  }
+
+  // Validate internal calendar link
+  const rawLink = typeof card.calendar_link === 'string' ? card.calendar_link.trim() : '';
+  const defaultLink = matchedRec
+    ? (matchedRec.guideSlug ? `/exams/${matchedRec.guideSlug}` : `/exam-calendar?category=${matchedRec.calendarCategory}`)
+    : '/exam-calendar';
+  sanitized.calendar_link =
+    rawLink && CARD_ALLOWED_ROUTE_RE.test(rawLink) ? rawLink : defaultLink;
+
+  if (matchedRec) {
+    const facts = getStructuredExamCardFacts(matchedRec, asOfDateIso);
+    sanitized.exam_date = facts.exam_date;
+    sanitized.registration_deadline = facts.registration_deadline;
+    sanitized.status = facts.status;
+    sanitized.official_source = facts.official_source;
+    sanitized.calendar_link =
+      rawLink && CARD_ALLOWED_ROUTE_RE.test(rawLink) && !matchedRec.guideSlug
+        ? rawLink
+        : facts.calendar_link;
+    if (facts.fee) {
+      sanitized.fee = facts.fee;
+    }
+    // Preserve optional validated eligibility only if consistent (never hallucinated ISO date/fee)
+    if (typeof card.eligibility === 'string' && card.eligibility.trim() && card.eligibility.trim().length <= 120) {
+      sanitized.eligibility = card.eligibility.trim();
+    }
+    return sanitized;
+  }
+
+  // Fallback for unlisted exam: prevent ISO date hallucination when prose says unannounced
+  const proseSaysUnannounced = PROSE_UNANNOUNCED_RE.test(surroundingProse);
+  const rawDate = card.exam_date === null || card.exam_date === undefined ? '' : String(card.exam_date).trim();
+  if (proseSaysUnannounced || !rawDate || /^(?:null|undefined|tba|unknown)$/i.test(rawDate)) {
+    sanitized.exam_date = 'Awaiting official announcement';
+    sanitized.registration_deadline = 'Awaiting official notification';
+    sanitized.status = 'Awaiting official announcement';
+  } else {
+    sanitized.exam_date = rawDate;
+    if (typeof card.registration_deadline === 'string' && card.registration_deadline.trim()) {
+      sanitized.registration_deadline = card.registration_deadline.trim();
+    }
+    if (typeof card.status === 'string' && card.status.trim()) {
+      sanitized.status = card.status.trim();
+    }
+  }
+  if (typeof card.official_source === 'string' && /^https?:\/\//i.test(card.official_source.trim())) {
+    sanitized.official_source = card.official_source.trim();
+  }
+
+  return sanitized;
+}
+
+/**
+ * Deterministic post-processor across all ```card ... ``` fences in AI markdown output.
+ * Rewrites/grounds every exam_card directly against OFFICIAL_EXAM_KNOWLEDGE while
+ * preserving college_card, teacher_card, roadmap_card, and interview_report intact.
+ */
+export function sanitizeAndGroundExamCardsInMarkdown(
+  markdown: string,
+  queryHint: string = '',
+  asOfDateIso?: string
+): string {
+  if (!markdown || !markdown.includes('```card')) return markdown;
+  const nonCardProse = markdown.replace(/```card[\s\S]*?```/g, ' ');
+
+  return markdown.replace(/```card[ \t]*\r?\n([\s\S]*?)```/g, (fullMatch, body: string) => {
+    const lines = body
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (lines.length === 0) return fullMatch;
+
+    let changed = false;
+    const outLines: string[] = [];
+    for (const line of lines) {
+      try {
+        const parsed = JSON.parse(line);
+        if (parsed && typeof parsed === 'object' && parsed.type === 'exam_card') {
+          const grounded = sanitizeExamCardObject(parsed, queryHint, nonCardProse, asOfDateIso);
+          outLines.push(JSON.stringify(grounded));
+          changed = true;
+        } else {
+          outLines.push(line);
+        }
+      } catch {
+        outLines.push(line);
+      }
+    }
+
+    if (!changed) return fullMatch;
+    return `\`\`\`card\n${outLines.join('\n')}\n\`\`\``;
+  });
+}
+
+/**
+ * Streaming SSE chunk sanitizer: passes prose immediately while buffering only
+ * ```card ... ``` fences (~200 bytes) long enough to deterministically ground
+ * any exam_card before emitting SSE chunks to the browser.
+ */
+export function createStreamingCardSanitizer(
+  queryHint: string,
+  emitChunk: (safeText: string) => void,
+  asOfDateIso?: string
+): {
+  push: (chunk: string) => void;
+  flush: () => string;
+} {
+  let pending = '';
+  let insideCardFence = false;
+  let fullSanitized = '';
+
+  const emit = (text: string) => {
+    if (!text) return;
+    fullSanitized += text;
+    emitChunk(text);
+  };
+
+  const trailingPartialFenceLen = (text: string): number => {
+    const maxCheck = Math.min(text.length, 7);
+    const target = '```card';
+    for (let len = maxCheck; len >= 1; len--) {
+      if (target.startsWith(text.slice(text.length - len))) {
+        return len;
+      }
+    }
+    return 0;
+  };
+
+  const processBuffer = (isEnd: boolean) => {
+    while (pending.length > 0) {
+      if (!insideCardFence) {
+        const openIdx = pending.indexOf('```card');
+        if (openIdx !== -1) {
+          if (openIdx > 0) {
+            emit(pending.slice(0, openIdx));
+            pending = pending.slice(openIdx);
+          }
+          insideCardFence = true;
+          continue;
+        }
+        if (isEnd) {
+          emit(pending);
+          pending = '';
+          break;
+        }
+        const keep = trailingPartialFenceLen(pending);
+        const safeCutoff = pending.length - keep;
+        if (safeCutoff > 0) {
+          emit(pending.slice(0, safeCutoff));
+          pending = pending.slice(safeCutoff);
+        }
+        break;
+      } else {
+        // Look for closing ``` fence on its own line (or anywhere after header newline)
+        const firstNewline = pending.indexOf('\n');
+        if (firstNewline === -1) {
+          if (isEnd) {
+            emit(pending);
+            pending = '';
+            insideCardFence = false;
+          }
+          break;
+        }
+        const closeIdx = pending.indexOf('```', firstNewline + 1);
+        if (closeIdx !== -1) {
+          const rawBlock = pending.slice(0, closeIdx + 3);
+          const safeBlock = sanitizeAndGroundExamCardsInMarkdown(rawBlock, queryHint, asOfDateIso);
+          emit(safeBlock);
+          pending = pending.slice(closeIdx + 3);
+          insideCardFence = false;
+          continue;
+        }
+        if (isEnd) {
+          const safePartial = sanitizeAndGroundExamCardsInMarkdown(pending, queryHint, asOfDateIso);
+          emit(safePartial);
+          pending = '';
+          insideCardFence = false;
+        }
+        break;
+      }
+    }
+  };
+
+  return {
+    push(chunk: string) {
+      if (!chunk) return;
+      pending += chunk;
+      processBuffer(false);
+    },
+    flush(): string {
+      processBuffer(true);
+      return fullSanitized;
+    },
+  };
+}
+
+/**
  * Filter stale versioned or superseded legacy exam rows out of semantic vector search results
  * while preserving unrelated career, college, and scenario knowledge.
  */

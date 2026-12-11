@@ -3,7 +3,7 @@
  * Backwards-compatible adapter backed by single source of truth `examOfficialRegistry.ts`.
  */
 
-import { OFFICIAL_EXAM_REGISTRY, ExamVerificationStatus } from '../content/exams/examOfficialRegistry';
+import { OFFICIAL_EXAM_REGISTRY, ExamVerificationStatus, getEffectiveVerificationStatus } from '../content/exams/examOfficialRegistry';
 
 export interface ExamEvent {
   id: string;
@@ -34,5 +34,5 @@ export const EXAM_CALENDAR: ExamEvent[] = OFFICIAL_EXAM_REGISTRY.map((item) => (
   tags: item.tags,
   guideSlug: item.guideSlug,
   scheduleSummary: item.verifiedScheduleSummary,
-  verificationStatus: item.verificationStatus,
+  verificationStatus: getEffectiveVerificationStatus(item),
 }));

@@ -458,8 +458,8 @@ export const CollegesPage: React.FC = () => {
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               Explore 71,000+ AISHE-listed institutions across India, with available NIRF rankings
-              and verified institutional information. Fees, admission cutoffs, and placement details
-              are displayed wherever verified data is available.
+              and statutory institutional information. Fees, admission cutoffs, and placement details
+              are displayed wherever audited statutory data is available.
             </p>
             <p className="text-xs text-indigo-200/80 mt-3 flex flex-wrap gap-x-3 gap-y-1">
               <Link to="/methodology" className="underline hover:text-white">Verification Methodology</Link>

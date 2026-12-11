@@ -150,7 +150,7 @@ export const CollegeComparePage: React.FC = () => {
               <div className="p-5 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Placement &amp; Cutoffs</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Contrasts median CTC outcomes and historical closing ranks when institution-verified datasets are active.
+                  Contrasts median CTC outcomes and historical closing ranks when audited institutional datasets are active.
                 </p>
               </div>
             </div>

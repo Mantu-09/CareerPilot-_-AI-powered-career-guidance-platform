@@ -5,8 +5,11 @@ import path from 'node:path';
 import { buildFullPrompt } from '../config/systemPrompt';
 import {
   buildVerifiedExamContext,
+  createStreamingCardSanitizer,
   filterStaleExamVectorResults,
+  getEffectiveExamStatus,
   matchOfficialExamRecords,
+  sanitizeAndGroundExamCardsInMarkdown,
 } from '../services/examRagService';
 import { buildGeneratedKnowledgeFile } from '../scripts/syncExamRegistry';
 import { examSeeds } from '../seeds/exams';
@@ -169,5 +172,76 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
     assert.equal(filtered.length, 2);
     assert.equal(filtered[0].metadata.bundle_hash, REGISTRY_BUNDLE_HASH);
     assert.equal(filtered[1].entityType, 'knowledge_career');
+  });
+
+  it('deterministically grounds exam_card blocks and blocks unannounced date hallucination, invalid seats, and dead links (chat/search/stream)', () => {
+    // 1. Unannounced NEET UG 2027 must overwrite hallucinated "2027-05-02" even when prose is Hinglish
+    const neetHallucinated = [
+      'Bhai NEET UG 2027 ki official dates abhi NTA ne announce nahi ki hain.',
+      '```card',
+      '{"type":"exam_card","exam_name":"NEET UG 2027","exam_date":"2027-05-02","registration_deadline":"Awaiting NTA Official Notification","seats":"24 lakh applicants","calendar_link":"/exams/neet-2027-bad","guaranteed_rank":100}',
+      '```',
+      'Check https://neet.nta.nic.in for updates.',
+    ].join('\n');
+    const fixedNeet = sanitizeAndGroundExamCardsInMarkdown(
+      neetHallucinated,
+      'UP Board 12th ke saath NEET UG 2027 preparation kaise karu'
+    );
+    const neetCardMatch = fixedNeet.match(/```card\n([\s\S]*?)\n```/);
+    assert.ok(neetCardMatch);
+    const neetCard = JSON.parse(neetCardMatch[1]);
+    assert.equal(neetCard.exam_date, 'Awaiting official announcement');
+    assert.equal(neetCard.status, 'Awaiting official announcement');
+    assert.equal(neetCard.official_source, 'https://neet.nta.nic.in');
+    assert.equal(neetCard.calendar_link, '/exams/neet-ug');
+    assert.equal(neetCard.seats, undefined);
+    assert.equal(neetCard.guaranteed_rank, undefined);
+    assert.doesNotMatch(fixedNeet, /2027-05-02/);
+
+    // 2. Unannounced BITSAT 2027 must overwrite guessed May date and legacy URL
+    const bitsatHallucinated =
+      'BITSAT 2027 awaiting notice.\n```card\n{"type":"exam_card","exam_name":"BITSAT 2027","exam_date":"2027-05-19","seats":"3+ lakh applicants","calendar_link":"/bitsat"}\n```';
+    const fixedBitsat = sanitizeAndGroundExamCardsInMarkdown(bitsatHallucinated, 'BITSAT 2027 date');
+    const bitsatCard = JSON.parse(fixedBitsat.match(/```card\n([\s\S]*?)\n```/)![1]);
+    assert.equal(bitsatCard.exam_date, 'Awaiting official announcement');
+    assert.equal(bitsatCard.calendar_link, '/exams/bitsat');
+    assert.equal(bitsatCard.seats, undefined);
+
+    // 3. Confirmed JEE Main Session 1 vs Tentative Session 2 schedules
+    const jeeCombined = [
+      'Comparing both sessions:',
+      '```card',
+      '{"type":"exam_card","exam_name":"JEE Main 2027 (Session 1)","exam_date":"2027-01-22","seats":"13+ lakh applicants","calendar_link":"/exam-calendar"}',
+      '{"type":"exam_card","exam_name":"MHT CET 2027","exam_date":"2027-04-16","calendar_link":"/exams/mht-cet"}',
+      '```',
+    ].join('\n');
+    const fixedMulti = sanitizeAndGroundExamCardsInMarkdown(jeeCombined, 'Compare JEE Main and MHT CET 2027');
+    const lines = fixedMulti.match(/```card\n([\s\S]*?)\n```/)![1].split('\n').map((l) => JSON.parse(l));
+    assert.match(lines[0].exam_date, /Jan 20, 21, 22, 23, 24 & 28, 2027/);
+    assert.equal(lines[0].calendar_link, '/exams/jee-main');
+    assert.equal(lines[0].seats, undefined);
+    assert.match(lines[1].exam_date, /^Tentative:/);
+    assert.equal(lines[1].status, 'Tentative — announced by authority');
+
+    // 4. Preserves non-exam_card (college_card / roadmap_card / interview_report) intact
+    const roadmapReply = 'Plan:\n```card\n{"type":"roadmap_card","title":"NEET Plan","steps":[{"step":"NCERT","duration":"6 weeks"}]}\n```';
+    assert.equal(sanitizeAndGroundExamCardsInMarkdown(roadmapReply, 'NEET plan'), roadmapReply);
+
+    // 5. SSE Streaming sanitizer buffers ```card blocks across fragmented chunks & emits grounded card
+    const streamedChunks: string[] = [];
+    const streamer = createStreamingCardSanitizer('NEET UG 2027 dates', (c) => streamedChunks.push(c));
+    const fullRawStream = neetHallucinated;
+    for (let i = 0; i < fullRawStream.length; i += 9) {
+      streamer.push(fullRawStream.slice(i, i + 9));
+    }
+    const streamedFull = streamer.flush();
+    assert.equal(streamedChunks.join(''), streamedFull);
+    assert.doesNotMatch(streamedFull, /2027-05-02/);
+    assert.match(streamedFull, /Awaiting official announcement/);
+
+    // 6. Deadline expiry safety: XAT registration closes after Dec 11, 2026
+    const xatRec = EXAM_OFFICIAL_KNOWLEDGE.find((r) => r.id === 'xat')!;
+    assert.equal(getEffectiveExamStatus(xatRec, '2026-12-11'), 'Registration open');
+    assert.equal(getEffectiveExamStatus(xatRec, '2026-12-12'), 'Status pending review (deadline passed)');
   });
 });

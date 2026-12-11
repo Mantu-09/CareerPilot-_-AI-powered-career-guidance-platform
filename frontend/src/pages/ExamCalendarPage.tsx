@@ -22,6 +22,7 @@ import {
   OFFICIAL_EXAM_REGISTRY,
   LAST_REGISTRY_VERIFICATION,
   ExamVerificationStatus,
+  getEffectiveVerificationStatus,
 } from '../content/exams/examOfficialRegistry';
 
 export type ExamCategory =
@@ -58,7 +59,7 @@ export const EXAM_DATA: Exam[] = OFFICIAL_EXAM_REGISTRY.map((item) => ({
   website: item.officialUrl,
   color: item.color,
   announcement: item.verifiedScheduleSummary,
-  verificationStatus: item.verificationStatus,
+  verificationStatus: getEffectiveVerificationStatus(item),
   verifiedDate: item.lastVerified,
   guideSlug: item.guideSlug,
 }));

@@ -115,7 +115,7 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
       role: 'Historical closing-rank provenance (0 active rows)',
       license: 'Official Public Advisories',
       url: 'https://josaa.nic.in/',
-      attributionRequirement: 'Predictions remain disabled until verified cutoff datasets load',
+      attributionRequirement: 'Predictions remain disabled until audited statutory cutoff datasets load',
     },
   ],
   domainFreshness: [
@@ -147,7 +147,7 @@ const STATIC_TRANSPARENCY_FALLBACK: TransparencyData = {
       sourcesCount: 0,
       unreadAlertsCount: 0,
       isStale: true,
-      staleNotice: 'Cutoff prediction remains disabled until verified JoSAA/MCC datasets are loaded.',
+      staleNotice: 'Cutoff prediction remains disabled until audited JoSAA/MCC datasets are loaded.',
     },
   ],
   methodologyOverview: {
@@ -230,7 +230,7 @@ export const TransparencyPage: React.FC = () => {
                 Data Sources, Methods & Neutrality Charter
               </h1>
               <p className="mt-2 text-base text-slate-600 max-w-3xl">
-                CareerPilot operates on an uncompromising policy of statutory data provenance and zero student lead monetization. Production today serves 71,023 active AISHE-indexed institutions (71,024 records) and 543 NIRF 2025 ranking rows across 326 institutions, while the cutoff-based admission predictor remains disabled until verified cutoff data is loaded.
+                CareerPilot operates on an uncompromising policy of statutory data provenance and zero student lead monetization. Production today serves 71,023 active AISHE-indexed institutions (71,024 records) and 543 NIRF 2025 ranking rows across 326 institutions, while the cutoff-based admission predictor remains disabled until audited statutory cutoff data is loaded.
               </p>
             </div>
             <div className="shrink-0 bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
@@ -341,7 +341,7 @@ export const TransparencyPage: React.FC = () => {
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">Zero Sponsored Placement</h3>
                   <p className="text-sm text-slate-600 mb-3">
-                    Choice-list order and counselling copilot recommendations will follow deterministic mathematical expected-utility logic based purely on student preferences and verified historical cutoffs once cutoff datasets are loaded into production.
+                    Choice-list order and counselling copilot recommendations will follow deterministic mathematical expected-utility logic based purely on student preferences and audited historical cutoffs once cutoff datasets are loaded into production.
                   </p>
                   <p className="text-xs text-slate-500 font-mono bg-white p-2 rounded border border-slate-200">
                     Enforcement: The choice-list builder code is open to student inspection; when active, every choice explains why it was selected.
@@ -354,10 +354,10 @@ export const TransparencyPage: React.FC = () => {
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">Audited Primary Sources with Provenance</h3>
                   <p className="text-sm text-slate-600 mb-3">
-                    Live production data covers AISHE (71,023 active colleges) and NIRF 2025 (543 rank entries). When verified JoSAA/MCC cutoff, seat matrix, fee, and placement datasets are loaded, each record will link to its statutory source, cycle year, and SHA-256 snapshot digest.
+                    Live production data covers AISHE (71,023 active colleges) and NIRF 2025 (543 rank entries). When audited JoSAA/MCC cutoff, seat matrix, fee, and placement datasets are loaded, each record will link to its statutory source, cycle year, and SHA-256 snapshot digest.
                   </p>
                   <p className="text-xs text-slate-500 font-mono bg-white p-2 rounded border border-slate-200">
-                    Enforcement: Cutoff, fee, and placement tables remain at 0 promoted production rows until verified imports complete.
+                    Enforcement: Cutoff, fee, and placement tables remain at 0 promoted production rows until audited statutory imports complete.
                   </p>
                 </div>
               </div>
@@ -456,7 +456,7 @@ export const TransparencyPage: React.FC = () => {
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8 overflow-hidden">
               <h2 className="text-xl font-bold text-slate-900 mb-2">Cutoff Import Quarantine Policy (Planned Pipeline Rules)</h2>
               <p className="text-sm text-slate-600 mb-4">
-                Zero cutoff rows are currently published (<code>cf_cutoffs = 0</code>) while official cutoff datasets are prepared against primary sources. When verified JoSAA cutoff datasets are loaded, unresolved off-campus or unmapped institution names identified in prior offline reconciliation tests will remain quarantined until exact statutory AISHE identities are matched or approved:
+                Zero cutoff rows are currently published (<code>cf_cutoffs = 0</code>) while official cutoff datasets are prepared against primary sources. When audited JoSAA cutoff datasets are loaded, unresolved off-campus or unmapped institution names identified in prior offline reconciliation tests will remain quarantined until exact statutory AISHE identities are matched or approved:
               </p>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
@@ -492,7 +492,7 @@ export const TransparencyPage: React.FC = () => {
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8">
               <h2 className="text-xl font-bold text-slate-900 mb-2">Planned Predictor v2 Model &amp; Offline Validation Notes</h2>
               <p className="text-sm text-slate-600 mb-6">
-                The live admission predictor stays disabled until verified cutoff data is loaded into production. When verified cutoff data is loaded, predictions will use the statistical methodology validated offline below against historical closing-rank benchmarks.
+                The live admission predictor stays disabled until audited cutoff data is loaded into production. When audited cutoff data is loaded, predictions will use the statistical methodology validated offline below against historical closing-rank benchmarks.
               </p>
 
               {/* Accuracy Key Metrics (Honest Out-of-Sample LOYO & Clean Untouched 2026) */}
@@ -528,7 +528,7 @@ export const TransparencyPage: React.FC = () => {
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
                   <h4 className="font-bold text-slate-900 mb-1">1. Log-Normal Distribution Model</h4>
                   <p>
-                    Closing rank movements in entrance exams operate on multiplicative ratios rather than additive rank increments. When verified cutoff data is loaded, residuals will be modeled as Gaussian in log-space: <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">ln(R) ~ N(&mu;, &sigma;&sup2;)</code>.
+                    Closing rank movements in entrance exams operate on multiplicative ratios rather than additive rank increments. When audited cutoff data is loaded, residuals will be modeled as Gaussian in log-space: <code className="bg-white px-1.5 py-0.5 rounded border border-slate-200">ln(R) ~ N(&mu;, &sigma;&sup2;)</code>.
                   </p>
                 </div>
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">

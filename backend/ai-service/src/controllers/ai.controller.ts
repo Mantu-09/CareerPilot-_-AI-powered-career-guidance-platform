@@ -2,7 +2,12 @@
 import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
 import { generateResponse, generateStreamingResponse } from '../services/gemini';
 import { buildFullPrompt } from '../config/systemPrompt';
-import { buildVerifiedExamContext, filterStaleExamVectorResults } from '../services/examRagService';
+import {
+  buildVerifiedExamContext,
+  createStreamingCardSanitizer,
+  filterStaleExamVectorResults,
+  sanitizeAndGroundExamCardsInMarkdown,
+} from '../services/examRagService';
 import { EmbeddingSyncService, embeddingSyncQueue } from '../services/embeddingSync';
 import { query } from '../config/database';
 import { ResponseCache } from '../services/responseCache';
@@ -155,7 +160,8 @@ export async function aiSearch(req: Request, res: Response) {
           searchSources,
         });
 
-        aiResponse = await generateResponse(fullPrompt, searchQuery);
+        const rawAiResponse = await generateResponse(fullPrompt, searchQuery);
+        aiResponse = sanitizeAndGroundExamCardsInMarkdown(rawAiResponse, searchQuery);
       } catch (aiError: any) {
         // Don't fail the entire search just because AI response generation failed
         console.error('AI response generation failed (search results will still be returned):', aiError.message);
@@ -277,7 +283,8 @@ export async function aiChat(req: Request, res: Response) {
       searchSources,
     });
 
-    const aiResponse = await generateResponse(fullPrompt, message, undefined, conversationHistory);
+    const rawAiResponse = await generateResponse(fullPrompt, message, undefined, conversationHistory);
+    const aiResponse = sanitizeAndGroundExamCardsInMarkdown(rawAiResponse, message);
 
     // Step 5: Store chat session
     if (userId) {
@@ -488,16 +495,20 @@ YOU MUST:
 ` + fullPrompt;
     }
 
-    // Stream the response
-    const fullText = await generateStreamingResponse(
+    // Stream the response through deterministic ```card exam_card grounding sanitizer
+    const streamSanitizer = createStreamingCardSanitizer(message, (safeChunk) => {
+      res.write(`data: ${JSON.stringify({ type: 'chunk', text: safeChunk })}\n\n`);
+    });
+    const rawFullText = await generateStreamingResponse(
       fullPrompt,
       message,
       undefined,
       (chunk) => {
-        res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
+        streamSanitizer.push(chunk);
       },
       conversationHistory
     );
+    const fullText = streamSanitizer.flush() || sanitizeAndGroundExamCardsInMarkdown(rawFullText, message);
 
     // ── H-05: Post-generation audit (background — never blocks stream) ─────────
     setImmediate(() => {

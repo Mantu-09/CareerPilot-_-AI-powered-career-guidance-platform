@@ -17,6 +17,7 @@ export type ExamVerificationStatus =
   | 'Historical reference'
   | 'Registration open'
   | 'Registration closed'
+  | 'Status pending review (deadline passed)'
   | 'Examination completed'
   | 'Result announced';
 
@@ -48,6 +49,7 @@ export interface OfficialExamRecord {
   publishedDate: string;
   lastVerified: string;
   verificationStatus: ExamVerificationStatus;
+  registrationDeadline?: string;
   verifiedScheduleSummary: string;
   nextReviewDate: string;
   mode: 'online' | 'offline' | 'hybrid';
@@ -255,6 +257,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-10-20',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2027-03-31',
     verifiedScheduleSummary: 'Applications Open (Apply till Mar 31, 2027 | Fee ₹1,450) | Tentative Exam Window: Apr 27 – May 2, 2027',
     nextReviewDate: '2027-02-01',
     sourceSectionOrRef: 'VITEEE 2027 Important Dates Table & Online Application Portal (viteee.vit.ac.in)',
@@ -338,6 +341,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-11-04',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2027-06-04',
     verifiedScheduleSummary: 'Phase 1: Apr 17–18, 2027 (Apply by Apr 2) | Phase 2: Jun 19–20, 2027 (Apply by Jun 4)',
     nextReviewDate: '2027-03-15',
     sourceSectionOrRef: 'SRMIST B.Tech 2027 Admissions Dashboard — Important Dates Panel',
@@ -635,11 +639,12 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: 'Unknown (extension notice date not printed on banner)',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2026-12-11',
     verifiedScheduleSummary: 'Reg Extended till Dec 11, 2026 (Fee ₹2,300 + ₹200/XLRI prog) | Admit Card: ~Dec 20 | Exam: Jan 3, 2027 (2–5 PM)',
-    nextReviewDate: '2026-12-20',
+    nextReviewDate: '2026-12-12',
     sourceSectionOrRef: 'XLRI XAT 2027 Official Registration Extension Banner & Key Dates (xatonline.in)',
     evidenceClassification: 'Officially confirmed 2027 information',
-    amendmentNotes: 'Updated Dec 11, 2026: registration extended to Dec 11; base fee confirmed at ₹2,300.',
+    amendmentNotes: 'Updated Dec 11, 2026: registration extended to Dec 11; base fee ₹2,300; expires Dec 12 for closed-status review.',
     mode: 'online',
     color: 'orange',
     widgetBgColor: 'bg-amber-600',
@@ -663,6 +668,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-11-23',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2026-12-20',
     verifiedScheduleSummary: 'Reg Open till Dec 20, 2026 | Late Fee (₹500) Dec 22–25 | Correction Dec 26–28 | Exam Date: Feb 11, 2027',
     nextReviewDate: '2026-12-20',
     sourceSectionOrRef: 'NTA Public Notice Inviting Online Applications for CMAT-2027 (Nov 23, 2026)',
@@ -716,6 +722,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-11-15',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2027-02-28',
     verifiedScheduleSummary: 'Quarterly PBT & CBT cycles across December 2026 & February 2027 for 600+ B-schools',
     nextReviewDate: '2027-01-15',
     sourceSectionOrRef: 'AIMA MAT Dec 2026 / Feb 2027 Schedule Panel (mat.aima.in)',
@@ -1008,6 +1015,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-05-20',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2026-12-22',
     verifiedScheduleSummary: 'NDA-I: Notif Dec 2–22, 2026, Exam Apr 11, 2027 | NDA-II: Notif May 12, Exam Sep 19, 2027',
     nextReviewDate: '2026-12-22',
     sourceSectionOrRef: 'UPSC Website /home/ What’s New & Annual Programme of Examinations 2027 PDF',
@@ -1034,6 +1042,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-05-20',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2026-12-22',
     verifiedScheduleSummary: 'CDS (I) 2027 Notification live on upsc.gov.in (Dec 2–22, 2026) | CDS-I Exam Apr 11, 2027 | CDS-II Sep 19, 2027',
     nextReviewDate: '2026-12-22',
     sourceSectionOrRef: 'UPSC Website /home/ What’s New (CDS Examination I, 2027 Notice) & Annual Calendar PDF',
@@ -1192,6 +1201,7 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     publishedDate: '2026-11-30',
     lastVerified: '2026-12-11',
     verificationStatus: 'Registration open',
+    registrationDeadline: '2026-12-31',
     verifiedScheduleSummary: 'Extended Student Deadline: Dec 31, 2026 | Institute Verification: Jan 15, 2027 | DNO/SNO: Jan 31, 2027 (OTR mandatory)',
     nextReviewDate: '2027-01-01',
     sourceSectionOrRef: 'NSP Announcements Portal — AY 2026-27 Timeline Extension Notice',
@@ -1205,6 +1215,22 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     tags: ['Scholarship', 'NSP', 'Financial Aid', 'Applications Open'],
   },
 ];
+
+export function getEffectiveVerificationStatus(
+  record: Pick<OfficialExamRecord, 'verificationStatus' | 'registrationDeadline' | 'nextReviewDate'>,
+  asOfDateIso?: string
+): ExamVerificationStatus {
+  const todayIso =
+    asOfDateIso ||
+    new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (record.verificationStatus === 'Registration open') {
+    const expiryDate = record.registrationDeadline || record.nextReviewDate;
+    if (expiryDate && /^\d{4}-\d{2}-\d{2}$/.test(expiryDate) && todayIso > expiryDate) {
+      return 'Status pending review (deadline passed)';
+    }
+  }
+  return record.verificationStatus;
+}
 
 export function getExamRegistryBySlug(slug: string): OfficialExamRecord | undefined {
   const clean = slug.toLowerCase().trim();

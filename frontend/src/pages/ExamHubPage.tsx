@@ -26,7 +26,7 @@ import {
   getExamMetaDirectory,
   getExamMetaSummaryBySlug,
 } from '../content/exams/examHubLoader';
-import { getExamRegistryBySlug } from '../content/exams/examOfficialRegistry';
+import { getExamRegistryBySlug, getEffectiveVerificationStatus } from '../content/exams/examOfficialRegistry';
 
 const PREDICTOR_SUPPORTED_EXAMS: Record<string, string> = {
   'jee-main': 'JEE-Main',
@@ -47,6 +47,7 @@ const ExamHubPage: React.FC = () => {
   const directory = getExamMetaDirectory();
   const metaSummary = getExamMetaSummaryBySlug(cleanSlug);
   const registryRecord = exam ? getExamRegistryBySlug(exam.slug) : undefined;
+  const effectiveStatus = registryRecord ? getEffectiveVerificationStatus(registryRecord) : undefined;
   const predictorParam = exam ? PREDICTOR_SUPPORTED_EXAMS[exam.slug] : undefined;
 
   useEffect(() => {
@@ -195,10 +196,10 @@ const ExamHubPage: React.FC = () => {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               Conducted by {exam.conductingAuthority}
             </span>
-            {registryRecord && (
+            {registryRecord && effectiveStatus && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                 <Calendar className="w-3.5 h-3.5" />
-                Status: {registryRecord.verificationStatus}
+                Status: {effectiveStatus}
               </span>
             )}
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
@@ -344,7 +345,7 @@ const ExamHubPage: React.FC = () => {
                   },
                   {
                     question: `What is ${exam.shortName} ${exam.importantDates.cycle} official status?`,
-                    shortAnswer: `${registryRecord ? `${registryRecord.verificationStatus} — ${registryRecord.verifiedScheduleSummary}` : exam.importantDates.sourceNote}`,
+                    shortAnswer: `${registryRecord ? `${effectiveStatus || registryRecord.verificationStatus} — ${registryRecord.verifiedScheduleSummary}` : exam.importantDates.sourceNote}`,
                   },
                   {
                     question: `Who is eligible for ${exam.shortName}?`,
