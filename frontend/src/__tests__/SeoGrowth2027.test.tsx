@@ -27,7 +27,7 @@ import { getSEOMetadata } from '../seo/metadata/seoConfig';
 describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
   it('maintains a single official registry covering 26+ exams with valid portals and no empty websites', () => {
     expect(OFFICIAL_EXAM_REGISTRY.length).toBeGreaterThanOrEqual(25);
-    expect(LAST_REGISTRY_VERIFICATION).toBe('2026-12-11');
+    expect(LAST_REGISTRY_VERIFICATION).toBe('2026-12-12');
 
     for (const rec of OFFICIAL_EXAM_REGISTRY) {
       expect(rec.officialUrl, `${rec.id} officialUrl`).toMatch(/^https:\/\//);
@@ -181,8 +181,11 @@ describe('2027 Examination Growth, Freshness & Preservation Suite', () => {
 
   it('enforces deadline expiry and safe ExamCard rendering (unannounced dates, applicant seats stripped, invalid links fallback)', () => {
     const xat = OFFICIAL_EXAM_REGISTRY.find((r) => r.id === 'xat')!;
-    expect(getEffectiveVerificationStatus(xat, '2026-12-11')).toBe('Registration open');
+    expect(xat.verificationStatus).toBe('Status pending review (deadline passed)');
     expect(getEffectiveVerificationStatus(xat, '2026-12-12')).toBe('Status pending review (deadline passed)');
+    const cmat = OFFICIAL_EXAM_REGISTRY.find((r) => r.id === 'cmat')!;
+    expect(getEffectiveVerificationStatus(cmat, '2026-12-20')).toBe('Registration open');
+    expect(getEffectiveVerificationStatus(cmat, '2026-12-21')).toBe('Status pending review (deadline passed)');
 
     const html = renderToStaticMarkup(
       CardRenderer({

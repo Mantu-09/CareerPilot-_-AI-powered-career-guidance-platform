@@ -232,13 +232,19 @@ export function buildVerifiedExamContext(queryText: string): VerifiedExamContext
   ];
 
   for (const { record, isUnannounced } of matchedRecords) {
+    const effectiveStatus = getEffectiveExamStatus(record);
     lines.push(
-      `\n### ${record.name} [${record.verificationStatus}]`,
+      `\n### ${record.name} [${effectiveStatus}]`,
       `- Authority: ${record.conductingAuthority} | Cycle: ${record.examCycle} | Admission Year: ${record.admissionYear} | Classification: ${record.evidenceClassification}`,
       `- Official Portal: ${record.officialUrl}`,
       `- Source Notice: ${record.sourceDocument} [${record.sourceSectionOrRef}] (Notice Date: ${record.publishedDate}, Verified: ${record.lastVerified})`,
       `- Verified Schedule Summary: ${record.verifiedScheduleSummary}`
     );
+    if (effectiveStatus === 'Status pending review (deadline passed)') {
+      const deadlineRule = `Registration deadline (${record.registrationDeadline || record.nextReviewDate}) has passed. Do NOT claim registration is currently open; direct the student to check ${record.officialUrl} for closure or any late extension.`;
+      uncertaintyGuardrails.push(deadlineRule);
+      lines.push(`- REGISTRATION DEADLINE NOTICE: ${deadlineRule}`);
+    }
     if (record.officialNoticeUrl) {
       lines.push(`- Direct Official Bulletin / Notice: ${record.officialNoticeUrl}`);
     }

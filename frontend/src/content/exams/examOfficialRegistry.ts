@@ -78,7 +78,7 @@ export type ExamEvidenceClassification =
   | 'Historical examination pattern'
   | 'Awaiting official announcement';
 
-export const LAST_REGISTRY_VERIFICATION = '2026-12-11';
+export const LAST_REGISTRY_VERIFICATION = '2026-12-12';
 
 export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
   {
@@ -666,18 +666,18 @@ export const OFFICIAL_EXAM_REGISTRY: OfficialExamRecord[] = [
     officialUrl: 'https://xatonline.in',
     sourceDocument: 'XAT 2027 Official Website & Extended Registration Notice (xatonline.in)',
     publishedDate: 'Unknown (extension notice date not printed on banner)',
-    lastVerified: '2026-12-11',
-    verificationStatus: 'Registration open',
+    lastVerified: '2026-12-12',
+    verificationStatus: 'Status pending review (deadline passed)',
     registrationDeadline: '2026-12-11',
-    verifiedScheduleSummary: 'Reg Extended till Dec 11, 2026 (Fee ₹2,300 + ₹200/XLRI prog) | Admit Card: ~Dec 20 | Exam: Jan 3, 2027 (2–5 PM)',
+    verifiedScheduleSummary: 'Extended reg deadline (Dec 11, 2026) passed — verify on xatonline.in (Fee ₹2,300 + ₹200/XLRI prog) | Admit Card: ~Dec 20 | Exam: Jan 3, 2027 (2–5 PM)',
     examDateSummary: 'Jan 3, 2027 (2:00–5:00 PM IST)',
-    registrationSummary: 'Extended till Dec 11, 2026',
+    registrationSummary: 'Deadline Dec 11, 2026 passed (check xatonline.in)',
     admitCardDate: '~Dec 20, 2026',
     applicationFee: '₹2,300 (+₹200 per XLRI programme)',
-    nextReviewDate: '2026-12-12',
+    nextReviewDate: '2026-12-14',
     sourceSectionOrRef: 'XLRI XAT 2027 Official Registration Extension Banner & Key Dates (xatonline.in)',
     evidenceClassification: 'Officially confirmed 2027 information',
-    amendmentNotes: 'Updated Dec 11, 2026: registration extended to Dec 11; base fee ₹2,300; expires Dec 12 for closed-status review.',
+    amendmentNotes: 'Dec 12, 2026 review: extended Dec 11 registration deadline passed; xatonline.in checked Dec 12 still showed Dec 11 banner without official extension/closure notice, so status transitioned to Status pending review (deadline passed).',
     mode: 'online',
     color: 'orange',
     widgetBgColor: 'bg-amber-600',
