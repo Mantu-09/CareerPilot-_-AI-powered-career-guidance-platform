@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import SEOHead from './SEOHead';
 import { SEO_CONFIG, getSEOMetadata } from '../metadata/seoConfig';
-import { isAdAllowedPath } from '../adAllowList';
+import { ADS_ENABLED, ADSENSE_CLIENT, isAdAllowedPath } from '../adAllowList';
+import { hasAcceptedCookieConsent } from '../../utils/analytics';
 
 const HASH_SCROLL_RETRY_TIMEOUT_MS = 2000;
 const HASH_SCROLL_POLL_INTERVAL_MS = 50;
@@ -132,6 +133,24 @@ const SEORouter: React.FC = () => {
         window.location.replace(`${location.pathname}${location.search}${location.hash}`);
         return;
       }
+    } else if (ADS_ENABLED && typeof window !== 'undefined') {
+      const tryLoadAutoAds = () => {
+        if (hasAcceptedCookieConsent() && typeof (window as any).__careerpilotLoadAdSense === 'function') {
+          (window as any).__careerpilotLoadAdSense(ADSENSE_CLIENT);
+        }
+      };
+      tryLoadAutoAds();
+      window.addEventListener('careerpilot:consent-accepted', tryLoadAutoAds);
+      return () => {
+        cancelled = true;
+        if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+          window.cancelAnimationFrame(rafId);
+        }
+        if (timerId !== null) {
+          clearTimeout(timerId);
+        }
+        window.removeEventListener('careerpilot:consent-accepted', tryLoadAutoAds);
+      };
     }
 
     return () => {

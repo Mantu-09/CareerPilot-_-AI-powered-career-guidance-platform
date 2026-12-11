@@ -12,6 +12,9 @@ import ExamCalendarPage from '../pages/ExamCalendarPage';
 import { CollegePredictorPage } from '../features/college-finder/pages/CollegePredictorPage';
 import PapersCategoryPage from '../pages/PapersCategoryPage';
 import ExamHubPage from '../pages/ExamHubPage';
+import { EXAM_HUBS } from '../content/exams/examHubData';
+
+(globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__ = EXAM_HUBS;
 
 // Mock matchMedia
 Object.defineProperty(window, 'matchMedia', {
@@ -206,9 +209,9 @@ describe('Phase 5 Tranche 4: Exam Hubs Interlinking & Cross-Navigation', () => {
       expect(screen.getByText(/Explore BITSAT Guide/i)).toBeInTheDocument();
       expect(screen.getByText(/Explore WBJEE Guide/i)).toBeInTheDocument();
 
-      // All 10 exam guides strip
+      // All 19 exam guides strip
       expect(
-        screen.getByText(/Explore All 10 National & State Entrance Exam Guides/i)
+        screen.getByText(/Explore All 19 National, State & Board Entrance Exam Guides/i)
       ).toBeInTheDocument();
 
       // Targeted platform tools — predictor links replaced with papers/rank-estimator links

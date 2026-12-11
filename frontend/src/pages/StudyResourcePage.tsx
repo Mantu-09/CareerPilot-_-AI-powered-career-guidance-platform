@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { trackResourceDiscovered, trackRankPredictorUsed } from '../utils/analytics';
 import { Link, useLocation } from 'react-router-dom';
 import resources from '../content/studyResources.json';
 import { CAREER_HUBS } from '../content/careers/careerHubData';
@@ -51,6 +52,15 @@ export default function StudyResourcePage() {
   const { pathname } = useLocation();
   const normalizedPath = pathname.replace(/\/$/, '');
   const page = resources.find(item => item.path === normalizedPath);
+  useEffect(() => {
+    if (!page) return;
+    if (page.path === '/tools/rank-predictor') {
+      trackRankPredictorUsed('nta-percentile');
+      return;
+    }
+    const type = page.path.startsWith('/papers/') ? 'paper' : page.path.startsWith('/tools/') ? 'tool' : 'guide';
+    trackResourceDiscovered(type, page.path);
+  }, [page?.path]);
   if (!page) return null;
   const paper = page.path.startsWith('/papers/');
   return <article className="mx-auto max-w-3xl px-5 py-10 space-y-6 text-slate-900 dark:text-slate-100">

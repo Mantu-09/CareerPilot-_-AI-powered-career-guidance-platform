@@ -1,0 +1,371 @@
+{
+  "slug": "cat",
+  "name": "CAT",
+  "shortName": "CAT",
+  "officialTitle": "Common Admission Test",
+  "conductingAuthority": "Indian Institutes of Management (IIMs)",
+  "officialPortal": "https://iimcat.ac.in",
+  "category": "Management",
+  "tagline": "Complete breakdown of CAT total marks (204), 2-hour 3-section structure, IIM composite score criteria, CAT 2026 completed status & 2027 cycle guide.",
+  "metaTitle": "CAT Exam 2027: Total Marks, Pattern & Cutoffs | CareerPilot",
+  "metaDescription": "IIM CAT exam guide for MBA admissions: 2-hour CBT (40-min sections), +3/-1 MCQ & zero-negative TITA rules, 204-mark (68-Q) format & IIM criteria.",
+  "primaryTargetKeyword": "cat exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Common Admission Test (CAT) is India’s premier computer-based management entrance examination conducted annually by the Indian Institutes of Management (IIMs) on a rotational convenor basis. It serves as the primary screening examination for admission into postgraduate business administration programs (MBA / PGDM) across all 21 IIMs and over 100 top-tier management institutions across India.",
+    "admissionScope": [
+      "21 Indian Institutes of Management including IIM Ahmedabad, IIM Bangalore, IIM Calcutta, IIM Lucknow, IIM Kozhikode, and IIM Indore",
+      "Top university management faculties including Faculty of Management Studies (FMS Delhi), Department of Management Studies (DoMS IITs), and Jamnalal Bajaj Institute of Management Studies (JBIMS)",
+      "Premier private business schools including SPJIMR Mumbai, MDI Gurgaon, IMT Ghaziabad, and XIMB",
+      "Executive postgraduate management diploma and specialized fellowship programs in management (FPM / Ph.D.)",
+      "Participating non-IIM management institutions across India listed on the official iimcat.ac.in portal accepting CAT scores"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "IIMs (Rotational)"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Computer Based Test (CBT)"
+      },
+      {
+        "label": "Annual Aspirants",
+        "value": "3.3+ Lakh Candidates"
+      },
+      {
+        "label": "Total Marks",
+        "value": "204 Marks (68 Questions) — Recent Cycle"
+      },
+      {
+        "label": "Duration",
+        "value": "2 Hours (Strict 40m/sec)"
+      },
+      {
+        "label": "Marking Rule",
+        "value": "+3 / -1 (MCQs)"
+      }
+    ],
+    "detailedDescription": [
+      "Conducted across three testing sessions (morning, afternoon, and evening shifts) on a single test day in late November, CAT evaluates candidates across three distinct analytical domains: Verbal Ability and Reading Comprehension (VARC), Data Interpretation and Logical Reasoning (DILR), and Quantitative Ability (QA). The test is distinguished by its strict sectional time limit: candidates receive exactly 40 minutes per section and cannot navigate between sections or bank unused time.",
+      "Admission to the IIMs involves a two-stage process. First, candidates are shortlisted for the Analytical Writing Test (AWT / WAT) and Personal Interview (PI) based on a Composite Score that balances CAT percentiles (sectional and overall), Class 10 and 12 academic records, undergraduate CGPA, gender and academic diversity factors, and relevant professional work experience. Understanding sectional cutoffs is just as vital as securing a high aggregate percentile."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT) across designated testing centers in 150+ Indian cities",
+    "duration": "2 Hours (120 Minutes) with strict 40-minute non-negotiable sectional time limits. PwD candidates receive 160 minutes total (53 minutes 20 seconds per section).",
+    "totalMarks": 204,
+    "totalQuestions": "68 Questions (24 in VARC, 22 in DILR, 22 in QA; prior cycles had 66)",
+    "markingScheme": {
+      "correct": "+3 marks awarded for each correct answer",
+      "incorrect": "-1 mark deducted for each incorrect answer in Multiple Choice Questions (MCQs). Zero penalty for Non-MCQ (TITA - Type In The Answer) questions.",
+      "unattempted": "0 marks (no penalty for unanswered questions)"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Verbal Ability & Reading Comprehension (VARC)",
+        "sectionA": "16 Questions based on 4 Reading Comprehension passages",
+        "sectionB": "8 Verbal Ability Questions (Para-jumbles, Para-summary, Odd Sentence)",
+        "totalMarks": 72
+      },
+      {
+        "subject": "Data Interpretation & Logical Reasoning (DILR)",
+        "sectionA": "Typically 4 to 5 problem sets/caselets (22 questions in recent 204-mark cycles)",
+        "sectionB": "Comprises both MCQs and TITA format puzzle sets",
+        "totalMarks": 66
+      },
+      {
+        "subject": "Quantitative Ability (QA)",
+        "sectionA": "Arithmetic, Algebra, Geometry, and Modern Math problems",
+        "sectionB": "Approximately 6 to 8 Non-MCQ (TITA) questions included",
+        "totalMarks": 66
+      }
+    ],
+    "patternHighlights": [
+      "Strict Sectional Time Allocation: Exactly 40 minutes are allotted per section in an unalterable sequence (VARC first, followed by DILR, and finishing with QA). The system automatically submits the active section when 40 minutes expire.",
+      "Candidates cannot switch between sections or return to a previously completed section under any circumstances.",
+      "Non-MCQ (TITA) Questions: Candidates enter numeric or short alphanumeric answers using an on-screen virtual keyboard. These questions carry NO negative marking penalty.",
+      "An on-screen basic virtual calculator is provided on the desktop terminal for basic arithmetic calculations.",
+      "NTA-style multi-session scaled score normalization is applied to equalize difficulty variations between Morning, Afternoon, and Evening test slots."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No age limit. Candidates of any age who hold the requisite academic credentials are fully eligible.",
+    "qualifyingExam": "Bachelor’s Degree in any discipline with at least 50% aggregate marks (or equivalent CGPA), or 45% for Scheduled Caste (SC), Scheduled Tribe (ST), and Persons with Disability (PwD) candidates.",
+    "compulsorySubjects": [
+      "Graduation in any recognized academic stream (Engineering, Commerce, Science, Humanities, Medicine, Law)"
+    ],
+    "minimumMarks": "50% aggregate marks in graduation for General/EWS/OBC-NCL candidates; 45% aggregate marks for SC/ST/PwD candidates.",
+    "attemptLimit": "No restriction on the number of attempts. Candidates may appear for CAT as many times as desired.",
+    "reservationRules": [
+      "General-EWS: 10% reservation in central institutions including IIMs",
+      "OBC-NCL: 27% reservation of postgraduate management seats",
+      "SC: 15% reservation of seats",
+      "ST: 7.5% reservation of seats",
+      "PwD: 5% horizontal reservation for candidates with benchmark disabilities"
+    ],
+    "detailedNotes": [
+      "Candidates appearing for the final year of their bachelor’s degree examination, or who have completed degree requirements and are awaiting results, are eligible to sit for CAT.",
+      "Professional degrees such as CA (Chartered Accountancy), CS (Company Secretary), and CMA (Cost and Management Accountancy) are recognized as valid equivalent qualifications.",
+      "Work experience is NOT mandatory to sit for CAT or gain admission to IIMs; fresh graduates compete alongside experienced corporate professionals, though relevant work experience carries composite score weightage in stage-2 shortlisting."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Verbal Ability & Reading Comprehension (VARC)",
+      "weightage": "High (72 Marks in recent 204-mark cycle — ~35% of total score)",
+      "summary": "VARC evaluates comprehension velocity, analytical synthesis of complex literary, philosophical, and economic arguments, and structural text coherence.",
+      "chapters": [
+        {
+          "name": "Reading Comprehension (RC)",
+          "focusAreas": "Passages from sociology, philosophy, evolutionary biology, economics, and art history; central idea extraction, tone identification, inference questions, strengthen/weaken arguments"
+        },
+        {
+          "name": "Para-Summary",
+          "focusAreas": "Condensing 150-word passages into single essence sentences without omitting core premises or adding external assumptions"
+        },
+        {
+          "name": "Para-Jumbles & Odd Sentence Out",
+          "focusAreas": "Identifying mandatory noun-pronoun pairs, chronological markers, contrast transitions (however, conversely), and identifying thematic misfits"
+        }
+      ]
+    },
+    {
+      "subject": "Data Interpretation & Logical Reasoning (DILR)",
+      "weightage": "High (66 Marks in recent 204-mark cycle — ~32% of total score; key differentiator)",
+      "summary": "Tests unstructured puzzle solving and data extraction from multi-variable caselets. Cracking 2 to 3 complete sets with 100% accuracy typically yields 95+ percentile in DILR.",
+      "chapters": [
+        {
+          "name": "Arrangements & Matrix Matching",
+          "focusAreas": "Linear and circular seating with multi-variable parameters, scheduling, conditional truth-teller and liar logic puzzles"
+        },
+        {
+          "name": "Games & Tournaments",
+          "focusAreas": "Round-robin schedules, knockout seedings, goals scored matrices, points table deduction"
+        },
+        {
+          "name": "Set Theory & Venn Diagrams",
+          "focusAreas": "3-set and 4-set Venn diagrams, maxima-minima overlap bounds, conditional survey evaluations"
+        },
+        {
+          "name": "Charts, Tables & Missing Data",
+          "focusAreas": "Complex radar charts, missing cell tables, stacked bar graphs, growth rate index deductions"
+        }
+      ]
+    },
+    {
+      "subject": "Quantitative Ability (QA)",
+      "weightage": "High (66 Marks — 33% of total score; Arithmetic and Algebra carry the largest share)",
+      "summary": "Covers secondary school mathematics evaluated at high analytical depth. Arithmetic and Algebra have historically accounted for the majority of the 22 total questions.",
+      "chapters": [
+        {
+          "name": "Arithmetic (The Foundation)",
+          "focusAreas": "Percentages, Profit and Loss, Simple and Compound Interest, Ratios and Proportions, Mixtures and Alligations, Time-Speed-Distance (relative speed, races), Time and Work (pipes and cisterns)"
+        },
+        {
+          "name": "Algebra",
+          "focusAreas": "Linear and quadratic equations, inequalities and modulus, functions and graphs, logarithms and exponents, arithmetic and geometric progressions"
+        },
+        {
+          "name": "Geometry & Mensuration",
+          "focusAreas": "Triangles (congruence, similarity, area formulas), circles (chords, tangents, cyclic quadrilaterals), coordinate geometry, solids surface area and volume"
+        },
+        {
+          "name": "Modern Mathematics & Numbers",
+          "focusAreas": "Permutations and combinations, probability, set theory, divisibility rules, remainders, base systems"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Arithmetic Mastery & Long-Form Reading Habit",
+      "timeline": "Months 1 to 3 (6 to 9 months before examination)",
+      "milestones": [
+        "Read 2 high-level editorial essays daily (Aeon, The Atlantic, The Economist, Project Syndicate) to build reading stamina.",
+        "Complete 100% of Arithmetic and Algebra foundational concepts and practice 30 problems per topic.",
+        "Solve basic DILR puzzle types (seating arrangements, simple tables, 3-set Venn diagrams).",
+        "Avoid using physical or mobile calculators; practice mental percentage and fraction conversions."
+      ],
+      "recommendedStrategy": "Focus on comprehension speed over skim-reading. In VARC, understanding the author's underlying thesis is central to solving inference questions."
+    },
+    {
+      "phase": "Stage 2: DILR Caselet Drills & Advanced Algebra",
+      "timeline": "Months 4 to 6 (3 to 5 months before examination)",
+      "milestones": [
+        "Solve at least 250 diverse DILR puzzle sets from past CAT papers and advanced question banks.",
+        "Develop set-selection discernment: spend 3 minutes scanning all 4 sets to pick the 2 most approachable caselets.",
+        "Master advanced Algebra (inequalities, functional equations, logarithmic series) and Geometry theorems.",
+        "Take weekly sectional tests (40 minutes) to calibrate pacing and eliminate time traps."
+      ],
+      "recommendedStrategy": "DILR is won or lost on set selection. Attempting the wrong set first causes time panic; learn to abandon a stubborn set after 5 minutes if no breakthrough occurs."
+    },
+    {
+      "phase": "Stage 3: Full-Length 120-Minute Mocks & Fatigue Management",
+      "timeline": "Months 7 and 8 (1 to 2 months before examination)",
+      "milestones": [
+        "Attempt 20 to 25 full-length computer-based mock tests under realistic test conditions.",
+        "Simulate official slot times (Slot 1: 8:30 AM–10:30 AM, Slot 2: 12:30 PM–2:30 PM, Slot 3: 4:30 PM–6:30 PM).",
+        "Conduct a 3-hour post-mock audit analyzing unattempted easy questions, accuracy percentages, and negative mark penalties.",
+        "Target a consistent score threshold: 75+ raw marks generally corresponds to 99+ percentile in moderate difficulty papers."
+      ],
+      "recommendedStrategy": "Treat TITA questions as free attempts since they carry zero negative mark penalty, but budget your time strictly so they do not eat into solvable MCQs."
+    },
+    {
+      "phase": "Stage 4: Percentile Preservation & Mental Conditioning",
+      "timeline": "Final 30 Days before examination",
+      "milestones": [
+        "Review formula sheets, mental arithmetic shortcuts, and recurring DILR structural patterns.",
+        "Re-solve all incorrect questions and missed opportunities logged in your Error Journal.",
+        "Take 1 mock test every 4 days to maintain rhythmic intuition without cognitive burnout.",
+        "Refine personal exam strategy: maintain 100% focus during the grueling transition from VARC into DILR."
+      ],
+      "recommendedStrategy": "Do not panic if a section feels unusually tough. CAT is a percentile-based exam; if a section is difficult, cutoffs drop proportionally for everyone."
+    }
+  ],
+  "examDayGuidelines": [
+    "Report to the test center strictly at the reporting time indicated on your CAT Admit Card (usually 90 minutes prior to session start) to complete iris scans and barcode verification.",
+    "Mandatory Documents: A clearly printed CAT Admit Card on A4 paper (with your passport photo affixed in the designated box) and one original, valid government photo ID (Aadhaar Card with photo, Passport, Voter ID, PAN Card, or Driving License).",
+    "No personal belongings, jackets, thick footwear, jewelry, metallic items, wristwatches, or writing pads are allowed inside the testing lab. Blank rough sheets and pens are provided at your terminal.",
+    "Check that your name, photograph, and candidate ID appear correctly on the desktop workstation before entering your login password.",
+    "Remain seated until the final 120-minute timer expires and the invigilator gives permission to leave."
+  ],
+  "faqs": [
+    {
+      "question": "What is the sectional time limit rule in CAT?",
+      "answer": "CAT has a strict, non-negotiable 40-minute time limit for each of the three sections: VARC (minutes 0 to 40), DILR (minutes 40 to 80), and QA (minutes 80 to 120). When 40 minutes lapse, the system automatically submits the section and moves to the next. You cannot revisit a section or carry forward unused minutes."
+    },
+    {
+      "question": "Do TITA (Type In The Answer) questions have negative marking?",
+      "answer": "No. TITA (Non-MCQ) questions carry zero negative marking. Candidates enter numerical or short text values using an on-screen keypad. Correct answers earn +3 marks, while incorrect or unattempted TITA entries incur 0 penalties."
+    },
+    {
+      "question": "Is work experience mandatory to get a call from IIM Ahmedabad or IIM Bangalore?",
+      "answer": "No. Work experience is not mandatory to appear for CAT or receive an interview shortlist. Thousands of fresh undergraduate graduates secure admission to IIM A, B, and C every year by achieving top percentiles and presenting strong Class 10/12/degree academic records."
+    },
+    {
+      "question": "How is the IIM Composite Score calculated for interview shortlisting?",
+      "answer": "Each IIM publishes its own independent admission criteria. The Composite Score is typically derived by weighting: CAT performance (40–60%), Class 10 board percentage (10–15%), Class 12 board percentage (10–15%), Graduation score (10–20%), Work experience duration (typically 5–10%), and Gender/Academic Diversity points (2–5%)."
+    },
+    {
+      "question": "Can candidates use a physical calculator during CAT?",
+      "answer": "No. Physical scientific or basic calculators are strictly prohibited. A basic on-screen virtual calculator (capable of addition, subtraction, multiplication, division, and square roots) is embedded directly into the testing terminal interface."
+    },
+    {
+      "question": "What is academic diversity in IIM admissions?",
+      "answer": "To ensure a balanced classroom profile, most IIMs award additional composite score points (ranging from 2 to 5 percentage points) to candidates holding non-engineering undergraduate degrees, such as Commerce, Economics, Arts, Humanities, Medicine, and Law."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Chartered Accountant & MBA Finance Path",
+      "description": "Compare IIM MBA, corporate finance, consulting and CA career progressions in India.",
+      "href": "/careers/chartered-accountant",
+      "ctaText": "Read Finance Roadmap"
+    },
+    {
+      "title": "CAT Papers & Analysis",
+      "description": "Solve official CAT previous year papers with VARC, DILR, and QA section-wise analysis to benchmark your percentile target.",
+      "href": "/papers/cat",
+      "ctaText": "Practice CAT Papers"
+    },
+    {
+      "title": "XAT 2027 Companion Exam",
+      "description": "Prepare for XLRI Jamshedpur & 160+ MBA institutes on January 3, 2027 alongside CAT.",
+      "href": "/exams/xat",
+      "ctaText": "View XAT 2027 Guide"
+    },
+    {
+      "title": "CMAT 2027 (Open till Dec 20)",
+      "description": "Backup national NTA MBA test with active registration through December 20, 2026.",
+      "href": "/exams/cmat",
+      "ctaText": "View CMAT 2027"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track CAT registration deadlines, admit card releases, test day slots, and subsequent IIM WAT-PI shortlist schedules.",
+      "href": "/exam-calendar?category=management",
+      "ctaText": "Track Deadlines"
+    },
+    {
+      "title": "CareerPilot AI MBA Advisor",
+      "description": "Evaluate CAT percentile targets, non-IIM backup tests (XAT/CMAT), and WAT-PI profile strength.",
+      "href": "/ai-chat",
+      "ctaText": "Ask AI Advisor"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "What is CAT 2026 status and when is CAT 2027?",
+      "shortAnswer": "IIM Indore conducted CAT 2026 on Nov 29, 2026 (Provisional Key Dec 3; objections Dec 8–10). CAT 2027 official notification is awaited around mid-2027."
+    },
+    {
+      "question": "What are the total marks in CAT?",
+      "shortAnswer": "204 total marks across 68 questions in 120 minutes (VARC 24 Qs/72m, DILR 22 Qs/66m, QA 22 Qs/66m), with 40-minute locked sectional timers."
+    },
+    {
+      "question": "Are TITA questions negatively marked in CAT?",
+      "shortAnswer": "No. Multiple-Choice Questions carry +3/-1 marking, whereas Non-MCQ (TITA — Type In The Answer) questions have zero negative penalty."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "CAT 2026 fees (iimcat.ac.in): ₹2,500 (or ₹2,600 for recent SC/Unreserved revision — confirm exact 2027 bulletin); 50% concession for SC/ST/PwD (~₹1,250–₹1,300). Check official 2027 prospectus when released.",
+    "requiredDocuments": [
+      "Class 10, Class 12 & UG semester mark sheets / final degree conversion formula certificate",
+      "Experience certificates / payslips for claimed full-time work experience (paid post-graduation)",
+      "SC/ST/OBC-NCL/Gen-EWS/PwD certificates in Government of India format"
+    ],
+    "applicationSteps": [
+      "For CAT 2026: Log in on iimcat.ac.in during Dec 8–10, 2026 for official answer key objections; monitor late Dec for scorecards.",
+      "For CAT 2027 aspirants: Build VARC RC stamina and DILR set selection 6–8 months ahead of the August notification window.",
+      "Separately apply before deadline to non-IIMs (FMS Delhi, SPJIMR, MDI Gurgaon, IIFT) as they do not auto-participate via CAP."
+    ],
+    "admitCardAndKeyGuidance": "IIM Indore released CAT 2026 response sheets & provisional answer keys on December 3, 2026 with objections open December 8–10, 2026 before scaled score normalization across Slots 1–3.",
+    "counsellingAndColleges": "Older IIMs (ABCLIK) run independent WAT-PI shortlists balancing CAT + Class 10/12 + Grad + diversity/work-ex; newer IIMs coordinate CAP (Common Admission Process) WAT-PI rounds in Feb–Mar."
+  },
+  "importantDates": {
+    "cycle": "2026 Completed / 2027 Awaited Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://iimcat.ac.in/",
+    "sourceNote": "Last updated: 2026-12-09. Source: iimcat.ac.in confirms IIM Indore conducted CAT 2026 on Nov 29, 2026, released the provisional answer key Dec 3, 2026, and opened objections Dec 8–10, 2026. Official CAT 2027 notification is typically published July–August 2027.",
+    "events": [
+      {
+        "event": "CAT 2026 Registration Window",
+        "date": "3 August 2026 to 22 September 2026 (extended fee window Sep 24)",
+        "officialUrl": "https://iimcat.ac.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "CAT 2026 Exam Held (IIM Indore)",
+        "date": "29 November 2026 (Sunday, 3 sessions)",
+        "officialUrl": "https://iimcat.ac.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Provisional Answer Key & Objection Window",
+        "date": "Key released 3 Dec 2026 | Objections open 8–10 Dec 2026",
+        "officialUrl": "https://iimcat.ac.in/",
+        "status": "confirmed"
+      },
+      {
+        "event": "CAT 2026 Final Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://iimcat.ac.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "CAT 2027 Cycle Notification",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://iimcat.ac.in/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "xat",
+    "cuet-pg",
+    "gate"
+  ]
+}

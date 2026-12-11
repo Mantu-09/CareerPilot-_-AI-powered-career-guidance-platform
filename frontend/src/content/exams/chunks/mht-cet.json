@@ -1,0 +1,275 @@
+{
+  "slug": "mht-cet",
+  "name": "MHT-CET",
+  "shortName": "MHT-CET",
+  "officialTitle": "Maharashtra Health and Technical Common Entrance Test",
+  "conductingAuthority": "State Common Entrance Test Cell, Maharashtra",
+  "officialPortal": "https://cetcell.mahacet.org",
+  "category": "State Engineering & Pharmacy",
+  "tagline": "Complete MHT-CET 2027 guide: confirmed two-attempt April/May dates for PCB & PCM groups, 200-mark zero negative marking pattern, COEP/VJTI cutoffs, and CAP guide.",
+  "metaTitle": "MHT CET 2027: Two-Attempt Dates, Pattern & CAP | CareerPilot",
+  "metaDescription": "MHT CET 2027 official schedule (Apr–May two attempts): 200 marks, zero negative marking, 20% Class 11 + 80% Class 12 syllabus, COEP/VJTI cutoffs & CAP.",
+  "primaryTargetKeyword": "mht cet 2027 exam dates pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "MHT-CET is Maharashtra’s statutory state-level computer-based entrance examination conducted annually by the State Common Entrance Test Cell for B.E./B.Tech, B.Pharm, and Pharm.D admissions across government, autonomous (COEP, VJTI, ICT Mumbai, SPIT), and private engineering institutes through the centralized CAP admissions process.",
+    "admissionScope": [
+      "Primary state quota gateway for COEP Technological University Pune, VJTI Mumbai, ICT Mumbai, SPIT Mumbai, PICT Pune, and Walchand College of Engineering Sangli",
+      "Governs 85% Maharashtra State candidature seats and CAP counselling allocations across 300+ engineering and pharmacy institutes",
+      "Separates Physics-Chemistry-Mathematics (PCM) scores for Engineering and Physics-Chemistry-Biology (PCB) scores for Pharmacy & Agriculture",
+      "Features a two-attempt examination window in 2027 allowing candidates to improve percentiles across Attempt 1 and Attempt 2"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "State CET Cell, Maharashtra"
+      },
+      {
+        "label": "PCM 2027 Dates",
+        "value": "Apr 16–26 & May 10–15, 2027"
+      },
+      {
+        "label": "PCB 2027 Dates",
+        "value": "Apr 8–13 & May 6–8, 2027"
+      },
+      {
+        "label": "Total Marks",
+        "value": "200 Marks (150 MCQs)"
+      },
+      {
+        "label": "Negative Marking",
+        "value": "ZERO Negative Marking"
+      },
+      {
+        "label": "Syllabus Split",
+        "value": "20% Class 11 + 80% Class 12"
+      }
+    ],
+    "detailedDescription": [
+      "For the 2027 cycle, the Maharashtra State Common Entrance Test Cell introduced a two-attempt schedule across April and May 2027 (PCB Group: April 8–13 & May 6–8, 2027; PCM Group: April 16–26 & May 10–15, 2027). Having zero negative marking makes question selection and rapid speed accuracy critical—top CSE branches at COEP and VJTI regularly demand 99.5+ MHT-CET percentiles.",
+      "Questions draw strictly 20% weightage from Maharashtra State Board Class 11 chapters and 80% from Class 12 textbooks, with Mathematics carrying 2 marks per question (100 marks total for 50 Math questions) compared to 1 mark each in Physics and Chemistry (100 questions combined)."
+    ]
+  },
+  "pattern": {
+    "mode": "Online Computer Based Test (CBT)",
+    "duration": "180 Minutes total: First 90 mins locked to Physics + Chemistry; Final 90 mins locked to Mathematics (PCM) or Biology (PCB)",
+    "totalMarks": 200,
+    "totalQuestions": "150 MCQs (PCM: 50 Physics, 50 Chemistry, 50 Mathematics; PCB: 50 Physics, 50 Chemistry, 100 Biology)",
+    "markingScheme": {
+      "correct": "+2 marks per Mathematics MCQ; +1 mark per Physics, Chemistry & Biology MCQ",
+      "incorrect": "Zero negative marking (0 penalty)",
+      "unattempted": "0 marks"
+    },
+    "mediumOfPaper": "English, Marathi, and Urdu (Mathematics is in English only)",
+    "sections": [
+      {
+        "subject": "Section 1A: Physics",
+        "sectionA": "10 Class 11 Qs + 40 Class 12 Qs (1 mark each)",
+        "sectionB": "90-minute shared timer with Chemistry",
+        "totalMarks": 50
+      },
+      {
+        "subject": "Section 1B: Chemistry",
+        "sectionA": "10 Class 11 Qs + 40 Class 12 Qs (1 mark each)",
+        "sectionB": "90-minute shared timer with Physics",
+        "totalMarks": 50
+      },
+      {
+        "subject": "Section 2: Mathematics (PCM)",
+        "sectionA": "10 Class 11 Qs + 40 Class 12 Qs (2 marks each)",
+        "sectionB": "Strict separate 90-minute timer",
+        "totalMarks": 100
+      }
+    ],
+    "patternHighlights": [
+      "Strict 90 + 90 minute sectional switching lock: candidates cannot use unused Physics/Chemistry time for Mathematics.",
+      "Mathematics contributes 50% of the total 200-mark score (2 marks per MCQ).",
+      "Zero negative marking means students should attempt 100% of questions strategically without penalty.",
+      "Multi-shift raw marks are converted to percentile scores using normalization."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No age limit for MHT-CET entrance exam.",
+    "qualifyingExam": "Passed or appearing in Class 12 (HSC/CBSE/ISC or equivalent) with Physics & Mathematics plus Chemistry/Biotech/Biology/Technical Vocational subject.",
+    "compulsorySubjects": [
+      "Physics & Mathematics (PCM Engineering) or Physics, Chemistry & Biology (PCB Pharmacy)"
+    ],
+    "minimumMarks": "Typically 45% aggregate in Class 12 (40% for Maharashtra reserved/EWS/PwD candidates) in PCM/PCB subjects for CAP admissions.",
+    "attemptLimit": "Two official attempts available in 2027 (April and May windows); verify best-of-two CAP rules in CET Cell brochure.",
+    "reservationRules": [
+      "85% Maharashtra State seats follow state statutory reservations (SC, ST, VJ/DT-NT, OBC, SBC, SEBC/EWS as notified).",
+      "Remaining 15% All India Quota seats allow candidates applying via JEE Main Paper 1 or MHT-CET merit rules as governed by State CET Cell."
+    ],
+    "detailedNotes": [
+      "Non-Maharashtra candidates are eligible for All India seats; CAP Type A/B/C/D/E domicile rules govern home-university quota allocations.",
+      "Read the official 2027 CAP Information Brochure carefully before document verification at FC centers."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Mathematics (100 Marks — High Weightage)",
+      "weightage": "50% of total score (80% Class 12 HSC weightage)",
+      "summary": "Requires fast integration shortcuts, vector calculation fluency, and trigonometric precision in 90 minutes.",
+      "chapters": [
+        {
+          "name": "Calculus & Differential Equations",
+          "focusAreas": "Derivatives, applications of derivatives, definite integration, area & differential equations"
+        },
+        {
+          "name": "Vectors, 3D Geometry & Line/Plane",
+          "focusAreas": "Dot/cross product, scalar triple product, pair of straight lines"
+        },
+        {
+          "name": "Probability Distribution & Matrices",
+          "focusAreas": "Binomial/Bernoulli distributions, adjoint & inverse matrices, logic"
+        }
+      ]
+    },
+    {
+      "subject": "Physics & Chemistry (100 Marks Combined)",
+      "weightage": "50% combined; rapid 54-second-per-question pace",
+      "summary": "Close alignment with Maharashtra HSC State Board textbooks (Balbharti) plus NCERT fundamentals.",
+      "chapters": [
+        {
+          "name": "Class 12 Rotational Dynamics & Thermodynamics",
+          "focusAreas": "Moment of inertia, KTG, wave optics, current electricity, electrostatics"
+        },
+        {
+          "name": "HSC Chemistry Solutions & Organic Conversions",
+          "focusAreas": "Solid state, chemical kinetics, coordination compounds, aldehydes, ketones & carboxylic acids"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: HSC Class 12 Textbook Line-by-Line Mastery",
+      "timeline": "Months 1 to 3",
+      "milestones": [
+        "Read Maharashtra State Board Class 12 Physics, Chemistry, and Maths textbooks thoroughly alongside Class 11 20%-weightage chapters.",
+        "Build rapid one-line formula recall sheets for 1-minute speed."
+      ],
+      "recommendedStrategy": "Direct State Board textbook statements frequently appear as MHT-CET Chemistry/Physics MCQs."
+    },
+    {
+      "phase": "Stage 2: 90+90 Timer Simulation & Shift PYQs",
+      "timeline": "Final 6 Weeks before April & May Shifts",
+      "milestones": [
+        "Practice 20+ full mocks adhering strictly to the 90-minute Physics+Chemistry lock followed by 90-minute Mathematics.",
+        "Practice solving 50 Maths MCQs cleanly within 80 minutes leaving 10 minutes to bubble/mark remaining answers."
+      ],
+      "recommendedStrategy": "Because negative marking is ZERO, mark educated guesses in the final 2 minutes of each timer block—never leave bubbles blank."
+    }
+  ],
+  "examDayGuidelines": [
+    "Carry MHT-CET Admit Card, valid original Government Photo ID, and check reporting time cleanly.",
+    "Rough sheets are provided; complete all calculations cleanly inside the 90+90 min session."
+  ],
+  "faqs": [
+    {
+      "question": "When is MHT-CET 2027 scheduled?",
+      "answer": "State CET Cell Maharashtra announced a two-attempt schedule for 2027: PCB Group on April 8–13 and May 6–8, 2027; PCM Group on April 16–26 and May 10–15, 2027."
+    },
+    {
+      "question": "Is there negative marking in MHT-CET 2027?",
+      "answer": "No. MHT-CET has zero negative marking. Physics, Chemistry, and Biology carry 1 mark per correct MCQ, and Mathematics carries 2 marks per correct MCQ."
+    },
+    {
+      "question": "What is the Class 11 vs Class 12 syllabus split in MHT-CET?",
+      "answer": "Approximately 20% weightage comes from selected Class 11 syllabus chapters and 80% weightage comes from the Class 12 Maharashtra HSC curriculum."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "MHT-CET College Cutoff Predictor",
+      "description": "Estimate COEP, VJTI & Maharashtra CAP closing percentiles and ranks.",
+      "href": "/colleges/predictor?exam=MHT-CET",
+      "ctaText": "Check CAP Cutoffs"
+    },
+    {
+      "title": "Maharashtra Colleges Directory",
+      "description": "Browse AISHE engineering & pharmacy institutions across Pune, Mumbai & Nagpur.",
+      "href": "/colleges",
+      "ctaText": "Explore Colleges"
+    },
+    {
+      "title": "2027 Official Exam Calendar",
+      "description": "Track MHT-CET PCB & PCM dates alongside JEE Main.",
+      "href": "/exam-calendar",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "JEE Main 2027 Guide",
+      "description": "Compare JEE Main All-India quota & overlap topics.",
+      "href": "/exams/jee-main",
+      "ctaText": "Read JEE Main Guide"
+    },
+    {
+      "title": "Engineering PYQ Blueprints",
+      "description": "Practice PCM speed drills across previous exam shifts.",
+      "href": "/papers/jee",
+      "ctaText": "Explore Papers"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When is MHT-CET 2027 scheduled?",
+      "shortAnswer": "State CET Cell Maharashtra sets two attempts: PCB Apr 8–13 & May 6–8, 2027; PCM Apr 16–26 & May 10–15, 2027."
+    },
+    {
+      "question": "Is there negative marking in MHT-CET?",
+      "shortAnswer": "Zero negative marking across all 150 MCQs (200 total marks: Physics & Chem +1 each; Math +2 per MCQ)."
+    },
+    {
+      "question": "What is the Class 11 vs Class 12 syllabus split?",
+      "shortAnswer": "20% weightage from Maharashtra State Board Class 11 chapters and 80% from Class 12 HSC curriculum."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "Based on Maharashtra State CET Cell cycles: ~₹1,000 General/OMS and ~₹800 Maharashtra reserved categories per group (verify 2027 CAP/CET brochure).",
+    "requiredDocuments": [
+      "Maharashtra Domicile / Birth Certificate / School Leaving Certificate for State Type-A/B candidature",
+      "Non-Creamy Layer (NCL valid till March 31 of admission year), EWS, or Caste Validity Certificate",
+      "HSC Class 12 & SSC Class 10 mark sheets for Facilitation Center (FC) verification during CAP"
+    ],
+    "applicationSteps": [
+      "Register on cetcell.mahacet.org when 2027 CAP CET forms open and pick PCM, PCB, or both attempts.",
+      "Lock 90+90 locked section mock timing (Physics+Chemistry 90 min, Math 90 min).",
+      "After percentile normalization declaration, register separately for CAP centralized allotment."
+    ],
+    "admitCardAndKeyGuidance": "Download shift admit cards via CET Cell login; challenge question keys during grievance window prior to multi-shift normalized percentiles.",
+    "counsellingAndColleges": "CAP Rounds 1–3 allocate COEP Technological University, VJTI Mumbai, ICT Mumbai, PICT Pune, SPIT Mumbai & 300+ institutes via Home University (70%) and Other-than-HU (30%) Maharashtra quotas + 15% All India JEE/CET seats."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://cetcell.mahacet.org",
+    "sourceNote": "Last updated: 2026-12-09. Source: State Common Entrance Test Cell Maharashtra (cetcell.mahacet.org) 2027 examination schedule covering two attempts.",
+    "events": [
+      {
+        "event": "PCB Attempt 1 & Attempt 2 Dates",
+        "date": "April 8–13, 2027 (Attempt 1) & May 6–8, 2027 (Attempt 2)",
+        "officialUrl": "https://cetcell.mahacet.org",
+        "status": "confirmed"
+      },
+      {
+        "event": "PCM Attempt 1 & Attempt 2 Dates",
+        "date": "April 16–26, 2027 (Attempt 1) & May 10–15, 2027 (Attempt 2)",
+        "officialUrl": "https://cetcell.mahacet.org",
+        "status": "confirmed"
+      },
+      {
+        "event": "Registration & Admit Card Dates",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://cetcell.mahacet.org",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "jee-main",
+    "bitsat",
+    "wbjee"
+  ]
+}

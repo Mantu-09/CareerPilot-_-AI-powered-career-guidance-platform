@@ -1,0 +1,237 @@
+{
+  "slug": "viteee",
+  "name": "VITEEE",
+  "shortName": "VITEEE",
+  "officialTitle": "Vellore Institute of Technology Engineering Entrance Examination",
+  "conductingAuthority": "Vellore Institute of Technology (VIT)",
+  "officialPortal": "https://viteee.vit.ac.in",
+  "category": "Private Engineering Entrance",
+  "tagline": "Complete VITEEE 2027 guide: active B.Tech 2027–28 applications, April 27–May 2 exam window, 125-question MPCEA/BPCEA pattern, eligibility, and VIT campus counselling.",
+  "metaTitle": "VITEEE 2027: Application Open, Dates & Pattern | CareerPilot",
+  "metaDescription": "VITEEE 2027 guide: active applications on viteee.vit.ac.in, Apr 27–May 2 CBT window, 125-Q CBT format, zero negative marking (verify brochure) & VIT fees.",
+  "primaryTargetKeyword": "viteee 2027 exam dates pattern and application",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "The VIT Engineering Entrance Examination (VITEEE), conducted nationally by Vellore Institute of Technology, is an online computer-based test for B.Tech 2027–28 admission across VIT Vellore, Chennai, AP, and Bhopal campuses, assessing Physics, Chemistry, Mathematics or Biology, Aptitude, and English in 150 minutes.",
+    "admissionScope": [
+      "Sole entrance test for B.Tech degrees across VIT Vellore, VIT Chennai, VIT-AP, and VIT Bhopal across 40+ engineering specializations",
+      "Supports Category 1 to Category 5 tuition fee tiers ranked transparently by VITEEE rank order during online choice filling",
+      "Allows PCM applicants (MPCEA) for all core engineering/CSE programs and PCB applicants (BPCEA) for Bio-engineering & Health Sciences B.Tech streams"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "VIT Vellore"
+      },
+      {
+        "label": "Application Status",
+        "value": "Open Now (2027–28 Cycle)"
+      },
+      {
+        "label": "Test Window",
+        "value": "Apr 27 – May 2, 2027 (Portal)"
+      },
+      {
+        "label": "Total Questions",
+        "value": "125 MCQs (150 Minutes)"
+      },
+      {
+        "label": "Mode",
+        "value": "Online CBT (OTBS Slot Booking)"
+      },
+      {
+        "label": "Eligibility",
+        "value": "60% PCM/PCB Class 12 (50% Reserved)"
+      }
+    ],
+    "detailedDescription": [
+      "VITEEE 2027–28 B.Tech applications are officially open on viteee.vit.ac.in. Students pick preferred test cities and self-book their computer-based test slot through the Online Test Booking System (OTBS) ahead of the late April–early May test window.",
+      "Wait carefully before memorizing historical marking formulas: candidates must verify the final 2027 Information Bulletin on viteee.vit.ac.in for any updates regarding negative marking or slot timing before exam day."
+    ]
+  },
+  "pattern": {
+    "mode": "Online CBT via test centers; slot selection via OTBS",
+    "duration": "2 Hours 30 Minutes (150 Minutes)",
+    "totalMarks": 125,
+    "totalQuestions": "125 Questions (Maths/Bio 40, Physics 35, Chemistry 35, Aptitude 10, English 5)",
+    "markingScheme": {
+      "correct": "+1 mark per MCQ (125 total in standard blueprint; verify 2027 brochure)",
+      "incorrect": "Historically 0 negative marking (verify 2027 Information Bulletin carefully)",
+      "unattempted": "0 marks"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Mathematics (or Biology)",
+        "sectionA": "40 MCQs (NCERT Class 11–12 applied)",
+        "sectionB": "Includes calculus, algebra & coordinate basics",
+        "totalMarks": 40
+      },
+      {
+        "subject": "Physics & Chemistry",
+        "sectionA": "35 Physics + 35 Chemistry MCQs",
+        "sectionB": "NCERT concept & numerical recall",
+        "totalMarks": 70
+      },
+      {
+        "subject": "Aptitude & English",
+        "sectionA": "10 Quantitative/Data Aptitude + 5 English Qs",
+        "sectionB": "Speed scoring section",
+        "totalMarks": 15
+      }
+    ],
+    "patternHighlights": [
+      "150 minutes for 125 MCQs rewards fast NCERT formula mastery.",
+      "OTBS slot booking runs first-come, first-served prior to admit card download."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "Check exact birth-date cutoff (e.g., born on/after July 1, 2005 for 2027 cycle) directly in the 2027 VITEEE brochure.",
+    "qualifyingExam": "Class 12 / 10+2 pass or appearing in 2027 with PCM (or PCB for select Bio branches).",
+    "compulsorySubjects": [
+      "Physics, Chemistry, and Mathematics/Biology"
+    ],
+    "minimumMarks": "60% aggregate in PCM/PCB (50% for SC/ST and candidates from Jammu & Kashmir/Ladakh & North Eastern states).",
+    "attemptLimit": "Annual admission cycle based on Class 12 eligibility.",
+    "reservationRules": [
+      "Category relaxation (50% Class 12 PCM/PCB threshold) applies as notified by VIT Admissions."
+    ],
+    "detailedNotes": [
+      "VIT expressly warns applicants against fraudulent direct-admission claims; admissions strictly run via merit rank on viteee.vit.ac.in."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "NCERT PCM + Aptitude Speed Focus",
+      "weightage": "Core 125-MCQ Breakdown",
+      "summary": "Focuses strongly on standard JEE Main Level-1 & NCERT examples across Physics, Chemistry, and Math.",
+      "chapters": [
+        {
+          "name": "Mathematics High Weightage",
+          "focusAreas": "Differential equations, matrices, probability, vector algebra, conic sections"
+        },
+        {
+          "name": "Chemistry & Aptitude",
+          "focusAreas": "Electrochemistry, thermodynamics, carbonyls, data interpretation, syllogisms"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Parallel Prep Alongside JEE Session 2 & Boards",
+      "timeline": "January to April 2027",
+      "milestones": [
+        "Apply early on viteee.vit.ac.in and complete OTBS slot booking immediately upon notification.",
+        "Leverage JEE Main & CBSE NCERT revision alongside 150-minute 125-question speed drills."
+      ],
+      "recommendedStrategy": "Keep 10–15 timed mocks focusing on Aptitude + Chemistry quick sweeps."
+    }
+  ],
+  "examDayGuidelines": [
+    "Carry VITEEE e-admit card downloaded post-OTBS booking and original school/govt photo ID.",
+    "Rough sheets provided inside test center."
+  ],
+  "faqs": [
+    {
+      "question": "Have VITEEE 2027 applications started?",
+      "answer": "Yes, viteee.vit.ac.in confirms B.Tech 2027-28 VITEEE applications are open."
+    },
+    {
+      "question": "When is the expected VITEEE 2027 exam window?",
+      "answer": "Public announcements indicate an April 27 to May 2, 2027 test window; verify your booked slot date directly on viteee.vit.ac.in."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Compare JEE Main & BITSAT",
+      "description": "Map engineering entrance overlaps across April–May 2027.",
+      "href": "/exams/bitsat",
+      "ctaText": "View BITSAT Guide"
+    },
+    {
+      "title": "COMEDK UGET 2027 Comparison",
+      "description": "Explore 150+ Karnataka private engineering colleges via single CBT.",
+      "href": "/exams/comedk",
+      "ctaText": "View COMEDK Guide"
+    },
+    {
+      "title": "2027 Official Exam Calendar",
+      "description": "Track all 2027 engineering dates together.",
+      "href": "/exam-calendar",
+      "ctaText": "Open Calendar"
+    },
+    {
+      "title": "Engineering Papers Archive",
+      "description": "Practice speed MCQs for engineering CBT exams.",
+      "href": "/papers/jee",
+      "ctaText": "Browse Papers"
+    },
+    {
+      "title": "AISHE College Directory",
+      "description": "Compare engineering campuses across Tamil Nadu & India.",
+      "href": "/colleges",
+      "ctaText": "Find Colleges"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "Is VITEEE 2027 registration open?",
+      "shortAnswer": "Yes. B.Tech 2027–28 applications are currently active on viteee.vit.ac.in, with tentative exam window Apr 27 – May 2, 2027."
+    },
+    {
+      "question": "Does VITEEE have negative marking?",
+      "shortAnswer": "Historically VITEEE carries 125 MCQs (+1/-0 with zero negative penalty; verify exact 2027 information brochure updates on viteee.vit.ac.in)."
+    },
+    {
+      "question": "How are VIT tuition fee categories allotted?",
+      "shortAnswer": "Counselling ranks allot Tuition Categories 1 to 5 across Vellore, Chennai, AP & Bhopal campuses based strictly on VITEEE rank."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "Non-refundable VITEEE 2027 online application fee applies on viteee.vit.ac.in (₹1,450; apply before March 31, 2027; verify portal checkout).",
+    "requiredDocuments": [
+      "Class 10 certificate + Class 12 PCM/PCB marks (60% PCM/PCB aggregate required for general admission; 50% reserved)",
+      "Digital photo & signature matching VIT portal specs + Valid Photo ID during OTBS slot booking"
+    ],
+    "applicationSteps": [
+      "Apply early on viteee.vit.ac.in before March 2027 closing deadline to secure priority OTBS slot selection.",
+      "Use the Online Test Booking System (OTBS) window to lock preferred test city, date, and shift timing.",
+      "Verify tuition Category 1–5 financial commitment prior to online choice locking."
+    ],
+    "admitCardAndKeyGuidance": "e-Admit card generates immediately upon OTBS slot confirmation; VIT publishes ranks directly (no public response key or raw marks sheet).",
+    "counsellingAndColleges": "Centralized online counselling runs in phases strictly ordered by VITEEE AIR rank across VIT Vellore, VIT Chennai, VIT-AP, and VIT Bhopal."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://viteee.vit.ac.in",
+    "sourceNote": "Last checked: 2026-12-11. Source: viteee.vit.ac.in confirms B.Tech 2027-28 applications opened Oct 20, 2026 through Mar 31, 2027.",
+    "events": [
+      {
+        "event": "B.Tech 2027–28 Applications",
+        "date": "Open now through March 31, 2027 (Fee ₹1,450 on viteee.vit.ac.in)",
+        "officialUrl": "https://viteee.vit.ac.in",
+        "status": "confirmed"
+      },
+      {
+        "event": "CBT Exam Window",
+        "date": "April 27 – May 2, 2027 (verify final slot details via OTBS/portal)",
+        "officialUrl": "https://viteee.vit.ac.in",
+        "status": "confirmed"
+      },
+      {
+        "event": "Result & Counselling",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://viteee.vit.ac.in",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "bitsat",
+    "jee-main",
+    "mht-cet"
+  ]
+}

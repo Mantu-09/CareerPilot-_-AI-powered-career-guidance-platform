@@ -31,6 +31,7 @@ import { trackAIChatInitiated } from '../utils/analytics';
 import { hapticLight, hapticMedium, hapticDouble } from '../utils/haptics';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import { trackAICareerChatStarted } from '../utils/analytics';
 import { Message, ChatSession, SuggestedPrompt } from '../types/chat';
 
 // Sub-components
@@ -555,6 +556,7 @@ const AIChatPage: React.FC = () => {
   const handleSendMessage = async (messageText?: string, ivConfig?: InterviewConfig) => {
     const text = messageText || inputValue.trim();
     if (!text || isLoading) return;
+    trackAICareerChatStarted(ivConfig ? 'interview_prep' : 'ai_chat');
 
     // ── 8B — Offline guard ──────────────────────────────────────────────────
     if (!navigator.onLine) {

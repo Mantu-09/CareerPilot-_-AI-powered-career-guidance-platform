@@ -1,0 +1,281 @@
+{
+  "slug": "cuet-pg",
+  "name": "CUET-PG",
+  "shortName": "CUET-PG",
+  "officialTitle": "Common University Entrance Test (Postgraduate)",
+  "conductingAuthority": "National Testing Agency (NTA)",
+  "officialPortal": "https://exams.nta.nic.in/cuet-pg/",
+  "category": "Postgraduate Admissions",
+  "tagline": "Definitive guide to CUET-PG 2027: confirmed March 2027 NTA schedule, 75-question 300-mark pattern (+4/-1), eligibility, and central university admissions.",
+  "metaTitle": "CUET PG 2027: March Exam Dates & Pattern | CareerPilot",
+  "metaDescription": "Official CUET PG 2027 guide: NTA March 2–31, 2027 CBT schedule, 75-question (300 marks, +4/-1) pattern, eligibility, DU/JNU/BHU scope & study roadmap.",
+  "primaryTargetKeyword": "cuet pg 2027 exam dates pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "The Common University Entrance Test for Postgraduate Programs (CUET-PG), conducted nationally by the National Testing Agency (NTA), standardizes postgraduate admission across Central Universities including DU, JNU, BHU, Hyderabad University, and participating institutions through one domain-focused 75-question computer-based examination carrying 300 marks across 90 minutes.",
+    "admissionScope": [
+      "Primary PG admissions gateway for Central Universities including University of Delhi (DU), Jawaharlal Nehru University (JNU), Banaras Hindu University (BHU), Hyderabad University, and Pondicherry University",
+      "Covers postgraduate degrees including M.A., M.Sc., M.Com., MCA, MBA, LL.M., M.Ed., B.Ed., and M.Pharm across Humanities, Sciences, Commerce, Technology, and Acharya disciplines",
+      "Adopted by participating state, deemed, and private universities publishing PG seat matrices via individual university counselling portals after NTA score release",
+      "Replaces separate university-level offline entrance exams with a single standardized NTA normalized score out of 300 marks per subject paper code"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "National Testing Agency (NTA)"
+      },
+      {
+        "label": "2027 Exam Window",
+        "value": "Mar 2–31, 2027 (NTA Calendar)"
+      },
+      {
+        "label": "Total Marks",
+        "value": "300 Marks (75 Compulsory MCQs)"
+      },
+      {
+        "label": "Duration",
+        "value": "90 Minutes (1 Hour 30 Mins)"
+      },
+      {
+        "label": "Marking Scheme",
+        "value": "+4 Correct / -1 Incorrect"
+      },
+      {
+        "label": "Test Mode",
+        "value": "Computer Based Test (CBT)"
+      }
+    ],
+    "detailedDescription": [
+      "The NTA Annual Examination Calendar up to March 2027 officially schedules CUET-PG 2027 across March 2–5, 8–9, 12, 15–19, 24–25, and 29–31, 2027. Unlike undergraduate CUET-UG, recent NTA reforms removed the generic General Test Part A from standard CUET-PG papers so all 75 multiple-choice questions assess core postgraduate discipline knowledge directly in 90 minutes.",
+      "Candidates apply through the official NTA portal, select eligible subject paper codes (HUQP, SCQP, COQP, MTQP, LAQP, ACQP), and after declaration of NTA scorecards, register separately on each target university counselling portal (such as DU CSAS PG or JNU admissions) for program-wise merit lists."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT) in designated shifts",
+    "duration": "90 Minutes (1 Hour 30 Minutes) per paper code",
+    "totalMarks": 300,
+    "totalQuestions": "75 Compulsory Multiple Choice Questions (all domain-specific in recent NTA format)",
+    "markingScheme": {
+      "correct": "+4 marks for each correct answer",
+      "incorrect": "-1 mark deducted for each incorrect response",
+      "unattempted": "0 marks (no negative penalty)"
+    },
+    "mediumOfPaper": "Bilingual (English and Hindi) for Humanities, General & Science papers; language-specific for Language papers; check NTA code specifics",
+    "sections": [
+      {
+        "subject": "Domain-Specific Knowledge (COQP / SCQP / HUQP / MTQP / LAQP / ACQP)",
+        "sectionA": "75 Compulsory MCQs testing graduation-level domain concepts",
+        "sectionB": "Separate General Paper (COQP11 / COQP12) available for MBA, LL.B. & multidisciplinary degrees",
+        "totalMarks": 300
+      }
+    ],
+    "patternHighlights": [
+      "All 75 questions are compulsory in recent NTA guidelines, removing older Part A general ability divisions for domain papers.",
+      "Candidates can typically opt for up to 4 test paper codes per application cycle (verify exact limits in the official 2027 Information Bulletin).",
+      "Total 300 marks with +4 / -1 scoring reward high accuracy across graduation-level core concepts.",
+      "Individual universities conduct seat allocation independently after NTA publishes scorecards."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No upper age limit set by NTA; candidates must satisfy individual university program criteria.",
+    "qualifyingExam": "Bachelor’s degree or equivalent from a recognized university; final-year undergraduate candidates appearing in 2027 are eligible provisionally.",
+    "compulsorySubjects": [
+      "Bachelor’s curriculum matching chosen CUET-PG subject code; DU/JNU program prerequisites vary by degree"
+    ],
+    "minimumMarks": "Varies by participating university (commonly 50%–55% aggregate in graduation for General, 45%–50% for reserved categories; check target university prospectus).",
+    "attemptLimit": "No attempt cap under NTA rules.",
+    "reservationRules": [
+      "Central university seats follow statutory Central Government norms: EWS 10%, OBC-NCL 27%, SC 15%, ST 7.5%, PwD 5% horizontal reservation.",
+      "Delhi University additionally reserves specific seats for DU graduates meeting merit criteria alongside open all-India CUET-PG seats."
+    ],
+    "detailedNotes": [
+      "Always verify exact subject code mapping (e.g., COQP12 for MBA vs SCQP09 for Computer Science) in both the NTA bulletin and university PG brochure.",
+      "Appearing in the wrong paper code disqualifies admission consideration for that university course."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Computer Science & Information Technology (SCQP09)",
+      "weightage": "High Demand Master’s Code (MCA / M.Sc. CS)",
+      "summary": "Focuses on Data Structures, Operating Systems, DBMS, Digital Logic, and Engineering Mathematics.",
+      "chapters": [
+        {
+          "name": "Data Structures & Algorithms",
+          "focusAreas": "Arrays, linked lists, trees, sorting complexity, graph traversal, hashing"
+        },
+        {
+          "name": "Operating Systems & DBMS",
+          "focusAreas": "Process scheduling, deadlocks, virtual memory paging, normalization, SQL relational algebra"
+        },
+        {
+          "name": "Thinking & Analytical Math",
+          "focusAreas": "Set theory, probability, matrices, coordinate geometry, logical reasoning"
+        }
+      ]
+    },
+    {
+      "subject": "General MBA & LL.B. Paper (COQP11 / COQP12)",
+      "weightage": "Popular Interdisciplinary Code",
+      "summary": "Evaluates Reading Comprehension, Quantitative Ability, Logical Reasoning, and General Awareness.",
+      "chapters": [
+        {
+          "name": "Verbal & Comprehension",
+          "focusAreas": "Grammar correction, passages, para-jumbles, idiomatic usage"
+        },
+        {
+          "name": "Quantitative Aptitude & Data Interpretation",
+          "focusAreas": "Percentages, profit-loss, ratios, equations, bar/pie charts"
+        },
+        {
+          "name": "Logical Reasoning & Computer Basics",
+          "focusAreas": "Syllogisms, coding-decoding, series, OS & networking fundamentals"
+        }
+      ]
+    },
+    {
+      "subject": "Humanities & Social Sciences (HUQP Codes)",
+      "weightage": "DU / JNU / BHU Core M.A. Codes",
+      "summary": "Covers canonical undergraduate honours syllabi in Economics, Political Science, History, Psychology, and English.",
+      "chapters": [
+        {
+          "name": "Core Theoretical Frameworks",
+          "focusAreas": "Micro/Macroeconomics, Political thinkers, Modern Indian History, research methodology"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Paper Code Audit & Undergraduate Syllabus Consolidation",
+      "timeline": "Months 1 to 2",
+      "milestones": [
+        "Verify target universities (DU, JNU, BHU) and lock exact CUET-PG paper code prerequisites.",
+        "Consolidate Semester 1–6 undergraduate core notes and standard university textbooks.",
+        "List weak graduation units requiring conceptual revision."
+      ],
+      "recommendedStrategy": "Cover 100% of graduation core theory before practicing full 90-minute speed mocks."
+    },
+    {
+      "phase": "Stage 2: Previous Papers & 90-Minute CBT Drills",
+      "timeline": "Final 4 to 8 Weeks",
+      "milestones": [
+        "Solve past NTA CUET-PG papers to gauge difficulty across all 75 domain questions.",
+        "Maintain strict +4/-1 accuracy discipline, skipping low-confidence guesses.",
+        "Track official NTA portal for city slips, admit cards, and university CSAS registrations."
+      ],
+      "recommendedStrategy": "Target 55–62 high-accuracy attempts inside 90 minutes to stay competitive for top central campuses."
+    }
+  ],
+  "examDayGuidelines": [
+    "Carry printed NTA Admit Card, valid original government photo ID, and two passport photographs.",
+    "Reach center 90 minutes prior to shift timing for biometric check and terminal verification.",
+    "Electronic gadgets, calculators, and watches are prohibited inside the CBT hall."
+  ],
+  "faqs": [
+    {
+      "question": "When is CUET-PG 2027 scheduled to be held?",
+      "answer": "Per the official NTA Annual Examination Calendar up to March 2027, CUET-PG 2027 is scheduled across March 2–5, 8–9, 12, 15–19, 24–25, and 29–31, 2027. Check exams.nta.nic.in for individual subject date sheets."
+    },
+    {
+      "question": "How many questions are asked in CUET-PG 2027?",
+      "answer": "CUET-PG features 75 compulsory questions carrying 300 total marks in 90 minutes (+4 for correct answers, -1 for wrong answers)."
+    },
+    {
+      "question": "Is there a common counselling portal after CUET-PG results?",
+      "answer": "No. NTA only declares the normalized CUET-PG scorecard. Candidates must apply separately to Delhi University (CSAS PG), JNU, BHU, or other participating universities."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "CUET Papers & Pattern Guide",
+      "description": "Compare CUET-UG and postgraduate exam formats.",
+      "href": "/papers/cuet",
+      "ctaText": "Explore CUET Papers"
+    },
+    {
+      "title": "IIT JAM 2027 Science PG Hub",
+      "description": "Check confirmed Feb 14 IIT JAM M.Sc. exam dates & pattern.",
+      "href": "/exams/iit-jam",
+      "ctaText": "View IIT JAM 2027"
+    },
+    {
+      "title": "2027 Official Exam Calendar",
+      "description": "Track NTA dates across CUET-PG, GATE and IIT JAM.",
+      "href": "/exam-calendar",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "CUET-UG Hub Comparison",
+      "description": "Explore NTA undergraduate CUET-UG rules & marking.",
+      "href": "/exams/cuet-ug",
+      "ctaText": "View CUET-UG Guide"
+    },
+    {
+      "title": "CareerPilot AI Advisor",
+      "description": "Discuss M.A./M.Sc. vs MBA career tracks (AI guidance).",
+      "href": "/ai-chat",
+      "ctaText": "Ask AI Advisor"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When is CUET-PG 2027 held?",
+      "shortAnswer": "NTA Annual Calendar schedules CUET-PG 2027 across March 2027 test windows (check exams.nta.nic.in for exact paper-code date sheets)."
+    },
+    {
+      "question": "What is the CUET-PG 2027 paper pattern and total marks?",
+      "shortAnswer": "75 compulsory domain MCQs totaling 300 marks in 90 minutes (+4/-1), bilingual English & Hindi (except language, M.Tech & Acharya papers)."
+    },
+    {
+      "question": "Does NTA allot DU or JNU PG seats automatically?",
+      "shortAnswer": "No. Apply individually on university portals (DU CSAS PG, JNU, BHU) after NTA declares scorecards."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "Based on recent NTA cycles (India, General): typically up to 2 test papers (~₹1,200–₹1,400 Gen, concessions for OBC/EWS/SC/ST/PwD; confirm 2027 bulletin).",
+    "requiredDocuments": [
+      "Graduation semester mark sheets / final degree certificate (final-year appearing proof for 2027 grads)",
+      "Government photo ID, crisp signature & photograph scans matching NTA bulletin size limits",
+      "Valid EWS / OBC-NCL / SC / ST / PwD certificate matching central format"
+    ],
+    "applicationSteps": [
+      "Select target university + subject paper codes carefully (SCQP, HUQP, COQP, MTQP, LAQP) via exams.nta.nic.in once registration opens.",
+      "Download City Intimation Slip and Admit Card 3–5 days before March 2027 shift dates.",
+      "Challenge provisional NTA response sheets within the objection window before university portal CSAS registration."
+    ],
+    "admitCardAndKeyGuidance": "Bilingual English & Hindi questions appear for most domain papers (languages/M.Tech follow bulletin language rules); raw normalized NTA scores govern university merit lists.",
+    "counsellingAndColleges": "No centralized counselling: register independently on DU CSAS PG, JNU Admissions, BHU CAP PG, Hyderabad University, and state university PG portals."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://exams.nta.nic.in/cuet-pg/",
+    "sourceNote": "Last checked: 2026-12-11. Source: exams.nta.nic.in/cuet-pg/ (HTTP 200) and NTA Annual Examination Calendar up to March 2027 (Mar 2–5, 8–9, 12, 15–19, 24–25 & 29–31 slots). Exact registration & admit card dates await the official CUET-PG 2027 bulletin.",
+    "events": [
+      {
+        "event": "Exam Dates (NTA Calendar)",
+        "date": "March 2–5, 8–9, 12, 15–19, 24–25 & 29–31, 2027",
+        "officialUrl": "https://exams.nta.nic.in/cuet-pg/",
+        "status": "confirmed"
+      },
+      {
+        "event": "Registration Window",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://exams.nta.nic.in/cuet-pg/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Admit Card & Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://exams.nta.nic.in/cuet-pg/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cuet-ug",
+    "gate",
+    "cat"
+  ]
+}

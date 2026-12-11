@@ -1,0 +1,346 @@
+{
+  "slug": "bitsat",
+  "name": "BITSAT",
+  "shortName": "BITSAT",
+  "officialTitle": "BITS Admission Test",
+  "conductingAuthority": "Birla Institute of Technology and Science (BITS Pilani)",
+  "officialPortal": "https://www.bits-pilani.ac.in/admissions/",
+  "category": "Engineering",
+  "tagline": "BITSAT 2027 & 2028 guide: 130-question CBT, 12 bonus questions, +3/-1 negative marking, 75% PCM eligibility, and Pilani/Goa/Hyderabad cutoffs.",
+  "metaTitle": "BITSAT 2027: +3/-1 Marking, Pattern & Cutoffs | CareerPilot",
+  "metaDescription": "BITSAT 2027 guide (Pilani, Goa, Hyderabad): 130-Q CBT (+12 bonus questions), +3/-1 marking, 75% PCM rule, syllabus & 2028 early plan.",
+  "primaryTargetKeyword": "bitsat exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The BITS Admission Test (BITSAT) is a national computer-based entrance examination conducted by BITS Pilani (an Institution of Eminence) for integrated B.E., M.Sc., and B.Pharm programs across its Pilani, Goa, and Hyderabad campuses under a strictly merit-based admission policy with zero reservations (verify current-year dates & pattern on bitsadmission.com).",
+    "admissionScope": [
+      "The exclusive admission gateway for Bachelor of Engineering (B.E. Hons) programs across all three Indian campuses of BITS: Pilani Campus, K.K. Birla Goa Campus, and Hyderabad Campus.",
+      "Governs entry into flagship engineering disciplines including Computer Science (CSE), Electrical & Electronics (EEE), Electronics & Communication (ECE), Mechanical, and Chemical Engineering.",
+      "Offers flexible dual-degree programs (M.Sc. in Physics, Chemistry, Mathematics, Biological Sciences, or Economics combined with a second B.E. degree based on first-year CGPA).",
+      "Provides entry to Bachelor of Pharmacy (B.Pharm) programs for PCB/PCM candidates with world-class laboratory infrastructure and industry Practice School internships."
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "BITS Pilani (Institution of Eminence)"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Computer Based Test (CBT)"
+      },
+      {
+        "label": "Total Questions",
+        "value": "130 Questions (+12 Extra Bonus Questions)"
+      },
+      {
+        "label": "Total Marks",
+        "value": "390 Marks (+36 Potential Bonus Marks)"
+      },
+      {
+        "label": "Duration",
+        "value": "3 Hours (180 Minutes, No Sectional Timers)"
+      },
+      {
+        "label": "Marking Rule",
+        "value": "+3 for Correct, -1 for Incorrect"
+      }
+    ],
+    "detailedDescription": [
+      "BITSAT is distinguished among Indian engineering entrance examinations by its speed-first testing format and absence of sectional time restrictions. While JEE Advanced demands deep multi-step mathematical derivations, BITSAT evaluates rapid problem-solving fluency across 130 questions in 180 minutes—providing candidates just 83 seconds per question.",
+      "A signature feature of BITSAT is the 12 Extra Bonus Questions. Candidates who successfully answer all 130 questions before the 3-hour timer expires can unlock 12 additional questions (36 marks). However, this unlock is a high-stakes decision: once bonus questions are initiated, the testing system strictly locks the regular 130 questions, preventing any future revisions."
+    ]
+  },
+  "pattern": {
+    "mode": "Online Computer Based Test (CBT) with instantaneous score reporting upon submission",
+    "duration": "3 Hours (180 Minutes) without any sectional time limits",
+    "totalMarks": 390,
+    "totalQuestions": "130 Questions total (+12 Extra Bonus Questions unlocked after completing regular questions)",
+    "markingScheme": {
+      "correct": "+3 marks for every correct answer",
+      "incorrect": "-1 mark deduction for every incorrect answer (Negative Marking)",
+      "unattempted": "0 marks (no penalty for unanswered questions)"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Part I: Physics",
+        "sectionA": "30 Questions covering Class 11 and 12 NCERT Physics",
+        "sectionB": "Formula applications in mechanics, electrodynamics, optics & modern physics",
+        "totalMarks": 90
+      },
+      {
+        "subject": "Part II: Chemistry",
+        "sectionA": "30 Questions covering Physical, Organic and Inorganic Chemistry",
+        "sectionB": "Rapid factual recall and stoichiometry numericals",
+        "totalMarks": 90
+      },
+      {
+        "subject": "Part III: English & Logical Reasoning",
+        "sectionA": "English Proficiency (10 Questions): Grammar, vocabulary, sentence completion",
+        "sectionB": "Logical Reasoning (20 Questions): Patterns, analogies, syllogisms & spatial puzzles",
+        "totalMarks": 90
+      },
+      {
+        "subject": "Part IV: Mathematics (or Biology for B.Pharm)",
+        "sectionA": "40 Questions covering Calculus, Coordinate Geometry, Algebra & Vectors",
+        "sectionB": "Calculations, algebraic shortcuts & geometry visualization",
+        "totalMarks": 120
+      }
+    ],
+    "patternHighlights": [
+      "No sectional timers: candidates can navigate between all parts freely.",
+      "Unlocking the 12 Bonus Questions requires answering all 130 regular questions first.",
+      "Score card with raw marks is displayed on the screen immediately after submitting the test.",
+      "Conducted in two distinct sessions (see Important dates below for current cycle status); higher score is utilized for counseling.",
+      "Admission to flagship Pilani CSE typically requires 325+ marks out of 390."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No calendar age limit. Strictly determined by Class 12 passing year.",
+    "qualifyingExam": "Successful completion of 10+2 higher secondary examination or its equivalent from a recognized central or state board with Physics, Chemistry, and Mathematics (or Biology for B.Pharm applicants), with adequate proficiency in English.",
+    "compulsorySubjects": [
+      "Physics, Chemistry, and Mathematics (compulsory for all B.E. programs).",
+      "Physics, Chemistry, and Biology (or Mathematics) for B.Pharm applicants.",
+      "Adequate English proficiency."
+    ],
+    "minimumMarks": "Minimum 75% aggregate marks in PCM (or PCB for B.Pharm) in the Class 12 board examination. In addition, candidates must score at least 60% marks in each individual subject (Physics, Chemistry, and Math/Bio separately).",
+    "attemptLimit": "Maximum 2 consecutive years: only candidates appearing in Class 12 in the exam year or who passed in the immediately preceding year are eligible.",
+    "reservationRules": [
+      "BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all programs.",
+      "Board Toppers Scheme: All-India Rank 1 holders in their respective central or state board examinations (science stream) qualify for direct admission consideration under the official BITS Board Toppers Scheme (subject to BITS Pilani First Degree eligibility rules)."
+    ],
+    "detailedNotes": [
+      "The 75% aggregate PCM board requirement is strictly audited during counseling document verification; no relaxations are granted for any category.",
+      "Improvement examination marks are accepted only if the candidate re-appears for all subjects of the Class 12 board examination."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Mathematics",
+      "weightage": "Largest single subject (40 questions, 120 marks); decisive for BITS Pilani CSE cutoff",
+      "summary": "High-speed problem-solving across calculus, coordinate geometry, and vectors.",
+      "chapters": [
+        {
+          "name": "Calculus",
+          "focusAreas": "Limits, continuity, applications of derivatives (tangents, maxima/minima), definite integrals, area under curves, differential equations"
+        },
+        {
+          "name": "Coordinate Geometry",
+          "focusAreas": "Straight lines, circles, parabola, ellipse, hyperbola (standard equations, tangents, focal properties)"
+        },
+        {
+          "name": "Algebra",
+          "focusAreas": "Quadratic equations, complex numbers, progressions (AP/GP), matrices, determinants, binomial theorem, probability"
+        },
+        {
+          "name": "Vectors & 3D Geometry",
+          "focusAreas": "Dot and cross products, shortest distance between skew lines, intersection of planes and lines"
+        }
+      ]
+    },
+    {
+      "subject": "Physics",
+      "weightage": "30 questions (90 marks); speed-oriented numericals and conceptual assertions",
+      "summary": "Covers mechanics, electrodynamics, optics, and thermodynamics with direct formula recall.",
+      "chapters": [
+        {
+          "name": "Mechanics",
+          "focusAreas": "Kinematics, Newton laws, work-energy theorem, center of mass, rotational dynamics, gravitation"
+        },
+        {
+          "name": "Electrodynamics",
+          "focusAreas": "Coulomb law, electric field/potential, Gauss law, capacitors, current electricity, magnetic effects, EMI & AC"
+        },
+        {
+          "name": "Optics & Modern Physics",
+          "focusAreas": "Ray optics, wave optics (interference/diffraction), photoelectric effect, Bohr model, de Broglie wavelength"
+        }
+      ]
+    },
+    {
+      "subject": "Chemistry",
+      "weightage": "30 questions (90 marks); rapid scoring section requiring under 30 minutes",
+      "summary": "Direct NCERT textbook coverage across physical stoichiometry, organic mechanisms, and inorganic trends.",
+      "chapters": [
+        {
+          "name": "Physical Chemistry",
+          "focusAreas": "Mole concept, chemical equilibrium, electrochemistry, chemical kinetics, solutions and colligative properties"
+        },
+        {
+          "name": "Organic Chemistry",
+          "focusAreas": "Reaction mechanisms, hydrocarbons, haloalkanes, alcohols, aldehydes, ketones, carboxylic acids, amines, biomolecules"
+        },
+        {
+          "name": "Inorganic Chemistry",
+          "focusAreas": "Periodic trends, chemical bonding, coordination compounds, p-block, d-block and f-block elements"
+        }
+      ]
+    },
+    {
+      "subject": "English Proficiency & Logical Reasoning",
+      "weightage": "30 questions (90 marks); unique section often determining campus branch allocations",
+      "summary": "Verbal aptitude and logical deduction testing linguistic precision and pattern detection.",
+      "chapters": [
+        {
+          "name": "English Proficiency",
+          "focusAreas": "Reading comprehension, synonyms, antonyms, sentence completion, spotting errors, idioms and phrases"
+        },
+        {
+          "name": "Logical Reasoning",
+          "focusAreas": "Series completion, analogies, classification, blood relations, seating arrangement, coding-decoding, figure completion"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Syllabus Synchronization & Speed Arithmetic",
+      "timeline": "Months 1–3",
+      "milestones": [
+        "Master formula memorization across Physics, Chemistry, and Mathematics so standard formulas can be recalled instantly without derivation.",
+        "Practice mental calculations, tables up to 30, square roots, and algebraic approximations to minimize scratchpad calculation time.",
+        "Begin daily 20-minute practice drills on English vocabulary (Word Power Made Easy) and analytical reasoning puzzles.",
+        "Ensure Class 12 board preparation meets the mandatory 75% PCM aggregate and 60% per-subject threshold."
+      ],
+      "recommendedStrategy": "Focus on rapid calculation fluency and direct formula recall without deriving results from first principles."
+    },
+    {
+      "phase": "Stage 2: Question Volume & Accuracy Refinement",
+      "timeline": "Months 4–5",
+      "milestones": [
+        "Solve minimum 100 mixed MCQs daily, timing each question to average 60 to 75 seconds.",
+        "Review NCERT Chemistry line-by-line, highlighting inorganic trends and organic reaction reagents.",
+        "Take topic-wise timed tests for English and Logical Reasoning to aim for 25+ correct out of 30 questions.",
+        "Develop an attempt strategy: solve Chemistry in 25–30 minutes, English/Logic in 20 minutes, Physics in 45 minutes, and Math in 65 minutes."
+      ],
+      "recommendedStrategy": "High-volume problem solving under strict countdown timers to adapt to the 83-seconds-per-question pace."
+    },
+    {
+      "phase": "Stage 3: CBT Platform Mocks & Bonus Question Decision Trees",
+      "timeline": "Months 6–7",
+      "milestones": [
+        "Take 15 to 20 full-length 3-hour computer-based mock examinations on authentic simulation platforms.",
+        "Formulate a strict decision rule for the 12 Extra Bonus Questions: only attempt bonus questions if all 130 regular questions are finished with at least 20 minutes remaining and unattempted/doubtful questions are fewer than 5.",
+        "Analyze mock test score reports to identify negative marking leakages and reduce unforced errors to under 8 questions per test.",
+        "Register for both Session 1 and Session 2 to maximize examination day odds."
+      ],
+      "recommendedStrategy": "Simulate the exact computer-based testing interface and establish clear bonus question decision rules."
+    },
+    {
+      "phase": "Stage 4: Revision Tapering & Test-Day Peak",
+      "timeline": "Final Month",
+      "milestones": [
+        "Review comprehensive formula handbooks and inorganic chemistry exception tables daily.",
+        "Get accustomed to solving problems on plain scratch paper with a ballpoint pen as provided in BITS test centers.",
+        "Ensure full rest and mental relaxation two days prior to test day to maximize cognitive speed and concentration.",
+        "Bring the official printed BITSAT hall ticket, original government photo ID, and passport photographs to the exam center."
+      ],
+      "recommendedStrategy": "Consolidate formula sheets, review error notebooks, and maintain psychological composure."
+    }
+  ],
+  "examDayGuidelines": [
+    "Report to the test center at least 60 minutes before the scheduled batch commencement for biometric registration.",
+    "Carry a printed copy of the BITSAT Hall Ticket with a recent photograph pasted in the designated space.",
+    "Carry one original valid government photo ID (Aadhaar Card, Passport, Voter ID, Driving License).",
+    "Pen/pencil is allowed for rough work; blank scratch sheets will be provided inside the computer lab.",
+    "Calculators, digital watches, mobile phones, bags, and electronic communication devices are strictly banned."
+  ],
+  "faqs": [
+    {
+      "question": "What is the 75% board marks eligibility criterion for BITSAT?",
+      "answer": "To be eligible for admission to BITS Pilani, Goa, or Hyderabad campuses, candidates must secure at least 75% aggregate marks in Physics, Chemistry, and Mathematics (PCM) or Physics, Chemistry, and Biology (PCB for B.Pharm) in their Class 12 board examination. In addition, candidates must score a minimum of 60% marks in each individual subject (Physics, Chemistry, and Mathematics/Biology separately). Even if a candidate secures a 350+ score in BITSAT, failing to meet this board criterion results in immediate disqualification."
+    },
+    {
+      "question": "How do the 12 bonus questions work in BITSAT, and what is the risk involved?",
+      "answer": "In BITSAT, if a candidate completes and submits answers to all 130 regular questions within the 3-hour duration, they unlock an exclusive set of 12 additional bonus questions (3 Physics, 3 Chemistry, 3 Mathematics/Biology, and 3 Logical Reasoning). Each bonus question carries +3 marks with a -1 penalty. However, once the candidate opts to unlock the bonus questions, they CANNOT return to or edit any of the previous 130 questions. Therefore, candidates should only unlock bonus questions if they are confident in their earlier answers and have at least 15 to 20 minutes remaining."
+    },
+    {
+      "question": "Are there sectional time limits or negative markings in BITSAT?",
+      "answer": "No, BITSAT has NO sectional time limits. Candidates are free to distribute their 180 minutes across Physics, Chemistry, English/Logic, and Mathematics in any order and can switch between sections at will. However, negative marking is strictly enforced: every correct answer awards +3 marks, while each incorrect answer deducts -1 mark. Unattempted questions carry zero penalty."
+    },
+    {
+      "question": "Does BITS Pilani offer reservations for SC, ST, or OBC categories?",
+      "answer": "No. BITS Pilani enforces a strictly merit-based admission policy with ZERO reservation quotas for SC, ST, OBC, or EWS categories across all its programs. The only special category is the Board Toppers scheme, wherein candidates who achieve All-India Rank 1 in their respective Central or State Board examinations in the science stream receive direct admission into the program of their choice, irrespective of their BITSAT score."
+    },
+    {
+      "question": "Can a candidate appear in both Session 1 and Session 2 of BITSAT?",
+      "answer": "Yes. BITS Pilani conducts BITSAT in two separate sessions. Official BITSAT 2027 session dates have not yet been announced on the BITS Pilani First Degree admissions portal (AY 2026-2027 admissions have concluded). Candidates may choose to appear in Session 1, Session 2, or both sessions, with the higher score considered for merit and admission counseling."
+    },
+    {
+      "question": "What is the historical BITS Pilani Computer Science cutoff score?",
+      "answer": "Historically, out of a total maximum score of 390 marks, securing Computer Science and Engineering (CSE) at the flagship Pilani campus typically requires a score between 325 and 335 marks. CSE at BITS Goa Campus generally closes around 295 to 305 marks, while CSE at BITS Hyderabad Campus typically closes around 285 to 295 marks. Core engineering branches (Electrical, Mechanical) across the campuses generally range from 240 to 280 marks."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "JEE / Engineering Papers",
+      "description": "Inspect BITSAT CBT 130-question structures, Logical Reasoning & English formats, and 12-bonus question speed dynamics.",
+      "href": "/papers/jee",
+      "ctaText": "Practice Engineering Papers"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track official BITSAT Session 1 and Session 2 application deadlines, slot booking schedules, test dates, and iteration counseling rounds.",
+      "href": "/exam-calendar?category=engineering",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "VITEEE 2027 Comparison",
+      "description": "Explore VITEEE 2027 B.Tech applications, April–May window & CBT structure.",
+      "href": "/exams/viteee",
+      "ctaText": "View VITEEE 2027"
+    },
+    {
+      "title": "Student Guides & Strategy",
+      "description": "Read expert breakdowns on choosing engineering colleges in India, NIRF ranking realities, and campus placements.",
+      "href": "/guides/how-to-choose-college-india",
+      "ctaText": "Browse Guides"
+    }
+  ],
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+    "sourceNote": "Last checked: 2026-12-11. Source: bits-pilani.ac.in/admissions/ (Dec 11 browser check HTTP 200 confirms BITSAT 2027 scholarship banner only; no official 2027 dates published yet).",
+    "events": [
+      {
+        "event": "Registration Open",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Registration Close",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Admit Card",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Exam Date",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.bits-pilani.ac.in/admissions/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "jee-main",
+    "jee-advanced",
+    "viteee",
+    "mht-cet",
+    "comedk"
+  ]
+}

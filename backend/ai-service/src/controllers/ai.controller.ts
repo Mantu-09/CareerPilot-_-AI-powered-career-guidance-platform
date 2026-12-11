@@ -2,6 +2,12 @@
 import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
 import { generateResponse, generateStreamingResponse } from '../services/gemini';
 import { buildFullPrompt } from '../config/systemPrompt';
+import {
+  buildVerifiedExamContext,
+  createStreamingCardSanitizer,
+  filterStaleExamVectorResults,
+  sanitizeAndGroundExamCardsInMarkdown,
+} from '../services/examRagService';
 import { EmbeddingSyncService, embeddingSyncQueue } from '../services/embeddingSync';
 import { query } from '../config/database';
 import { ResponseCache } from '../services/responseCache';
@@ -9,6 +15,55 @@ import axios from 'axios';
 import { config } from '../config';
 import { v4 as uuidv4 } from 'uuid';
 import { randomBytes } from 'crypto';
+
+export const AI_RATE_LIMIT_USER_MESSAGE =
+  '🕐 The AI is momentarily rate-limited. Please wait a few seconds and try again.';
+
+export function classifyAiProviderError(error: any): {
+  statusCode: number;
+  code: string;
+  userMessage: string;
+  isQuotaOrRateLimit: boolean;
+} {
+  const msg = String(error?.message || '');
+  const status = Number(error?.status ?? error?.statusCode ?? 0);
+  const codeStr = String(error?.code || '');
+  const isQuotaOrRateLimit =
+    status === 429 ||
+    codeStr === 'RESOURCE_EXHAUSTED' ||
+    /\b429\b|quota|rate[\s_-]*limit|resource_exhausted|too many requests/i.test(msg);
+
+  if (isQuotaOrRateLimit) {
+    return {
+      statusCode: 429,
+      code: 'AI_QUOTA_EXHAUSTED',
+      userMessage: AI_RATE_LIMIT_USER_MESSAGE,
+      isQuotaOrRateLimit: true,
+    };
+  }
+  if (status === 403 || /api key/i.test(msg)) {
+    return {
+      statusCode: 503,
+      code: 'AI_CONFIG_ERROR',
+      userMessage: '🔧 AI service configuration error. Please contact support.',
+      isQuotaOrRateLimit: false,
+    };
+  }
+  if (error?.name === 'AbortError' || /abort/i.test(msg)) {
+    return {
+      statusCode: 504,
+      code: 'AI_TIMEOUT',
+      userMessage: '⏱️ The response took too long. Please try again.',
+      isQuotaOrRateLimit: false,
+    };
+  }
+  return {
+    statusCode: 500,
+    code: 'AI_INTERNAL_ERROR',
+    userMessage: '⚠️ Something went wrong while generating the response. Please try again.',
+    isQuotaOrRateLimit: false,
+  };
+}
 
 const embeddingSync = new EmbeddingSyncService();
 const aiSearchCache = new ResponseCache<any>(30 * 1000, 2000);
@@ -95,24 +150,46 @@ export async function aiSearch(req: Request, res: Response) {
       }
     }
 
-    // Step 1: Semantic search across platform
+    // Step 1: Resolve authoritative 2027 exam registry first & run semantic search safely
+    const officialExamCtx = buildVerifiedExamContext(searchQuery);
+    const matchedHubPaths = new Set(officialExamCtx.fallbackSearchSources.map((s) => s.urlPath));
     const searchOptions: SearchOptions = {
       entityTypes: entityTypes || undefined,
       metadataFilters: filters || undefined,
       limit: Math.min(limit, config.search.maxLimit),
     };
 
-    const results = await semanticSearch(searchQuery, searchOptions);
+    let rawResults: any[] = [];
+    try {
+      rawResults = await semanticSearch(searchQuery, searchOptions);
+    } catch (semErr: any) {
+      console.warn('semanticSearch fallback in aiSearch:', semErr?.message || semErr);
+    }
+
+    // Prioritize current verified exam records over conflicting outdated vector seeds across all queries
+    const nonConflictingResults = filterStaleExamVectorResults(rawResults, matchedHubPaths, officialExamCtx.registryVersion);
+    const mergedResults = [
+      ...officialExamCtx.fallbackSearchSources.map((fb) => ({
+        entityType: fb.entityType,
+        entityId: `official-${fb.urlPath}`,
+        title: fb.title,
+        summary: `Verified Official Exam Registry (${officialExamCtx.lastVerified})`,
+        urlPath: fb.urlPath,
+        metadata: { official: true, bundle_hash: officialExamCtx.registryVersion },
+        similarity: fb.similarity,
+      })),
+      ...nonConflictingResults.filter((r) => !matchedHubPaths.has(r.urlPath)),
+    ];
 
     // Step 2: Generate AI response using search results as context
     let aiResponse: string | undefined;
-    if (includeAIResponse && results.length > 0) {
+    if (includeAIResponse && (mergedResults.length > 0 || officialExamCtx.matchedRecords.length > 0)) {
       try {
-        const ragContext = results
+        const ragContext = mergedResults
           .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary}`)
           .join('\n\n');
 
-        const searchSources = results.map(r => ({
+        const searchSources = mergedResults.map(r => ({
           entityType: r.entityType,
           title: r.title,
           urlPath: r.urlPath,
@@ -127,11 +204,13 @@ export async function aiSearch(req: Request, res: Response) {
 
         const fullPrompt = buildFullPrompt({
           ragContext,
+          officialExamContext: officialExamCtx.contextBlock,
           studentProfile: profileData,
           searchSources,
         });
 
-        aiResponse = await generateResponse(fullPrompt, searchQuery);
+        const rawAiResponse = await generateResponse(fullPrompt, searchQuery);
+        aiResponse = sanitizeAndGroundExamCardsInMarkdown(rawAiResponse, searchQuery);
       } catch (aiError: any) {
         // Don't fail the entire search just because AI response generation failed
         console.error('AI response generation failed (search results will still be returned):', aiError.message);
@@ -139,9 +218,12 @@ export async function aiSearch(req: Request, res: Response) {
       }
     }
 
-    // Step 3: Log search
+    const results = mergedResults;
+    // Step 3: Log search (best-effort)
     const responseTime = Date.now() - startTime;
-    await logSearch(userId || null, searchQuery, entityTypes || [], results, responseTime);
+    try {
+      await logSearch(userId || null, searchQuery, entityTypes || [], results, responseTime);
+    } catch {}
 
     const payload = {
       success: true,
@@ -199,19 +281,33 @@ export async function aiChat(req: Request, res: Response) {
     const userId = (req as any).userId;
     const currentSessionId = sessionId || uuidv4();
 
-    // Step 1: Semantic search for relevant context
-    const results = await semanticSearch(message, { limit: 8 });
+    // Step 1: Resolve authoritative 2027 registry first + graceful vector search
+    const officialExamCtx = buildVerifiedExamContext(message);
+    const matchedHubPaths = new Set(officialExamCtx.fallbackSearchSources.map((s) => s.urlPath));
+    let rawResults: any[] = [];
+    try {
+      rawResults = await semanticSearch(message, { limit: 8 });
+    } catch (semErr: any) {
+      console.warn('semanticSearch fallback in aiChat:', semErr?.message || semErr);
+    }
 
-    const ragContext = results
+    const filteredResults = filterStaleExamVectorResults(rawResults, matchedHubPaths, officialExamCtx.registryVersion);
+
+    const searchSources = [
+      ...officialExamCtx.fallbackSearchSources,
+      ...filteredResults
+        .filter((r) => !matchedHubPaths.has(r.urlPath))
+        .map(r => ({
+          entityType: r.entityType,
+          title: r.title,
+          urlPath: r.urlPath,
+          similarity: r.similarity,
+        })),
+    ];
+
+    const ragContext = filteredResults
       .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
       .join('\n\n');
-
-    const searchSources = results.map(r => ({
-      entityType: r.entityType,
-      title: r.title,
-      urlPath: r.urlPath,
-      similarity: r.similarity,
-    }));
 
     // Step 2: Fetch user profile for personalization
     let profileData: string | undefined;
@@ -230,12 +326,14 @@ export async function aiChat(req: Request, res: Response) {
     // Step 4: Build prompt and generate response
     const fullPrompt = buildFullPrompt({
       ragContext,
+      officialExamContext: officialExamCtx.contextBlock,
       studentProfile: profileData,
       conversationHistory: historyText,
       searchSources,
     });
 
-    const aiResponse = await generateResponse(fullPrompt, message, undefined, conversationHistory);
+    const rawAiResponse = await generateResponse(fullPrompt, message, undefined, conversationHistory);
+    const aiResponse = sanitizeAndGroundExamCardsInMarkdown(rawAiResponse, message);
 
     // Step 5: Store chat session
     if (userId) {
@@ -256,7 +354,19 @@ export async function aiChat(req: Request, res: Response) {
       },
     });
   } catch (error: any) {
-    console.error('AI chat error:', error);
+    console.error('AI chat error:', {
+      message: error?.message,
+      status: error?.status,
+      code: error?.code,
+    });
+    const classified = classifyAiProviderError(error);
+    if (classified.isQuotaOrRateLimit) {
+      return res.status(429).json({
+        success: false,
+        code: classified.code,
+        message: classified.userMessage,
+      });
+    }
     res.status(500).json({
       success: false,
       message: config.isProduction ? 'Chat failed' : error.message,
@@ -363,17 +473,30 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
 
     // ── NORMAL CAREER GUIDANCE MODE ─────────────────────────────────────────
 
-    // Semantic search
-    const results = await semanticSearch(message, { limit: 8 });
-    const ragContext = results
+    // Authoritative 2027 registry first + graceful vector search
+    const officialExamCtx = buildVerifiedExamContext(message);
+    const matchedHubPaths = new Set(officialExamCtx.fallbackSearchSources.map((s) => s.urlPath));
+    let rawResults: any[] = [];
+    try {
+      rawResults = await semanticSearch(message, { limit: 8 });
+    } catch (semErr: any) {
+      console.warn('semanticSearch fallback in aiChatStream:', semErr?.message || semErr);
+    }
+    const filteredResults = filterStaleExamVectorResults(rawResults, matchedHubPaths, officialExamCtx.registryVersion);
+    const ragContext = filteredResults
       .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
       .join('\n\n');
-    const searchSources = results.map(r => ({
-      entityType: r.entityType,
-      title: r.title,
-      urlPath: r.urlPath,
-      similarity: r.similarity,
-    }));
+    const searchSources = [
+      ...officialExamCtx.fallbackSearchSources,
+      ...filteredResults
+        .filter((r) => !matchedHubPaths.has(r.urlPath))
+        .map(r => ({
+          entityType: r.entityType,
+          title: r.title,
+          urlPath: r.urlPath,
+          similarity: r.similarity,
+        })),
+    ];
 
     // Send sources first — this reaches the browser immediately
     res.write(`data: ${JSON.stringify({ type: 'sources', sources: searchSources.slice(0, 5) })}\n\n`);
@@ -409,6 +532,7 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
 
     let fullPrompt = buildFullPrompt({
       ragContext,
+      officialExamContext: officialExamCtx.contextBlock,
       studentProfile: profileData,
       studentMemories: memoriesText,
       conversationHistory: historyText,
@@ -432,16 +556,20 @@ YOU MUST:
 ` + fullPrompt;
     }
 
-    // Stream the response
-    const fullText = await generateStreamingResponse(
+    // Stream the response through deterministic ```card exam_card grounding sanitizer
+    const streamSanitizer = createStreamingCardSanitizer(message, (safeChunk) => {
+      res.write(`data: ${JSON.stringify({ type: 'chunk', text: safeChunk })}\n\n`);
+    });
+    const rawFullText = await generateStreamingResponse(
       fullPrompt,
       message,
       undefined,
       (chunk) => {
-        res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
+        streamSanitizer.push(chunk);
       },
       conversationHistory
     );
+    const fullText = streamSanitizer.flush() || sanitizeAndGroundExamCardsInMarkdown(rawFullText, message);
 
     // ── H-05: Post-generation audit (background — never blocks stream) ─────────
     setImmediate(() => {
@@ -469,15 +597,8 @@ YOU MUST:
       name: error.name,
     });
 
-    // Map known error types to user-friendly messages
-    let userMessage = '⚠️ Something went wrong while generating the response. Please try again.';
-    if (error.status === 429 || error.message?.includes('quota') || error.message?.includes('rate')) {
-      userMessage = '🕐 The AI is momentarily rate-limited. Please wait a few seconds and try again.';
-    } else if (error.status === 403 || error.message?.includes('API key')) {
-      userMessage = '🔧 AI service configuration error. Please contact support.';
-    } else if (error.name === 'AbortError' || error.message?.includes('abort')) {
-      userMessage = '⏱️ The response took too long. Please try again.';
-    }
+    const classified = classifyAiProviderError(error);
+    const userMessage = classified.userMessage;
 
     // FIXED: headersSent is always true after sources are written via SSE.
     // Use writableEnded instead — if stream is still open, write the error event.
@@ -1425,7 +1546,19 @@ Format with clear markdown headers and bullet points.`;
       data: { analysis, fileName: safeFileName },
     });
   } catch (error: any) {
-    console.error('[Marksheet] analyzeMarksheetFile error:', error);
+    console.error('[Marksheet] analyzeMarksheetFile error:', {
+      message: error?.message,
+      status: error?.status,
+      code: error?.code,
+    });
+    const classified = classifyAiProviderError(error);
+    if (classified.isQuotaOrRateLimit) {
+      return res.status(429).json({
+        success: false,
+        code: classified.code,
+        message: classified.userMessage,
+      });
+    }
     return res.status(500).json({
       success: false,
       message: config.isProduction ? 'File analysis failed' : error.message,

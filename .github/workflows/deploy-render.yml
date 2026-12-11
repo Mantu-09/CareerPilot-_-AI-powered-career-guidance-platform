@@ -13,53 +13,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy all services via Render API
+      - name: Deploy unified backend service via Render API (when configured)
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: srv-d6jgc4ftskes738mpqhg
         run: |
-          set -e
+          set -euo pipefail
 
-          echo "📡 Deploying CareerPilot services to Render..."
+          if [ -z "${RENDER_API_KEY:-}" ]; then
+            echo "ℹ️ RENDER_API_KEY secret is not configured in GitHub Actions."
+            echo "ℹ️ Relying on Render native On-Commit Auto-Deploy for careerpilot-apii ($RENDER_SERVICE_ID, Root Directory: backend)."
+            exit 0
+          fi
 
-          # Helper function to deploy a service by name via Render API
-          deploy_service() {
-            local SERVICE_NAME="$1"
-            echo "  → Deploying $SERVICE_NAME..."
+          echo "📡 Triggering Render deploy for careerpilot-apii ($RENDER_SERVICE_ID)..."
+          RESPONSE=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $RENDER_API_KEY" \
+            -H "Content-Type: application/json" \
+            "https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys" \
+            -d '{"clearCache":"do_not_clear"}')
 
-            # Find the service ID by name
-            SERVICE_ID=$(curl -sf \
-              -H "Authorization: Bearer $RENDER_API_KEY" \
-              "https://api.render.com/v1/services?name=$SERVICE_NAME&limit=1" \
-              | jq -r '.[] | .service.id // empty' | head -1)
-
-            if [ -z "$SERVICE_ID" ]; then
-              echo "    ⚠️  Service '$SERVICE_NAME' not found on Render (may need to be created via dashboard)"
-              return 0
-            fi
-
-            # Trigger a manual deploy
-            RESPONSE=$(curl -sf -X POST \
-              -H "Authorization: Bearer $RENDER_API_KEY" \
-              -H "Content-Type: application/json" \
-              "https://api.render.com/v1/services/$SERVICE_ID/deploys" \
-              -d '{"clearCache":"do_not_clear"}')
-
-            DEPLOY_ID=$(echo "$RESPONSE" | jq -r '.id // "unknown"')
-            echo "    ✅ Deploy triggered: $DEPLOY_ID"
-          }
-
-          # Deploy all backend services — both blueprint names AND actual live names
-          deploy_service "careerpilot-apii"
-          deploy_service "careerpilot-auth-service"
-          deploy_service "careerpilot-assessment-service"
-          deploy_service "careerpilot-counselor-service"
-          deploy_service "careerpilot-teacher-service"
-          deploy_service "careerpilot-accommodation-service"
-          deploy_service "careerpilot-ai-powered-career-guidance"
-          deploy_service "careerpilot-ai-service"
-          deploy_service "careerpilot-study-groups-service"
-          deploy_service "careerpilot-papers-service"
-
-          echo ""
-          echo "🚀 All deploy requests sent!"
-          echo "Monitor at: https://dashboard.render.com"
+          DEPLOY_ID=$(echo "$RESPONSE" | jq -r '.id // "unknown"')
+          echo "✅ Deploy triggered for $RENDER_SERVICE_ID: $DEPLOY_ID"
+          echo "Monitor at: https://dashboard.render.com/web/$RENDER_SERVICE_ID"

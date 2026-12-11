@@ -1,0 +1,225 @@
+{
+  "slug": "iit-jam",
+  "name": "IIT JAM",
+  "shortName": "IIT JAM",
+  "officialTitle": "Joint Admission Test for Masters",
+  "conductingAuthority": "IIT Kharagpur (Organizing Institute 2027)",
+  "officialPortal": "https://jam.iitkgp.ac.in",
+  "category": "Postgraduate Admissions",
+  "tagline": "Official IIT JAM 2027 guide (IIT Kharagpur): confirmed Feb 14 exam date, Mar 18 result, 7 test papers, MCQ+MSQ+NAT pattern & JOAPS M.Sc. admissions.",
+  "metaTitle": "IIT JAM 2027: Feb 14 Date, 7 Papers & JOAPS | CareerPilot",
+  "metaDescription": "IIT JAM 2027 official guide (IIT Kharagpur): Feb 14, 2027 CBT, Mar 18 result, 60-Q (100 marks) MCQ/MSQ/NAT format & IIT/IISc M.Sc. cutoffs.",
+  "primaryTargetKeyword": "iit jam 2027 exam date syllabus and pattern",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-12-09",
+  "overview": {
+    "purpose": "IIT JAM (Joint Admission Test for Masters), organized for the 2027 cycle by IIT Kharagpur, is India’s flagship national CBT gateway to M.Sc., M.Sc. (Tech.), Joint M.Sc.-Ph.D., and Dual-Degree programs across 21 IITs and IISc Bengaluru, plus NITs/CFTIs via CCMN counselling.",
+    "admissionScope": [
+      "Pure Sciences & Applied M.Sc. across IIT Bombay, IIT Delhi, IIT Madras, IIT Kanpur, IIT Kharagpur, IIT Roorkee & IISc Bengaluru via JOAPS",
+      "7 distinct subjects: Biotechnology (BT), Chemistry (CY), Economics (EN), Geology (GG), Mathematics (MA), Mathematical Statistics (MS), and Physics (PH)",
+      "Qualifying JAM scores also unlock NIT & IIEST M.Sc. seats through centralized CCMN counselling and IISER Integrated Ph.D. interviews"
+    ],
+    "keyStats": [
+      {
+        "label": "Organizing IIT",
+        "value": "IIT Kharagpur"
+      },
+      {
+        "label": "Exam Date 2027",
+        "value": "February 14, 2027 (Confirmed)"
+      },
+      {
+        "label": "Result Date",
+        "value": "March 18, 2027"
+      },
+      {
+        "label": "Total Marks",
+        "value": "100 Marks (60 Questions)"
+      },
+      {
+        "label": "Duration",
+        "value": "3 Hours (180 Minutes)"
+      },
+      {
+        "label": "Test Papers",
+        "value": "7 Subjects (Up to 2 Chosen)"
+      }
+    ],
+    "detailedDescription": [
+      "Organized by IIT Kharagpur (jam.iitkgp.ac.in), IIT JAM 2027 is officially confirmed for Sunday, February 14, 2027 across two 3-hour shifts — Forenoon 9:30 AM–12:30 PM (Chemistry CY, Geology GG, Mathematics MA) and Afternoon 2:30 PM–5:30 PM (Biotechnology BT, Economics EN, Mathematical Statistics MS, Physics PH) — with results scheduled for March 18, 2027.",
+      "The 60-question, 100-mark exam combines negative-marked single-choice MCQs (Section A) with zero-negative-marking MSQs (Section B) and Numerical Answer Type questions (Section C), testing deep conceptual command rather than formula memorization."
+    ]
+  },
+  "pattern": {
+    "mode": "Online Computer Based Test (CBT) with virtual scientific calculator",
+    "duration": "3 Hours (180 Minutes)",
+    "totalMarks": 100,
+    "totalQuestions": "60 Questions across Sections A (30 MCQ), B (10 MSQ), and C (20 NAT)",
+    "markingScheme": {
+      "correct": "Section A: +1 (10 Qs) / +2 (20 Qs); Section B: +2 each; Section C: +1 (10 Qs) / +2 (10 Qs)",
+      "incorrect": "Section A MCQ ONLY: -1/3 for 1-mark & -2/3 for 2-mark. ZERO negative marking in Section B (MSQ) and Section C (NAT).",
+      "unattempted": "0 marks"
+    },
+    "mediumOfPaper": "English only",
+    "sections": [
+      {
+        "subject": "Section A: 30 MCQs",
+        "sectionA": "10 x 1m + 20 x 2m (Single correct)",
+        "sectionB": "-1/3 & -2/3 negative penalty",
+        "totalMarks": 50
+      },
+      {
+        "subject": "Section B: 10 MSQs",
+        "sectionA": "10 x 2m (Multiple options correct)",
+        "sectionB": "Zero partial marks; Zero negative marking",
+        "totalMarks": 20
+      },
+      {
+        "subject": "Section C: 20 NATs",
+        "sectionA": "10 x 1m + 10 x 2m (Virtual keypad numeric)",
+        "sectionB": "Zero negative marking",
+        "totalMarks": 30
+      }
+    ],
+    "patternHighlights": [
+      "Section B (MSQ) + Section C (NAT) make up 50 out of 100 marks with zero negative marking penalty.",
+      "No physical calculators allowed; master the IIT JAM virtual scientific calculator ahead of Feb 14."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No age limit. Foreign nationals with Indian degrees/eligible criteria also follow brochure norms.",
+    "qualifyingExam": "Bachelor’s degree completed or appearing in final year of 2027 examinations across qualifying science/economics/technology streams.",
+    "compulsorySubjects": [
+      "Check exact IIT program-level Class 12 / UG subject prerequisites (e.g. Math for Economics/CS) in JAM 2027 Information Brochure"
+    ],
+    "minimumMarks": "Program-specific minimum CGPA/percentage requirements verified during JOAPS admission offer (no flat bar to sit JAM itself).",
+    "attemptLimit": "Unlimited attempts.",
+    "reservationRules": [
+      "Central Government EWS (10%), OBC-NCL (27%), SC (15%), ST (7.5%) and PwD (5% horizontal) quotas apply on IIT/NIT seats."
+    ],
+    "detailedNotes": [
+      "Check JOAPS seat allocation matrix carefully because qualifying JAM rank alone does not bypass specific IIT program UG subject constraints."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Core Science Conceptual & NAT Precision (PH / CY / MA / BT / EN)",
+      "weightage": "50% Zero-Negative MSQ+NAT Core",
+      "summary": "Consistent accuracy in MSQs (exact complete option identification) and unit/sign precision in NAT questions separates top 200 AIR ranks from general qualifiers.",
+      "chapters": [
+        {
+          "name": "Mathematics / Physics Core Derivations",
+          "focusAreas": "Linear Algebra, Real Analysis, Differential Equations; Quantum Mechanics, Electromagnetism, Statistical Physics"
+        },
+        {
+          "name": "Chemistry / Biotechnology / Economics Core",
+          "focusAreas": "Organic mechanisms, Physical Thermodynamics, Quantum Chemistry; Biochemistry, Genetics; Econometrics & Macroeconomics"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Final Countdown (Dec 2026 – Feb 14, 2027)",
+      "timeline": "Final 9 Weeks",
+      "milestones": [
+        "Solve 10 years of IIT JAM subject PYQs exclusively with the virtual calculator.",
+        "Eliminate silly sign/rounding errors on Section C NAT inputs and strict subset checks in MSQ."
+      ],
+      "recommendedStrategy": "Target 55–65+ raw marks out of 100 in most science papers (check subject difficulty trends) to unlock top-5 IIT M.Sc. seats."
+    }
+  ],
+  "examDayGuidelines": [
+    "Download IIT JAM 2027 Admit Card from JOAPS (jam.iitkgp.ac.in) and carry the identical Photo ID uploaded on form.",
+    "Reach center 90 minutes before Forenoon / Afternoon session shift."
+  ],
+  "faqs": [
+    {
+      "question": "When is IIT JAM 2027 exam and result declared?",
+      "answer": "IIT Kharagpur conducts IIT JAM 2027 on February 14, 2027 and declares official results on March 18, 2027."
+    },
+    {
+      "question": "How is IIT JAM different from CUET-PG?",
+      "answer": "IIT JAM admits directly into M.Sc. & Integrated Ph.D. programs across IITs, IISc & NITs (via JOAPS/CCMN), whereas CUET-PG governs Central Universities like DU, JNU & BHU."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Compare CUET-PG 2027",
+      "description": "Prepare simultaneously for Central University MA/M.Sc. in March 2027.",
+      "href": "/exams/cuet-pg",
+      "ctaText": "View CUET-PG Guide"
+    },
+    {
+      "title": "Compare GATE 2027",
+      "description": "Check 3-year GATE Science/CS pathway for M.Tech & Ph.D.",
+      "href": "/exams/gate",
+      "ctaText": "View GATE Guide"
+    },
+    {
+      "title": "Data Scientist Career Roadmap",
+      "description": "M.Sc. Mathematics/Statistics to Quantitative & Data Science careers.",
+      "href": "/careers/data-scientist",
+      "ctaText": "Read Data Science Guide"
+    },
+    {
+      "title": "2027 Official Exam Calendar",
+      "description": "Track JAM Feb 14 & CUET-PG March dates side by side.",
+      "href": "/exam-calendar",
+      "ctaText": "Open Calendar"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When is IIT JAM 2027 held?",
+      "shortAnswer": "Sunday, February 14, 2027 (organized by IIT Kharagpur), with official results declared on March 18, 2027."
+    },
+    {
+      "question": "What is IIT JAM marking scheme and negative marking?",
+      "shortAnswer": "60 questions / 100 marks in 3h: Section A MCQs have -1/3 & -2/3 negative marking, while Section B (MSQ) & C (NAT) have ZERO negative marking."
+    },
+    {
+      "question": "Which colleges accept IIT JAM 2027 scores?",
+      "shortAnswer": "21 IITs + IISc Bengaluru via JOAPS, plus NITs & IIEST Shibpur via CCMN centralized M.Sc. counselling."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "GOAPS/JOAPS fee for IIT JAM 2027 (registration closed): ~₹1,800 (1 paper) / ~₹2,500 (2 papers) Unreserved; reduced fee for Female/SC/ST/PwD.",
+    "requiredDocuments": [
+      "B.Sc. / UG Semester transcripts (proof of qualifying pass + CGPA submitted during JOAPS April–May deadline)",
+      "Original photo ID matching JOAPS profile + Valid EWS / OBC-NCL / SC / ST / PwD certificate"
+    ],
+    "applicationSteps": [
+      "Download IIT JAM 2027 Admit Card from jam.iitkgp.ac.in in January 2027 ahead of Feb 14 exam.",
+      "Check candidate response sheet & challenge provisional answer key on JOAPS before March 18 results.",
+      "Submit JOAPS Admission Form (IITs) + separate CCMN application (NITs) after scorecard release."
+    ],
+    "admitCardAndKeyGuidance": "IIT Kharagpur publishes response sheets & answer keys shortly after Feb 14, declaring final merit ranks on March 18, 2027.",
+    "counsellingAndColleges": "JOAPS runs 4 rounds of IIT seat allotment (Freeze / Float / Withdraw); CCMN separately fills M.Sc. seats across 20+ NITs and CFTIs."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://jam.iitkgp.ac.in",
+    "sourceNote": "Last checked: 2026-12-11. Source: IIT Kharagpur Official JAM 2027 Portal & Information Brochure (Aug 31, 2026).",
+    "events": [
+      {
+        "event": "IIT JAM 2027 Exam Date",
+        "date": "14 February 2027 (Sunday)",
+        "officialUrl": "https://jam.iitkgp.ac.in",
+        "status": "confirmed"
+      },
+      {
+        "event": "IIT JAM 2027 Result",
+        "date": "18 March 2027",
+        "officialUrl": "https://jam.iitkgp.ac.in",
+        "status": "confirmed"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cuet-pg",
+    "gate",
+    "cat"
+  ]
+}

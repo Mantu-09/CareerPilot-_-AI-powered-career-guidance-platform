@@ -1,6 +1,11 @@
 import { SeedDocument } from './colleges';
+import {
+  EXAM_OFFICIAL_KNOWLEDGE,
+  REGISTRY_BUNDLE_HASH,
+  REGISTRY_LAST_VERIFIED,
+} from '../data/examOfficialKnowledge';
 
-export const examSeeds: SeedDocument[] = [
+const LEGACY_STATIC_EXAM_SEEDS: SeedDocument[] = [
   {
     entityType: 'knowledge_exam',
     entityId: 'jee-main',
@@ -508,4 +513,46 @@ Prep: Focus heavily on Quant and Verbal. Reading comprehension critical. 1-year 
     urlPath: '/exams/ipmat',
     metadata: { category: 'management', level: 'national', conducting_body: 'IIM Indore', frequency: 'once_yearly', class: '12' },
   },
+];
+
+const OFFICIAL_SYNCED_2027_EXAM_SEEDS: SeedDocument[] = EXAM_OFFICIAL_KNOWLEDGE.map((rec) => ({
+  entityType: 'knowledge_exam',
+  entityId: `official-${rec.id}`,
+  contentTitle: `${rec.name} — Verified ${rec.examCycle} Official Schedule & Status`,
+  contentSummary: `${rec.conductingAuthority} (${rec.verificationStatus}): ${rec.verifiedScheduleSummary}`,
+  contentText: [
+    `Examination: ${rec.name} (${rec.examCycle}, Admission Year ${rec.admissionYear})`,
+    `Conducting Authority: ${rec.conductingAuthority}`,
+    `Official Portal: ${rec.officialUrl}`,
+    `Source Document: ${rec.sourceDocument} [${rec.sourceSectionOrRef}] (Notice Date: ${rec.publishedDate}, Last Verified: ${rec.lastVerified})`,
+    `Evidence Classification: ${rec.evidenceClassification}`,
+    `Verification Status: ${rec.verificationStatus}`,
+    `Schedule Summary: ${rec.verifiedScheduleSummary}`,
+    `Overview: ${rec.description}`,
+    `Next Review Deadline: ${rec.nextReviewDate}`,
+    `Registry Version: ${REGISTRY_BUNDLE_HASH}`,
+    /awaiting official/i.test(rec.verificationStatus)
+      ? `Uncertainty Guardrail: Official ${rec.examCycle} dates/registration are NOT yet announced. Check ${rec.officialUrl} directly and distinguish historical cycles from official announcements.`
+      : 'Use strictly verified dates from official portal.',
+  ].join('\n'),
+  urlPath: rec.guideSlug ? `/exams/${rec.guideSlug}` : `/exam-calendar?category=${rec.calendarCategory}`,
+  metadata: {
+    category: rec.calendarCategory,
+    level: 'official_verified',
+    conducting_body: rec.conductingAuthority,
+    exam_cycle: rec.examCycle,
+    verification_status: rec.verificationStatus,
+    evidence_classification: rec.evidenceClassification,
+    source_section_or_ref: rec.sourceSectionOrRef,
+    official_url: rec.officialUrl,
+    published_date: rec.publishedDate,
+    last_verified: rec.lastVerified || REGISTRY_LAST_VERIFIED,
+    registry_version: rec.registryHash,
+    bundle_hash: REGISTRY_BUNDLE_HASH,
+  },
+}));
+
+export const examSeeds: SeedDocument[] = [
+  ...OFFICIAL_SYNCED_2027_EXAM_SEEDS,
+  ...LEGACY_STATIC_EXAM_SEEDS,
 ];

@@ -381,11 +381,11 @@ Fields: name (required), location (required), fees (required), nirf_rank (option
 \`\`\`
 Fields: name (required), subject (required), experience_years (optional, number), rating (optional, 0-5 number), booking_link (optional, URL)
 
-3. exam_card — for entrance exam information
+3. exam_card — for entrance exam information (MUST ground strictly in VERIFIED OFFICIAL EXAM REGISTRY)
 \`\`\`card
-{"type":"exam_card","exam_name":"JEE Main 2025","exam_date":"2025-04-15","registration_deadline":"2025-02-15","seats":"11.5 lakh applicants","calendar_link":"/exam-calendar"}
+{"type":"exam_card","exam_name":"JEE Main 2027 (Session 1)","exam_date":"Jan 20, 21, 22, 23, 24 & 28, 2027","registration_deadline":"Closed Nov 22, 2026","status":"Registration closed","official_source":"https://jeemain.nta.nic.in","calendar_link":"/exams/jee-main"}
 \`\`\`
-Fields: exam_name (required), exam_date (required, YYYY-MM-DD), registration_deadline (optional), seats (optional, string), calendar_link (optional, defaults to /exam-calendar)
+Fields: exam_name (required), exam_date (required: use verified dates, prefix "Tentative: ..." for tentative windows, or EXACTLY "Awaiting official announcement" when 2027 dates are unannounced — NEVER guess or write YYYY-MM-DD for unannounced exams), registration_deadline (optional: verified window or "Awaiting official notification"), status (optional: e.g. "Officially announced", "Registration open", "Awaiting official announcement"), official_source (optional: verified portal URL), seats (optional: ONLY verified seat/intake capacity — NEVER put candidate/applicant counts here!), calendar_link (optional valid CareerPilot path e.g. /exams/jee-main or /exam-calendar)
 
 4. roadmap_card — for step-by-step career/preparation plans
 \`\`\`card
@@ -420,6 +420,7 @@ RULES FOR CARD USAGE:
  */
 export function buildFullPrompt(params: {
   ragContext: string;
+  officialExamContext?: string;
   studentProfile?: string;
   studentMemories?: string;
   conversationHistory?: string;
@@ -433,6 +434,10 @@ export function buildFullPrompt(params: {
 
   if (params.studentMemories) {
     prompt += `\n\n**STUDENT MEMORY (things you learned about this student in past conversations — reference these naturally to show you remember them):**\n${params.studentMemories}`;
+  }
+
+  if (params.officialExamContext) {
+    prompt += `\n\n**VERIFIED OFFICIAL EXAM REGISTRY (HIGHEST PRIORITY FACTUAL SOURCE — DO NOT INVENT OR CONTRADICT DATES):**\n${params.officialExamContext}`;
   }
 
   if (params.ragContext) {

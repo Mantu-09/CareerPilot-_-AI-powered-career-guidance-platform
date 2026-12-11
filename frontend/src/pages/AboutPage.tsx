@@ -97,7 +97,7 @@ const AboutPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { value: '10', label: 'National & State Exam Hubs', icon: BookOpen },
+              { value: '15', label: 'National & State Exam Hubs', icon: BookOpen },
               { value: '6', label: 'Career Roadmaps', icon: Layers },
               { value: '71,000+', label: 'Higher Education Records', icon: GraduationCap },
               { value: '100%', label: 'Free & Non-Sponsored Access', icon: ShieldCheck }
@@ -340,13 +340,13 @@ const AboutPage: React.FC = () => {
                 <BookOpen className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                10 National Exam Intelligence Hubs
+                15 National, State &amp; Board Exam Hubs
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                Structured exam reference guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG, CLAT, BITSAT, and WBJEE with pattern breakdowns, marking schemes, and official portal links.
+                Structured exam reference guides for JEE Main, JEE Advanced, NEET UG, UPSC CSE, CAT, GATE, CUET UG/PG, CLAT, BITSAT, WBJEE, MHT CET, VITEEE, XAT, and CBSE 2027 Boards with verified official portal links.
               </p>
               <Link to="/exam-calendar" className="text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">
-                Explore 2026 Exam Calendar →
+                Explore 2027 Exam Calendar →
               </Link>
             </div>
 
@@ -445,7 +445,7 @@ const AboutPage: React.FC = () => {
                 Static Knowledge Base &amp; Tools
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                Our 10 entrance exam hubs, 6 career roadmaps, 12 career &amp; admissions guides, percentile rank estimator, and Class 10 stream selector operate directly in-browser with primary statutory portal citations.
+                Our 15 entrance exam hubs, 6 career roadmaps, 12 career &amp; admissions guides, percentile rank estimator, and Class 10 stream selector operate directly in-browser with primary statutory portal citations.
               </p>
             </div>
             <div className="p-6 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700">

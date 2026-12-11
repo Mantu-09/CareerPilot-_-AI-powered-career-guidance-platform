@@ -265,7 +265,7 @@ describe('GSC & Technical SEO Remediation Regression Tests', () => {
     // Preserves authentic source dates
     expect((contentDates as Record<string, string>)['/papers/jee-main-2024']).toBe('2026-11-24');
     expect((contentDates as Record<string, string>)['/privacy-policy']).toBe('2026-11-28');
-    expect((contentDates as Record<string, string>)['/exams/jee-main']).toBe('2026-11-25');
+    expect((contentDates as Record<string, string>)['/exams/jee-main']).toBe('2026-12-09');
     expect((contentDates as Record<string, string>)['/guides/fresher-resume-guide-india']).toBe('2026-12-01');
 
     // Schema & state intro avoid unverified tutor/cutoff claims

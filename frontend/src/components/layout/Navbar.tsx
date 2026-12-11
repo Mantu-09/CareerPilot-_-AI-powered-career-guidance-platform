@@ -26,31 +26,36 @@ const menuConfig = {
     label: 'Exams',
     sections: [
       {
-        title: 'ENGINEERING & MEDICAL',
+        title: 'ENGINEERING, MEDICAL & PG',
         items: [
-          { to: '/exams/jee-main',       icon: GraduationCap, label: 'JEE Main',         description: 'National engineering entrance guide', badge: 'HOT' },
-          { to: '/exams/jee-advanced',   icon: Award,         label: 'JEE Advanced',     description: 'IIT admissions blueprint & cutoff', badge: null },
-          { to: '/exams/neet-ug',        icon: Stethoscope,   label: 'NEET UG',          description: 'MBBS & medical admissions', badge: 'HOT' },
-          { to: '/exams/gate',           icon: Brain,         label: 'GATE',             description: 'Postgraduate tech & PSU careers', badge: null },
-          { to: '/exams/bitsat',         icon: Layers,        label: 'BITSAT',           description: 'BITS Pilani engineering test', badge: null },
+          { to: '/exams/jee-main',       icon: GraduationCap, label: 'JEE Main 2027',    description: 'Jan & Apr CBT dates, pattern & cutoffs', badge: 'HOT' },
+          { to: '/exams/jee-advanced',   icon: Award,         label: 'JEE Advanced 2027',description: 'May 23 IIT Delhi dates & partial marking', badge: null },
+          { to: '/exams/neet-ug',        icon: Stethoscope,   label: 'NEET UG 2027',     description: '720-mark MBBS guide & medical admissions', badge: 'HOT' },
+          { to: '/exams/gate',           icon: Brain,         label: 'GATE 2027',        description: 'IIT Madras Feb 2027 dates & PSU scope', badge: null },
+          { to: '/exams/bitsat',         icon: Layers,        label: 'BITSAT 2027',      description: 'BITS Pilani test, +3/-1 & bonus rules', badge: null },
+          { to: '/exams/mht-cet',        icon: Compass,       label: 'MHT CET 2027',     description: 'Apr & May two-attempt Maharashtra schedule', badge: 'NEW' },
+          { to: '/exams/viteee',         icon: Layers,        label: 'VITEEE 2027',      description: 'VIT B.Tech 2027-28 dates & applications', badge: 'NEW' },
         ],
       },
       {
-        title: 'MANAGEMENT, LAW & CIVIL',
+        title: 'MANAGEMENT, CUET, BOARDS & LAW',
         items: [
-          { to: '/exams/cat',            icon: TrendingUp,    label: 'CAT',              description: 'IIMs & premier MBA entrance', badge: null },
-          { to: '/exams/clat',           icon: Scale,         label: 'CLAT',             description: 'National Law Universities entrance', badge: null },
-          { to: '/exams/upsc-cse',       icon: Shield,        label: 'UPSC CSE',         description: 'Civil Services (IAS/IPS) roadmap', badge: 'HOT' },
-          { to: '/exams/cuet-ug',        icon: BookOpen,      label: 'CUET UG',          description: 'Central universities common test', badge: null },
-          { to: '/exams/wbjee',          icon: Compass,       label: 'WBJEE',            description: 'West Bengal engineering & tech', badge: null },
+          { to: '/exams/cat',            icon: TrendingUp,    label: 'CAT Exam Guide',   description: '204-mark structure, IIM cutoffs & TITA', badge: null },
+          { to: '/exams/xat',            icon: TrendingUp,    label: 'XAT 2027',         description: 'Jan 3 XLRI exam & Decision Making guide', badge: 'NEW' },
+          { to: '/exams/cuet-ug',        icon: BookOpen,      label: 'CUET UG 2027',     description: 'DU, BHU & central universities guide', badge: null },
+          { to: '/exams/cuet-pg',        icon: BookOpen,      label: 'CUET PG 2027',     description: 'Official March 2027 NTA PG test dates', badge: 'NEW' },
+          { to: '/exams/cbse-boards',    icon: BookOpen,      label: 'CBSE Boards 2027', description: 'Class 10 & 12 Feb–Apr official schedule', badge: 'NEW' },
+          { to: '/exams/clat',           icon: Scale,         label: 'CLAT 2027',        description: 'NLU entrance, passing marks & legal guide', badge: null },
+          { to: '/exams/upsc-cse',       icon: Shield,        label: 'UPSC CSE 2027',    description: 'May 23 Prelims, Mains & IAS roadmap', badge: 'HOT' },
+          { to: '/exams/wbjee',          icon: Compass,       label: 'WBJEE 2027',       description: 'West Bengal 200-mark & Jadavpur guide', badge: null },
         ],
       },
       {
         title: 'EXAM TOOLS & CALENDAR',
         items: [
-          { to: '/exam-calendar',        icon: Calendar,      label: '2026 Exam Calendar', description: 'Real-time dates, schedules & alerts', badge: 'NEW' },
+          { to: '/exam-calendar',        icon: Calendar,      label: '2027 Exam Calendar', description: 'Verified 2027 schedules & official portals', badge: 'NEW' },
           { to: '/colleges/predictor',   icon: Target,        label: 'Cutoff Predictor',   description: 'Estimate admission probability', badge: null },
-          { to: '/papers',               icon: FileQuestion,  label: 'Previous Papers',    description: '10-Year solved papers & solutions', badge: null },
+          { to: '/papers',               icon: FileQuestion,  label: 'Previous Papers',    description: 'Previous year papers & exam blueprints', badge: null },
         ],
       },
     ],
@@ -154,7 +159,7 @@ const menuConfig = {
         items: [
           { to: '/study-planner',      icon: Calendar,       label: 'Study Planner',      description: 'AI-generated study schedules', badge: null },
           { to: '/assessment',         icon: ClipboardCheck, label: 'Career Assessment',  description: 'Discover your strengths & aptitude', badge: null },
-          { to: '/exam-calendar',      icon: Target,         label: 'Exam Calendar',      description: 'Upcoming 2026 deadlines & dates', badge: null },
+          { to: '/exam-calendar',      icon: Target,         label: 'Exam Calendar',      description: 'Verified 2027 exam dates & portals', badge: null },
         ],
       },
       {
@@ -287,7 +292,7 @@ const Navbar: React.FC = () => {
                 <Calendar className="w-3.5 h-3.5 animate-pulse" />
                 <span className="font-semibold">EXAM CALENDAR:</span>
               </div>
-              <span className="text-slate-300">Track 2026 Entrance Exam Schedules &amp; Deadlines</span>
+              <span className="text-slate-300">Track 2027 Entrance Exam Schedules &amp; Official Portals</span>
               <Link to="/exam-calendar" className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors flex items-center gap-1">
                 View Calendar <ArrowRight className="w-3 h-3" />
               </Link>
@@ -308,6 +313,8 @@ const Navbar: React.FC = () => {
               <img
                 src="/cp-brand.png"
                 alt="CareerPilot"
+                width={36}
+                height={36}
                 className="w-9 h-9 rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-200"
               />
               <span className="text-[17px] font-bold tracking-tight hidden sm:block">

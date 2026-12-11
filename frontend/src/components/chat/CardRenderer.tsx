@@ -93,17 +93,41 @@ function renderCard(data: CardData, index: number): React.ReactNode | null {
         />
       );
 
-    case 'exam_card':
+    case 'exam_card': {
+      const rawDate = data.exam_date;
+      const safeDate =
+        rawDate === null || rawDate === undefined || String(rawDate).trim() === ''
+          ? null
+          : String(rawDate).trim();
+      const rawSeats = typeof data.seats === 'string' ? data.seats.trim() : undefined;
+      const safeSeats =
+        rawSeats && !/(applicant|candidate|aspirant|appeared|registered|lakh|million|crore)/i.test(rawSeats)
+          ? rawSeats
+          : undefined;
+      const rawLink = typeof data.calendar_link === 'string' ? data.calendar_link.trim() : undefined;
+      const safeLink =
+        rawLink && /^\/(exams\/[a-z0-9-]+|exam-calendar(\?[^#\s]*)?|colleges(\/[^\s]*)?|guides(\/[^\s]*)?|notes(\/[^\s]*)?|papers(\/[^\s]*)?)$/i.test(rawLink)
+          ? rawLink
+          : (rawLink === undefined ? '/exam-calendar' : '/exam-calendar');
+
       return (
         <ExamCard
           key={`card-${index}`}
           exam_name={String(data.exam_name || '')}
-          exam_date={String(data.exam_date || '')}
+          exam_date={safeDate}
           registration_deadline={typeof data.registration_deadline === 'string' ? data.registration_deadline : undefined}
-          seats={typeof data.seats === 'string' ? data.seats : undefined}
-          calendar_link={typeof data.calendar_link === 'string' ? data.calendar_link : (data.calendar_link === undefined ? '/exam-calendar' : undefined)}
+          status={typeof data.status === 'string' ? data.status : undefined}
+          official_source={typeof data.official_source === 'string' ? data.official_source : undefined}
+          fee={typeof data.fee === 'string' ? data.fee : undefined}
+          late_fee={typeof data.late_fee === 'string' ? data.late_fee : undefined}
+          admit_card_date={typeof data.admit_card_date === 'string' ? data.admit_card_date : undefined}
+          result_date={typeof data.result_date === 'string' ? data.result_date : undefined}
+          eligibility={typeof data.eligibility === 'string' ? data.eligibility : undefined}
+          seats={safeSeats}
+          calendar_link={safeLink}
         />
       );
+    }
 
     case 'roadmap_card':
       return (

@@ -27,7 +27,7 @@ import { studentScenarioSeeds } from './student_scenarios';
 // ─── Config ──────────────────────────────────────────────────────────────────
 
 const BATCH_SIZE = 10;          // embeddings per API call (stay under rate limits)
-const INTER_BATCH_DELAY_MS = 500; // pause between batches to respect Gemini rate limits
+const INTER_BATCH_DELAY_MS = 6500; // stay strictly below 100 RPM free-tier embedding ceiling
 const FORCE_RESEED = process.argv.includes('--force');
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────

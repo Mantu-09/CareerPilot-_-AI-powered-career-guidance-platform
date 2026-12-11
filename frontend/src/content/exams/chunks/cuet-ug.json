@@ -1,0 +1,369 @@
+{
+  "slug": "cuet-ug",
+  "name": "CUET-UG",
+  "shortName": "CUET-UG",
+  "officialTitle": "Common University Entrance Test (Undergraduate)",
+  "conductingAuthority": "National Testing Agency (NTA)",
+  "officialPortal": "https://cuet.nta.nic.in",
+  "category": "Central Universities",
+  "tagline": "CUET-UG 2027 guide: 13 languages, 23 domain subjects, 1 General Aptitude Test, NTA +5/-1 marking, DU CSAS eligibility, and central university cutoffs.",
+  "metaTitle": "CUET-UG 2027: Subjects, Pattern & DU Cutoffs | CareerPilot",
+  "metaDescription": "CUET-UG 2027 guide for DU, BHU & JNU admissions: 13 languages, 23 domain subjects, 1 General Aptitude Test, +5/-1 NTA marking & eligibility.",
+  "primaryTargetKeyword": "cuet ug exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Common University Entrance Test (CUET-UG) is India’s national screening exam administered by NTA for undergraduate admissions into Central Universities and participating state and private universities. Conducted across languages, domain subjects, and aptitude tests, it replaces disparate board score cutoffs with one standardized merit benchmark.",
+    "admissionScope": [
+      "Universal mandatory admissions gateway for all 45+ Central Universities including University of Delhi (DU), Banaras Hindu University (BHU), Jawaharlal Nehru University (JNU), Jamia Millia Islamia (JMI), Aligarh Muslim University (AMU), and University of Allahabad.",
+      "Adopted by prominent State and Autonomous Universities including Guru Gobind Singh Indraprastha University (GGSIPU), Dr. B.R. Ambedkar University Delhi (AUD), and Barkatullah University.",
+      "Grants admission into over 3,00,000 undergraduate degree seats across premier programs including B.A. (Hons), B.Sc. (Hons), B.Com. (Hons), BBA, BMS, Integrated B.A.-LL.B., and Bachelor of Fine Arts (BFA).",
+      "Accepted by participating Central, State, Deemed, and Private universities listed in the official NTA CUET Participating Universities directory.",
+      "Governs seat allocation through the centralized Common Seat Allocation System (CSAS) at Delhi University and individual institutional portals."
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "National Testing Agency (NTA)"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Computer Based Test (CBT)"
+      },
+      {
+        "label": "Annual Aspirants",
+        "value": "13.5+ Lakh Registered Students"
+      },
+      {
+        "label": "Subjects (NTA 2026)",
+        "value": "13 Languages, 23 Domains & 1 GAT"
+      },
+      {
+        "label": "Marking Rule",
+        "value": "+5 for Correct, -1 for Incorrect"
+      },
+      {
+        "label": "Normalization",
+        "value": "Equipercentile Method (Multi-Session)"
+      }
+    ],
+    "detailedDescription": [
+      "CUET-UG operates under the statutory mandate of the Ministry of Education and the University Grants Commission (UGC) across arts, humanities, commerce, sciences, and vocational streams, representing a paradigm shift in Indian undergraduate admissions. Prior to its statutory implementation, cutoffs at premier central colleges such as Delhi University’s SRCC, Hindu College, and St. Stephen’s frequently exceeded 99% to 100% in Class 12 board marks, disadvantaging students from rigorous state examination boards. Under CUET-UG, admissions are determined strictly by objective standardized test scores across chosen language, domain, and general aptitude papers.",
+      "The examination is designed with extreme flexibility: candidates can customize their subject combinations to match the distinct eligibility criteria of hundreds of university courses. Rather than taking an arbitrary composite test, students select specific Class 12 domain subjects and appear in designated morning and afternoon shifts across a multi-week national testing window."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT) across NTA test centers (verify current-year bulletin on cuet.nta.nic.in)",
+    "duration": "60 Minutes per test paper in recent NTA cycles (check current information bulletin)",
+    "totalMarks": 250,
+    "totalQuestions": "50 Compulsory Questions per test paper in recent cycles (check current NTA bulletin)",
+    "markingScheme": {
+      "correct": "+5 marks awarded for each correct answer",
+      "incorrect": "-1 mark deducted for each incorrect answer (Negative Marking)",
+      "unattempted": "0 marks (no deduction for unanswered questions)"
+    },
+    "mediumOfPaper": "13 Languages: English, Hindi, Assamese, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu",
+    "sections": [
+      {
+        "subject": "Section I: 13 Languages (101–113)",
+        "sectionA": "Reading Comprehension (Factual, Narrative, Literary)",
+        "sectionB": "Vocabulary, Synonyms, Antonyms, Literary Aptitude (50 MCQs, 60 Mins in recent cycles)",
+        "totalMarks": 250
+      },
+      {
+        "subject": "Section II: 23 Domain-Specific Subjects",
+        "sectionA": "Class 12 NCERT Core Concepts & Applied MCQs",
+        "sectionB": "Case-Based, Assertion-Reason & Computational Problems (50 MCQs, 60 Mins in recent cycles)",
+        "totalMarks": 250
+      },
+      {
+        "subject": "Section III: 1 General Aptitude Test (501)",
+        "sectionA": "General Knowledge, Current Affairs & Mental Ability",
+        "sectionB": "Numerical Ability, Quantitative & Logical Reasoning (50 MCQs, 60 Mins in recent cycles)",
+        "totalMarks": 250
+      }
+    ],
+    "patternHighlights": [
+      "The official CUET-UG 2026 syllabus (cuet.nta.nic.in) comprises 37 subjects: 13 Languages, 23 Domain-Specific Subjects, and 1 General Aptitude Test.",
+      "In recent NTA cycles, candidates may choose up to 5 subjects across Languages, Domain Subjects, and the General Aptitude Test (verify annual limits on cuet.nta.nic.in).",
+      "All test papers are 60 minutes duration with 50 compulsory questions (250 marks per test paper) under recent NTA CBT guidelines.",
+      "Raw marks are normalized using the equipercentile method when papers run across multiple shifts."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No statutory upper or lower age restriction is enforced by the NTA for CUET-UG.",
+    "qualifyingExam": "Successful completion of Class 12 or equivalent qualifying board examination from any recognized central or state board of secondary education (CBSE, CISCE, State Boards, NIOS). Candidates appearing in their Class 12 examination in the current academic year are fully eligible on a provisional basis.",
+    "compulsorySubjects": [
+      "Varies by desired undergraduate degree program and individual university regulations.",
+      "Delhi University (DU) Rule: Candidates MUST appear in CUET only in those subjects that they have passed in Class 12.",
+      "For B.Com (Hons) at DU: Any 1 Language + Mathematics/Accountancy + Any 2 Domain Subjects.",
+      "For B.A. (Hons) Economics at DU: Any 1 Language + Mathematics + Any 2 Domain Subjects.",
+      "For B.Sc. (Hons) programs: Physics + Chemistry + Mathematics/Biology with minimum 30% qualifying score in 1 Language."
+    ],
+    "minimumMarks": "No statutory minimum percentage set by NTA. Individual universities enforce qualifying criteria (typically 50% aggregate in Class 12 for General/OBC and 45% for SC/ST/PwD).",
+    "attemptLimit": "No restriction on the number of attempts across consecutive years, provided qualifying board conditions are met.",
+    "reservationRules": [
+      "15% seats reserved for Scheduled Castes (SC)",
+      "7.5% seats reserved for Scheduled Tribes (ST)",
+      "27% seats reserved for Other Backward Classes - Non-Creamy Layer (OBC-NCL)",
+      "10% seats reserved for Economically Weaker Sections (EWS)",
+      "5% horizontal reservation across all categories for Persons with Benchmark Disabilities (PwD)"
+    ],
+    "detailedNotes": [
+      "Statutory reservation certificates (OBC-NCL, EWS) must be issued on or after the official financial cutoff date (typically April 1 of the admission year) by designated revenue authorities.",
+      "Single-gender colleges (e.g. Miranda House, Lady Shri Ram College at DU) admit female candidates exclusively based on CUET scores."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "Mathematics & Applied Mathematics",
+      "weightage": "Compulsory for Engineering, B.Com (Hons), Economics (Hons), and Statistics admissions",
+      "summary": "Strictly based on Class 12 NCERT syllabus; divided into Section A (compulsory common topics) and Section B1/B2 (pure/applied math).",
+      "chapters": [
+        {
+          "name": "Calculus",
+          "focusAreas": "Continuity, differentiability, rate of change, integration by parts, definite integrals, differential equations"
+        },
+        {
+          "name": "Algebra & Matrices",
+          "focusAreas": "Matrices, determinants, inverse of matrix, system of linear equations, adjoint matrices"
+        },
+        {
+          "name": "Probability & Statistics",
+          "focusAreas": "Conditional probability, Bayes theorem, random variables, probability distributions"
+        },
+        {
+          "name": "Vectors & 3D Geometry",
+          "focusAreas": "Direction cosines, scalar and vector products, equation of lines and planes in 3D"
+        }
+      ]
+    },
+    {
+      "subject": "Humanities & Social Sciences",
+      "weightage": "Primary drivers for Delhi University North Campus BA (Hons) cutoffs",
+      "summary": "High-speed factual and analytical MCQs requiring granular NCERT textual recall.",
+      "chapters": [
+        {
+          "name": "Political Science",
+          "focusAreas": "Cold War era, contemporary South Asia, democratic resurgence, crisis of democratic order, Indian foreign policy"
+        },
+        {
+          "name": "History",
+          "focusAreas": "Harappan archaeology, Mauryan to Gupta political history, Bhakti-Sufi traditions, Mughal agrarian relations, framing of Constitution"
+        },
+        {
+          "name": "Economics",
+          "focusAreas": "National income accounting, money and banking, determination of income, government budget, balance of payments, Indian economic development"
+        },
+        {
+          "name": "Psychology",
+          "focusAreas": "Theories of intelligence, psychological disorders, therapeutic approaches, social influence and group dynamics"
+        }
+      ]
+    },
+    {
+      "subject": "Commerce & Accountancy",
+      "weightage": "Decisive for SRCC, Hindu, Hansraj B.Com (Hons) and BBA/BMS programs",
+      "summary": "Combines financial statement analysis, partnership accounting, and management principles.",
+      "chapters": [
+        {
+          "name": "Accountancy",
+          "focusAreas": "Accounting for partnership dissolution, admission/retirement, share capital, debentures, cash flow statements"
+        },
+        {
+          "name": "Business Studies",
+          "focusAreas": "Principles of management, planning, organizing, financial markets, marketing management, Consumer Protection Act"
+        }
+      ]
+    },
+    {
+      "subject": "General Aptitude Test (Section III)",
+      "weightage": "Essential for BMS, BBA-FIA, B.Voc, and multidisciplinary degree pathways",
+      "summary": "Broad assessment of quantitative aptitude, logical reasoning, and current affairs.",
+      "chapters": [
+        {
+          "name": "Quantitative Reasoning",
+          "focusAreas": "Percentages, profit and loss, simple/compound interest, time and work, ratios, basic mensuration up to Grade 8"
+        },
+        {
+          "name": "Logical Reasoning",
+          "focusAreas": "Blood relations, seating arrangements, syllogisms, coding-decoding, series completion, Venn diagrams"
+        },
+        {
+          "name": "Current Affairs & GK",
+          "focusAreas": "National politics, government welfare schemes, international summits, sports, scientific awards"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Board Exam Integration & Syllabus Mapping",
+      "timeline": "Months 1–3",
+      "milestones": [
+        "Download official NTA subject-wise syllabus PDFs for each chosen domain and language paper.",
+        "Read Class 12 NCERT textbooks line-by-line, paying attention to topics deleted from board exams but retained in CUET.",
+        "Read daily national newspaper editorials (The Hindu or Indian Express) to build reading comprehension speed for Section I Languages.",
+        "Map out target university program prerequisites (such as DU subject-mapping rules)."
+      ],
+      "recommendedStrategy": "Integrate board preparation directly with CUET objective question practice to build dual competency."
+    },
+    {
+      "phase": "Stage 2: Speed Building & MCQ Conversion",
+      "timeline": "Months 4–5",
+      "milestones": [
+        "Practice 50-question domain sets under strict 60-minute countdown timers to adapt to recent NTA CBT pacing.",
+        "Master calculation shortcuts (Vedic math squares, fraction-to-percentage conversions) for the General Aptitude Test.",
+        "Create concise formula sheets and flashcards for quick revision of dates, definitions, case laws, and scientific equations.",
+        "Identify high-error topics in domain subjects and review NCERT theoretical summaries thoroughly."
+      ],
+      "recommendedStrategy": "Transition from descriptive answer writing to rapid elimination of MCQ distractor options."
+    },
+    {
+      "phase": "Stage 3: Full-Length Multi-Subject Simulation",
+      "timeline": "Month 6",
+      "milestones": [
+        "Take full-length mock examinations simulating the actual NTA test window (Language + Domains + General Aptitude Test in one day).",
+        "Analyze score reports to enforce negative marking control: eliminate wild guessing where elimination yields no statistical advantage.",
+        "Practice OMR bubbling speed for pen-and-paper subjects to avoid transfer errors on test day.",
+        "Review official past-year CUET question papers to understand question phrasing and distractor options."
+      ],
+      "recommendedStrategy": "Simulate full multi-session test days with back-to-back papers and negative marking discipline."
+    },
+    {
+      "phase": "Stage 4: Final Revision & Preference Planning",
+      "timeline": "Final Month",
+      "milestones": [
+        "Conduct daily timed mini-drills on vocabulary, current affairs dossiers, and key formulas.",
+        "Finalize admit card documentation, valid government photo ID, and test day logistics.",
+        "Research historical college cutoffs and opening-closing percentiles across Delhi University CSAS, BHU, and JNU portals.",
+        "Formulate a comprehensive backup choice-list of colleges and multidisciplinary degree pathways."
+      ],
+      "recommendedStrategy": "Peak performance readiness and preparation for Common Seat Allocation System (CSAS) counseling."
+    }
+  ],
+  "examDayGuidelines": [
+    "Arrive at the examination center at least 90 minutes before the scheduled reporting time to complete biometric verification.",
+    "Carry a printed copy of the NTA Admit Card with the self-declaration undertaking duly filled and photo affixed.",
+    "Carry one original valid government-issued photo ID (Aadhaar Card, Passport, Voter ID, Driving License, or School ID with photo).",
+    "Carry one passport-size photograph identical to the uploaded registration photo for the attendance sheet.",
+    "Electronic devices, mobile phones, smartwatches, Bluetooth devices, and calculators are strictly prohibited inside the center.",
+    "For offline OMR sessions, use only a transparent ballpoint pen (black or blue) as instructed on the admit card."
+  ],
+  "faqs": [
+    {
+      "question": "Can candidates choose any domain subject regardless of their Class 12 stream?",
+      "answer": "While NTA allows candidates to choose from 23 domain subjects (alongside 13 languages and 1 General Aptitude Test in the 37-subject CUET-UG structure), individual universities enforce strict domain eligibility criteria. For example, the University of Delhi (DU) strictly mandates that a candidate must appear in CUET only in those subjects that they have passed in their Class 12 board examination. Appearing in a subject not studied in Class 12 will lead to disqualification during DU CSAS counseling."
+    },
+    {
+      "question": "What is the marking scheme and time limit for CUET-UG domain papers?",
+      "answer": "In CUET-UG, every correct response earns +5 marks, while an incorrect response incurs a negative marking penalty of -1 mark. Unattempted questions receive 0 marks. In recent NTA CBT cycles, every paper has 50 compulsory questions with a uniform duration of 60 minutes (maximum 250 marks per test paper; verify the current annual bulletin on cuet.nta.nic.in)."
+    },
+    {
+      "question": "Is the General Aptitude Test (Section III) compulsory for all undergraduate courses?",
+      "answer": "No. The General Aptitude Test is not universally compulsory. It is required only for specific courses such as Bachelor of Management Studies (BMS), Bachelor of Business Administration (Financial Investment Analysis - BBA-FIA), Bachelor of Business Economics (BBE), B.Voc programs, and general B.A. program combinations at specific universities. Traditional honors courses like B.Com (Hons), B.A. (Hons) English, or B.Sc. (Hons) Physics typically require only the language and domain combinations."
+    },
+    {
+      "question": "How does the University of Delhi (DU) calculate merit scores from CUET percentiles/normalized marks?",
+      "answer": "Delhi University calculates aggregate merit scores by summing the normalized marks obtained in the relevant subject combination specified for each program. For instance, for B.Com (Hons), DU sums the normalized scores of 1 Language + Mathematics/Accountancy + 2 other domain subjects (e.g., 1000 marks total under 250-mark papers, or check current DU CSAS rules). Percentile ranks are not used directly; raw marks are normalized using the equipercentile method when examinations are held across multiple shifts."
+    },
+    {
+      "question": "How many subjects can a candidate select in CUET-UG?",
+      "answer": "Candidates can choose up to 5 test papers across Languages, Domain Subjects, and the General Aptitude Test under recent NTA rules. Always verify exact subject limits and course combinations directly on cuet.nta.nic.in before submitting applications."
+    },
+    {
+      "question": "Is NCERT sufficient for scoring 100 percentile in CUET domain subjects?",
+      "answer": "Yes. The CUET-UG domain subject syllabus is strictly aligned with the Class 12 NCERT curriculum. Thorough, conceptual mastery of every chapter, in-text box, illustration, and summary in the Class 12 NCERT textbook is the foundation for top marks. Practicing high-speed MCQ sets and previous year question papers is essential to master the 60-minute pace across 50 compulsory questions."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "CUET College Cutoff Predictor",
+      "description": "Explore participating central universities and DU CSAS / CUET college cutoffs.",
+      "href": "/colleges/predictor?exam=CUET",
+      "ctaText": "Check CUET Odds"
+    },
+    {
+      "title": "CUET Papers & Formats",
+      "description": "Inspect previous CUET UG domain papers, language comprehension question patterns, and General Aptitude Test formats.",
+      "href": "/papers/cuet",
+      "ctaText": "Practice CUET Papers"
+    },
+    {
+      "title": "Official Exam Calendar",
+      "description": "Track official NTA notification cycles, subject combination submission deadlines, admit card windows, and university portal registrations.",
+      "href": "/exam-calendar?category=management",
+      "ctaText": "View Exam Calendar"
+    },
+    {
+      "title": "CUET-PG 2027 Hub",
+      "description": "Compare NTA postgraduate CUET-PG March 2027 CBT schedule and central university PG admissions.",
+      "href": "/exams/cuet-pg",
+      "ctaText": "View CUET-PG 2027"
+    },
+    {
+      "title": "Student Guides & Strategy",
+      "description": "Read expert breakdowns on stream selection after 10th, commerce options after 12th, and NIRF college rankings.",
+      "href": "/guides/choose-stream-after-class-10",
+      "ctaText": "Browse Guides"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "Have CUET-UG 2027 registration dates been released?",
+      "shortAnswer": "Not yet. Monitor cuet.nta.nic.in and nta.ac.in for the 2027 registration window and subject shift timetable."
+    },
+    {
+      "question": "Is Class 12 NCERT enough for CUET-UG domains?",
+      "shortAnswer": "Yes, CUET domain test questions map closely to the Class 12 NCERT syllabus; every paper runs 50 compulsory Qs (250 marks, +5/-1) in 60 minutes."
+    },
+    {
+      "question": "Does NTA allot DU colleges directly?",
+      "shortAnswer": "No. After CUET-UG scores release, apply separately on university portals like DU CSAS, BHU CAP, or JNU."
+    }
+  ],
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://cuet.nta.nic.in/",
+    "sourceNote": "Last updated: 2026-12-09. Source: cuet.nta.nic.in and nta.ac.in. Official CUET (UG) 2027 registration dates and bulletin await NTA publication.",
+    "events": [
+      {
+        "event": "Registration Open",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://cuet.nta.nic.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Registration Close",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://cuet.nta.nic.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Admit Card",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://cuet.nta.nic.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Exam Date",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://cuet.nta.nic.in/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://cuet.nta.nic.in/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cuet-pg",
+    "clat",
+    "cbse-boards",
+    "jee-main"
+  ]
+}

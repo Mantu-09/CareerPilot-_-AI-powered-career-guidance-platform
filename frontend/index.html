@@ -124,7 +124,13 @@
             ad_personalization: 'granted',
             analytics_storage: 'granted'
           });
+          window.adsbygoogle = window.adsbygoogle || [];
+          window.adsbygoogle.pauseAdRequests = 0;
+          window.adsbygoogle.requestNonPersonalizedAds = 0;
         } else {
+          window.adsbygoogle = window.adsbygoogle || [];
+          window.adsbygoogle.pauseAdRequests = 1;
+          window.adsbygoogle.requestNonPersonalizedAds = 1;
           gtag('consent', 'update', {
             ad_storage: 'denied',
             ad_user_data: 'denied',
@@ -213,6 +219,11 @@
           setTimeout(loadGA4, 1500);
         });
         window.addEventListener('careerpilot:consent-accepted', function() {
+          try {
+            window.adsbygoogle = window.adsbygoogle || [];
+            window.adsbygoogle.pauseAdRequests = 0;
+            window.adsbygoogle.requestNonPersonalizedAds = 0;
+          } catch (e) {}
           window.gtag('consent', 'update', {
             ad_storage: 'granted',
             ad_user_data: 'granted',

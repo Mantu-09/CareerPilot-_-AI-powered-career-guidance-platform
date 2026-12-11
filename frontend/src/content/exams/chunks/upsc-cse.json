@@ -1,0 +1,346 @@
+{
+  "slug": "upsc-cse",
+  "name": "UPSC CSE",
+  "shortName": "UPSC CSE",
+  "officialTitle": "Civil Services Examination (CSE)",
+  "conductingAuthority": "Union Public Service Commission (UPSC)",
+  "officialPortal": "https://www.upsc.gov.in",
+  "category": "Civil Services",
+  "tagline": "UPSC Civil Services 2027 guide: May 23 Prelims & August 20 Mains calendar, 3-stage structure, CSAT rules, Mains 1750-mark syllabus & interview plan.",
+  "metaTitle": "UPSC CSE 2027: Prelims Date, Pattern & Stages | CareerPilot",
+  "metaDescription": "UPSC CSE 2027 official calendar (May 23 Prelims, Aug 20 Mains): 3-stage pattern, CSAT rules, 1750-mark Mains syllabus & IAS roadmap.",
+  "primaryTargetKeyword": "upsc cse exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Civil Services Examination (CSE), conducted annually by the Union Public Service Commission (UPSC), is India’s premier national recruitment test for higher civil services of the Government of India. It selects officers for All India Services (IAS, IPS) and Group A and B Central Services (IFS, IRS).",
+    "admissionScope": [
+      "All India Services: Indian Administrative Service (IAS) and Indian Police Service (IPS)",
+      "Indian Foreign Service (IFS) for diplomatic representation in international embassies and multilateral delegations",
+      "Group A Central Civil Services: Indian Revenue Service (IRS - Income Tax & Customs), Indian Audit and Accounts Service (IAAS), Indian Defence Accounts Service (IDAS), and Indian Railway Management Service (IRMS)",
+      "Group B Central Services: Armed Forces Headquarters Civil Service, Delhi Andaman and Nicobar Islands Civil Service (DANICS), and Police Service (DANIPS)",
+      "Apex constitutional executive administration appointments across Union Ministries and State Secretariats"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "UPSC"
+      },
+      {
+        "label": "Exam Structure",
+        "value": "3 Stages (Prelims, Mains, PI)"
+      },
+      {
+        "label": "Annual Applicants",
+        "value": "10+ Lakh Candidates"
+      },
+      {
+        "label": "Mains Marks",
+        "value": "1750 Marks (9 Papers)"
+      },
+      {
+        "label": "Interview Marks",
+        "value": "275 Marks"
+      },
+      {
+        "label": "Total Merit",
+        "value": "2025 Marks"
+      }
+    ],
+    "detailedDescription": [
+      "The Civil Services Examination is an intense, year-long three-stage evaluation cycle. Stage 1 (Civil Services Preliminary Examination) serves as an objective screening filter consisting of General Studies Paper I (which determines the Prelims cutoff) and General Studies Paper II / CSAT (which is qualifying with a 33% passing requirement). Only approximately 12,000 to 14,000 candidates qualify Prelims to reach the descriptive stage.",
+      "Stage 2 (Civil Services Main Examination) is a rigorous academic examination comprising 9 written descriptive papers totaling 1750 merit marks, spanning Essay, four General Studies papers (GS 1 to GS 4), and two Optional Subject papers. Candidates clearing the Mains cutoff advance to Stage 3 (Personality Test / Interview) at Dholpur House in New Delhi for 275 marks. Final All India Ranks are determined strictly by aggregating Mains descriptive marks and Personality Test scores (totaling 2025 marks)."
+    ]
+  },
+  "pattern": {
+    "mode": "Offline Examination: Objective OMR test for Prelims; Descriptive Pen-and-Paper essay papers for Mains; Face-to-Face Board for Interview",
+    "duration": "Prelims: 2 Papers of 2 Hours each on a single day. Mains: 9 Descriptive Papers over 5 days (3 hours per paper).",
+    "totalMarks": 2025,
+    "totalQuestions": "Prelims: 100 Qs in GS-I, 80 Qs in CSAT. Mains: 9 comprehensive written papers.",
+    "markingScheme": {
+      "correct": "Prelims GS-1: +2.0 marks per question; CSAT: +2.5 marks per question. Mains: Descriptive evaluations graded on analytical depth.",
+      "incorrect": "Prelims negative marking: 1/3rd of the marks assigned to that question deducted for incorrect answers (-0.66 in GS-I, -0.83 in CSAT). Mains: Zero negative marking (subject to deductions for handwriting illegibility or rule infractions).",
+      "unattempted": "0 marks (no penalty for unattempted questions in Prelims)"
+    },
+    "mediumOfPaper": "Prelims: Bilingual (Hindi & English). Mains: Question papers in Hindi & English; candidates may write descriptive answers in English or any scheduled Indian language.",
+    "sections": [
+      {
+        "subject": "Prelims GS Paper I",
+        "sectionA": "100 MCQs (Current Events, History, Polity, Geography, Economy, Environment, Science)",
+        "sectionB": "Marks count towards determining the cut-off to qualify for Mains",
+        "totalMarks": 200
+      },
+      {
+        "subject": "Prelims GS Paper II (CSAT)",
+        "sectionA": "80 MCQs (Comprehension, Logical Reasoning, Basic Numeracy, Data Interpretation)",
+        "sectionB": "Qualifying in nature: Candidates must score at least 33% (66 marks out of 200)",
+        "totalMarks": 200
+      },
+      {
+        "subject": "Mains Written Examination (7 Merit Papers + 2 Qualifying)",
+        "sectionA": "Essay (250m), GS-I (250m), GS-II (250m), GS-III (250m), GS-IV Ethics (250m)",
+        "sectionB": "Optional Subject Paper 1 (250m) & Paper 2 (250m). Qualifying Language & English (300m each, not counted in merit)",
+        "totalMarks": 1750
+      }
+    ],
+    "patternHighlights": [
+      "Stage 1 (Prelims) is strictly a screening test: marks obtained in the Preliminary examination do NOT count toward the final merit list or rank allocation.",
+      "CSAT Passing Mandate: Candidates must score at least 33% (66 out of 200 marks) in General Studies Paper II (CSAT). If a candidate fails CSAT, their GS Paper I is not evaluated, regardless of how high their score is.",
+      "Mains Qualifying Papers: Candidates must score at least 25% marks in Paper A (Compulsory Indian Language) and Paper B (English). If a candidate does not qualify in these two papers, their remaining seven merit papers are not evaluated.",
+      "Optional Subject Weightage: 500 out of the 1750 Mains merit marks (nearly 29%) come from the candidate’s chosen Optional Subject, making optional subject selection the single most decisive factor in securing a top 100 rank.",
+      "Stage 3 (Personality Test): An unbiased board of senior bureaucrats, diplomats, and academicians evaluates moral integrity, leadership temperament, mental alertness, and clear balanced reasoning."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "Minimum 21 years and maximum 32 years as of August 1 of the examination year. Category relaxations: 3 years for OBC-NCL (up to 35 years), 5 years for SC/ST (up to 37 years), and 10 years for PwD candidates (up to 42 years).",
+    "qualifyingExam": "Bachelor’s Degree in any discipline from any university incorporated by an Act of Central or State Legislature, or recognized by the University Grants Commission (UGC).",
+    "compulsorySubjects": [
+      "Graduation in any recognized academic field (Arts, Science, Commerce, Engineering, Medicine, Management)"
+    ],
+    "minimumMarks": "No minimum percentage required in graduation. Passing the degree examination is sufficient.",
+    "attemptLimit": "General / EWS: 6 attempts. OBC-NCL: 9 attempts. SC / ST: Unlimited attempts up to the upper age limit. PwD: 9 attempts (General/OBC) or unlimited (SC/ST).",
+    "reservationRules": [
+      "General-EWS: 10% reservation in service vacancies",
+      "OBC-NCL: 27% reservation of civil service posts",
+      "SC: 15% reservation of posts",
+      "ST: 7.5% reservation of posts",
+      "PwD: 4% horizontal reservation across categories for benchmark disabilities"
+    ],
+    "detailedNotes": [
+      "Nationality: For the Indian Administrative Service (IAS), Indian Foreign Service (IFS), and Indian Police Service (IPS), a candidate must be an Indian citizen.",
+      "Candidates who have appeared for their final graduation qualifying examination and are awaiting results are eligible to apply for the Preliminary examination, provided they submit proof of passing before appearing in the Main examination.",
+      "An attempt is counted as consumed if a candidate appears in ANY one paper of the Preliminary examination. Merely submitting the application form without appearing in the exam does NOT count as an attempt."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "General Studies Paper II & IV (Governance, Polity & Ethics)",
+      "weightage": "High (500 Marks in Mains — Highest scoring differentiation)",
+      "summary": "Polity, Governance, and Ethics reward conceptual clarity, constitutional case-law application, and structured moral case study resolution.",
+      "chapters": [
+        {
+          "name": "Indian Constitution & Polity (GS-II)",
+          "focusAreas": "Fundamental Rights, DPSP, judicial review, basic structure doctrine, federalism and center-state relations, constitutional bodies (ECI, CAG, UPSC), parliamentary committee scrutiny"
+        },
+        {
+          "name": "Governance & Public Policy (GS-II)",
+          "focusAreas": "e-Governance applications, citizen charters, transparency in governance, role of civil services in a democracy, welfare schemes for vulnerable sections"
+        },
+        {
+          "name": "Ethics, Integrity & Aptitude (GS-IV Theory)",
+          "focusAreas": "Ethics in public administration, foundational values for civil service (impartiality, empathy, dedication), emotional intelligence, moral thinkers and philosophers"
+        },
+        {
+          "name": "Ethics Case Studies (GS-IV Applied)",
+          "focusAreas": "Conflict of interest dilemmas, crisis management, political pressure vs legal duty, procurement ethics, public grievances redressal"
+        }
+      ]
+    },
+    {
+      "subject": "General Studies Paper I & III (Heritage, Geography & Economy)",
+      "weightage": "Core Discipline (500 Marks in Mains + major share of Prelims GS-I)",
+      "summary": "Encompasses the foundational knowledge base across Indian history, physical geography, economic policy, science and technology, and national security.",
+      "chapters": [
+        {
+          "name": "Modern Indian History & Culture (GS-I)",
+          "focusAreas": "Freedom struggle phases (1857 to 1947), contributions of social reformers, Gandhian movements, temple architecture, classical arts and literature"
+        },
+        {
+          "name": "Physical & Human Geography (GS-I)",
+          "focusAreas": "Geomorphology, monsoon mechanisms, distribution of global natural resources, demographic trends, urbanization and infrastructure challenges"
+        },
+        {
+          "name": "Indian Economy & Budgeting (GS-III)",
+          "focusAreas": "Inclusive growth, fiscal policy, taxation reforms (GST), agriculture supply chains, MSP pricing, industrial policy, infrastructure financing"
+        },
+        {
+          "name": "Environment, Science & Security (GS-III)",
+          "focusAreas": "Biodiversity conservation, climate change treaties (COP, Paris Accord), renewable energy, internal security challenges, border management, cyber security"
+        }
+      ]
+    },
+    {
+      "subject": "Optional Subject Paper I & II",
+      "weightage": "Decisive (500 Marks — Determines Rank and Cadre Allocation)",
+      "summary": "Candidates choose one optional subject from 48 approved disciplines (e.g. Political Science, Sociology, Geography, History, Public Administration, Economics, or Literature).",
+      "chapters": [
+        {
+          "name": "Optional Paper 1: Foundational Theories & Thinkers",
+          "focusAreas": "Discipline-specific classical and modern theories, epistemological debates, foundational models, and comparative schools of thought"
+        },
+        {
+          "name": "Optional Paper 2: Applied Contemporary Context & India",
+          "focusAreas": "Application of discipline theory to Indian governance, socioeconomic challenges, policy analysis, and empirical case studies"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: NCERT Foundation & Daily Newspaper Analysis",
+      "timeline": "Months 1 to 4 (12 to 14 months before examination)",
+      "milestones": [
+        "Read foundational NCERT textbooks (Class 6 to 12) across History, Geography, Polity, and Economics.",
+        "Develop a daily habit of reading The Hindu or The Indian Express, focusing on policy editorials and legal analyses.",
+        "Understand the detailed UPSC CSE syllabus line-by-line; memorize major themes and sub-topics.",
+        "Select your Optional Subject based on academic interest, syllabus overlap with GS, and resource availability."
+      ],
+      "recommendedStrategy": "Do not make extensive newspaper notes in the first 3 months. Focus on understanding the vocabulary, institutional structures, and recurring policy debates."
+    },
+    {
+      "phase": "Stage 2: Standard Reference Texts & Optional Subject Completion",
+      "timeline": "Months 5 to 8 (8 to 11 months before examination)",
+      "milestones": [
+        "Cover standard reference texts: M. Laxmikanth (Polity), Spectrum (Modern History), Nitin Singhania (Culture), Shankar IAS (Environment).",
+        "Complete 100% of the syllabus for Optional Subject Paper 1 and Paper 2 with consolidated notes.",
+        "Practice basic answer writing: write 2 Mains descriptive answers daily adhering to 150-word and 250-word formats.",
+        "Start weekly CSAT practice sessions to secure a strong mathematical and logical reasoning base."
+      ],
+      "recommendedStrategy": "Your Optional Subject should be completely finished and summarized before entering the intensive Prelims-focused study phase."
+    },
+    {
+      "phase": "Stage 3: Dedicated Prelims Test Series & Current Affairs Revision",
+      "timeline": "Months 9 to 11 (3 to 5 months before Preliminary Examination)",
+      "milestones": [
+        "Switch focus completely to Prelims MCQs: solve 40 to 50 full-length mock tests across GS-I and CSAT.",
+        "Master elimination techniques: evaluate extreme words (only, all, always, never) with careful discernment.",
+        "Revise monthly current affairs compilations covering the previous 18 months of government schemes, reports, and international summits.",
+        "Simulate test-day conditions: sit for GS-I from 9:30 AM to 11:30 AM and CSAT from 2:30 PM to 4:30 PM."
+      ],
+      "recommendedStrategy": "Never take CSAT lightly. In recent cycles, many candidates with 110+ in GS-I failed Prelims solely due to falling short of the 66-mark CSAT threshold."
+    },
+    {
+      "phase": "Stage 4: Mains Answer Writing & Full Simulation (Post-Prelims to Mains)",
+      "timeline": "Months 12 to 15 (Between Prelims Results and Mains Examination)",
+      "milestones": [
+        "Write full-length 3-hour Mains test papers (GS 1 to 4 + Essay + Optional) under strict time limits (7 minutes per 10-marker, 11 minutes per 15-marker).",
+        "Incorporate maps, diagrams, flowcharts, constitutional articles, committee recommendations (e.g. 2nd ARC, Law Commission), and Supreme Court judgments.",
+        "Refine essay writing structure: balance philosophical interpretations with concrete socioeconomic examples.",
+        "Consolidate rapid revision sheets for final 10 days before the descriptive examinations."
+      ],
+      "recommendedStrategy": "Completing all 20 questions in a Mains paper within 180 minutes is the prerequisite for a top rank. Never leave a question completely blank."
+    }
+  ],
+  "examDayGuidelines": [
+    "Report to the examination venue at least 45 minutes before the scheduled commencement of each session; examination gates close strictly 10 minutes prior to exam start.",
+    "Mandatory Documents: A clearly printed e-Admit Card and the original valid Photo ID Card whose number is mentioned in the e-Admit Card (Aadhaar Card, Voter ID, PAN Card, Passport, or Driving License).",
+    "Use ONLY a black ballpoint pen for darkening bubbles and entering candidate details on the OMR answer sheet in Prelims.",
+    "Mobile phones, smartwatches, digital devices, calculators, and reference notes are strictly prohibited within the examination premises.",
+    "Ensure the attendance list is signed in the presence of the invigilator and verify your roll number encoding."
+  ],
+  "faqs": [
+    {
+      "question": "Does appearing in only one paper of Prelims count as a UPSC attempt?",
+      "answer": "Yes. An attempt is deemed to be taken if a candidate appears in ANY one paper of the Civil Services Preliminary Examination (e.g., General Studies Paper I). Merely applying or downloading the admit card without stepping into the exam room does not count as an attempt."
+    },
+    {
+      "question": "What is the qualifying passing mark in the CSAT paper?",
+      "answer": "Candidates must score at least 33% marks (66 marks out of 200) in General Studies Paper II (CSAT). Marks in CSAT do not count toward the Prelims cutoff, but qualifying is mandatory: if a candidate scores below 66 in CSAT, their GS Paper I is not evaluated and they cannot qualify for Mains."
+    },
+    {
+      "question": "Is graduation percentage considered during the UPSC selection process?",
+      "answer": "No. UPSC requires only that a candidate has passed a recognized bachelor’s degree in any discipline. Whether you graduated with 50% or 95% marks has zero bearing on eligibility or the compilation of the final merit list."
+    },
+    {
+      "question": "How many marks does the Optional Subject carry in UPSC Mains?",
+      "answer": "The Optional Subject accounts for 500 marks out of the 1750 total merit marks in the written Main examination (Paper VI and Paper VII of 250 marks each). Performing well in the optional subject (targeting 280+ to 300+ marks) is historically the most reliable path to securing an All India Rank in the top 100."
+    },
+    {
+      "question": "Can candidates write the UPSC Main examination in regional Indian languages?",
+      "answer": "Yes. Candidates have the option to answer their Mains descriptive papers (including General Studies, Essay, and Optional Subject) in English, Hindi, or any of the 22 languages included in the Eighth Schedule of the Constitution of India, regardless of the medium of their graduation degree."
+    },
+    {
+      "question": "What is the format of the UPSC Personality Test / Interview?",
+      "answer": "The Personality Test is a 275-mark oral assessment conducted by a panel of senior civil servants, diplomats, and educators at UPSC Dholpur House in New Delhi. Lasting 25 to 40 minutes, it assesses analytical judgment, moral integrity, balanced perspective under pressure, and mental alertness based on the candidate's Detailed Application Form (DAF)."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Civil Services (IAS/IPS) Career Roadmap",
+      "description": "UPSC CSE Prelims, Mains & LBSNAA — complete All India Services career pathway.",
+      "href": "/careers/civil-services",
+      "ctaText": "Read Civil Services Roadmap"
+    },
+    {
+      "title": "Official UPSC Calendar",
+      "description": "Track official UPSC annual calendar notifications, application deadlines, Prelims dates, and Mains timetables.",
+      "href": "/exam-calendar?category=civil",
+      "ctaText": "View UPSC Calendar"
+    },
+    {
+      "title": "Previous Year Papers & Questions",
+      "description": "Review previous year UPSC Prelims GS Paper 1 and CSAT Paper 2 question papers, topic trends, and official answer keys.",
+      "href": "/papers/upsc",
+      "ctaText": "Access UPSC Papers"
+    },
+    {
+      "title": "Personalized Study Planner",
+      "description": "Structure CSAT, GS, Optional subject, and daily editorial answer-writing milestones.",
+      "href": "/study-planner",
+      "ctaText": "Build Study Plan"
+    },
+    {
+      "title": "Student Guides & Career Articles",
+      "description": "Read expert advice on stream selection after 10th and 12th, graduation subjects, and building foundational skills.",
+      "href": "/guides/commerce-careers-after-12th",
+      "ctaText": "Browse Guides"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "When are UPSC CSE 2027 Prelims and Mains dates?",
+      "shortAnswer": "Official UPSC 2027 Calendar sets Notification Jan 13 – Feb 2, 2027, Prelims on May 23, 2027 (Sunday), and Mains from Aug 20, 2027."
+    },
+    {
+      "question": "What is the total merit score for UPSC CSE?",
+      "shortAnswer": "2025 Marks total: 1750 Marks across 7 Mains Written Papers + 275 Marks Personality Test (Prelims GS + CSAT are strictly screening)."
+    },
+    {
+      "question": "What is the minimum CSAT score needed in Prelims?",
+      "shortAnswer": "CSAT (GS Paper II) requires a mandatory 33% qualifying threshold (66/200) regardless of GS Paper I score."
+    }
+  ],
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://www.upsc.gov.in/examination-calendar/",
+    "sourceNote": "Last updated: 2026-12-09. Source: upsc.gov.in/examination-calendar/ and the UPSC Annual Calendar 2027 PDF.",
+    "events": [
+      {
+        "event": "Prelims Registration Open (Notification)",
+        "date": "13 January 2027",
+        "officialUrl": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Prelims Registration Close",
+        "date": "2 February 2027",
+        "officialUrl": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Admit Card (Prelims & Mains)",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.upsc.gov.in/examination-calendar/",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Exam Date (Prelims & Mains)",
+        "date": "Prelims: 23 May 2027 (Sunday); Mains: 20 August 2027 (Friday, 5 days)",
+        "officialUrl": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+        "status": "confirmed"
+      },
+      {
+        "event": "Result",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://www.upsc.gov.in/examination-calendar/",
+        "status": "not yet announced"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "gate",
+    "cat",
+    "clat"
+  ]
+}

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { trackExamHubViewed } from '../utils/analytics';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -18,15 +19,94 @@ import {
   Building2,
   HelpCircle
 } from 'lucide-react';
-import { getExamHubBySlug, getAllExamHubs } from '../content/exams/examHubData';
+import type { ExamHubDetail } from '../content/exams/examHubData';
+import {
+  getSyncExamHubBySlug,
+  loadExamHubChunk,
+  getExamMetaDirectory,
+  getExamMetaSummaryBySlug,
+} from '../content/exams/examHubLoader';
+import { getExamRegistryBySlug, getEffectiveVerificationStatus } from '../content/exams/examOfficialRegistry';
+
+const PREDICTOR_SUPPORTED_EXAMS: Record<string, string> = {
+  'jee-main': 'JEE-Main',
+  'jee-advanced': 'JEE-Advanced',
+  'neet-ug': 'NEET-UG',
+  'mht-cet': 'MHT-CET',
+  'wbjee': 'WBJEE',
+  'clat': 'CLAT',
+  'ailet': 'AILET',
+  'cuet-ug': 'CUET',
+};
 
 const ExamHubPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const exam = getExamHubBySlug(slug || '');
+  const cleanSlug = (slug || '').toLowerCase().trim();
+  const [exam, setExam] = useState<ExamHubDetail | undefined>(() => getSyncExamHubBySlug(cleanSlug));
+  const [isLoadingChunk, setIsLoadingChunk] = useState<boolean>(() => Boolean(cleanSlug && !getSyncExamHubBySlug(cleanSlug)));
+  const directory = getExamMetaDirectory();
+  const metaSummary = getExamMetaSummaryBySlug(cleanSlug);
+  const registryRecord = exam ? getExamRegistryBySlug(exam.slug) : undefined;
+  const effectiveStatus = registryRecord ? getEffectiveVerificationStatus(registryRecord) : undefined;
+  const predictorParam = exam ? PREDICTOR_SUPPORTED_EXAMS[exam.slug] : undefined;
+
+  useEffect(() => {
+    const sync = getSyncExamHubBySlug(cleanSlug);
+    if (sync) {
+      setExam(sync);
+      setIsLoadingChunk(false);
+      return;
+    }
+    if (!cleanSlug) {
+      setExam(undefined);
+      setIsLoadingChunk(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingChunk(true);
+    loadExamHubChunk(cleanSlug)
+      .then((loaded) => {
+        if (!cancelled) {
+          setExam(loaded);
+          setIsLoadingChunk(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setExam(undefined);
+          setIsLoadingChunk(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [cleanSlug]);
+
+  useEffect(() => {
+    if (exam) {
+      trackExamHubViewed(exam.slug, exam.category);
+    }
+  }, [exam?.slug]);
 
   // Local state for active subject tab and FAQ accordion (all open by default so full FAQs render in SSR & HTML)
   const [activeSubjectIndex, setActiveSubjectIndex] = useState(0);
   const [closedFaqIndices, setClosedFaqIndices] = useState<Set<number>>(() => new Set());
+
+  if (isLoadingChunk && !exam && metaSummary) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-gray-900 pt-24 pb-16 px-4">
+        <Helmet>
+          <title>{metaSummary.metaTitle}</title>
+          <meta name="description" content={metaSummary.metaDescription} />
+        </Helmet>
+        <div className="max-w-6xl mx-auto bg-white dark:bg-gray-800 rounded-3xl p-8 border border-gray-100 dark:border-gray-700 animate-pulse space-y-4">
+          <div className="h-6 w-48 bg-gray-200 dark:bg-gray-700 rounded-lg" />
+          <div className="h-10 w-3/4 bg-gray-200 dark:bg-gray-700 rounded-xl" />
+          <div className="h-24 w-full bg-gray-100 dark:bg-gray-700/60 rounded-2xl" />
+        </div>
+      </div>
+    );
+  }
 
   if (!exam) {
     return (
@@ -46,7 +126,7 @@ const ExamHubPage: React.FC = () => {
             The exam page you are looking for is currently being prepared or does not exist. Browse our active national entrance exam hubs below.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            {getAllExamHubs().map(h => (
+            {directory.map(h => (
               <Link
                 key={h.slug}
                 to={`/exams/${h.slug}`}
@@ -77,7 +157,7 @@ const ExamHubPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-20 pb-16 selection:bg-primary-500 selection:text-white">
+    <div className="min-h-screen overflow-x-clip bg-slate-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pt-20 pb-16 selection:bg-primary-500 selection:text-white">
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
         <ol className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
@@ -116,6 +196,12 @@ const ExamHubPage: React.FC = () => {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               Conducted by {exam.conductingAuthority}
             </span>
+            {registryRecord && effectiveStatus && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                <Calendar className="w-3.5 h-3.5" />
+                Status: {effectiveStatus}
+              </span>
+            )}
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-auto font-medium">
               By CareerPilot Editorial Team &bull; Last updated: {exam.lastUpdated}
             </span>
@@ -140,13 +226,31 @@ const ExamHubPage: React.FC = () => {
               <ExternalLink className="w-4 h-4" />
             </a>
 
-            <Link
-              to="/colleges/predictor"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-650 font-semibold text-sm transition-all"
-            >
-              <Sparkles className="w-4 h-4 text-primary-500" />
-              <span>Predict Cutoffs &amp; Odds</span>
-            </Link>
+            {predictorParam ? (
+              <Link
+                to={`/colleges/predictor?exam=${encodeURIComponent(predictorParam)}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-650 font-semibold text-sm transition-all"
+              >
+                <Sparkles className="w-4 h-4 text-primary-500" />
+                <span>Predict Cutoffs &amp; Colleges</span>
+              </Link>
+            ) : exam.slug === 'cbse-boards' ? (
+              <Link
+                to="/tools/stream-selector"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-650 font-semibold text-sm transition-all"
+              >
+                <Sparkles className="w-4 h-4 text-primary-500" />
+                <span>Class 10 Stream Selector</span>
+              </Link>
+            ) : (
+              <Link
+                to="/ai-chat"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-650 font-semibold text-sm transition-all"
+              >
+                <Sparkles className="w-4 h-4 text-primary-500" />
+                <span>Ask AI Exam Advisor</span>
+              </Link>
+            )}
 
             <Link
               to="/exam-calendar"
@@ -192,8 +296,8 @@ const ExamHubPage: React.FC = () => {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-semibold text-gray-900 dark:text-white">Official Portal &amp; Cycle Dates</td>
-                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
-                    <a href={exam.officialPortal} target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline font-medium">{exam.officialPortal}</a>
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300 break-words">
+                    <a href={exam.officialPortal} target="_blank" rel="noopener noreferrer" className="text-primary-600 dark:text-primary-400 underline font-medium break-all">{exam.officialPortal}</a>
                     {' '}(
                     <a href="#important-dates" className="text-primary-600 dark:text-primary-400 underline font-medium">
                       see Important dates ({exam.importantDates.cycle}) below
@@ -220,6 +324,46 @@ const ExamHubPage: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {/* Direct Answer Quick Summary (AI & Mobile Above-the-Fold Clarity) */}
+        <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 className="text-lg sm:text-xl font-bold text-white">
+              Quick Answers for {exam.name} ({exam.importantDates.cycle})
+            </h2>
+            <span className="text-xs font-medium text-emerald-300">
+              Verified {exam.lastUpdated}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {(exam.directAnswerFacts && exam.directAnswerFacts.length > 0
+              ? exam.directAnswerFacts
+              : [
+                  {
+                    question: `What is ${exam.shortName} exam pattern and duration?`,
+                    shortAnswer: `${exam.pattern.totalMarks} Total Marks (${exam.pattern.totalQuestions}) across ${exam.pattern.duration}. ${exam.pattern.markingScheme.correct}; ${exam.pattern.markingScheme.incorrect}`,
+                  },
+                  {
+                    question: `What is ${exam.shortName} ${exam.importantDates.cycle} official status?`,
+                    shortAnswer: `${registryRecord ? `${effectiveStatus || registryRecord.verificationStatus} — ${registryRecord.verifiedScheduleSummary}` : exam.importantDates.sourceNote}`,
+                  },
+                  {
+                    question: `Who is eligible for ${exam.shortName}?`,
+                    shortAnswer: `${exam.eligibility.qualifyingExam} ${exam.eligibility.minimumMarks}`,
+                  },
+                ]
+            ).map((fact, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p className="text-xs font-bold uppercase tracking-wide text-primary-300 mb-1.5">
+                  {fact.question}
+                </p>
+                <p className="text-sm text-slate-100 leading-relaxed">
+                  {fact.shortAnswer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Main Content Layout */}
@@ -227,24 +371,24 @@ const ExamHubPage: React.FC = () => {
         {/* Important Dates Schedule (Checked Against Official Notices Only) */}
         <section id="important-dates" className="scroll-mt-28 lg:scroll-mt-32 bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+            <div className="flex items-start gap-3 min-w-0 max-w-full">
+              <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
                 <Calendar className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">
                   Important dates ({exam.importantDates.cycle})
                 </h2>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-gray-600 dark:text-gray-400 break-words">
                   Official portal:{' '}
                   <a
                     href={exam.importantDates.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary-600 dark:text-primary-400 underline font-medium inline-flex items-center gap-1"
+                    className="text-primary-600 dark:text-primary-400 underline font-medium inline-flex items-center gap-1 break-all"
                   >
                     {exam.importantDates.officialUrl}
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
                   </a>
                 </p>
               </div>
@@ -689,6 +833,67 @@ const ExamHubPage: React.FC = () => {
           </div>
         </section>
 
+        {/* Section 6B: End-to-End Student Application, Document, Key & Counselling Lifecycle */}
+        <section className="bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <FileCheck className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                {exam.shortName} Application Fees, Documents, Answer Key &amp; Counselling Lifecycle
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Complete admission checklist from form submission to seat allotment
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-gray-900/50 border border-slate-200 dark:border-gray-700 space-y-3">
+              <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                Application Fee &amp; Form Procedure
+              </h3>
+              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                {exam.lifecycleChecklist?.applicationFeeSummary || `Verify current ${exam.importantDates.cycle} category-wise registration fees directly inside the official ${exam.conductingAuthority} brochure on ${exam.officialPortal}.`}
+              </p>
+              <ul className="space-y-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                {(exam.lifecycleChecklist?.applicationSteps || [
+                  `Monitor ${exam.officialPortal} for official registration opening notifications.`,
+                  'Complete online registration using valid photo ID and preserve confirmation page.',
+                  'Download admit card within the official window ahead of test day.',
+                ]).map((step, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-gray-900/50 border border-slate-200 dark:border-gray-700 space-y-3">
+              <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                Required Documents &amp; Counselling Scope
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                {(exam.lifecycleChecklist?.requiredDocuments || [
+                  'Qualifying Class 10 / 12 / Degree academic certificates & valid original Photo ID',
+                  'Category, EWS, PwD or domicile certificates matching central/state brochure dates',
+                ]).map((doc, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary-500 flex-shrink-0 mt-0.5" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-2 border-t border-slate-200 dark:border-gray-700 text-xs sm:text-sm text-gray-700 dark:text-gray-300 space-y-1.5">
+                <p><strong>Admit Card &amp; Keys:</strong> {exam.lifecycleChecklist?.admitCardAndKeyGuidance || `Download Admit Cards and challenge provisional answer keys strictly through official candidate login on ${exam.officialPortal}.`}</p>
+                <p><strong>Counselling &amp; Colleges:</strong> {exam.lifecycleChecklist?.counsellingAndColleges || exam.overview.admissionScope.slice(0, 2).join('; ')}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Section 7: Interactive Platform Hub Cross-Links */}
         <section className="bg-gradient-to-br from-primary-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-lg relative overflow-hidden">
           <div className="relative z-10">
@@ -699,8 +904,11 @@ const ExamHubPage: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-black mb-3">
               Which Tools Tailored for {exam.name} Aspirants Should You Explore?
             </h2>
-            <p className="text-primary-100 text-sm sm:text-base max-w-2xl mb-8 leading-relaxed">
-              Leverage CareerPilot’s objective data models to forecast closing ranks, track official exam notifications, and review verified question structures.
+            <p className="text-primary-100 text-sm sm:text-base max-w-2xl mb-4 leading-relaxed">
+              Leverage CareerPilot’s objective data models to track official exam notifications, compare participating colleges, and review verified question structures.
+            </p>
+            <p className="text-xs text-primary-200/90 max-w-3xl mb-8 leading-relaxed border-l-2 border-primary-400/60 pl-3">
+              <strong>Disclosure:</strong> Rank estimates, study schedules, and AI guidance tools are informational aids calibrated on historical distributions and verified rules—never guarantees of ranks, cutoffs, marks, or admission. All official exam information remains accessible without mandatory registration.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -796,7 +1004,7 @@ const ExamHubPage: React.FC = () => {
           {/* Related Exam Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {(exam.relatedExamSlugs || []).map((relSlug) => {
-              const relExam = getExamHubBySlug(relSlug);
+              const relExam = getExamMetaSummaryBySlug(relSlug);
               if (!relExam) return null;
               return (
                 <div
@@ -809,7 +1017,7 @@ const ExamHubPage: React.FC = () => {
                         {relExam.category}
                       </span>
                       <span className="text-xs font-mono text-gray-500 dark:text-gray-400">
-                        {relExam.pattern.totalMarks} Marks
+                        {relExam.totalMarks} Marks
                       </span>
                     </div>
                     <h3 className="text-base font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-2">
@@ -828,13 +1036,13 @@ const ExamHubPage: React.FC = () => {
             })}
           </div>
 
-          {/* Directory Strip: All 10 Exam Guides */}
+          {/* Directory Strip: All Exam Guides */}
           <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
             <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
-              Explore All 10 National &amp; State Entrance Exam Guides
+              Explore All {directory.length} National, State &amp; Board Entrance Exam Guides
             </h3>
             <div className="flex flex-wrap gap-2">
-              {getAllExamHubs().map((hub) => {
+              {directory.map((hub) => {
                 const isCurrent = hub.slug === exam.slug;
                 return (
                   <Link

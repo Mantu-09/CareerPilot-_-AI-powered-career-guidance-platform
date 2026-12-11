@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
-import { EmptyState } from '../components/common';
+import EmptyState from '../components/common/EmptyState';
 import {
   Search,
   MapPin,

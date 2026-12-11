@@ -1,0 +1,387 @@
+{
+  "slug": "gate",
+  "name": "GATE",
+  "shortName": "GATE",
+  "officialTitle": "Graduate Aptitude Test in Engineering",
+  "conductingAuthority": "IITs & IISc (National Coordination Board - GATE)",
+  "officialPortal": "https://gate2027.iitm.ac.in",
+  "category": "Engineering",
+  "tagline": "GATE 2027 guide (IIT Madras): what is GATE used for, 65-question CBT pattern, M.Tech IIT/NIT admissions, PSU job scope & Feb 2027 schedule.",
+  "metaTitle": "GATE 2027: Exam Dates, What Is GATE & PSUs | CareerPilot",
+  "metaDescription": "What is GATE exam? GATE 2027 (IIT Madras, Feb 6–21): 100-mark 65-Q CBT pattern, M.Tech IIT/NIT admissions, PSU jobs & score validity.",
+  "primaryTargetKeyword": "gate exam pattern and syllabus",
+  "lastUpdated": "2026-12-09",
+  "datePublished": "2026-11-20",
+  "overview": {
+    "purpose": "The Graduate Aptitude Test in Engineering (GATE) is India’s national computer-based examination conducted by IISc Bengaluru and seven zonal IITs under NCB-GATE. It tests undergraduate subjects across Engineering, Technology, Architecture, Science, Commerce, and Humanities for M.Tech/Ph.D. admissions and PSU recruitment.",
+    "admissionScope": [
+      "Master of Technology (M.Tech), Master of Engineering (M.E.), and Master of Science (MS) programs across all 23 IITs, IISc Bangalore, 31 NITs, and IIITs via COAP and CCMT counseling",
+      "Direct Ph.D. admissions in premier engineering institutions with MoE research fellowships",
+      "Direct recruitment to Group A and Executive Trainee positions across Maharatna and Navratna Public Sector Undertakings (PSUs) including ONGC, IOCL, NTPC, BHEL, BARC, HPCL, PGCIL, and GAIL",
+      "Admissions to post-graduate diploma and industrial engineering programs at premier institutes such as NITIE (IIM Mumbai)",
+      "Score validity: Valid for 3 full academic years from the date of result announcement for higher education admissions"
+    ],
+    "keyStats": [
+      {
+        "label": "Conducting Body",
+        "value": "IITs & IISc (NCB)"
+      },
+      {
+        "label": "Exam Mode",
+        "value": "Computer Based Test (CBT)"
+      },
+      {
+        "label": "Total Marks",
+        "value": "100 Marks (65 Questions)"
+      },
+      {
+        "label": "Duration",
+        "value": "3 Hours (180 Minutes)"
+      },
+      {
+        "label": "Score Validity",
+        "value": "3 Years (Admissions)"
+      },
+      {
+        "label": "Question Types",
+        "value": "MCQ, MSQ, and NAT"
+      }
+    ],
+    "detailedDescription": [
+      "What is the GATE exam? The Graduate Aptitude Test in Engineering (GATE) is India's national-level postgraduate engineering and science entrance examination for M.Tech/Ph.D. admissions at IITs, NITs, and IISc as well as PSU recruitment. For GATE 2027, organizing institute IIT Madras administers the 3-hour (180-minute) single-paper computer-based test of 65 questions totaling 100 marks across 30 disciplines — introducing the new Robotics & Automation (RA) paper while merging Textile Engineering into Engineering Sciences (XE9).",
+      "Unlike undergraduate entrance examinations where raw percentiles determine ranks, GATE assigns a normalized GATE Score ranging up to 1000 alongside an All India Rank. GATE 2027 City Allotment publishes on January 4, 2027, exams run across February 6, 7, 13, 14, 20 and 21, 2027, and results are declared on March 19, 2027. For PSU recruitment, enterprises shortlist candidates strictly on GATE scores via COAP/CCMT or independent PSU notifications."
+    ]
+  },
+  "pattern": {
+    "mode": "Computer Based Test (CBT) with on-screen virtual scientific calculator",
+    "duration": "3 Hours (180 Minutes). PwD candidates receive 60 minutes compensatory time.",
+    "totalMarks": 100,
+    "totalQuestions": "65 Questions total (10 General Aptitude + 55 Core Subject & Mathematics)",
+    "markingScheme": {
+      "correct": "+1 or +2 marks depending on the question weightage",
+      "incorrect": "For 1-mark MCQs: -1/3 mark deducted; For 2-mark MCQs: -2/3 mark deducted. Zero negative marking for MSQs and NAT questions.",
+      "unattempted": "0 marks (no penalty for unanswered questions)"
+    },
+    "mediumOfPaper": "English only across 30 GATE 2027 disciplines (including new RA paper & XE9)",
+    "sections": [
+      {
+        "subject": "General Aptitude (GA)",
+        "sectionA": "5 Questions of 1-Mark each (Mandatory)",
+        "sectionB": "5 Questions of 2-Marks each (Mandatory)",
+        "totalMarks": 15
+      },
+      {
+        "subject": "Engineering Mathematics",
+        "sectionA": "Varies by branch (typically 13 to 15 marks in engineering papers)",
+        "sectionB": "Integrated into the 55 core questions",
+        "totalMarks": 13
+      },
+      {
+        "subject": "Core Subject Engineering Discipline",
+        "sectionA": "25 Questions of 1-Mark each",
+        "sectionB": "30 Questions of 2-Marks each",
+        "totalMarks": 72
+      }
+    ],
+    "patternHighlights": [
+      "Three distinct question types are featured: Multiple Choice Questions (MCQs, single correct), Multiple Select Questions (MSQs, one or more options correct), and Numerical Answer Type (NAT, value entered via virtual numeric keypad).",
+      "MSQs award marks only if all correct options are selected and no incorrect option is chosen. There is NO partial marking and NO negative marking for MSQ questions.",
+      "NAT questions require entering numerical answers rounded to specified decimal places. There is NO negative marking for NAT questions.",
+      "Physical calculators are strictly prohibited. Candidates must use the built-in virtual scientific calculator provided on the computer test screen.",
+      "Multi-session papers (such as Civil and Mechanical Engineering) undergo statutory multi-session normalization to compute equitable GATE Scores."
+    ]
+  },
+  "eligibility": {
+    "ageLimit": "No age limit. Candidates of any age who meet the academic qualifications are eligible to appear.",
+    "qualifyingExam": "Candidates currently studying in the 3rd year or higher of any undergraduate degree program, OR who have already completed any government-approved degree in Engineering, Technology, Architecture, Science, Commerce, or Arts.",
+    "compulsorySubjects": [
+      "Discipline-specific undergraduate curriculum corresponding to chosen GATE paper"
+    ],
+    "minimumMarks": "No minimum percentage requirement in undergraduate degree to appear for GATE. Individual recruiting PSUs or IIT M.Tech programs may require 60% or 6.5 CGPA during counseling.",
+    "attemptLimit": "No restriction on the number of attempts. Candidates may appear as many times as desired.",
+    "reservationRules": [
+      "General-EWS: 10% reservation in admissions and PSU recruitments",
+      "OBC-NCL: 27% reservation in central technical institutions and PSU appointments",
+      "SC: 15% reservation of seats",
+      "ST: 7.5% reservation of seats",
+      "PwD: 5% horizontal reservation for candidates with 40% or more benchmark disability"
+    ],
+    "detailedNotes": [
+      "Undergraduate students in their pre-final year (3rd year) of B.Tech/B.E. are fully eligible to sit for GATE, enabling them to secure valid scores before their final graduation year.",
+      "Candidates can opt to appear in either one test paper or two approved two-paper combinations (such as CS + DA, or EC + EE) upon payment of requisite application fees for each paper.",
+      "Valid category certificates (OBC-NCL, EWS) must be in standard central government formats issued within the validity window stipulated by the organizing IIT."
+    ]
+  },
+  "highYieldTopics": [
+    {
+      "subject": "General Aptitude & Engineering Mathematics",
+      "weightage": "High (15 Marks General Aptitude across all papers; 13 Marks Engineering Mathematics in standard engineering papers)",
+      "summary": "General Aptitude (15 marks) and Engineering Mathematics (13 marks) constitute roughly 28% of the paper and offer the highest return on study investment with high scoring predictability.",
+      "chapters": [
+        {
+          "name": "Linear Algebra",
+          "focusAreas": "Matrix rank, system of linear equations, eigenvalues, eigenvectors, Cayley-Hamilton theorem, basis and dimension"
+        },
+        {
+          "name": "Calculus",
+          "focusAreas": "Maxima and minima, mean value theorems, partial derivatives, double and triple integrals, gradient, divergence, and curl"
+        },
+        {
+          "name": "Probability & Statistics",
+          "focusAreas": "Conditional probability, Bayes theorem, discrete and continuous random variables, normal, Poisson, and exponential distributions"
+        },
+        {
+          "name": "Differential Equations",
+          "focusAreas": "First order linear and non-linear equations, higher order linear ODEs with constant coefficients, Cauchy-Euler equations"
+        },
+        {
+          "name": "Verbal & Quantitative Aptitude",
+          "focusAreas": "Sentence completion, reading comprehension, critical reasoning, percentages, time-work, speed-distance, geometry mensuration"
+        }
+      ]
+    },
+    {
+      "subject": "Computer Science & Information Technology (CS)",
+      "weightage": "Core Discipline (70–72 Marks in CS Paper)",
+      "summary": "Focuses on fundamental computational theory, system architecture, and algorithmic design with strong emphasis on numerical time complexity and edge case handling.",
+      "chapters": [
+        {
+          "name": "Data Structures & Algorithms",
+          "focusAreas": "Asymptotic notation, sorting and searching, binary search trees, AVL trees, heaps, graph traversals (BFS/DFS), dynamic programming, greedy algorithms"
+        },
+        {
+          "name": "Theory of Computation & Compiler Design",
+          "focusAreas": "DFA/NFA minimization, regular expressions, context-free grammars, Turing machines, decidability, lexical analysis, LL(1) and LR parsing"
+        },
+        {
+          "name": "Operating Systems",
+          "focusAreas": "Process synchronization (semaphores, mutex), CPU scheduling algorithms, deadlock prevention and avoidance (Banker algorithm), virtual memory and page replacement"
+        },
+        {
+          "name": "Database Management Systems (DBMS)",
+          "focusAreas": "Relational algebra, SQL queries, functional dependencies, normal forms (BCNF, 3NF), transaction management (ACID properties, serializability), B+ trees"
+        },
+        {
+          "name": "Computer Networks",
+          "focusAreas": "OSI and TCP/IP protocol stack, sliding window protocols, IPv4 addressing and subnetting, routing algorithms (Dijkstra, distance vector), TCP flow and congestion control"
+        },
+        {
+          "name": "Computer Organization & Architecture",
+          "focusAreas": "Instruction pipelining hazards, cache memory mapping techniques, virtual memory translation, ALU integer representation, machine instructions"
+        }
+      ]
+    },
+    {
+      "subject": "Mechanical & Civil Engineering Representative Modules",
+      "weightage": "Core Discipline (70–72 Marks in ME/CE Papers)",
+      "summary": "Emphasis on engineering mechanics, thermodynamic power cycles, structural mechanics, and fluid transport phenomena with rigorous mathematical derivation.",
+      "chapters": [
+        {
+          "name": "Thermodynamics & Fluid Mechanics",
+          "focusAreas": "First and second laws, Rankine and Brayton cycles, refrigeration COP, Bernoulli equation, boundary layer theory, laminar and turbulent pipe flow"
+        },
+        {
+          "name": "Strength of Materials & Structures",
+          "focusAreas": "Stress-strain diagrams, Mohr circle, bending moment and shear force diagrams, deflection of beams, Euler buckling of columns"
+        },
+        {
+          "name": "Manufacturing & Materials Science",
+          "focusAreas": "Orthogonal metal cutting, tool life Taylor equation, casting design, welding defect analysis, crystal structures and phase diagrams"
+        },
+        {
+          "name": "Structural & Soil Mechanics (Civil)",
+          "focusAreas": "Determinate and indeterminate truss analysis, effective stress principle, shear strength of soils (Mohr-Coulomb), compaction and consolidation"
+        }
+      ]
+    }
+  ],
+  "preparationRoadmap": [
+    {
+      "phase": "Stage 1: Conceptual Building & Mathematical Foundation",
+      "timeline": "Months 1 to 4 (6 to 9 months before examination)",
+      "milestones": [
+        "Focus on General Aptitude and Engineering Mathematics (where applicable in your paper code) as foundational high-yield scoring sections.",
+        "Cover fundamental core subjects using standard academic reference textbooks and official NPTEL video modules.",
+        "Prepare comprehensive short notes containing formula derivations, assumptions, and boundary constraints.",
+        "Practice basic chapter-end problems to solidify concept application."
+      ],
+      "recommendedStrategy": "Never skip mathematical derivations. GATE frequently asks questions based on the boundary conditions and core assumptions behind standard engineering formulas."
+    },
+    {
+      "phase": "Stage 2: Chapter-Wise PYQ Solving & Virtual Calculator Practice",
+      "timeline": "Months 5 to 7 (3 to 5 months before examination)",
+      "milestones": [
+        "Solve 15 to 20 years of authentic GATE previous year question papers sorted topic-wise.",
+        "Practice all numerical calculations exclusively using the official GATE virtual scientific calculator interface.",
+        "Identify common traps in Multiple Select Questions (MSQs) and Numerical Answer Type (NAT) precision.",
+        "Maintain an Error Log notebook categorizing calculation blunders and conceptual ambiguities."
+      ],
+      "recommendedStrategy": "Familiarize yourself with virtual calculator functions (trigonometric radians vs degrees, logarithmic bases, inverse functions) to prevent costly interface errors during the exam."
+    },
+    {
+      "phase": "Stage 3: Subject-Wise & Multi-Subject Test Series",
+      "timeline": "Months 8 and 9 (1 to 2 months before examination)",
+      "milestones": [
+        "Enroll in standard national-level test series and take 15 to 20 full-length 3-hour computer-based mocks.",
+        "Attempt mocks strictly during official GATE slot hours (9:30 AM to 12:30 PM or 2:30 PM to 5:30 PM).",
+        "Evaluate question-selection strategy: complete 1-mark questions in the first 60 minutes, then tackle 2-mark problems.",
+        "Achieve a consistent mock score threshold of 65+ marks in test series."
+      ],
+      "recommendedStrategy": "In NAT questions, double check the exact rounding requirements (e.g. \"rounded to two decimal places\" or \"an integer\") before typing in your final answer."
+    },
+    {
+      "phase": "Stage 4: High-Yield Revision & Formula Sweeps",
+      "timeline": "Final 30 Days before examination",
+      "milestones": [
+        "Conduct daily sweeps of short notes, formula sheets, and code/circuit snippets.",
+        "Re-solve all incorrect questions documented in your Error Log from previous test series.",
+        "Take 1 full-length mock every 4 days to maintain testing tempo without cognitive exhaustion.",
+        "Ensure physical rest and peak mental alertness during scheduled test slot timings."
+      ],
+      "recommendedStrategy": "Do not study new or optional topics in the last 3 weeks. Consolidate your core 80% syllabus with zero calculation error tolerance."
+    }
+  ],
+  "examDayGuidelines": [
+    "Arrive at the examination center at least 90 minutes prior to the examination start time to undergo mandatory biometric data capture and physical verification.",
+    "Mandatory Documents: A clean, clear color printout of the official GATE Admit Card on A4 paper and an original, valid, non-expired photo ID (Passport, PAN Card, Voter ID, Aadhaar-UID, or Driving License) matching the application particulars.",
+    "Only transparent pens, pencils, transparent water bottles, and required medical devices are allowed. Scribble pads for rough work will be provided at the workstation and must be returned before leaving.",
+    "No wristwatches, personal calculators, mobile phones, or Bluetooth devices are permitted inside the examination hall.",
+    "Use the virtual scientific calculator on the desktop interface for all algebraic, trigonometric, and logarithmic calculations."
+  ],
+  "faqs": [
+    {
+      "question": "Are pre-final year (3rd year) undergraduate students eligible for GATE?",
+      "answer": "Yes. Candidates currently studying in the 3rd or higher year of any undergraduate degree program in Engineering, Technology, Architecture, Science, Commerce, or Arts are fully eligible to appear for GATE. The obtained score remains valid for 3 years from the date of result declaration."
+    },
+    {
+      "question": "Is there any negative marking for MSQs or NAT questions in GATE?",
+      "answer": "No. Negative marking applies strictly to Multiple Choice Questions (MCQs), where 1/3 mark is deducted for 1-mark questions and 2/3 mark is deducted for 2-mark questions. For Multiple Select Questions (MSQs) and Numerical Answer Type (NAT) questions, there is zero negative marking and zero penalty for incorrect entries."
+    },
+    {
+      "question": "How long is the GATE score valid for admission and PSU recruitment?",
+      "answer": "The GATE score is valid for 3 academic years from the date of announcement of results for admission to M.Tech, M.E., MS, and direct Ph.D. programs across IITs, IISc, and NITs. However, for recruitment in Public Sector Undertakings (PSUs), most organizations accept only the current-year GATE score as per their individual employment notifications."
+    },
+    {
+      "question": "Can a candidate appear for two papers in the same GATE examination?",
+      "answer": "Yes. Candidates are permitted to appear in either one paper or up to two approved paper combinations from the official two-paper combination list (such as Computer Science and Data Science/AI, or Mechanical Engineering and Production). Additional application fees apply for the second paper, and the examination schedule is organized to avoid slot clashes."
+    },
+    {
+      "question": "What is the difference between GATE Marks and GATE Score?",
+      "answer": "GATE Marks are the actual raw marks (out of 100) obtained by a candidate in their examination paper. The GATE Score is a normalized score calculated on a scale of 1000 using a statutory formula that accounts for paper difficulty, mean marks, and standard deviation across sessions. Ranks and IIT shortlists are evaluated primarily using the GATE Score."
+    },
+    {
+      "question": "Can candidates bring their own physical scientific calculator into the GATE hall?",
+      "answer": "No. Physical calculators of any kind are strictly prohibited inside the examination center. Candidates must perform all mathematical operations using the official virtual scientific calculator provided directly on the computer screen during the test."
+    }
+  ],
+  "relatedPlatformTools": [
+    {
+      "title": "Data Scientist & AI Career Roadmap",
+      "description": "GATE CS/DA to M.Tech AI, IISc/IIT research & machine learning career pathway.",
+      "href": "/careers/data-scientist",
+      "ctaText": "Read Data Science Roadmap"
+    },
+    {
+      "title": "GATE Papers & Solutions",
+      "description": "Solve GATE previous year papers by subject — CSE, ECE, ME, CE — with detailed solutions to identify high-weightage topics and scoring patterns.",
+      "href": "/papers/gate",
+      "ctaText": "Practice GATE Papers"
+    },
+    {
+      "title": "Personalized Study Planner",
+      "description": "Generate an automated revision roadmap across General Aptitude, Math, and Core modules.",
+      "href": "/study-planner",
+      "ctaText": "Plan GATE Prep"
+    },
+    {
+      "title": "National Exam Calendar",
+      "description": "Monitor GATE 2027 IIT Madras city allotment, Feb 6–21 test shifts, and Mar 19 result date.",
+      "href": "/exam-calendar?category=engineering",
+      "ctaText": "View Exam Schedule"
+    },
+    {
+      "title": "Software Engineer Career Roadmap",
+      "description": "Map GATE M.Tech CSE and software engineering pathways after graduation.",
+      "href": "/careers/software-engineer",
+      "ctaText": "Explore SDE Path"
+    },
+    {
+      "title": "Placement & Career Guides",
+      "description": "Explore comprehensive guides on campus placement strategies, resume building for freshers, and corporate technical roles.",
+      "href": "/guides/campus-placement-preparation-plan",
+      "ctaText": "Read Guides"
+    }
+  ],
+  "directAnswerFacts": [
+    {
+      "question": "What are GATE 2027 exam dates and organizing IIT?",
+      "shortAnswer": "IIT Madras organizes GATE 2027 across Feb 6, 7, 13, 14, 20 & 21, 2027 (City Allotment Jan 4, 2027; Result Mar 19, 2027)."
+    },
+    {
+      "question": "How many papers are in GATE 2027?",
+      "shortAnswer": "30 papers total, including newly added Robotics & Automation (RA), while Textile Engineering merged into XE as XE9."
+    },
+    {
+      "question": "What is GATE marking and total marks?",
+      "shortAnswer": "65 questions totaling 100 marks (15 GA + 85 Core/Math): -1/3 & -2/3 negative on MCQs, zero negative marking on MSQ & NAT."
+    }
+  ],
+  "lifecycleChecklist": {
+    "applicationFeeSummary": "GATE 2027 GOAPS fees (per test paper, regular window closed Oct 5, 2026): ₹2,000 for Unreserved/OBC; ₹1,000 for Female/SC/ST/PwD candidates.",
+    "requiredDocuments": [
+      "Eligibility degree certificate / final-year or 3rd-year certificate from HOD/Principal",
+      "Valid photo ID specified on GOAPS application (carried identically to exam hall)",
+      "Category / PwD / Dyslexia certificate uploaded in GOAPS for fee concession and reservation"
+    ],
+    "applicationSteps": [
+      "GOAPS 2027 registration & defect rectification closed Nov 30, 2026 — monitor gate2027.iitm.ac.in for City Allotment on Jan 4, 2027.",
+      "Download GATE 2027 Admit Card cleanly ahead of Feb 6–21 test weekends and verify chosen 1- or 2-paper session shift.",
+      "Use the on-screen virtual scientific calculator practice before exam day."
+    ],
+    "admitCardAndKeyGuidance": "IIT Madras releases candidate response sheets and provisional answer keys on GOAPS after Feb 21; final GATE Score (scaled out of 1000, valid 3 years for M.Tech/Ph.D.) publishes March 19, 2027.",
+    "counsellingAndColleges": "Apply simultaneously to individual IITs + register on COAP (for IIT/IISc M.Tech offers), CCMT (for 31 NITs/IIITs/CFTIs), and separate PSU recruitment portals (ONGC, IOCL, NTPC, PGCIL, BHEL) requiring current-year GATE scores."
+  },
+  "importantDates": {
+    "cycle": "2027 Cycle",
+    "checkedDate": "2026-12-11",
+    "officialUrl": "https://gate2027.iitm.ac.in/important_dates",
+    "sourceNote": "Last updated: 2026-12-09. Source: gate2027.iitm.ac.in (IIT Madras, organizing institute for GATE 2027). City Allotment is scheduled January 4, 2027; exams run February 6–21, 2027; results March 19, 2027.",
+    "events": [
+      {
+        "event": "Registration Open (GOAPS)",
+        "date": "2 September 2026 (revised from 14 August and 27 August 2026)",
+        "officialUrl": "https://gate2027.iitm.ac.in/important_dates",
+        "status": "confirmed"
+      },
+      {
+        "event": "Registration Close",
+        "date": "5 October 2026 (regular); 12 October 2026 (extended with late fee); 15–16 October 2026 (special window); defect rectification until 30 November 2026",
+        "officialUrl": "https://gate2027.iitm.ac.in/important_dates",
+        "status": "confirmed"
+      },
+      {
+        "event": "Admit Card",
+        "date": "Not yet announced; check the official portal",
+        "officialUrl": "https://gate2027.iitm.ac.in/important_dates",
+        "status": "not yet announced"
+      },
+      {
+        "event": "Exam Date",
+        "date": "6, 7, 13, 14, 20 and 21 February 2027",
+        "officialUrl": "https://gate2027.iitm.ac.in/important_dates",
+        "status": "confirmed"
+      },
+      {
+        "event": "Result",
+        "date": "19 March 2027",
+        "officialUrl": "https://gate2027.iitm.ac.in/important_dates",
+        "status": "confirmed"
+      }
+    ]
+  },
+  "relatedExamSlugs": [
+    "cuet-pg",
+    "jee-main",
+    "cat"
+  ]
+}

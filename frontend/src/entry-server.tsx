@@ -77,7 +77,27 @@ const mockAuthValue: any = {
   error: null,
 };
 
-function renderPath(urlPath: string): Promise<string> {
+async function ensureSsrExamHubs() {
+  if (!(globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__) {
+    const { EXAM_HUBS } = await import('./content/exams/examHubData');
+    (globalThis as unknown as { __CP_SSR_EXAM_HUBS__?: unknown }).__CP_SSR_EXAM_HUBS__ = EXAM_HUBS;
+  }
+  return (globalThis as unknown as { __CP_SSR_EXAM_HUBS__: Record<string, unknown> }).__CP_SSR_EXAM_HUBS__;
+}
+
+export async function getExamHubJsonForPath(routePath: string): Promise<string | null> {
+  if (!routePath.startsWith('/exams/')) return null;
+  const slug = routePath.split('/')[2]?.toLowerCase().trim();
+  if (!slug) return null;
+  const hubs = await ensureSsrExamHubs();
+  const data = hubs[slug];
+  return data ? JSON.stringify(data) : null;
+}
+
+async function renderPath(urlPath: string): Promise<string> {
+  if (urlPath.startsWith('/exams/')) {
+    await ensureSsrExamHubs();
+  }
   return new Promise((resolve, reject) => {
     const writable = new PassThrough();
     let html = '';
@@ -220,6 +240,15 @@ export async function renderAllPages(): Promise<RenderedPage[]> {
     { path: '/exams/clat', bodyHtml: await renderPath('/exams/clat') },
     { path: '/exams/bitsat', bodyHtml: await renderPath('/exams/bitsat') },
     { path: '/exams/wbjee', bodyHtml: await renderPath('/exams/wbjee') },
+    { path: '/exams/cuet-pg', bodyHtml: await renderPath('/exams/cuet-pg') },
+    { path: '/exams/mht-cet', bodyHtml: await renderPath('/exams/mht-cet') },
+    { path: '/exams/viteee', bodyHtml: await renderPath('/exams/viteee') },
+    { path: '/exams/xat', bodyHtml: await renderPath('/exams/xat') },
+    { path: '/exams/cbse-boards', bodyHtml: await renderPath('/exams/cbse-boards') },
+    { path: '/exams/comedk', bodyHtml: await renderPath('/exams/comedk') },
+    { path: '/exams/iit-jam', bodyHtml: await renderPath('/exams/iit-jam') },
+    { path: '/exams/cmat', bodyHtml: await renderPath('/exams/cmat') },
+    { path: '/exams/ailet', bodyHtml: await renderPath('/exams/ailet') },
     { path: '/careers/software-engineer', bodyHtml: await renderPath('/careers/software-engineer') },
     { path: '/careers/data-scientist', bodyHtml: await renderPath('/careers/data-scientist') },
     { path: '/careers/doctor', bodyHtml: await renderPath('/careers/doctor') },
