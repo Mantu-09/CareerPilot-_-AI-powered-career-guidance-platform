@@ -1233,7 +1233,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
     ],
 
     lifecycleChecklist: {
-      applicationFeeSummary: 'Based on NTA CMAT 2027 bulletin: apply before December 20, 2026 (Gen/Male & Reserved concessions notified on portal; late fee option Dec 22–25).',
+      applicationFeeSummary: 'NTA CMAT 2027 Bulletin (p. 4): General Male ₹2,500; General Female / Gen-EWS / SC / ST / PwD / OBC-NCL / Third Gender ₹1,250. Apply before Dec 20, 2026; optional late fee window Dec 22–25 (+₹500); correction window Dec 26–28.',
       requiredDocuments: ['Degree/appearing academic records, signature & photo scans, Aadhaar/ID + Category/UDID certificate if applicable.'],
       applicationSteps: [
         'Apply at cmat.nta.nic.in/ before Dec 20, 2026 (correction window Dec 26–28).',
@@ -1248,7 +1248,7 @@ export const EXAM_HUBS_2027: Record<string, ExamHubDetail> = {
       cycle: '2027 Cycle',
       checkedDate: '2026-12-11',
       officialUrl: 'https://cmat.nta.nic.in/',
-      sourceNote: 'Last checked: 2026-12-11. Source: NTA CMAT 2027 Public Notice (Nov 23, 2026; active registration till Dec 20, 2026; Exam Date Feb 11, 2027).',
+      sourceNote: 'Last checked: 2026-12-11. Source: NTA CMAT 2027 Public Notice & Info Bulletin p. 4 (Nov 23, 2026; Gen Male ₹2,500 / Female & Reserved ₹1,250; active registration till Dec 20, 2026; Exam Date Feb 11, 2027).',
       events: [
         { event: 'Registration Window (OPEN NOW)', date: 'Open till 20 December 2026 (late fee 22–25 Dec)', officialUrl: 'https://cmat.nta.nic.in/', status: 'confirmed' },
         { event: 'Correction Window', date: '26 – 28 December 2026', officialUrl: 'https://cmat.nta.nic.in/', status: 'confirmed' },

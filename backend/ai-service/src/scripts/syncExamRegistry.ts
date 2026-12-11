@@ -22,6 +22,13 @@ export interface SyncedOfficialExamRecord {
   mode: string;
   description: string;
   tags: string[];
+  officialNoticeUrl?: string;
+  applicationFee?: string;
+  lateFee?: string;
+  examDateSummary?: string;
+  registrationSummary?: string;
+  admitCardDate?: string;
+  resultDate?: string;
   sourceSectionOrRef: string;
   evidenceClassification: string;
   amendmentNotes: string;
@@ -68,6 +75,13 @@ export function parseOfficialExamRegistrySource(tsSource: string): SyncedOfficia
       mode: getStr('mode'),
       description: getStr('description'),
       tags,
+      officialNoticeUrl: getStr('officialNoticeUrl') || undefined,
+      applicationFee: getStr('applicationFee') || undefined,
+      lateFee: getStr('lateFee') || undefined,
+      examDateSummary: getStr('examDateSummary') || undefined,
+      registrationSummary: getStr('registrationSummary') || undefined,
+      admitCardDate: getStr('admitCardDate') || undefined,
+      resultDate: getStr('resultDate') || undefined,
       sourceSectionOrRef: getStr('sourceSectionOrRef'),
       evidenceClassification: getStr('evidenceClassification'),
       amendmentNotes: getStr('amendmentNotes'),
@@ -127,6 +141,13 @@ export interface SyncedOfficialExamRecord {
   mode: string;
   description: string;
   tags: string[];
+  officialNoticeUrl?: string;
+  applicationFee?: string;
+  lateFee?: string;
+  examDateSummary?: string;
+  registrationSummary?: string;
+  admitCardDate?: string;
+  resultDate?: string;
   sourceSectionOrRef: string;
   evidenceClassification: string;
   amendmentNotes: string;

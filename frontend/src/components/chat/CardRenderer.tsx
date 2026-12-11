@@ -119,6 +119,9 @@ function renderCard(data: CardData, index: number): React.ReactNode | null {
           status={typeof data.status === 'string' ? data.status : undefined}
           official_source={typeof data.official_source === 'string' ? data.official_source : undefined}
           fee={typeof data.fee === 'string' ? data.fee : undefined}
+          late_fee={typeof data.late_fee === 'string' ? data.late_fee : undefined}
+          admit_card_date={typeof data.admit_card_date === 'string' ? data.admit_card_date : undefined}
+          result_date={typeof data.result_date === 'string' ? data.result_date : undefined}
           eligibility={typeof data.eligibility === 'string' ? data.eligibility : undefined}
           seats={safeSeats}
           calendar_link={safeLink}

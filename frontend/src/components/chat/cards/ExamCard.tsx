@@ -8,6 +8,9 @@ export interface ExamCardProps {
   status?: string;
   official_source?: string;
   fee?: string;
+  late_fee?: string;
+  admit_card_date?: string;
+  result_date?: string;
   eligibility?: string;
   seats?: string;
   calendar_link?: string;
@@ -44,6 +47,9 @@ const ExamCard: React.FC<ExamCardProps> = ({
   status,
   official_source,
   fee,
+  late_fee,
+  admit_card_date,
+  result_date,
   eligibility,
   seats,
   calendar_link,
@@ -153,6 +159,21 @@ const ExamCard: React.FC<ExamCardProps> = ({
           {fee && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700">
               Fee: {fee}
+            </span>
+          )}
+          {late_fee && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-300 text-xs font-medium border border-amber-200 dark:border-amber-800/50">
+              Late Fee: {late_fee}
+            </span>
+          )}
+          {admit_card_date && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 text-xs font-medium border border-indigo-200 dark:border-indigo-800/50">
+              Admit Card: {admit_card_date}
+            </span>
+          )}
+          {result_date && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-300 text-xs font-medium border border-teal-200 dark:border-teal-800/50">
+              Result: {result_date}
             </span>
           )}
           {eligibility && (

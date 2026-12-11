@@ -239,6 +239,18 @@ export function buildVerifiedExamContext(queryText: string): VerifiedExamContext
       `- Source Notice: ${record.sourceDocument} [${record.sourceSectionOrRef}] (Notice Date: ${record.publishedDate}, Verified: ${record.lastVerified})`,
       `- Verified Schedule Summary: ${record.verifiedScheduleSummary}`
     );
+    if (record.officialNoticeUrl) {
+      lines.push(`- Direct Official Bulletin / Notice: ${record.officialNoticeUrl}`);
+    }
+    if (record.applicationFee) {
+      lines.push(`- Verified Application Fee: ${record.applicationFee}${record.lateFee ? ` (Additional Late Fee: ${record.lateFee})` : ''}`);
+    }
+    if (record.admitCardDate) {
+      lines.push(`- Admit Card / City Slip Schedule: ${record.admitCardDate}`);
+    }
+    if (record.resultDate) {
+      lines.push(`- Result / Answer Key Schedule: ${record.resultDate}`);
+    }
     if (SUPPLEMENTAL_EXAM_PATTERNS[record.id]) {
       lines.push(`- Verified Pattern & Eligibility Rules: ${SUPPLEMENTAL_EXAM_PATTERNS[record.id]}`);
     }
@@ -297,6 +309,9 @@ export interface GroundedExamCardFields {
   official_source: string;
   calendar_link: string;
   fee?: string;
+  late_fee?: string;
+  admit_card_date?: string;
+  result_date?: string;
 }
 
 const CARD_ALLOWED_ROUTE_RE =
@@ -309,6 +324,16 @@ const PROSE_UNANNOUNCED_RE =
 function extractVerifiedExamDateText(rec: SyncedOfficialExamRecord, effectiveStatus: string): string {
   if (/awaiting official/i.test(effectiveStatus) || rec.evidenceClassification === 'Awaiting official announcement') {
     return 'Awaiting official announcement';
+  }
+  if (rec.examDateSummary) {
+    const cleanSummary = rec.examDateSummary.trim();
+    const isTentative =
+      rec.evidenceClassification === 'Official tentative schedule' ||
+      /tentative/i.test(effectiveStatus);
+    if (isTentative && !/^tentative/i.test(cleanSummary)) {
+      return `Tentative: ${cleanSummary}`;
+    }
+    return cleanSummary;
   }
   if (rec.id === 'cat') {
     return 'CAT 2026 held Nov 29, 2026; CAT 2027 Awaiting official announcement';
@@ -326,12 +351,12 @@ function extractVerifiedExamDateText(rec: SyncedOfficialExamRecord, effectiveSta
   const patterns = [
     /(?:Exam\s+Dates?(?:\s+Confirmed)?|Exam\s+Window\s+Confirmed|Test\s+Dates|Testing\s+Window|Written\s+Entrance\s*\([^)]+\)|Prelims(?:\s*starts)?|DAT\s+Prelims)\s*:\s*([^|]+)/i,
     /(?:Tentative\s+(?:Two-Attempt\s+Schedule|CBT\s+Window|Exam\s+Window))\s*[—:-]\s*([^|()]+)/i,
-    /(?:Class\s*10|ICSE|BSEB|Phase\s*1|Graduate\s+CBT-1|Starts\s+Feb|Exam\s+Apr)[^|]*/i,
+    /(?:Class\s*10|ICSE|BSEB|Phase\s*1|Graduate\s+CBT-1|Starts\s+Feb)[^|]*/i,
   ];
   for (const re of patterns) {
     const m = s.match(re);
     if (m) {
-      rawDate = (m[1] || m[0]).replace(/\([^)]*min[^)]*\)/gi, '').trim();
+      rawDate = (m[1] || m[0]).replace(/\([^)]*(?:min|Apply\s+by)[^)]*\)/gi, '').trim();
       break;
     }
   }
@@ -365,12 +390,19 @@ function extractVerifiedRegistrationText(rec: SyncedOfficialExamRecord, effectiv
     const closedMatch = rec.description.match(/closed\s+[A-Za-z]+\s+\d+(?:,\s*\d{4})?/i);
     return closedMatch ? closedMatch[0] : 'Registration closed';
   }
+  if (rec.registrationSummary) {
+    return rec.registrationSummary.trim();
+  }
   const s = rec.verifiedScheduleSummary || '';
   const openMatch = s.match(
-    /(?:App(?:lication)?\s+Window|Reg(?:istration)?\s+(?:Open\s+till|Extended\s+till)|Apply\s+(?:till|by)|Extended\s+Student\s+Deadline|Notif(?:ication)?(?:\s+live\s+on\s+[^\s(]+)?\s*\(?)\s*[:-]?\s*([^|)]+)/i
+    /(?:App(?:lication)?\s+Window|Reg(?:istration)?\s+(?:Open\s+till|Extended\s+till)|Apply\s+(?:till|by)|Extended\s+Student\s+Deadline)\s*[:-]?\s*([^|)]+)/i
   );
   if (openMatch && openMatch[1]) {
-    return openMatch[1].trim();
+    return openMatch[1]
+      .replace(/\s*\([^)]*Fee[^)]*$/i, '')
+      .replace(/\s*\([^)]*Fee[^)]*\)/gi, '')
+      .replace(/,\s*Exam\b.*$/i, '')
+      .trim();
   }
   if (rec.registrationDeadline) {
     return `Open till ${rec.registrationDeadline}`;
@@ -379,8 +411,15 @@ function extractVerifiedRegistrationText(rec: SyncedOfficialExamRecord, effectiv
 }
 
 function extractVerifiedFeeText(rec: SyncedOfficialExamRecord): string | undefined {
+  if (rec.applicationFee) {
+    return rec.applicationFee.trim();
+  }
   const combined = `${rec.verifiedScheduleSummary} ${rec.amendmentNotes}`;
-  const feeMatch = combined.match(/₹[\d,]+(?:\s*\+\s*₹[\d,]+\/[^\s|)]+|\/phase)?/i);
+  // Never confuse late/correction/processing charges with the base application fee
+  const baseOnly = combined
+    .replace(/(?:additional\s+)?(?:late|correction|processing)\s+fee[^|.;)]*/gi, '')
+    .replace(/\([^)]*late[-\s]*fee[^)]*\)/gi, '');
+  const feeMatch = baseOnly.match(/₹[\d,]+(?:\s*\+\s*₹[\d,]+\/[^\s|)]+|\/phase)?/i);
   return feeMatch ? feeMatch[0].trim() : undefined;
 }
 
@@ -400,6 +439,9 @@ export function getStructuredExamCardFacts(
       ? `/exams/${rec.guideSlug}`
       : `/exam-calendar?category=${rec.calendarCategory}`,
     ...(fee ? { fee } : {}),
+    ...(rec.lateFee ? { late_fee: rec.lateFee } : {}),
+    ...(rec.admitCardDate ? { admit_card_date: rec.admitCardDate } : {}),
+    ...(rec.resultDate ? { result_date: rec.resultDate } : {}),
   };
 }
 
@@ -472,6 +514,15 @@ export function sanitizeExamCardObject(
         : facts.calendar_link;
     if (facts.fee) {
       sanitized.fee = facts.fee;
+    }
+    if (facts.late_fee) {
+      sanitized.late_fee = facts.late_fee;
+    }
+    if (facts.admit_card_date) {
+      sanitized.admit_card_date = facts.admit_card_date;
+    }
+    if (facts.result_date) {
+      sanitized.result_date = facts.result_date;
     }
     // Preserve optional validated eligibility only if consistent (never hallucinated ISO date/fee)
     if (typeof card.eligibility === 'string' && card.eligibility.trim() && card.eligibility.trim().length <= 120) {
