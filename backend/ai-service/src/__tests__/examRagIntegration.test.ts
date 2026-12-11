@@ -1,4 +1,4 @@
-import { describe, it } from 'node:test';
+import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +14,10 @@ import {
 import { buildGeneratedKnowledgeFile } from '../scripts/syncExamRegistry';
 import { examSeeds } from '../seeds/exams';
 import { EXAM_OFFICIAL_KNOWLEDGE, REGISTRY_BUNDLE_HASH, REGISTRY_LAST_VERIFIED } from '../data/examOfficialKnowledge';
+import { aiChat, aiChatStream, aiSearch, classifyAiProviderError } from '../controllers/ai.controller';
+import { pool } from '../config/database';
+import * as geminiService from '../services/gemini';
+import * as vectorSearchService from '../services/vectorSearch';
 
 describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () => {
   it('stays deterministically in sync with frontend examOfficialRegistry.ts without stale drift', () => {
@@ -294,5 +298,83 @@ describe('AI & RAG Official 2027 Examination Knowledge Integration Suite', () =>
       assert.ok(card.calendar_link.startsWith('/'), `${rec.id} invalid calendar_link`);
       assert.match(card.official_source, /^https?:\/\//, `${rec.id} invalid official_source`);
     }
+  });
+
+  it('handles mocked Gemini HTTP 429 RESOURCE_EXHAUSTED safely across search, chat, and stream without fabricating data or leaking secrets', async () => {
+    const classified429 = classifyAiProviderError({
+      status: 429,
+      message: '[429 Too Many Requests] Quota exceeded (RESOURCE_EXHAUSTED) key=AIzaFakeSecret',
+    });
+    assert.equal(classified429.statusCode, 429);
+    assert.equal(classified429.code, 'AI_QUOTA_EXHAUSTED');
+    assert.equal(classified429.isQuotaOrRateLimit, true);
+    assert.doesNotMatch(classified429.userMessage, /AIzaFakeSecret|stack|at\s+/i);
+
+    const origGen = (geminiService as any).generateResponse;
+    const origStream = (geminiService as any).generateStreamingResponse;
+    const origSearch = (vectorSearchService as any).semanticSearch;
+    let providerCalls = 0;
+    const make429 = () => Object.assign(
+      new Error('[429 Too Many Requests] Quota exceeded for generativelanguage.googleapis.com (RESOURCE_EXHAUSTED)'),
+      { status: 429, code: 'RESOURCE_EXHAUSTED' }
+    );
+
+    try {
+      (geminiService as any).generateResponse = async () => { providerCalls++; throw make429(); };
+      (geminiService as any).generateStreamingResponse = async () => { providerCalls++; throw make429(); };
+      (vectorSearchService as any).semanticSearch = async () => [];
+
+      const makeMockRes = () => {
+        const res: any = {
+          statusCode: 200,
+          headers: {} as Record<string, string>,
+          chunks: [] as string[],
+          jsonBody: undefined as any,
+          writableEnded: false,
+          headersSent: false,
+          setHeader(k: string, v: string) { this.headers[k] = v; },
+          status(code: number) { this.statusCode = code; return this; },
+          json(body: any) { this.jsonBody = body; this.headersSent = true; this.writableEnded = true; return this; },
+          write(chunk: string) { this.headersSent = true; this.chunks.push(chunk); return true; },
+          end() { this.writableEnded = true; return this; },
+        };
+        return res;
+      };
+
+      // 1. aiSearch preserves deterministic official results with aiResponse=undefined
+      const searchRes = makeMockRes();
+      await aiSearch({ body: { query: 'CMAT 2027' }, headers: {} } as any, searchRes);
+      assert.equal(searchRes.statusCode, 200);
+      assert.equal(searchRes.jsonBody.success, true);
+      assert.equal(searchRes.jsonBody.data.aiResponse, undefined);
+      assert.ok(searchRes.jsonBody.data.results.some((r: any) => r.url === '/exams/cmat'));
+
+      // 2. aiChat returns HTTP 429 with clean rate-limit message and zero leaked credentials/stack
+      const chatRes = makeMockRes();
+      await aiChat({ body: { message: 'When is CMAT 2027?' }, headers: {} } as any, chatRes);
+      assert.equal(chatRes.statusCode, 429);
+      assert.equal(chatRes.jsonBody.success, false);
+      assert.equal(chatRes.jsonBody.code, 'AI_QUOTA_EXHAUSTED');
+      assert.match(chatRes.jsonBody.message, /rate-limited/i);
+      assert.doesNotMatch(JSON.stringify(chatRes.jsonBody), /RESOURCE_EXHAUSTED|stack|GEMINI_API_KEY/i);
+
+      // 3. aiChatStream emits verified sources and clean SSE error event then closes cleanly
+      const streamRes = makeMockRes();
+      await aiChatStream({ body: { message: 'When is CMAT 2027?' }, headers: {} } as any, streamRes);
+      const ssePayload = streamRes.chunks.join('');
+      assert.equal(streamRes.writableEnded, true);
+      assert.match(ssePayload, /"type":"sources"/);
+      assert.match(ssePayload, /"type":"error".*rate-limited/i);
+      assert.doesNotMatch(ssePayload, /"type":"chunk"|"type":"done"/);
+      assert.equal(providerCalls, 3);
+    } finally {
+      (geminiService as any).generateResponse = origGen;
+      (geminiService as any).generateStreamingResponse = origStream;
+      (vectorSearchService as any).semanticSearch = origSearch;
+    }
+  });
+
+  after(async () => {
+    await pool.end().catch(() => {});
   });
 });

@@ -16,6 +16,55 @@ import { config } from '../config';
 import { v4 as uuidv4 } from 'uuid';
 import { randomBytes } from 'crypto';
 
+export const AI_RATE_LIMIT_USER_MESSAGE =
+  '🕐 The AI is momentarily rate-limited. Please wait a few seconds and try again.';
+
+export function classifyAiProviderError(error: any): {
+  statusCode: number;
+  code: string;
+  userMessage: string;
+  isQuotaOrRateLimit: boolean;
+} {
+  const msg = String(error?.message || '');
+  const status = Number(error?.status ?? error?.statusCode ?? 0);
+  const codeStr = String(error?.code || '');
+  const isQuotaOrRateLimit =
+    status === 429 ||
+    codeStr === 'RESOURCE_EXHAUSTED' ||
+    /\b429\b|quota|rate[\s_-]*limit|resource_exhausted|too many requests/i.test(msg);
+
+  if (isQuotaOrRateLimit) {
+    return {
+      statusCode: 429,
+      code: 'AI_QUOTA_EXHAUSTED',
+      userMessage: AI_RATE_LIMIT_USER_MESSAGE,
+      isQuotaOrRateLimit: true,
+    };
+  }
+  if (status === 403 || /api key/i.test(msg)) {
+    return {
+      statusCode: 503,
+      code: 'AI_CONFIG_ERROR',
+      userMessage: '🔧 AI service configuration error. Please contact support.',
+      isQuotaOrRateLimit: false,
+    };
+  }
+  if (error?.name === 'AbortError' || /abort/i.test(msg)) {
+    return {
+      statusCode: 504,
+      code: 'AI_TIMEOUT',
+      userMessage: '⏱️ The response took too long. Please try again.',
+      isQuotaOrRateLimit: false,
+    };
+  }
+  return {
+    statusCode: 500,
+    code: 'AI_INTERNAL_ERROR',
+    userMessage: '⚠️ Something went wrong while generating the response. Please try again.',
+    isQuotaOrRateLimit: false,
+  };
+}
+
 const embeddingSync = new EmbeddingSyncService();
 const aiSearchCache = new ResponseCache<any>(30 * 1000, 2000);
 
@@ -305,7 +354,19 @@ export async function aiChat(req: Request, res: Response) {
       },
     });
   } catch (error: any) {
-    console.error('AI chat error:', error);
+    console.error('AI chat error:', {
+      message: error?.message,
+      status: error?.status,
+      code: error?.code,
+    });
+    const classified = classifyAiProviderError(error);
+    if (classified.isQuotaOrRateLimit) {
+      return res.status(429).json({
+        success: false,
+        code: classified.code,
+        message: classified.userMessage,
+      });
+    }
     res.status(500).json({
       success: false,
       message: config.isProduction ? 'Chat failed' : error.message,
@@ -536,15 +597,8 @@ YOU MUST:
       name: error.name,
     });
 
-    // Map known error types to user-friendly messages
-    let userMessage = '⚠️ Something went wrong while generating the response. Please try again.';
-    if (error.status === 429 || error.message?.includes('quota') || error.message?.includes('rate')) {
-      userMessage = '🕐 The AI is momentarily rate-limited. Please wait a few seconds and try again.';
-    } else if (error.status === 403 || error.message?.includes('API key')) {
-      userMessage = '🔧 AI service configuration error. Please contact support.';
-    } else if (error.name === 'AbortError' || error.message?.includes('abort')) {
-      userMessage = '⏱️ The response took too long. Please try again.';
-    }
+    const classified = classifyAiProviderError(error);
+    const userMessage = classified.userMessage;
 
     // FIXED: headersSent is always true after sources are written via SSE.
     // Use writableEnded instead — if stream is still open, write the error event.
@@ -1492,7 +1546,19 @@ Format with clear markdown headers and bullet points.`;
       data: { analysis, fileName: safeFileName },
     });
   } catch (error: any) {
-    console.error('[Marksheet] analyzeMarksheetFile error:', error);
+    console.error('[Marksheet] analyzeMarksheetFile error:', {
+      message: error?.message,
+      status: error?.status,
+      code: error?.code,
+    });
+    const classified = classifyAiProviderError(error);
+    if (classified.isQuotaOrRateLimit) {
+      return res.status(429).json({
+        success: false,
+        code: classified.code,
+        message: classified.userMessage,
+      });
+    }
     return res.status(500).json({
       success: false,
       message: config.isProduction ? 'File analysis failed' : error.message,
